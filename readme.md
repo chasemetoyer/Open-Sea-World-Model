@@ -68,9 +68,15 @@ from src.belief_update import BeliefUpdater
 env = ShapeEnvironment(seed=0)
 stream = ObservationStream(env)
 obs = stream.sample_sequence(n_frames=4, occlusion=0.5, noise=0.2)
-hyps = HypothesisSet.from_classes(env.class_names, env=env)
 updater = BeliefUpdater(beta=1.0)
-beliefs = updater.run(obs, hyps)
+prior = None
+for frame in obs.frames:
+    # Templates re-aligned to each frame (pose estimated from the image and its
+    # visibility mask, not the ground-truth state); hypothesis order is fixed,
+    # so the posterior carries over as the next prior.
+    hyps = HypothesisSet.from_observation(frame, env)
+    beliefs = updater.step(frame, hyps, prior=prior)
+    prior = beliefs.probabilities
 print(beliefs.as_dict())
 "
 ```

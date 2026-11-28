@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Model weights
+checkpoints/*.pt
+checkpoints/*.pth
+
+# Operating system
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated datasets
+data/*.npy
+data/*.npz
