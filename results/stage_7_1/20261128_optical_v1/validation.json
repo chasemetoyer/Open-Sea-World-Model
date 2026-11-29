@@ -1,0 +1,14 @@
+{
+  "episodes": 64,
+  "frames_per_condition": 768,
+  "sensor_sequences": 192,
+  "unique_trajectory_count": 64,
+  "clean_controls_exact": true,
+  "heldout_shape_contamination": false,
+  "preservation": {
+    "verified_files": 257,
+    "changed_files": []
+  },
+  "models_trained": 0,
+  "sonar_used": false
+}

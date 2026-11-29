@@ -1,0 +1,9 @@
+{
+  "replayed_arrays_exact": 1088,
+  "reconstructed_metric_rows": 192,
+  "artifact_checksums_verified": 265,
+  "preservation": {
+    "verified_files": 525,
+    "changed_files": []
+  }
+}

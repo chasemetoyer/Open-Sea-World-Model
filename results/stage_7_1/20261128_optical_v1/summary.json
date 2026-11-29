@@ -1,0 +1,286 @@
+{
+  "train": {
+    "clean": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.0,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.0,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7084247076023391,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 1.0,
+        "defined_episodes": 16
+      }
+    },
+    "low": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.0028616778619750174,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.033791730078764536,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7084247076023391,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 0.7962500818172842,
+        "defined_episodes": 16
+      }
+    },
+    "high": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.014456498271441312,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.19466899068295485,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7084247076023391,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 0.49329984297521534,
+        "defined_episodes": 16
+      }
+    }
+  },
+  "validation": {
+    "clean": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.0,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.0,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7807565789473684,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 1.0,
+        "defined_episodes": 16
+      }
+    },
+    "low": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.0032791415218704338,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.03966318538255184,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7807565789473684,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 0.7842445894827861,
+        "defined_episodes": 16
+      }
+    },
+    "high": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.016420808359617203,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.2179567812903619,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7807565789473684,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 0.4723698581598895,
+        "defined_episodes": 16
+      }
+    }
+  },
+  "familiar_test": {
+    "clean": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.0,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.0,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.8270285087719298,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 1.0,
+        "defined_episodes": 16
+      }
+    },
+    "low": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.0028253597505460623,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.02987296257713576,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.8270285087719298,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 0.8055581295747616,
+        "defined_episodes": 16
+      }
+    },
+    "high": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.015200154777885201,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.1870361583010336,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.8270285087719298,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 0.5097217949860731,
+        "defined_episodes": 16
+      }
+    }
+  },
+  "heldout_test": {
+    "clean": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.0,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.0,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7692610365916333,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 1.0,
+        "defined_episodes": 16
+      }
+    },
+    "low": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.0019488385471472048,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.037225130262446185,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7692610365916333,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 0.7968250662099432,
+        "defined_episodes": 16
+      }
+    },
+    "high": {
+      "episodes": 16,
+      "visible_rgb_mse": {
+        "mean": 0.009443643392532751,
+        "defined_episodes": 16
+      },
+      "visible_object_rgb_mse": {
+        "mean": 0.2457740839303138,
+        "defined_episodes": 16
+      },
+      "object_visible_fraction": {
+        "mean": 0.7692610365916333,
+        "defined_episodes": 16
+      },
+      "valid_pixel_fraction": {
+        "mean": 0.8125,
+        "defined_episodes": 16
+      },
+      "mean_object_transmission": {
+        "mean": 0.495635929461331,
+        "defined_episodes": 16
+      }
+    }
+  }
+}

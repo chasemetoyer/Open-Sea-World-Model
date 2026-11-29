@@ -1,0 +1,15 @@
+{
+  "output": "/Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_1/20261128_optical_v2",
+  "episodes": 64,
+  "frames_per_condition": 768,
+  "sensor_sequences": 192,
+  "unique_trajectory_count": 64,
+  "clean_controls_exact": true,
+  "heldout_shape_contamination": false,
+  "preservation": {
+    "verified_files": 525,
+    "changed_files": []
+  },
+  "models_trained": 0,
+  "sonar_used": false
+}

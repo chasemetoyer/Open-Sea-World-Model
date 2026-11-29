@@ -1,0 +1,15 @@
+{
+  "checkpoints/temporal_neural_dynamics.pt": "f384a2e647c422d7da53a1e5307230c3e50cc32fba1aebf4cdebd0a8f11fcdc4",
+  "checkpoints/independent_generative_dynamics.pt": "c8e4671538ec3590bab7c924f12e068a6e3b2b41e942478f1ad6a19a4b9a4097",
+  "checkpoints/joint_generative_dynamics.pt": "11157ade28f8adf87409f4f3b1c0ed25ad4ad6fd1827038fd1e3ccef297b8245",
+  "results/dynamic_world_model/generative_dynamics/generative_forecasts.png": "105e1af4a3a4d7e1f51406e3992a5938b46318695741090e794eb5846d245db8",
+  "results/dynamic_world_model/generative_dynamics/generative_dynamics_results.json": "56c16b0108fc60d3483b6d2f356c6e5af08deac90c3150a901d1ac9f074a3bb4",
+  "results/dynamic_world_model/generative_dynamics/generative_training.png": "8acc02361b21dd4782715ef632c691db5cbd46c2c93719c3ef156fa437da9923",
+  "results/dynamic_world_model/generative_dynamics/generative_evaluation.png": "5e2e0ee2122ceb2571f03ab27efb1647306e8cbba016111d5a6db8ce0be68f0d",
+  "results/dynamic_world_model/generative_dynamics/imagined_trajectories.png": "3358e01787e0cd60e07c00031615527a90b6e9bcaa88d9846d1af2b052ad45f6",
+  "results/dynamic_world_model/generative_dynamics/episode_metrics.npz": "4c36f214d54cdb448fe4b0803f22efa8ada3010f0549aed71f634aa1f0bb9dce",
+  "src/generative_dynamics.py": "7bc498e5c86a02f8d6606bdbeb3dc6dac984b904c7a94acdab29be6f6ea9c50b",
+  "src/neural_dynamics.py": "e74388b075170ce81568fdced4f9f2bef5a807523dc4910253d59646fe5147e1",
+  "src/dynamic_environment.py": "07eb909ac8d3b4e9305cb51cd52fbb268f09000cef0d27a2ddb29c1c10ac8610",
+  "experiments/train_generative_dynamics.py": "2cccab67789993c0c9530d1c21d966d39bb301cc48fedf593ad32ad8cd78442d"
+}

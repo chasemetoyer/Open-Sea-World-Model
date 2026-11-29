@@ -1,0 +1,16 @@
+Generative model shape tests passed.
+Future observation leakage tests passed.
+Observation masking tests passed.
+Single-hypothesis boundary tests passed.
+Temporal dependency tests passed.
+Binary trajectory sampling tests passed.
+All generative dynamics tests passed.
+No-evidence prediction tests passed.
+Transition mass conservation tests passed.
+Sensor likelihood tests passed.
+Perfect-observation tests passed.
+Exact trajectory enumeration tests passed.
+Forecast consistency tests passed.
+Trajectory sampling tests passed.
+
+All temporal inference tests passed.

@@ -1,0 +1,707 @@
+{
+  "methods": {
+    "fresh": {
+      "future_brier": {
+        "mean": 0.052375265316689845,
+        "lower": 0.04932214452463007,
+        "upper": 0.055316388241189986,
+        "training_seed_means": [
+          0.05262222482937566,
+          0.05218476036510621,
+          0.05231881075558767
+        ],
+        "training_seed_sd": 0.00022412971127578875
+      },
+      "truth_mass": {
+        "mean": 0.5952104360927812,
+        "lower": 0.5769710472229348,
+        "upper": 0.6145327848753578,
+        "training_seed_means": [
+          0.5904494358741338,
+          0.5963903501175356,
+          0.5987915222866744
+        ],
+        "training_seed_sd": 0.0042943857835472535
+      },
+      "zero_truth_mass": {
+        "mean": 0.23470052083333331,
+        "lower": 0.21364881727430554,
+        "upper": 0.2554294162326389,
+        "training_seed_means": [
+          0.24169921875,
+          0.234375,
+          0.22802734375
+        ],
+        "training_seed_sd": 0.006841747902663965
+      },
+      "nll_clipped_1e_12": {
+        "mean": 6.907212941863005,
+        "lower": 6.33879656126901,
+        "upper": 7.462287571696888,
+        "training_seed_means": [
+          7.094342519061592,
+          6.892446153807208,
+          6.734850152720213
+        ],
+        "training_seed_sd": 0.180200537975181
+      },
+      "entropy": {
+        "mean": 0.7943950010981587,
+        "lower": 0.7763309879385739,
+        "upper": 0.8120341563500831,
+        "training_seed_means": [
+          0.7836870237434882,
+          0.8036885333051311,
+          0.7958094462458571
+        ],
+        "training_seed_sd": 0.01007549440439569
+      },
+      "posterior_tv": {
+        "mean": 0.35682835803297497,
+        "lower": 0.3407549454643869,
+        "upper": 0.37298453115694563,
+        "training_seed_means": [
+          0.36317444492405937,
+          0.3539591643249972,
+          0.35335146484986824
+        ],
+        "training_seed_sd": 0.005504265508213909
+      },
+      "ess_pre_resampling": {
+        "mean": 7.5950098786014175,
+        "lower": 7.387850817595339,
+        "upper": 7.809254379471664,
+        "training_seed_means": [
+          7.723007314931367,
+          7.274719166156957,
+          7.787303154715929
+        ],
+        "training_seed_sd": 0.2792366274542716
+      },
+      "unique_particles": {
+        "mean": 29.385362413194443,
+        "lower": 29.112592230902777,
+        "upper": 29.65518798828125,
+        "training_seed_means": [
+          28.575032552083332,
+          30.91259765625,
+          28.66845703125
+        ],
+        "training_seed_sd": 1.3234491486453543
+      }
+    },
+    "persistent": {
+      "future_brier": {
+        "mean": 0.09312664686456015,
+        "lower": 0.08961911637057776,
+        "upper": 0.09663819240873074,
+        "training_seed_means": [
+          0.09423752061199074,
+          0.09400691939129821,
+          0.09113550059039155
+        ],
+        "training_seed_sd": 0.0017282337355224546
+      },
+      "truth_mass": {
+        "mean": 0.3029271694746986,
+        "lower": 0.2808250383966184,
+        "upper": 0.32464807426462344,
+        "training_seed_means": [
+          0.29986017741738424,
+          0.29232538865744184,
+          0.3165959423492698
+        ],
+        "training_seed_sd": 0.012422551039810544
+      },
+      "zero_truth_mass": {
+        "mean": 0.625,
+        "lower": 0.5989583333333334,
+        "upper": 0.6510579427083333,
+        "training_seed_means": [
+          0.62890625,
+          0.63671875,
+          0.609375
+        ],
+        "training_seed_sd": 0.014084184669781208
+      },
+      "nll_clipped_1e_12": {
+        "mean": 17.439779396038183,
+        "lower": 16.73319574255462,
+        "upper": 18.154744293752323,
+        "training_seed_means": [
+          17.539487551070685,
+          17.767128582393838,
+          17.01272205465003
+        ],
+        "training_seed_sd": 0.3869607078381549
+      },
+      "entropy": {
+        "mean": 0.6967043716720787,
+        "lower": 0.6788568178493207,
+        "upper": 0.7159898228484305,
+        "training_seed_means": [
+          0.7060161945938248,
+          0.6952970005768705,
+          0.6887999198455403
+        ],
+        "training_seed_sd": 0.00869399500240394
+      },
+      "posterior_tv": {
+        "mean": 0.7193058140841393,
+        "lower": 0.7052930518832121,
+        "upper": 0.7343758685273393,
+        "training_seed_means": [
+          0.7146726890692771,
+          0.727080833224854,
+          0.7161639199582868
+        ],
+        "training_seed_sd": 0.006774520969776686
+      },
+      "ess_pre_resampling": {
+        "mean": 3.059063251339786,
+        "lower": 2.9741143911214127,
+        "upper": 3.1475956062144714,
+        "training_seed_means": [
+          3.058695939437115,
+          3.0670273022387806,
+          3.0514665123434632
+        ],
+        "training_seed_sd": 0.007786895020926892
+      },
+      "unique_particles": {
+        "mean": 54.968098958333336,
+        "lower": 54.837890625,
+        "upper": 55.091796875,
+        "training_seed_means": [
+          54.97265625,
+          54.966796875,
+          54.96484375
+        ],
+        "training_seed_sd": 0.00406575390520729
+      }
+    },
+    "resample": {
+      "future_brier": {
+        "mean": 0.10934448960084157,
+        "lower": 0.10478747976589911,
+        "upper": 0.11391475864642632,
+        "training_seed_means": [
+          0.10983790787915454,
+          0.11129947553064287,
+          0.1068960853927273
+        ],
+        "training_seed_sd": 0.0022427789402219376
+      },
+      "truth_mass": {
+        "mean": 0.28769128130045785,
+        "lower": 0.2659341382575427,
+        "upper": 0.30888048076927677,
+        "training_seed_means": [
+          0.28717458355695935,
+          0.27275344044922956,
+          0.3031458198951847
+        ],
+        "training_seed_sd": 0.015202776539676275
+      },
+      "zero_truth_mass": {
+        "mean": 0.6478949652777777,
+        "lower": 0.6228285047743055,
+        "upper": 0.6737223307291667,
+        "training_seed_means": [
+          0.6484375,
+          0.6652018229166667,
+          0.6300455729166667
+        ],
+        "training_seed_sd": 0.01758440321589668
+      },
+      "nll_clipped_1e_12": {
+        "mean": 18.04399549004544,
+        "lower": 17.35946207807609,
+        "upper": 18.75058504239349,
+        "training_seed_means": [
+          18.055531722587673,
+          18.519702991078006,
+          17.556751756470625
+        ],
+        "training_seed_sd": 0.48157925988763395
+      },
+      "entropy": {
+        "mean": 0.5614175709812764,
+        "lower": 0.5468919696484182,
+        "upper": 0.5757384180437651,
+        "training_seed_means": [
+          0.5676414281102546,
+          0.5624470071607105,
+          0.5541642776728641
+        ],
+        "training_seed_sd": 0.006797293587425781
+      },
+      "posterior_tv": {
+        "mean": 0.7383288858929755,
+        "lower": 0.7241788209337784,
+        "upper": 0.7532825168679949,
+        "training_seed_means": [
+          0.7308053041815727,
+          0.7494653130836858,
+          0.7347160404136681
+        ],
+        "training_seed_sd": 0.009840654063615324
+      },
+      "ess_pre_resampling": {
+        "mean": 41.664138239803584,
+        "lower": 41.26414479796206,
+        "upper": 42.07864971732323,
+        "training_seed_means": [
+          41.76696187471121,
+          41.381988177714135,
+          41.84346466698541
+        ],
+        "training_seed_sd": 0.2473250138163299
+      },
+      "unique_particles": {
+        "mean": 5.356987847222223,
+        "lower": 5.2177734375,
+        "upper": 5.51123046875,
+        "training_seed_means": [
+          5.318684895833333,
+          5.358723958333334,
+          5.3935546875
+        ],
+        "training_seed_sd": 0.037465076903632835
+      }
+    },
+    "regenerative": {
+      "future_brier": {
+        "mean": 0.0421726506274606,
+        "lower": 0.0398060279180043,
+        "upper": 0.04457191303167512,
+        "training_seed_means": [
+          0.04402515248591313,
+          0.04091182521624598,
+          0.04158097418022268
+        ],
+        "training_seed_sd": 0.0016388295932388268
+      },
+      "truth_mass": {
+        "mean": 0.6612688138122498,
+        "lower": 0.645681191946129,
+        "upper": 0.6765885350748397,
+        "training_seed_means": [
+          0.6501788254578835,
+          0.6696942170922106,
+          0.6639333988866555
+        ],
+        "training_seed_sd": 0.010026845858710968
+      },
+      "zero_truth_mass": {
+        "mean": 0.09678819444444445,
+        "lower": 0.08458116319444443,
+        "upper": 0.11002604166666666,
+        "training_seed_means": [
+          0.10807291666666666,
+          0.087890625,
+          0.09440104166666667
+        ],
+        "training_seed_sd": 0.01030073288741824
+      },
+      "nll_clipped_1e_12": {
+        "mean": 3.3193560111576654,
+        "lower": 2.9689239646794947,
+        "upper": 3.688457838801736,
+        "training_seed_means": [
+          3.624952874041062,
+          3.0827260518770734,
+          3.25038910755486
+        ],
+        "training_seed_sd": 0.27761449352102174
+      },
+      "entropy": {
+        "mean": 0.8382300941247649,
+        "lower": 0.8172961084449547,
+        "upper": 0.860186665455928,
+        "training_seed_means": [
+          0.837248535154715,
+          0.8375534162676159,
+          0.8398883309519637
+        ],
+        "training_seed_sd": 0.0014441433981983063
+      },
+      "posterior_tv": {
+        "mean": 0.28887494481000914,
+        "lower": 0.2773487824243652,
+        "upper": 0.30083629946801344,
+        "training_seed_means": [
+          0.2980102570994997,
+          0.279308835792876,
+          0.28930574153765176
+        ],
+        "training_seed_sd": 0.009358150409529123
+      },
+      "ess_pre_resampling": {
+        "mean": 40.12561815485534,
+        "lower": 39.70699098453568,
+        "upper": 40.54293241327937,
+        "training_seed_means": [
+          40.13862473369224,
+          39.88713323843092,
+          40.35109649244284
+        ],
+        "training_seed_sd": 0.23225493232246622
+      },
+      "unique_particles": {
+        "mean": 8.268988715277779,
+        "lower": 8.102742513020834,
+        "upper": 8.44303927951389,
+        "training_seed_means": [
+          8.096028645833334,
+          8.438639322916668,
+          8.272298177083332
+        ],
+        "training_seed_sd": 0.17132931277500926
+      }
+    },
+    "exact_bayes": {
+      "future_brier": {
+        "mean": 0.032031099895091675,
+        "lower": 0.030442329660914685,
+        "upper": 0.033582816915000584,
+        "training_seed_means": [
+          0.032031099895091675
+        ],
+        "training_seed_sd": null
+      },
+      "truth_mass": {
+        "mean": 0.7159581065796112,
+        "lower": 0.7041477825368461,
+        "upper": 0.727623321082769,
+        "training_seed_means": [
+          0.7159581065796112
+        ],
+        "training_seed_sd": null
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0
+        ],
+        "training_seed_sd": null
+      },
+      "nll_clipped_1e_12": {
+        "mean": 0.7925540126501162,
+        "lower": 0.7441537757110223,
+        "upper": 0.8444273256115524,
+        "training_seed_means": [
+          0.7925540126501162
+        ],
+        "training_seed_sd": null
+      },
+      "entropy": {
+        "mean": 1.073674805685829,
+        "lower": 1.0460551145677666,
+        "upper": 1.102901110366102,
+        "training_seed_means": [
+          1.073674805685829
+        ],
+        "training_seed_sd": null
+      }
+    }
+  },
+  "paired_differences": {
+    "regenerative minus fresh": {
+      "truth_mass": {
+        "mean": 0.06605837771946856,
+        "lower": 0.05311078064683862,
+        "upper": 0.07860414189115106
+      },
+      "posterior_tv": {
+        "mean": -0.06795341322296583,
+        "lower": -0.07878879628220554,
+        "upper": -0.057064996034820556
+      },
+      "ess_pre_resampling": {
+        "mean": 32.530608276253915,
+        "lower": 32.08841255323232,
+        "upper": 32.957274921106375
+      },
+      "entropy": {
+        "mean": 0.0438350930266061,
+        "lower": 0.03180302585022344,
+        "upper": 0.05616023746958395
+      },
+      "zero_truth_mass": {
+        "mean": -0.1379123263888889,
+        "lower": -0.1533745659722222,
+        "upper": -0.12196180555555555
+      },
+      "nll_clipped_1e_12": {
+        "mean": -3.587856930705339,
+        "lower": -3.9990995890364998,
+        "upper": -3.159065208494638
+      },
+      "unique_particles": {
+        "mean": -21.116373697916668,
+        "lower": -21.355966525607638,
+        "upper": -20.86646185980903
+      },
+      "future_brier": {
+        "mean": -0.010202614689229256,
+        "lower": -0.012194275432773675,
+        "upper": -0.008238984526731243
+      }
+    },
+    "regenerative minus persistent": {
+      "truth_mass": {
+        "mean": 0.3583416443375512,
+        "lower": 0.3380548407587663,
+        "upper": 0.3791232648943374
+      },
+      "posterior_tv": {
+        "mean": -0.4304308692741301,
+        "lower": -0.4488973892302167,
+        "upper": -0.4131707807807147
+      },
+      "ess_pre_resampling": {
+        "mean": 37.066554903515545,
+        "lower": 36.61220598232487,
+        "upper": 37.52133609830213
+      },
+      "entropy": {
+        "mean": 0.1415257224526863,
+        "lower": 0.11911589282765526,
+        "upper": 0.16363981341731282
+      },
+      "zero_truth_mass": {
+        "mean": -0.5282118055555556,
+        "lower": -0.5537177191840278,
+        "upper": -0.50411376953125
+      },
+      "nll_clipped_1e_12": {
+        "mean": -14.12042338488052,
+        "lower": -14.808681346361297,
+        "upper": -13.462900598981085
+      },
+      "unique_particles": {
+        "mean": -46.69911024305556,
+        "lower": -46.89828694661458,
+        "upper": -46.49999728732639
+      },
+      "future_brier": {
+        "mean": -0.05095399623709958,
+        "lower": -0.05391685674746948,
+        "upper": -0.04821760537824351
+      }
+    },
+    "regenerative minus resample": {
+      "truth_mass": {
+        "mean": 0.373577532511792,
+        "lower": 0.35428916025997836,
+        "upper": 0.3933751871130834
+      },
+      "posterior_tv": {
+        "mean": -0.44945394108296643,
+        "lower": -0.4665610329949001,
+        "upper": -0.4329361374910495
+      },
+      "ess_pre_resampling": {
+        "mean": -1.5385200849482503,
+        "lower": -1.9704969198468594,
+        "upper": -1.057579432413978
+      },
+      "entropy": {
+        "mean": 0.2768125231434885,
+        "lower": 0.2581025131601536,
+        "upper": 0.2961918862014952
+      },
+      "zero_truth_mass": {
+        "mean": -0.5511067708333333,
+        "lower": -0.5751424153645833,
+        "upper": -0.5282619900173612
+      },
+      "nll_clipped_1e_12": {
+        "mean": -14.72463947888777,
+        "lower": -15.373290289301087,
+        "upper": -14.106710686234734
+      },
+      "unique_particles": {
+        "mean": 2.9120008680555554,
+        "lower": 2.7730550130208336,
+        "upper": 3.0554660373263887
+      },
+      "future_brier": {
+        "mean": -0.06717183897338097,
+        "lower": -0.07069877712555823,
+        "upper": -0.06371997442481608
+      }
+    },
+    "regenerative minus exact_bayes": {
+      "truth_mass": {
+        "mean": -0.05468929276736141,
+        "lower": -0.0641042343386771,
+        "upper": -0.04588296198673803
+      },
+      "entropy": {
+        "mean": -0.2354447115610641,
+        "lower": -0.2500822636968686,
+        "upper": -0.22070713171323778
+      },
+      "zero_truth_mass": {
+        "mean": 0.09678819444444445,
+        "lower": 0.08458116319444443,
+        "upper": 0.11002604166666666
+      },
+      "nll_clipped_1e_12": {
+        "mean": 2.5268019985075494,
+        "lower": 2.2134121738759385,
+        "upper": 2.86972035952936
+      },
+      "future_brier": {
+        "mean": 0.010141550732368916,
+        "lower": 0.008706264537679182,
+        "upper": 0.011608506374623425
+      }
+    }
+  },
+  "interval_unit": "episode; average training seeds and time/prefix within episode before resampling",
+  "paired_sign": "first minus second; positive means first has larger metric",
+  "compute": {
+    "64101": {
+      "methods": {
+        "fresh": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 0,
+          "seconds": 1.6614619169849902,
+          "neural_forward_batches_logical": 48,
+          "padding": null
+        },
+        "persistent": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 0,
+          "seconds": 1.6146943749918137,
+          "neural_forward_batches_logical": 48,
+          "padding": "fresh proposals/targets discarded by persistent and resample controls"
+        },
+        "resample": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 1921,
+          "seconds": 1.673808833991643,
+          "neural_forward_batches_logical": 48,
+          "padding": "fresh proposals/targets discarded by persistent and resample controls"
+        },
+        "regenerative": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 58213,
+          "mh_attempted": 393216,
+          "resampling_events": 1959,
+          "seconds": 1.6917110420181416,
+          "neural_forward_batches_logical": 48,
+          "padding": null
+        }
+      },
+      "shared_proposal_forward_seconds": 0.07059737498639151
+    },
+    "64102": {
+      "methods": {
+        "fresh": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 0,
+          "seconds": 1.6673689169983845,
+          "neural_forward_batches_logical": 48,
+          "padding": null
+        },
+        "persistent": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 0,
+          "seconds": 1.654948916984722,
+          "neural_forward_batches_logical": 48,
+          "padding": "fresh proposals/targets discarded by persistent and resample controls"
+        },
+        "resample": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 1923,
+          "seconds": 1.733707665989641,
+          "neural_forward_batches_logical": 48,
+          "padding": "fresh proposals/targets discarded by persistent and resample controls"
+        },
+        "regenerative": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 54318,
+          "mh_attempted": 393216,
+          "resampling_events": 1918,
+          "seconds": 1.7763390000036452,
+          "neural_forward_batches_logical": 48,
+          "padding": null
+        }
+      },
+      "shared_proposal_forward_seconds": 0.07411554199643433
+    },
+    "64103": {
+      "methods": {
+        "fresh": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 0,
+          "seconds": 1.6761007080203854,
+          "neural_forward_batches_logical": 48,
+          "padding": null
+        },
+        "persistent": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 0,
+          "seconds": 1.635764290986117,
+          "neural_forward_batches_logical": 48,
+          "padding": "fresh proposals/targets discarded by persistent and resample controls"
+        },
+        "resample": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 0,
+          "mh_attempted": 0,
+          "resampling_events": 1902,
+          "seconds": 1.6439972090010997,
+          "neural_forward_batches_logical": 48,
+          "padding": "fresh proposals/targets discarded by persistent and resample controls"
+        },
+        "regenerative": {
+          "proposal_draws": 393216,
+          "target_evaluations": 786432,
+          "mh_accepted": 58603,
+          "mh_attempted": 393216,
+          "resampling_events": 1903,
+          "seconds": 1.6591947920096572,
+          "neural_forward_batches_logical": 48,
+          "padding": null
+        }
+      },
+      "shared_proposal_forward_seconds": 0.14703975000884384
+    }
+  },
+  "nll": "Empirical particle truth mass may be zero; publish zero fraction and explicitly clipped NLL. Proper empirical NLL is infinite whenever zero_truth_mass > 0.",
+  "proposal": "0.9 learned initial-state posterior + 0.1 uniform. Fresh IS uses prior*full-history likelihood/q; SIS uses incremental likelihood once; MH uses full target and forward/reverse q ratio."
+}

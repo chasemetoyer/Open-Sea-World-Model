@@ -1,0 +1,897 @@
+{
+  "methods": {
+    "catalog": {
+      "trajectory_nll": {
+        "mean": 3.3980401119146038,
+        "lower": 3.304230947657904,
+        "upper": 3.4918416384208255,
+        "training_seed_means": [
+          3.4265933175362187,
+          3.3434501147054965,
+          3.4240769035020966
+        ],
+        "training_seed_sd": 0.047293064305091816
+      },
+      "occupancy_brier": {
+        "mean": 0.10336843119103839,
+        "lower": 0.10094054761029204,
+        "upper": 0.1056091447753436,
+        "training_seed_means": [
+          0.10395825832401326,
+          0.10244397694381899,
+          0.10370305830528292
+        ],
+        "training_seed_sd": 0.0008107055592454545
+      },
+      "horizon_1_brier": {
+        "mean": 0.09959881300892554,
+        "lower": 0.09677101569568525,
+        "upper": 0.10241535221937055,
+        "training_seed_means": [
+          0.10027559273011805,
+          0.09862043585200705,
+          0.0999004104446515
+        ],
+        "training_seed_sd": 0.0008678172807203664
+      },
+      "horizon_3_brier": {
+        "mean": 0.10434129394107924,
+        "lower": 0.10174478523964017,
+        "upper": 0.10693138590234036,
+        "training_seed_means": [
+          0.10497680646275238,
+          0.10357469001017942,
+          0.10447238535030592
+        ],
+        "training_seed_sd": 0.0007101910692368099
+      },
+      "horizon_5_brier": {
+        "mean": 0.10183113399749857,
+        "lower": 0.09934448142524524,
+        "upper": 0.10434656411345117,
+        "training_seed_means": [
+          0.102157327364846,
+          0.10082759036105683,
+          0.1025084842665929
+        ],
+        "training_seed_sd": 0.0008866525052652603
+      },
+      "truth_mass": {
+        "mean": 0.07120931434488506,
+        "lower": 0.0661619405493117,
+        "upper": 0.07641575465899565,
+        "training_seed_means": [
+          0.07020583410405909,
+          0.07423938571985804,
+          0.06918272321073807
+        ],
+        "training_seed_sd": 0.0026735161076905803
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      },
+      "expected_64_sample_coverage": {
+        "mean": 0.7700204267944333,
+        "lower": 0.7511720535222389,
+        "upper": 0.7886885201724936,
+        "training_seed_means": [
+          0.7647009148040241,
+          0.777303038303554,
+          0.7680573272757217
+        ],
+        "training_seed_sd": 0.006526384831177563
+      },
+      "support_mass": {
+        "mean": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "training_seed_means": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "training_seed_sd": 0.0
+      }
+    },
+    "structured": {
+      "trajectory_nll": {
+        "mean": 3.5771863107764035,
+        "lower": 3.468482057175457,
+        "upper": 3.6904089478641775,
+        "training_seed_means": [
+          3.580360610930973,
+          3.6263316416570643,
+          3.5248666797411725
+        ],
+        "training_seed_sd": 0.050806906619590815
+      },
+      "occupancy_brier": {
+        "mean": 0.10886972845379253,
+        "lower": 0.10645277908370876,
+        "upper": 0.11116661573089044,
+        "training_seed_means": [
+          0.10857183419188565,
+          0.11025342112629727,
+          0.1077839300431947
+        ],
+        "training_seed_sd": 0.0012614088535596076
+      },
+      "horizon_1_brier": {
+        "mean": 0.10577345415250482,
+        "lower": 0.10281822395615625,
+        "upper": 0.10867505996029986,
+        "training_seed_means": [
+          0.10554499659497514,
+          0.10723994924041305,
+          0.10453541662212625
+        ],
+        "training_seed_sd": 0.0013666633866971924
+      },
+      "horizon_3_brier": {
+        "mean": 0.10795442954565779,
+        "lower": 0.10542942131409842,
+        "upper": 0.1104504622060911,
+        "training_seed_means": [
+          0.10773364828639534,
+          0.10925159593955949,
+          0.1068780444110185
+        ],
+        "training_seed_sd": 0.0012020794432943895
+      },
+      "horizon_5_brier": {
+        "mean": 0.10924329328512555,
+        "lower": 0.10665981053842553,
+        "upper": 0.11179611154673677,
+        "training_seed_means": [
+          0.10852983450550893,
+          0.11078822323432516,
+          0.1084118221155426
+        ],
+        "training_seed_sd": 0.0013392490963210683
+      },
+      "truth_mass": {
+        "mean": 0.06935071131875674,
+        "lower": 0.06399124127273371,
+        "upper": 0.07510973702487528,
+        "training_seed_means": [
+          0.07329917249387623,
+          0.059896104735764594,
+          0.0748568567266294
+        ],
+        "training_seed_sd": 0.008224888100856495
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      },
+      "expected_64_sample_coverage": {
+        "mean": 0.736519153251324,
+        "lower": 0.7155891967726048,
+        "upper": 0.7570029809218649,
+        "training_seed_means": [
+          0.7305443516081281,
+          0.7352448345870723,
+          0.7437682735587717
+        ],
+        "training_seed_sd": 0.006703427778586383
+      },
+      "support_mass": {
+        "mean": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "training_seed_means": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "training_seed_sd": 0.0
+      }
+    },
+    "exact_bayes": {
+      "trajectory_nll": {
+        "mean": 1.3644836533048554,
+        "lower": 1.2956939042958338,
+        "upper": 1.4343485487471859,
+        "training_seed_means": [
+          1.3644836533048554
+        ],
+        "training_seed_sd": null
+      },
+      "occupancy_brier": {
+        "mean": 0.05302820701852309,
+        "lower": 0.05074256847285066,
+        "upper": 0.055137795720084155,
+        "training_seed_means": [
+          0.05302820701852309
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_1_brier": {
+        "mean": 0.04668579464708304,
+        "lower": 0.04411340769733289,
+        "upper": 0.04908155073390014,
+        "training_seed_means": [
+          0.04668579464708304
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_3_brier": {
+        "mean": 0.0563172747822923,
+        "lower": 0.05388076039754403,
+        "upper": 0.05859882104309059,
+        "training_seed_means": [
+          0.0563172747822923
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_5_brier": {
+        "mean": 0.05265914654135985,
+        "lower": 0.05069355648072295,
+        "upper": 0.05464614359617107,
+        "training_seed_means": [
+          0.05265914654135985
+        ],
+        "training_seed_sd": null
+      },
+      "truth_mass": {
+        "mean": 0.5493950485539792,
+        "lower": 0.5352653399440603,
+        "upper": 0.5637208356523429,
+        "training_seed_means": [
+          0.5493950485539792
+        ],
+        "training_seed_sd": null
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0
+        ],
+        "training_seed_sd": null
+      },
+      "expected_64_sample_coverage": {
+        "mean": 0.9288377381836962,
+        "lower": 0.9194056325758044,
+        "upper": 0.9383171008567249,
+        "training_seed_means": [
+          0.9288377381836962
+        ],
+        "training_seed_sd": null
+      },
+      "support_mass": {
+        "mean": 1.0,
+        "lower": 1.0,
+        "upper": 1.0,
+        "training_seed_means": [
+          1.0
+        ],
+        "training_seed_sd": null
+      }
+    },
+    "frozen_6_3": {
+      "horizon_1_brier": {
+        "mean": 0.0887599955603946,
+        "lower": 0.08585579225036781,
+        "upper": 0.09154693735963519,
+        "training_seed_means": [
+          0.08875998854637146
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_3_brier": {
+        "mean": 0.09611588818370365,
+        "lower": 0.09355359254313952,
+        "upper": 0.09868729348836494,
+        "training_seed_means": [
+          0.09611588716506958
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_5_brier": {
+        "mean": 0.08919874039565912,
+        "lower": 0.08697928133533424,
+        "upper": 0.09134053648722329,
+        "training_seed_means": [
+          0.08919873833656311
+        ],
+        "training_seed_sd": null
+      }
+    },
+    "frozen_independent": {
+      "trajectory_nll": {
+        "mean": 61.78518623644297,
+        "lower": 59.91220573153094,
+        "upper": 63.54836037628598,
+        "training_seed_means": [
+          61.78518623644297
+        ],
+        "training_seed_sd": null
+      },
+      "log_support_mass": {
+        "mean": -34.02695194400862,
+        "lower": -34.48993274071944,
+        "upper": -33.585879903249996,
+        "training_seed_means": [
+          -34.02695194400862
+        ],
+        "training_seed_sd": null
+      },
+      "structural_nll": {
+        "mean": 34.02695194400862,
+        "lower": 33.585879903249996,
+        "upper": 34.48993274071944,
+        "training_seed_means": [
+          34.02695194400862
+        ],
+        "training_seed_sd": null
+      },
+      "conditional_nll": {
+        "mean": 27.758234292434345,
+        "lower": 25.89761052647621,
+        "upper": 29.54185246176473,
+        "training_seed_means": [
+          27.758234292434345
+        ],
+        "training_seed_sd": null
+      },
+      "support_mass": {
+        "mean": 1.9446016724105285e-07,
+        "lower": 7.798851579837006e-08,
+        "upper": 3.481074098499161e-07,
+        "training_seed_means": [
+          1.9446016724105285e-07
+        ],
+        "training_seed_sd": null
+      },
+      "occupancy_brier": {
+        "mean": 0.11267948595923372,
+        "lower": 0.11068865769848343,
+        "upper": 0.1145256678093574,
+        "training_seed_means": [
+          0.11267948150634766
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_1_brier": {
+        "mean": 0.11321648726880085,
+        "lower": 0.1104922085745784,
+        "upper": 0.11597085259563755,
+        "training_seed_means": [
+          0.11321648955345154
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_3_brier": {
+        "mean": 0.10776023349171737,
+        "lower": 0.10534530871918832,
+        "upper": 0.11009407527290023,
+        "training_seed_means": [
+          0.1077602356672287
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_5_brier": {
+        "mean": 0.11975965354940854,
+        "lower": 0.11749202333739958,
+        "upper": 0.12206154387822607,
+        "training_seed_means": [
+          0.11975964903831482
+        ],
+        "training_seed_sd": null
+      },
+      "conditional_occupancy_brier": {
+        "mean": 0.17224408104444328,
+        "lower": 0.1680633715422889,
+        "upper": 0.17629461780082242,
+        "training_seed_means": [
+          0.17224408104444328
+        ],
+        "training_seed_sd": null
+      },
+      "expected_64_sample_coverage": {
+        "mean": 3.0916363398405857e-06,
+        "lower": 5.278614328431953e-07,
+        "upper": 6.617903552622289e-06,
+        "training_seed_means": [
+          3.0916363398405857e-06
+        ],
+        "training_seed_sd": null
+      }
+    },
+    "frozen_joint": {
+      "trajectory_nll": {
+        "mean": 75.53791677246772,
+        "lower": 72.29256841143427,
+        "upper": 78.9640144132932,
+        "training_seed_means": [
+          75.53791677246772
+        ],
+        "training_seed_sd": null
+      },
+      "log_support_mass": {
+        "mean": -35.4152991936059,
+        "lower": -35.98636657627322,
+        "upper": -34.8576475088374,
+        "training_seed_means": [
+          -35.4152991936059
+        ],
+        "training_seed_sd": null
+      },
+      "structural_nll": {
+        "mean": 35.4152991936059,
+        "lower": 34.8576475088374,
+        "upper": 35.98636657627322,
+        "training_seed_means": [
+          35.4152991936059
+        ],
+        "training_seed_sd": null
+      },
+      "conditional_nll": {
+        "mean": 40.12261757886182,
+        "lower": 37.044037743675304,
+        "upper": 43.3831965475038,
+        "training_seed_means": [
+          40.12261757886182
+        ],
+        "training_seed_sd": null
+      },
+      "support_mass": {
+        "mean": 5.644419001522052e-09,
+        "lower": 3.1423503933774995e-09,
+        "upper": 9.19695508382877e-09,
+        "training_seed_means": [
+          5.644419001522052e-09
+        ],
+        "training_seed_sd": null
+      },
+      "occupancy_brier": {
+        "mean": 0.09618201330158627,
+        "lower": 0.09342177724811336,
+        "upper": 0.09893867877726734,
+        "training_seed_means": [
+          0.09618201106786728
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_1_brier": {
+        "mean": 0.09018796100281179,
+        "lower": 0.08684108396209922,
+        "upper": 0.09347809542268805,
+        "training_seed_means": [
+          0.09018796682357788
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_3_brier": {
+        "mean": 0.10043557713652262,
+        "lower": 0.097511165033211,
+        "upper": 0.10341807308686839,
+        "training_seed_means": [
+          0.10043557733297348
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_5_brier": {
+        "mean": 0.09263718407601118,
+        "lower": 0.09002229761390482,
+        "upper": 0.0953084847815262,
+        "training_seed_means": [
+          0.09263718128204346
+        ],
+        "training_seed_sd": null
+      },
+      "conditional_occupancy_brier": {
+        "mean": 0.1648097040273649,
+        "lower": 0.15875602086268764,
+        "upper": 0.17085618343873066,
+        "training_seed_means": [
+          0.1648097040273649
+        ],
+        "training_seed_sd": null
+      },
+      "expected_64_sample_coverage": {
+        "mean": 8.622256158548331e-08,
+        "lower": 1.8444596307326444e-08,
+        "upper": 1.9191396640108597e-07,
+        "training_seed_means": [
+          8.622256158548331e-08
+        ],
+        "training_seed_sd": null
+      }
+    },
+    "frozen_dependency_ablation": {
+      "trajectory_nll": {
+        "mean": 69.99842988263518,
+        "lower": 67.67559701817486,
+        "upper": 72.49066398660426,
+        "training_seed_means": [
+          69.99842988263518
+        ],
+        "training_seed_sd": null
+      },
+      "log_support_mass": {
+        "mean": -41.02739754102845,
+        "lower": -41.60154210590316,
+        "upper": -40.45536878165209,
+        "training_seed_means": [
+          -41.02739754102845
+        ],
+        "training_seed_sd": null
+      },
+      "structural_nll": {
+        "mean": 41.02739754102845,
+        "lower": 40.45536878165209,
+        "upper": 41.60154210590316,
+        "training_seed_means": [
+          41.02739754102845
+        ],
+        "training_seed_sd": null
+      },
+      "conditional_nll": {
+        "mean": 28.971032341606723,
+        "lower": 26.73542773098659,
+        "upper": 31.332104699108918,
+        "training_seed_means": [
+          28.971032341606723
+        ],
+        "training_seed_sd": null
+      },
+      "support_mass": {
+        "mean": 9.9368254536196e-11,
+        "lower": 4.4525694442413734e-11,
+        "upper": 1.7738386939243942e-10,
+        "training_seed_means": [
+          9.9368254536196e-11
+        ],
+        "training_seed_sd": null
+      },
+      "occupancy_brier": {
+        "mean": 0.09618201330158627,
+        "lower": 0.09342177724811336,
+        "upper": 0.09893867877726734,
+        "training_seed_means": [
+          0.09618201106786728
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_1_brier": {
+        "mean": 0.09018796100281179,
+        "lower": 0.08684108396209922,
+        "upper": 0.09347809542268805,
+        "training_seed_means": [
+          0.09018796682357788
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_3_brier": {
+        "mean": 0.10043557713652262,
+        "lower": 0.097511165033211,
+        "upper": 0.10341807308686839,
+        "training_seed_means": [
+          0.10043557733297348
+        ],
+        "training_seed_sd": null
+      },
+      "horizon_5_brier": {
+        "mean": 0.09263718407601118,
+        "lower": 0.09002229761390482,
+        "upper": 0.0953084847815262,
+        "training_seed_means": [
+          0.09263718128204346
+        ],
+        "training_seed_sd": null
+      },
+      "conditional_occupancy_brier": {
+        "mean": 0.1482434530481981,
+        "lower": 0.14232322949863738,
+        "upper": 0.15397626883167187,
+        "training_seed_means": [
+          0.1482434530481981
+        ],
+        "training_seed_sd": null
+      },
+      "expected_64_sample_coverage": {
+        "mean": 4.052128209833233e-09,
+        "lower": 9.92805970593542e-10,
+        "upper": 8.816218443713244e-09,
+        "training_seed_means": [
+          4.052128209833233e-09
+        ],
+        "training_seed_sd": null
+      }
+    }
+  },
+  "paired_differences": {
+    "structured minus catalog": {
+      "horizon_1_brier": {
+        "mean": 0.006174641143579272,
+        "lower": 0.00489842108997219,
+        "upper": 0.007438407043664406
+      },
+      "horizon_3_brier": {
+        "mean": 0.003613135604578535,
+        "lower": 0.0022528422288842476,
+        "upper": 0.005071934417815508
+      },
+      "trajectory_nll": {
+        "mean": 0.1791461988617995,
+        "lower": 0.12018689572804503,
+        "upper": 0.24237610185441394
+      },
+      "support_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "expected_64_sample_coverage": {
+        "mean": -0.03350127354310925,
+        "lower": -0.04575043210462361,
+        "upper": -0.02210313215007944
+      },
+      "occupancy_brier": {
+        "mean": 0.0055012972627541575,
+        "lower": 0.0043214975538966695,
+        "upper": 0.0067448001173277174
+      },
+      "truth_mass": {
+        "mean": -0.0018586030261283216,
+        "lower": -0.005557940681095165,
+        "upper": 0.001735199675620968
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "horizon_5_brier": {
+        "mean": 0.007412159287626981,
+        "lower": 0.006232788636068928,
+        "upper": 0.008655786047550233
+      }
+    },
+    "structured minus frozen_joint": {
+      "horizon_1_brier": {
+        "mean": 0.015585493149693024,
+        "lower": 0.012302162366940142,
+        "upper": 0.018621459431842433
+      },
+      "horizon_3_brier": {
+        "mean": 0.007518852409135156,
+        "lower": 0.004761076819896435,
+        "upper": 0.01018373761120317
+      },
+      "trajectory_nll": {
+        "mean": -71.96073046169133,
+        "lower": -75.37572879817237,
+        "upper": -68.74059986810164
+      },
+      "support_mass": {
+        "mean": 0.9999999943555811,
+        "lower": 0.9999999908030449,
+        "upper": 0.9999999968576496
+      },
+      "expected_64_sample_coverage": {
+        "mean": 0.7365190670287625,
+        "lower": 0.7155890903981719,
+        "upper": 0.7570029018264691
+      },
+      "occupancy_brier": {
+        "mean": 0.012687715152206274,
+        "lower": 0.01008694805652486,
+        "upper": 0.015213480782050046
+      },
+      "horizon_5_brier": {
+        "mean": 0.01660610920911438,
+        "lower": 0.013808620606377277,
+        "upper": 0.01915887580874288
+      }
+    },
+    "structured minus exact_bayes": {
+      "horizon_1_brier": {
+        "mean": 0.059087659505421775,
+        "lower": 0.056271144159639026,
+        "upper": 0.061776200922884675
+      },
+      "horizon_3_brier": {
+        "mean": 0.051637154763365486,
+        "lower": 0.04914912040622599,
+        "upper": 0.054194709562311434
+      },
+      "trajectory_nll": {
+        "mean": 2.212702657471548,
+        "lower": 2.1146949475569596,
+        "upper": 2.315293392906105
+      },
+      "support_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "expected_64_sample_coverage": {
+        "mean": -0.19231858493237208,
+        "lower": -0.21139033712054955,
+        "upper": -0.17430747683644526
+      },
+      "occupancy_brier": {
+        "mean": 0.05584152143526946,
+        "lower": 0.05368001667759771,
+        "upper": 0.058065069045847385
+      },
+      "truth_mass": {
+        "mean": -0.4800443372352225,
+        "lower": -0.4928486491710143,
+        "upper": -0.46692190437841075
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "horizon_5_brier": {
+        "mean": 0.056584146743765704,
+        "lower": 0.054180013074154335,
+        "upper": 0.05899176955101898
+      }
+    },
+    "frozen_joint minus frozen_dependency_ablation": {
+      "structural_nll": {
+        "mean": -5.612098347422551,
+        "lower": -5.751514870941996,
+        "upper": -5.472791060589138
+      },
+      "horizon_1_brier": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "log_support_mass": {
+        "mean": 5.612098347422551,
+        "lower": 5.472791060589138,
+        "upper": 5.751514870941996
+      },
+      "horizon_3_brier": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "conditional_occupancy_brier": {
+        "mean": 0.016566250979166815,
+        "lower": 0.013948559589939694,
+        "upper": 0.019413835521998664
+      },
+      "trajectory_nll": {
+        "mean": 5.539486889832549,
+        "lower": 4.073700611211744,
+        "upper": 7.1753443328898445
+      },
+      "support_mass": {
+        "mean": 5.545050746985857e-09,
+        "lower": 3.0522432507050854e-09,
+        "upper": 9.061370980727888e-09
+      },
+      "expected_64_sample_coverage": {
+        "mean": 8.217043337565008e-08,
+        "lower": 1.6753687944109592e-08,
+        "upper": 1.85640195258793e-07
+      },
+      "conditional_nll": {
+        "mean": 11.151585237255098,
+        "lower": 9.681332749206645,
+        "upper": 12.817385466624653
+      },
+      "occupancy_brier": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "horizon_5_brier": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      }
+    },
+    "frozen_joint minus frozen_independent": {
+      "structural_nll": {
+        "mean": 1.3883472495972788,
+        "lower": 0.7115437764239383,
+        "upper": 2.084136169371071
+      },
+      "horizon_1_brier": {
+        "mean": -0.023028526295092888,
+        "lower": -0.0262944176354722,
+        "upper": -0.0197382770898912
+      },
+      "log_support_mass": {
+        "mean": -1.3883472495972788,
+        "lower": -2.084136169371071,
+        "upper": -0.7115437764239385
+      },
+      "horizon_3_brier": {
+        "mean": -0.007324656326090917,
+        "lower": -0.010195712541280955,
+        "upper": -0.004404260883711686
+      },
+      "conditional_occupancy_brier": {
+        "mean": -0.007434377017078382,
+        "lower": -0.014229439224058508,
+        "upper": -0.00036980335412305107
+      },
+      "trajectory_nll": {
+        "mean": 13.752730536024757,
+        "lower": 10.168937846987813,
+        "upper": 17.42299366776823
+      },
+      "support_mass": {
+        "mean": -1.8881574823953075e-07,
+        "lower": -3.429293834936249e-07,
+        "upper": -7.132061730929762e-08
+      },
+      "expected_64_sample_coverage": {
+        "mean": -3.0054137782551008e-06,
+        "lower": -6.551936475560593e-06,
+        "upper": -4.409575222779693e-07
+      },
+      "conditional_nll": {
+        "mean": 12.364383286427477,
+        "lower": 8.877960223583248,
+        "upper": 15.965212531244159
+      },
+      "occupancy_brier": {
+        "mean": -0.016497472643095534,
+        "lower": -0.0191018890356645,
+        "upper": -0.013833635631817743
+      },
+      "horizon_5_brier": {
+        "mean": -0.027122469480673317,
+        "lower": -0.03024229855127487,
+        "upper": -0.023904879332076235
+      }
+    },
+    "structured minus frozen_6_3": {
+      "horizon_1_brier": {
+        "mean": 0.017013458592110214,
+        "lower": 0.014140994097776357,
+        "upper": 0.019745060002155552
+      },
+      "horizon_5_brier": {
+        "mean": 0.020044552889466445,
+        "lower": 0.01780906439759533,
+        "upper": 0.02233099547795654
+      },
+      "horizon_3_brier": {
+        "mean": 0.011838541361954134,
+        "lower": 0.009489768957305576,
+        "upper": 0.014166546647559229
+      }
+    }
+  },
+  "interval_unit": "episode; average training seeds and time/prefix within episode before resampling",
+  "paired_sign": "first minus second; positive means first has larger metric",
+  "adapter": "Executed existing frozen adapter after flattening observations/masks; legacy checkpoint unchanged.",
+  "support": "Training-only unique full trajectories, deduplicated again at each forecast prefix. All test truths checked for membership.",
+  "catalog_size": 160,
+  "identity": "raw NLL = -log support mass + conditional-on-support NLL (checked per episode/prefix).",
+  "legacy_training_seeds": 1,
+  "new_training_seeds": [
+    64101,
+    64102,
+    64103
+  ]
+}

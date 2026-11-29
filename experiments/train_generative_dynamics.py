@@ -1097,8 +1097,8 @@ def evaluate_frozen_baseline(dataset):
         for observations, masks, worlds in loader:
 
             outputs = model(
-                observations[:, :prefix],
-                masks[:, :prefix],
+                observations[:, :prefix].reshape(len(worlds), prefix, -1),
+                masks[:, :prefix].reshape(len(worlds), prefix, -1),
                 horizons=(1, 3, 5),
             )
 

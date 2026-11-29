@@ -1,0 +1,87 @@
+{
+  "stage": "7.1",
+  "schema_version": 1,
+  "scene": {
+    "resolution": 64,
+    "object_size": 15,
+    "steps": 12,
+    "occlusion_fraction": 0.18
+  },
+  "conditions": {
+    "clean": {
+      "turbidity": 0.0,
+      "attenuation_rgb": [
+        0.3,
+        0.14,
+        0.08
+      ],
+      "water_rgb": [
+        0.025,
+        0.16,
+        0.23
+      ],
+      "scattering_sigma": 0.0,
+      "noise_std": 0.0
+    },
+    "low": {
+      "turbidity": 0.35,
+      "attenuation_rgb": [
+        0.3,
+        0.14,
+        0.08
+      ],
+      "water_rgb": [
+        0.025,
+        0.16,
+        0.23
+      ],
+      "scattering_sigma": 1.2,
+      "noise_std": 0.025
+    },
+    "high": {
+      "turbidity": 1.2,
+      "attenuation_rgb": [
+        0.3,
+        0.14,
+        0.08
+      ],
+      "water_rgb": [
+        0.025,
+        0.16,
+        0.23
+      ],
+      "scattering_sigma": 1.2,
+      "noise_std": 0.025
+    }
+  },
+  "episodes_per_split": 16,
+  "split_seeds": {
+    "train": 710100,
+    "validation": 710200,
+    "familiar_test": 710300,
+    "heldout_test": 710400
+  },
+  "rng": "numpy.default_rng(SeedSequence([split_seed, episode_index, component])); components 0 scene, 1 occluder, 2 noise",
+  "shape_assignment": "index modulo 2, balanced; train/validation/familiar_test familiar only",
+  "familiar_shapes": [
+    "square",
+    "triangle"
+  ],
+  "heldout_test_only_shapes": [
+    "crescent",
+    "chevron"
+  ],
+  "demo_selection": "first two familiar_test and heldout_test episodes, all frames, no quality selection",
+  "interpretation": "Toy 2D optical simulation, not calibrated physics; no learned inference or training",
+  "versions": {
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "matplotlib": "3.11.2"
+  },
+  "python": "3.12.12",
+  "source_sha256": {
+    "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+    "experiments/stage_7_1.py": "d288e06380c29ba373d68e5302c1534039572f3dec414e16eef68642f2ed844d",
+    "tests/test_underwater_environment.py": "b7fa0268286cf7150dc9c8c5f0488271a08694f64eb58da241723f4c5eee64b2"
+  }
+}

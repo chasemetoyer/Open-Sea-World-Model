@@ -1,0 +1,25 @@
+test_all_transitions_valid (test_dynamic_environment.TestDynamicEnvironment.test_all_transitions_valid) ... ok
+test_boundary_reflection (test_dynamic_environment.TestDynamicEnvironment.test_boundary_reflection) ... ok
+test_noise_free_sensor (test_dynamic_environment.TestDynamicEnvironment.test_noise_free_sensor) ... ok
+test_normal_movement (test_dynamic_environment.TestDynamicEnvironment.test_normal_movement) ... ok
+test_observation_budget (test_dynamic_environment.TestDynamicEnvironment.test_observation_budget) ... ok
+test_rendering (test_dynamic_environment.TestDynamicEnvironment.test_rendering) ... ok
+test_reproducibility (test_dynamic_environment.TestDynamicEnvironment.test_reproducibility) ... ok
+test_sensor_noise (test_dynamic_environment.TestDynamicEnvironment.test_sensor_noise) ... ok
+test_sequence_consistency (test_dynamic_environment.TestDynamicEnvironment.test_sequence_consistency) ... ok
+test_sequence_dimensions (test_dynamic_environment.TestDynamicEnvironment.test_sequence_dimensions) ... ok
+test_state_space (test_dynamic_environment.TestDynamicEnvironment.test_state_space) ... ok
+test_catalog_prior_and_structured_normalization (test_stage_6_extension.StageExtensionTests.test_catalog_prior_and_structured_normalization) ... ok
+test_compute_matching_and_regeneration_convergence (test_stage_6_extension.StageExtensionTests.test_compute_matching_and_regeneration_convergence) ... ok
+test_exact_pixel_probability_and_mass_identity (test_stage_6_extension.StageExtensionTests.test_exact_pixel_probability_and_mass_identity) ... ok
+test_float32_proposal_normalization (test_stage_6_extension.StageExtensionTests.test_float32_proposal_normalization) ... ok
+test_frozen_baseline_grid_flat_adapter (test_stage_6_extension.StageExtensionTests.test_frozen_baseline_grid_flat_adapter) ... ok
+test_held_out_shift_support_is_disjoint (test_stage_6_extension.StageExtensionTests.test_held_out_shift_support_is_disjoint) ... ok
+test_information_gain_matches_enumerated_entropy_drop (test_stage_6_extension.StageExtensionTests.test_information_gain_matches_enumerated_entropy_drop) ... ok
+test_mh_detailed_balance_and_stationarity (test_stage_6_extension.StageExtensionTests.test_mh_detailed_balance_and_stationarity) ... ok
+test_smc_once_only_evidence_and_large_particle_convergence (test_stage_6_extension.StageExtensionTests.test_smc_once_only_evidence_and_large_particle_convergence) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.710s
+
+OK

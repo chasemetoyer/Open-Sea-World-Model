@@ -1,0 +1,1119 @@
+{
+  "methods": {
+    "random/regenerative": {
+      "future_brier": {
+        "mean": 0.04538279417024276,
+        "lower": 0.04161779175361816,
+        "upper": 0.04923427061137623,
+        "training_seed_means": [
+          0.04511375228806106,
+          0.04648476429962385,
+          0.044549865923043386
+        ],
+        "training_seed_sd": 0.0009951108394040014
+      },
+      "truth_mass": {
+        "mean": 0.6426868172393858,
+        "lower": 0.6183214124109951,
+        "upper": 0.6667476728728782,
+        "training_seed_means": [
+          0.642826021166172,
+          0.6326442218845196,
+          0.6525902086674655
+        ],
+        "training_seed_sd": 0.009973721997643993
+      },
+      "zero_truth_mass": {
+        "mean": 0.11295572916666666,
+        "lower": 0.0929904513888889,
+        "upper": 0.13519965277777776,
+        "training_seed_means": [
+          0.115234375,
+          0.12174479166666666,
+          0.10188802083333331
+        ],
+        "training_seed_sd": 0.010122598831683738
+      },
+      "nll_clipped_1e_12": {
+        "mean": 3.786055574162357,
+        "lower": 3.2259450344062968,
+        "upper": 4.386014215472366,
+        "training_seed_means": [
+          3.850612493300339,
+          4.035619943936245,
+          3.4719342852504873
+        ],
+        "training_seed_sd": 0.28733443460267716
+      },
+      "entropy": {
+        "mean": 0.8438890333563668,
+        "lower": 0.8110119306255104,
+        "upper": 0.8750908123606383,
+        "training_seed_means": [
+          0.8397229813457783,
+          0.8625462200047347,
+          0.8293978987185875
+        ],
+        "training_seed_sd": 0.016962305062656034
+      },
+      "posterior_tv": {
+        "mean": 0.29066735735742444,
+        "lower": 0.27328323411154626,
+        "upper": 0.3079333543338606,
+        "training_seed_means": [
+          0.2882954833161706,
+          0.30212593587940084,
+          0.281580652876702
+        ],
+        "training_seed_sd": 0.010475996528537378
+      },
+      "ess_pre_resampling": {
+        "mean": 40.63431971603251,
+        "lower": 40.11683713304446,
+        "upper": 41.2053837352857,
+        "training_seed_means": [
+          40.379305906348215,
+          40.53631613127749,
+          40.987337110471806
+        ],
+        "training_seed_sd": 0.3156406394392541
+      },
+      "unique_particles": {
+        "mean": 8.242513020833334,
+        "lower": 7.998944769965278,
+        "upper": 8.481941731770833,
+        "training_seed_means": [
+          8.211263020833332,
+          8.437825520833332,
+          8.078450520833334
+        ],
+        "training_seed_sd": 0.18171411483770245
+      }
+    },
+    "random/exact": {
+      "future_brier": {
+        "mean": 0.03251174172510478,
+        "lower": 0.030230143929359174,
+        "upper": 0.03494370432796488,
+        "training_seed_means": [
+          0.03251174172510478,
+          0.03251174172510478,
+          0.03251174172510478
+        ],
+        "training_seed_sd": 0.0
+      },
+      "truth_mass": {
+        "mean": 0.70932096063413,
+        "lower": 0.6903989623715509,
+        "upper": 0.727680110528565,
+        "training_seed_means": [
+          0.70932096063413,
+          0.70932096063413,
+          0.70932096063413
+        ],
+        "training_seed_sd": 0.0
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      },
+      "nll_clipped_1e_12": {
+        "mean": 0.8209334807613601,
+        "lower": 0.7464434352502899,
+        "upper": 0.9000519015656291,
+        "training_seed_means": [
+          0.8209334807613601,
+          0.8209334807613601,
+          0.8209334807613601
+        ],
+        "training_seed_sd": 0.0
+      },
+      "entropy": {
+        "mean": 1.0746272604684197,
+        "lower": 1.0295186857182361,
+        "upper": 1.1166092284707607,
+        "training_seed_means": [
+          1.0746272604684197,
+          1.0746272604684197,
+          1.0746272604684197
+        ],
+        "training_seed_sd": 0.0
+      },
+      "posterior_tv": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      }
+    },
+    "random/amortized": {
+      "future_brier": {
+        "mean": 0.10478518940920678,
+        "lower": 0.10114365114783952,
+        "upper": 0.10886178729247543,
+        "training_seed_means": [
+          0.10331523192118,
+          0.10585843661657027,
+          0.10518189968987007
+        ],
+        "training_seed_sd": 0.0013171965744533866
+      },
+      "truth_mass": {
+        "mean": 0.07944609252251265,
+        "lower": 0.0706680186260777,
+        "upper": 0.08815720003050519,
+        "training_seed_means": [
+          0.08359652350215038,
+          0.0715070869596563,
+          0.0832346671057313
+        ],
+        "training_seed_sd": 0.006877760682679032
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      },
+      "nll_clipped_1e_12": {
+        "mean": 3.4834102212793696,
+        "lower": 3.295407225677175,
+        "upper": 3.6792431681694255,
+        "training_seed_means": [
+          3.4545082925034425,
+          3.469965710148263,
+          3.5257566611864024
+        ],
+        "training_seed_sd": 0.03747864284711463
+      },
+      "entropy": {
+        "mean": 3.284777353966133,
+        "lower": 3.2505362519445167,
+        "upper": 3.3187082189036676,
+        "training_seed_means": [
+          3.219532752886718,
+          3.4244699044251607,
+          3.210329404586519
+        ],
+        "training_seed_sd": 0.12106478387745458
+      },
+      "posterior_tv": {
+        "mean": 0.8191657447092002,
+        "lower": 0.8105295509415881,
+        "upper": 0.8280595624359636,
+        "training_seed_means": [
+          0.814493303750241,
+          0.826453915655307,
+          0.816550014722053
+        ],
+        "training_seed_sd": 0.006394966130492648
+      }
+    },
+    "neural_ig/regenerative": {
+      "future_brier": {
+        "mean": 0.019012918366860525,
+        "lower": 0.01755900589337725,
+        "upper": 0.020435277385981606,
+        "training_seed_means": [
+          0.018702139926533606,
+          0.01946459505492298,
+          0.018872020119124984
+        ],
+        "training_seed_sd": 0.00040027951841559845
+      },
+      "truth_mass": {
+        "mean": 0.8873776208976326,
+        "lower": 0.8794954393908491,
+        "upper": 0.8953649948831474,
+        "training_seed_means": [
+          0.8878011804015711,
+          0.8858298532732677,
+          0.8885018290180591
+        ],
+        "training_seed_sd": 0.0013854297474866137
+      },
+      "zero_truth_mass": {
+        "mean": 0.027560763888888888,
+        "lower": 0.021918402777777776,
+        "upper": 0.03342285156249999,
+        "training_seed_means": [
+          0.0263671875,
+          0.030924479166666664,
+          0.025390624999999997
+        ],
+        "training_seed_sd": 0.002953701733684071
+      },
+      "nll_clipped_1e_12": {
+        "mean": 1.0176753413272386,
+        "lower": 0.8542280697389207,
+        "upper": 1.188945914433744,
+        "training_seed_means": [
+          0.9784983656731967,
+          1.1114686991202378,
+          0.9630589591882814
+        ],
+        "training_seed_sd": 0.08159343902983732
+      },
+      "entropy": {
+        "mean": 0.3724804972910474,
+        "lower": 0.3446102516623291,
+        "upper": 0.39894321284384615,
+        "training_seed_means": [
+          0.3701640700895579,
+          0.38060080144810843,
+          0.3666766203354758
+        ],
+        "training_seed_sd": 0.007245348932190844
+      },
+      "posterior_tv": {
+        "mean": 0.173960576730539,
+        "lower": 0.15989547353672057,
+        "upper": 0.18748145257197174,
+        "training_seed_means": [
+          0.17262868143062504,
+          0.17139693899558806,
+          0.1778561097654039
+        ],
+        "training_seed_sd": 0.003429384868436392
+      },
+      "ess_pre_resampling": {
+        "mean": 48.54459769117696,
+        "lower": 48.028644489725835,
+        "upper": 49.04904277703363,
+        "training_seed_means": [
+          48.58987832002502,
+          48.96841192741951,
+          48.075502826086336
+        ],
+        "training_seed_sd": 0.4481734232666652
+      },
+      "unique_particles": {
+        "mean": 4.196072048611112,
+        "lower": 4.009277343749999,
+        "upper": 4.385308159722221,
+        "training_seed_means": [
+          4.0263671875,
+          4.154622395833334,
+          4.4072265625
+        ],
+        "training_seed_sd": 0.19378343883803997
+      }
+    },
+    "neural_ig/exact": {
+      "future_brier": {
+        "mean": 0.011596933610425523,
+        "lower": 0.010865853387962312,
+        "upper": 0.012364158644631203,
+        "training_seed_means": [
+          0.011571960714464584,
+          0.01163837954361414,
+          0.011580460573197837
+        ],
+        "training_seed_sd": 3.6143961224912555e-05
+      },
+      "truth_mass": {
+        "mean": 0.9169677595165369,
+        "lower": 0.9120162232891817,
+        "upper": 0.9219390546504079,
+        "training_seed_means": [
+          0.9165216902870108,
+          0.9168109463053993,
+          0.9175706419572005
+        ],
+        "training_seed_sd": 0.0005417727281701266
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      },
+      "nll_clipped_1e_12": {
+        "mean": 0.21222562237914763,
+        "lower": 0.18771102823769378,
+        "upper": 0.23791923305868684,
+        "training_seed_means": [
+          0.2090746569450509,
+          0.2156729771324487,
+          0.21192923305994327
+        ],
+        "training_seed_sd": 0.0033091301417833637
+      },
+      "entropy": {
+        "mean": 0.48588767393803356,
+        "lower": 0.4480987725873909,
+        "upper": 0.5226134682843829,
+        "training_seed_means": [
+          0.4888161193257477,
+          0.4846160894364912,
+          0.4842308130518619
+        ],
+        "training_seed_sd": 0.002543413801322204
+      },
+      "posterior_tv": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      }
+    },
+    "neural_ig/amortized": {
+      "future_brier": {
+        "mean": 0.0835084079457408,
+        "lower": 0.08076236544150976,
+        "upper": 0.08641741563971062,
+        "training_seed_means": [
+          0.08234514412174009,
+          0.08510009169061153,
+          0.08307998802487078
+        ],
+        "training_seed_sd": 0.001426566419153477
+      },
+      "truth_mass": {
+        "mean": 0.1420440642593811,
+        "lower": 0.12932778552128518,
+        "upper": 0.15605257987233878,
+        "training_seed_means": [
+          0.147413965032397,
+          0.12715897803094978,
+          0.15155924971479642
+        ],
+        "training_seed_sd": 0.013056423334719581
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      },
+      "nll_clipped_1e_12": {
+        "mean": 2.4747094366002678,
+        "lower": 2.369414813030079,
+        "upper": 2.5789408920214263,
+        "training_seed_means": [
+          2.402510950775321,
+          2.5205207948034802,
+          2.5010965642220033
+        ],
+        "training_seed_sd": 0.06327551817236993
+      },
+      "entropy": {
+        "mean": 2.9145611083262617,
+        "lower": 2.8686531679028056,
+        "upper": 2.9577293421272657,
+        "training_seed_means": [
+          2.8567562438238587,
+          3.107574855257618,
+          2.779352225897309
+        ],
+        "training_seed_sd": 0.17157673320166283
+      },
+      "posterior_tv": {
+        "mean": 0.8308599701164053,
+        "lower": 0.8170092388517541,
+        "upper": 0.8432965629471408,
+        "training_seed_means": [
+          0.8241770443804989,
+          0.846310339290604,
+          0.822092526678113
+        ],
+        "training_seed_sd": 0.01342094386498811
+      }
+    },
+    "oracle_ig/regenerative": {
+      "future_brier": {
+        "mean": 0.01747422389679843,
+        "lower": 0.01618573076309843,
+        "upper": 0.018825388471610405,
+        "training_seed_means": [
+          0.017746967605567245,
+          0.01825181029137561,
+          0.016423893793452427
+        ],
+        "training_seed_sd": 0.0009439870384966451
+      },
+      "truth_mass": {
+        "mean": 0.896693956403793,
+        "lower": 0.8896354912423271,
+        "upper": 0.9035459735301069,
+        "training_seed_means": [
+          0.8939985883896485,
+          0.8960288650545872,
+          0.9000544157671433
+        ],
+        "training_seed_sd": 0.0030822104379154705
+      },
+      "zero_truth_mass": {
+        "mean": 0.026475694444444448,
+        "lower": 0.021373155381944443,
+        "upper": 0.0322265625,
+        "training_seed_means": [
+          0.029296875,
+          0.028645833333333332,
+          0.021484375
+        ],
+        "training_seed_sd": 0.004334849035468355
+      },
+      "nll_clipped_1e_12": {
+        "mean": 0.9639165489484562,
+        "lower": 0.8148279334437488,
+        "upper": 1.1250747479453007,
+        "training_seed_means": [
+          1.0380052336096848,
+          1.0220823645173298,
+          0.8316620487183545
+        ],
+        "training_seed_sd": 0.11481212507121616
+      },
+      "entropy": {
+        "mean": 0.359879757944693,
+        "lower": 0.3322916804094144,
+        "upper": 0.38725068340747526,
+        "training_seed_means": [
+          0.3583289063230516,
+          0.3645486356574492,
+          0.3567617318535782
+        ],
+        "training_seed_sd": 0.004118594818253689
+      },
+      "posterior_tv": {
+        "mean": 0.1685780700443145,
+        "lower": 0.15389493236754373,
+        "upper": 0.182374048190639,
+        "training_seed_means": [
+          0.17152955238568535,
+          0.1660797625629184,
+          0.16812489518433965
+        ],
+        "training_seed_sd": 0.002753012507848166
+      },
+      "ess_pre_resampling": {
+        "mean": 48.64245857970238,
+        "lower": 48.09060089762735,
+        "upper": 49.175925837621264,
+        "training_seed_means": [
+          48.323780153208816,
+          49.14142505038049,
+          48.46217053551783
+        ],
+        "training_seed_sd": 0.4376227012217689
+      },
+      "unique_particles": {
+        "mean": 4.208875868055555,
+        "lower": 3.991465928819445,
+        "upper": 4.431651475694443,
+        "training_seed_means": [
+          4.146809895833334,
+          4.3076171875,
+          4.172200520833334
+        ],
+        "training_seed_sd": 0.08644973732577194
+      }
+    },
+    "oracle_ig/exact": {
+      "future_brier": {
+        "mean": 0.010661252633977715,
+        "lower": 0.01004435157565916,
+        "upper": 0.011326390499019578,
+        "training_seed_means": [
+          0.010661252633977715,
+          0.010661252633977715,
+          0.010661252633977715
+        ],
+        "training_seed_sd": 0.0
+      },
+      "truth_mass": {
+        "mean": 0.9233572307811613,
+        "lower": 0.9191436140258984,
+        "upper": 0.9276289454720362,
+        "training_seed_means": [
+          0.9233572307811613,
+          0.9233572307811613,
+          0.9233572307811613
+        ],
+        "training_seed_sd": 1.3597399555105182e-16
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      },
+      "nll_clipped_1e_12": {
+        "mean": 0.19667294616703349,
+        "lower": 0.1743034189438405,
+        "upper": 0.2208378716448784,
+        "training_seed_means": [
+          0.19667294616703349,
+          0.19667294616703349,
+          0.19667294616703349
+        ],
+        "training_seed_sd": 0.0
+      },
+      "entropy": {
+        "mean": 0.4733291582412948,
+        "lower": 0.4334823891922742,
+        "upper": 0.5104955535970096,
+        "training_seed_means": [
+          0.4733291582412948,
+          0.4733291582412948,
+          0.4733291582412948
+        ],
+        "training_seed_sd": 0.0
+      },
+      "posterior_tv": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      }
+    },
+    "oracle_ig/amortized": {
+      "future_brier": {
+        "mean": 0.08574663211690345,
+        "lower": 0.0829987516563783,
+        "upper": 0.08853595235246706,
+        "training_seed_means": [
+          0.08476909820430906,
+          0.08603499948070235,
+          0.08643579866569895
+        ],
+        "training_seed_sd": 0.0008699651771062822
+      },
+      "truth_mass": {
+        "mean": 0.13349732144926638,
+        "lower": 0.12117346301680304,
+        "upper": 0.14633581272350496,
+        "training_seed_means": [
+          0.14029709043957156,
+          0.11792565607826191,
+          0.14226921782996568
+        ],
+        "training_seed_sd": 0.01352146047699325
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "training_seed_means": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "training_seed_sd": 0.0
+      },
+      "nll_clipped_1e_12": {
+        "mean": 2.568584129029972,
+        "lower": 2.4542840803094017,
+        "upper": 2.683554123301836,
+        "training_seed_means": [
+          2.4908754111853506,
+          2.6175845756549205,
+          2.5972924002496445
+        ],
+        "training_seed_sd": 0.06805825972988762
+      },
+      "entropy": {
+        "mean": 2.9644450534712075,
+        "lower": 2.927015131123508,
+        "upper": 3.0007343056648925,
+        "training_seed_means": [
+          2.911029737544376,
+          3.1527005324241495,
+          2.8296048904450974
+        ],
+        "training_seed_sd": 0.16804045777174131
+      },
+      "posterior_tv": {
+        "mean": 0.8406287607325401,
+        "lower": 0.8279989172789026,
+        "upper": 0.8526908912531339,
+        "training_seed_means": [
+          0.8332397869529764,
+          0.8567545706521154,
+          0.8318919245925285
+        ],
+        "training_seed_sd": 0.013981612654031809
+      }
+    }
+  },
+  "paired_differences": {
+    "neural_ig/exact minus random/exact": {
+      "future_brier": {
+        "mean": -0.02091480811467926,
+        "lower": -0.023459865467447966,
+        "upper": -0.0185718405863917
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "truth_mass": {
+        "mean": 0.20764679888240678,
+        "lower": 0.18874267842856388,
+        "upper": 0.22728367644736522
+      },
+      "nll_clipped_1e_12": {
+        "mean": -0.6087078583822124,
+        "lower": -0.6920304583808156,
+        "upper": -0.5298865691412983
+      },
+      "posterior_tv": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "entropy": {
+        "mean": -0.5887395865303862,
+        "lower": -0.6270764678910988,
+        "upper": -0.5496932981314242
+      }
+    },
+    "oracle_ig/exact minus random/exact": {
+      "future_brier": {
+        "mean": -0.021850489091127065,
+        "lower": -0.02433829020680705,
+        "upper": -0.01954694379869094
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "truth_mass": {
+        "mean": 0.2140362701470312,
+        "lower": 0.19526323991604572,
+        "upper": 0.2331152666581987
+      },
+      "nll_clipped_1e_12": {
+        "mean": -0.6242605345943265,
+        "lower": -0.7040613724994249,
+        "upper": -0.5470214814039459
+      },
+      "posterior_tv": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "entropy": {
+        "mean": -0.6012981022271251,
+        "lower": -0.6388001220354517,
+        "upper": -0.562190321277835
+      }
+    },
+    "random/regenerative minus random/exact": {
+      "future_brier": {
+        "mean": 0.012871052445137986,
+        "lower": 0.010502368746633876,
+        "upper": 0.015210381989369462
+      },
+      "zero_truth_mass": {
+        "mean": 0.11295572916666666,
+        "lower": 0.0929904513888889,
+        "upper": 0.13519965277777776
+      },
+      "truth_mass": {
+        "mean": -0.06663414339474427,
+        "lower": -0.08038788397067734,
+        "upper": -0.05252926856773373
+      },
+      "nll_clipped_1e_12": {
+        "mean": 2.965122093400997,
+        "lower": 2.4549466733453476,
+        "upper": 3.523661808052668
+      },
+      "posterior_tv": {
+        "mean": 0.29066735735742444,
+        "lower": 0.27328323411154626,
+        "upper": 0.3079333543338606
+      },
+      "entropy": {
+        "mean": -0.230738227112053,
+        "lower": -0.25142685843581425,
+        "upper": -0.20909507663333862
+      }
+    },
+    "neural_ig/regenerative minus neural_ig/exact": {
+      "future_brier": {
+        "mean": 0.007415984756435004,
+        "lower": 0.006277721354636087,
+        "upper": 0.008534621713146135
+      },
+      "zero_truth_mass": {
+        "mean": 0.027560763888888888,
+        "lower": 0.021918402777777776,
+        "upper": 0.03342285156249999
+      },
+      "truth_mass": {
+        "mean": -0.029590138618904176,
+        "lower": -0.03487102168318404,
+        "upper": -0.024479894877325416
+      },
+      "nll_clipped_1e_12": {
+        "mean": 0.805449718948091,
+        "lower": 0.662103994830936,
+        "upper": 0.9592969665055343
+      },
+      "posterior_tv": {
+        "mean": 0.173960576730539,
+        "lower": 0.15989547353672057,
+        "upper": 0.18748145257197174
+      },
+      "entropy": {
+        "mean": -0.11340717664698625,
+        "lower": -0.1293785644972474,
+        "upper": -0.09711168201177889
+      }
+    },
+    "oracle_ig/regenerative minus oracle_ig/exact": {
+      "future_brier": {
+        "mean": 0.0068129712628207115,
+        "lower": 0.005757469907161457,
+        "upper": 0.007826137900696514
+      },
+      "zero_truth_mass": {
+        "mean": 0.026475694444444448,
+        "lower": 0.021373155381944443,
+        "upper": 0.0322265625
+      },
+      "truth_mass": {
+        "mean": -0.026663274377368252,
+        "lower": -0.03135169923294322,
+        "upper": -0.02196410391988316
+      },
+      "nll_clipped_1e_12": {
+        "mean": 0.7672436027814228,
+        "lower": 0.6330758013994222,
+        "upper": 0.9107571808528544
+      },
+      "posterior_tv": {
+        "mean": 0.1685780700443145,
+        "lower": 0.15389493236754373,
+        "upper": 0.182374048190639
+      },
+      "entropy": {
+        "mean": -0.11344940029660182,
+        "lower": -0.13025164459177677,
+        "upper": -0.09585586890289952
+      }
+    },
+    "random/amortized minus random/exact": {
+      "future_brier": {
+        "mean": 0.072273447684102,
+        "lower": 0.06904501549125956,
+        "upper": 0.07578819683577943
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "truth_mass": {
+        "mean": -0.6298748681116173,
+        "lower": -0.6469041028692268,
+        "upper": -0.6127423427531289
+      },
+      "nll_clipped_1e_12": {
+        "mean": 2.6624767405180094,
+        "lower": 2.500110733974472,
+        "upper": 2.8287286747382026
+      },
+      "posterior_tv": {
+        "mean": 0.8191657447092002,
+        "lower": 0.8105295509415881,
+        "upper": 0.8280595624359636
+      },
+      "entropy": {
+        "mean": 2.2101500934977127,
+        "lower": 2.1627203601638954,
+        "upper": 2.2560490788147143
+      }
+    },
+    "neural_ig/amortized minus neural_ig/exact": {
+      "future_brier": {
+        "mean": 0.07191147433531528,
+        "lower": 0.0692376072857628,
+        "upper": 0.07466632772571434
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "truth_mass": {
+        "mean": -0.7749236952571558,
+        "lower": -0.7869324793454352,
+        "upper": -0.7623468831161283
+      },
+      "nll_clipped_1e_12": {
+        "mean": 2.2624838142211203,
+        "lower": 2.162648081234515,
+        "upper": 2.3633594590266536
+      },
+      "posterior_tv": {
+        "mean": 0.8308599701164053,
+        "lower": 0.8170092388517541,
+        "upper": 0.8432965629471408
+      },
+      "entropy": {
+        "mean": 2.4286734343882284,
+        "lower": 2.364437504058646,
+        "upper": 2.4899961284522827
+      }
+    },
+    "oracle_ig/amortized minus oracle_ig/exact": {
+      "future_brier": {
+        "mean": 0.07508537948292575,
+        "lower": 0.07249278496511374,
+        "upper": 0.07773461185206529
+      },
+      "zero_truth_mass": {
+        "mean": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "truth_mass": {
+        "mean": -0.7898599093318949,
+        "lower": -0.8013383806838423,
+        "upper": -0.7780345095390245
+      },
+      "nll_clipped_1e_12": {
+        "mean": 2.3719111828629384,
+        "lower": 2.260548285622045,
+        "upper": 2.4815671823885417
+      },
+      "posterior_tv": {
+        "mean": 0.8406287607325401,
+        "lower": 0.8279989172789026,
+        "upper": 0.8526908912531339
+      },
+      "entropy": {
+        "mean": 2.4911158952299126,
+        "lower": 2.435633767499491,
+        "upper": 2.547125808352119
+      }
+    }
+  },
+  "interval_unit": "episode; average training seeds and time/prefix within episode before resampling",
+  "paired_sign": "first minus second; positive means first has larger metric",
+  "budgets": {
+    "64101/random": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    },
+    "64101/neural_ig": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    },
+    "64101/oracle_ig": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    },
+    "64102/random": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    },
+    "64102/neural_ig": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    },
+    "64102/oracle_ig": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    },
+    "64103/random": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    },
+    "64103/neural_ig": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    },
+    "64103/oracle_ig": {
+      "per_frame": 6,
+      "frames": 12,
+      "total_per_episode": 72,
+      "episodes": 256,
+      "repeated_cell_within_frame": false
+    }
+  },
+  "compute": {
+    "64101/random": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 28934,
+        "mh_attempted": 196608,
+        "resampling_events": 964,
+        "seconds": 0.8282502499932889,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    },
+    "64101/neural_ig": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 27551,
+        "mh_attempted": 196608,
+        "resampling_events": 586,
+        "seconds": 0.820963208010653,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    },
+    "64101/oracle_ig": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 27227,
+        "mh_attempted": 196608,
+        "resampling_events": 569,
+        "seconds": 0.8319874579901807,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    },
+    "64102/random": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 27285,
+        "mh_attempted": 196608,
+        "resampling_events": 978,
+        "seconds": 0.8452887920138892,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    },
+    "64102/neural_ig": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 24430,
+        "mh_attempted": 196608,
+        "resampling_events": 596,
+        "seconds": 0.8268283750221599,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    },
+    "64102/oracle_ig": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 24015,
+        "mh_attempted": 196608,
+        "resampling_events": 565,
+        "seconds": 0.900931500014849,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    },
+    "64103/random": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 28635,
+        "mh_attempted": 196608,
+        "resampling_events": 963,
+        "seconds": 0.9213345830212347,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    },
+    "64103/neural_ig": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 28907,
+        "mh_attempted": 196608,
+        "resampling_events": 576,
+        "seconds": 0.8311302500078455,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    },
+    "64103/oracle_ig": {
+      "regenerative": {
+        "proposal_draws": 196608,
+        "target_evaluations": 393216,
+        "mh_accepted": 28198,
+        "mh_attempted": 196608,
+        "resampling_events": 561,
+        "seconds": 0.8404141669743694,
+        "neural_forward_batches_logical": 24,
+        "padding": null
+      }
+    }
+  },
+  "design": "Full policy x replay-inference factorial. Paired worlds and potential sensor noise by (episode,time,cell). Policies see only acquired readings. Policy comparison fixes inference to exact Bayes; inference comparison fixes entire recorded trace.",
+  "planner": "neural_ig uses learned full-history posterior at previous frame, then exact cell likelihood within this frame. oracle_ig is a model-aware diagnostic. All policies use familiar supplied geometry and sensor likelihood."
+}

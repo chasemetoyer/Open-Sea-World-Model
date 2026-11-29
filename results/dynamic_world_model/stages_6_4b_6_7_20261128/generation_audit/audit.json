@@ -1,0 +1,60 @@
+{
+  "frozen": {
+    "frozen_files_verified": 12,
+    "adapter_source_only_expected_change": true
+  },
+  "no_test_tuning": "Generation audit is descriptive only; all trained checkpoints unchanged.",
+  "generated_trajectories": 786432,
+  "support_check": "Exhaustively verified every possible emitted structured/catalog trajectory against familiar physical support at each prefix.",
+  "sampling_rng": "numpy default_rng(training_seed + prefix*10000 + 6400000)",
+  "example_selection": "First test episode, prefix 7, first structured training seed, first four random draws; no selection by quality.",
+  "summary": {
+    "catalog": {
+      "sample_64_truth_coverage": {
+        "mean": 0.7589518229166667,
+        "lower": 0.7384399414062499,
+        "upper": 0.779296875
+      },
+      "best_sample_error": {
+        "mean": 0.025326324588477365,
+        "lower": 0.022852185410236623,
+        "upper": 0.027756960519547326
+      },
+      "unique_future_fraction": {
+        "mean": 0.439239501953125,
+        "lower": 0.4337106704711914,
+        "upper": 0.44465433756510414
+      },
+      "familiar_support_rate": {
+        "mean": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      }
+    },
+    "structured": {
+      "sample_64_truth_coverage": {
+        "mean": 0.7337239583333333,
+        "lower": 0.7122355143229167,
+        "upper": 0.75634765625
+      },
+      "best_sample_error": {
+        "mean": 0.028637795781893002,
+        "lower": 0.025898537969393006,
+        "upper": 0.03130240483539095
+      },
+      "unique_future_fraction": {
+        "mean": 0.40059661865234375,
+        "lower": 0.39511610666910807,
+        "upper": 0.4060928344726562
+      },
+      "familiar_support_rate": {
+        "mean": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      }
+    }
+  },
+  "audit_source_sha256": "fa74bc1df609d26c3dd9d13d2cf5345d1340b5ac5fae110b85178485d65a13d1",
+  "summary_means_reconstructed": 352,
+  "validation_selection_verified_checkpoints": 6
+}

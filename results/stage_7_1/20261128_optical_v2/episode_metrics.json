@@ -1,0 +1,2306 @@
+[
+  {
+    "split": "train",
+    "episode_index": 0,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.6333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 0,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0026157503748829567,
+      "visible_object_rgb_mse": 0.027552174860649977,
+      "object_visible_fraction": 0.6333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8337538422453971
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 0,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.014370465276472413,
+      "visible_object_rgb_mse": 0.19058271323350467,
+      "object_visible_fraction": 0.6333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5568678121624141
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 1,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 1,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0024018252091877112,
+      "visible_object_rgb_mse": 0.01873565438134927,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8350935893146586
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 1,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.014225804452597015,
+      "visible_object_rgb_mse": 0.14957467853484332,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5595793907063066
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 2,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.4888888888888889,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 2,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.003617321696439852,
+      "visible_object_rgb_mse": 0.06589875202595748,
+      "object_visible_fraction": 0.4888888888888889,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7085263256723244
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 2,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.015372452896473533,
+      "visible_object_rgb_mse": 0.28209958911599403,
+      "object_visible_fraction": 0.4888888888888889,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.3485340691397131
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 3,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.8099415204678363,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 3,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0024855377568538907,
+      "visible_object_rgb_mse": 0.0251016541377564,
+      "object_visible_fraction": 0.8099415204678363,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8069892528416647
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 3,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.013253138063220019,
+      "visible_object_rgb_mse": 0.16766843414136756,
+      "object_visible_fraction": 0.8099415204678363,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5050726919108007
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 4,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.8,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 4,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0023234093433057417,
+      "visible_object_rgb_mse": 0.016786511017171914,
+      "object_visible_fraction": 0.8,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8431752895907288
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 4,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.013013125404932192,
+      "visible_object_rgb_mse": 0.12612391672159431,
+      "object_visible_fraction": 0.8,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5761860905574053
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 5,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9912280701754386,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 5,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.003895602094094978,
+      "visible_object_rgb_mse": 0.048418717469781186,
+      "object_visible_fraction": 0.9912280701754386,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.765733123301998
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 5,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01947721630528223,
+      "visible_object_rgb_mse": 0.26011587180901946,
+      "object_visible_fraction": 0.9912280701754386,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.43345503858748324
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 6,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.3333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 6,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0021323571119796253,
+      "visible_object_rgb_mse": 0.029958890071679557,
+      "object_visible_fraction": 0.3333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7635864880159081
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 6,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01007294967520912,
+      "visible_object_rgb_mse": 0.17398499092929556,
+      "object_visible_fraction": 0.3333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.42998121046999144
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 7,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.38596491228070173,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 7,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002104829675127133,
+      "visible_object_rgb_mse": 0.03231918717097645,
+      "object_visible_fraction": 0.38596491228070173,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7858113852968408
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 7,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.010114956274996723,
+      "visible_object_rgb_mse": 0.19899794784250785,
+      "object_visible_fraction": 0.38596491228070173,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4671282723958132
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 8,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 8,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.004489216769816811,
+      "visible_object_rgb_mse": 0.06783053873562551,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7213855457502887
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 8,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.019889962494257375,
+      "visible_object_rgb_mse": 0.3055651108632523,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.36630128171456333
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 9,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 9,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0028424798283837077,
+      "visible_object_rgb_mse": 0.02741407945923473,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7796507901544509
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 9,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.015203427078101137,
+      "visible_object_rgb_mse": 0.17181875765257318,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.45656530855435146
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 10,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.6333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 10,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.004183425162532993,
+      "visible_object_rgb_mse": 0.06452544841048859,
+      "object_visible_fraction": 0.6333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.727922665855593
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 10,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.018169062574430277,
+      "visible_object_rgb_mse": 0.28460448569307506,
+      "object_visible_fraction": 0.6333333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.37561488856174274
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 11,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.2850877192982456,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 11,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0017116007654220256,
+      "visible_object_rgb_mse": 0.01665891672193661,
+      "object_visible_fraction": 0.2850877192982456,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8410246021372361
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 11,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.008253066569552832,
+      "visible_object_rgb_mse": 0.137839269077012,
+      "object_visible_fraction": 0.2850877192982456,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5717245394286148
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 12,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 12,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002325799366532445,
+      "visible_object_rgb_mse": 0.013459342568704164,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8694082887003138
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 12,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.014282487911772187,
+      "visible_object_rgb_mse": 0.11484712769383151,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6331603509015907
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 13,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 13,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.003919595872477801,
+      "visible_object_rgb_mse": 0.04837977539304522,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7466673583596533
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 13,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01912054116248783,
+      "visible_object_rgb_mse": 0.2510905336074617,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4034189399864925
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 14,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 14,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0030672035012273796,
+      "visible_object_rgb_mse": 0.02437984275451375,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8319538945445771
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 14,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.018277339760093877,
+      "visible_object_rgb_mse": 0.17432227326739252,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.553243182058243
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 15,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.30701754385964913,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 15,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0016708912633352235,
+      "visible_object_rgb_mse": 0.013248196081361763,
+      "object_visible_fraction": 0.30701754385964913,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8793188672949129
+    }
+  },
+  {
+    "split": "train",
+    "episode_index": 15,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.00820797644318221,
+      "visible_object_rgb_mse": 0.12546815074455261,
+      "object_visible_fraction": 0.30701754385964913,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6559644204679194
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 0,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.4,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 0,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0032265426192744475,
+      "visible_object_rgb_mse": 0.06567918261099474,
+      "object_visible_fraction": 0.4,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.724662975822667
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 0,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01414951132137561,
+      "visible_object_rgb_mse": 0.2971159476116092,
+      "object_visible_fraction": 0.4,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.37094656818466726
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 1,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.8567251461988304,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 1,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002749177636263051,
+      "visible_object_rgb_mse": 0.029563132545696008,
+      "object_visible_fraction": 0.8567251461988304,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7920412994672574
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 1,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.015247710111437508,
+      "visible_object_rgb_mse": 0.19968435118249706,
+      "object_visible_fraction": 0.8567251461988304,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.478024198381808
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 2,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 2,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0029572966352438613,
+      "visible_object_rgb_mse": 0.023056777507023417,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8323601857341016
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 2,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.017002112718937885,
+      "visible_object_rgb_mse": 0.15883325243328647,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.55405951447331
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 3,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.6403508771929824,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 3,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.001807263797026233,
+      "visible_object_rgb_mse": 0.011452177275535907,
+      "object_visible_fraction": 0.6403508771929824,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8676174608847131
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 3,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009446427650364353,
+      "visible_object_rgb_mse": 0.09866925562805257,
+      "object_visible_fraction": 0.6403508771929824,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6291164670157698
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 4,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9388888888888889,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 4,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0031828213518579652,
+      "visible_object_rgb_mse": 0.027866400155267854,
+      "object_visible_fraction": 0.9388888888888889,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8104334917077729
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 4,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.0180848243420711,
+      "visible_object_rgb_mse": 0.18586211241919595,
+      "object_visible_fraction": 0.9388888888888889,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5114911234605445
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 5,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 5,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0028582032422112408,
+      "visible_object_rgb_mse": 0.027780927046273725,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8330149514465386
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 5,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.0168315904145019,
+      "visible_object_rgb_mse": 0.20161019307523534,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5553773166422136
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 6,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 6,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.005055458715915942,
+      "visible_object_rgb_mse": 0.05392726594606711,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7536006873591924
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 6,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.025302200698430838,
+      "visible_object_rgb_mse": 0.28134740422026305,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4141308642748522
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 7,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9546783625730995,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 7,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.005190111947802727,
+      "visible_object_rgb_mse": 0.0765205631501809,
+      "object_visible_fraction": 0.9546783625730995,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7115670836245743
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 7,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.022538807482083763,
+      "visible_object_rgb_mse": 0.3335977684191718,
+      "object_visible_fraction": 0.9546783625730995,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.35267034585171864
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 8,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9666666666666667,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 8,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.004816527958446708,
+      "visible_object_rgb_mse": 0.052217739336189395,
+      "object_visible_fraction": 0.9666666666666667,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7521275326479115
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 8,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.02284515133439911,
+      "visible_object_rgb_mse": 0.25644648355315547,
+      "object_visible_fraction": 0.9666666666666667,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4118350173489178
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 9,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.30701754385964913,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 9,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0017296048860839489,
+      "visible_object_rgb_mse": 0.017431382604002357,
+      "object_visible_fraction": 0.30701754385964913,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8432493947501921
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 9,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.008364292182675002,
+      "visible_object_rgb_mse": 0.1392092893198299,
+      "object_visible_fraction": 0.30701754385964913,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.576340383916662
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 10,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 10,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.00464811576303607,
+      "visible_object_rgb_mse": 0.04806050604521991,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7094312552577587
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 10,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.02170253072816737,
+      "visible_object_rgb_mse": 0.23200725974129954,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.349760893115258
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 11,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 11,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0019027342130464712,
+      "visible_object_rgb_mse": 0.01335132789272365,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8729670536118984
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 11,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.010325549774321796,
+      "visible_object_rgb_mse": 0.11713354300495975,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6412656884536666
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 12,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.4,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 12,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0030739879533599026,
+      "visible_object_rgb_mse": 0.06037771228407058,
+      "object_visible_fraction": 0.4,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7309222482310902
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 12,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.013649292926528245,
+      "visible_object_rgb_mse": 0.28037121293039957,
+      "object_visible_fraction": 0.4,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.37995356312503153
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 13,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 13,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0035652609485851724,
+      "visible_object_rgb_mse": 0.041493103335425774,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7971021265468263
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 13,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01936211433210523,
+      "visible_object_rgb_mse": 0.2525148349693912,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4870369908949129
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 14,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.3611111111111111,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 14,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0028900427640226227,
+      "visible_object_rgb_mse": 0.058949906067154875,
+      "object_visible_fraction": 0.3611111111111111,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7361367911841061
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 14,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.013211766507267192,
+      "visible_object_rgb_mse": 0.2901869170283479,
+      "object_visible_fraction": 0.3611111111111111,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.3875951560555538
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 15,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 15,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002813113917750578,
+      "visible_object_rgb_mse": 0.026882862319003217,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7806788934479751
+    }
+  },
+  {
+    "split": "validation",
+    "episode_index": 15,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.014669051229208334,
+      "visible_object_rgb_mse": 0.16271867510909527,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.45831363936334535
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 0,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.38333333333333336,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 0,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0029779039105903246,
+      "visible_object_rgb_mse": 0.05915470329703095,
+      "object_visible_fraction": 0.38333333333333336,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7078720580805393
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 0,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.013155762792064854,
+      "visible_object_rgb_mse": 0.27306715761664646,
+      "object_visible_fraction": 0.38333333333333336,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.34764928908363957
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 1,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.5701754385964912,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 1,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002102553328010658,
+      "visible_object_rgb_mse": 0.02245284190336139,
+      "object_visible_fraction": 0.5701754385964912,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8535164450404911
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 1,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.011441187812101052,
+      "visible_object_rgb_mse": 0.1768410066259756,
+      "object_visible_fraction": 0.5701754385964912,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5980742553184201
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 2,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 2,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002489684729244773,
+      "visible_object_rgb_mse": 0.01584911609993283,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8600170840040698
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 2,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.0155666745276999,
+      "visible_object_rgb_mse": 0.13254901202170205,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6122103541496418
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 3,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 3,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.00234893737485872,
+      "visible_object_rgb_mse": 0.026033515978142976,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.815953741332547
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 3,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.012724525341039794,
+      "visible_object_rgb_mse": 0.18632319180643725,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5219274459832504
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 4,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9833333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 4,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002233190163016786,
+      "visible_object_rgb_mse": 0.012295840793457427,
+      "object_visible_fraction": 0.9833333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8790532200637524
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 4,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01432878144183737,
+      "visible_object_rgb_mse": 0.11515683513998481,
+      "object_visible_fraction": 0.9833333333333333,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.65534368500948
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 5,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.44298245614035087,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 5,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.001971836433760852,
+      "visible_object_rgb_mse": 0.02268025578347584,
+      "object_visible_fraction": 0.44298245614035087,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8348748284056925
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 5,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.010215080547474937,
+      "visible_object_rgb_mse": 0.17318412383997367,
+      "object_visible_fraction": 0.44298245614035087,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5591358295186707
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 6,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 6,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0036578265045920507,
+      "visible_object_rgb_mse": 0.03330180729108982,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7876498131085152
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 6,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01898055739297512,
+      "visible_object_rgb_mse": 0.1894980868359405,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.47032101959595135
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 7,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 7,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0033485908128831356,
+      "visible_object_rgb_mse": 0.037169721414848214,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7492810636652484
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 7,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.016953114044596745,
+      "visible_object_rgb_mse": 0.2068440225837218,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.40742932198978893
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 8,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 8,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0032518926308850137,
+      "visible_object_rgb_mse": 0.02717078114675465,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7800165541773326
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 8,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.017857194980155415,
+      "visible_object_rgb_mse": 0.1699342301295294,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.457186624353053
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 9,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9736842105263158,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 9,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0027795519111585842,
+      "visible_object_rgb_mse": 0.02671107201103826,
+      "object_visible_fraction": 0.9736842105263158,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8390885278575104
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 9,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.016189613799014117,
+      "visible_object_rgb_mse": 0.19534352276152234,
+      "object_visible_fraction": 0.9736842105263158,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5677345141174179
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 10,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9944444444444445,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 10,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0021916672338309264,
+      "visible_object_rgb_mse": 0.011469867489596356,
+      "object_visible_fraction": 0.9944444444444445,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.878772640099373
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 10,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.013836038259245904,
+      "visible_object_rgb_mse": 0.1069854549587176,
+      "object_visible_fraction": 0.9944444444444445,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6546886123078245
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 11,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.7456140350877193,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 11,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002723414113008706,
+      "visible_object_rgb_mse": 0.033240941389473734,
+      "object_visible_fraction": 0.7456140350877193,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7823870073303134
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 11,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.014022586960450553,
+      "visible_object_rgb_mse": 0.2027828360411446,
+      "object_visible_fraction": 0.7456140350877193,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4612311094322422
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 12,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9444444444444444,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 12,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002682280101128845,
+      "visible_object_rgb_mse": 0.01999853944984911,
+      "object_visible_fraction": 0.9444444444444444,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8322217020495054
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 12,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.015099727406341487,
+      "visible_object_rgb_mse": 0.1395285632194817,
+      "object_visible_fraction": 0.9444444444444444,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5537811164127799
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 13,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 13,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0038874637547491047,
+      "visible_object_rgb_mse": 0.0477578981232679,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7788561732082059
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 13,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.02025019110545992,
+      "visible_object_rgb_mse": 0.2705753936553622,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4552179633700578
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 14,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 14,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0033405929213317755,
+      "visible_object_rgb_mse": 0.042179965342803896,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7744968096307239
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 14,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01718662094359174,
+      "visible_object_rgb_mse": 0.24345231205543172,
+      "object_visible_fraction": 0.6666666666666666,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.44788694244446775
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 15,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.8611111111111112,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 15,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.003218370085686737,
+      "visible_object_rgb_mse": 0.040500533720048804,
+      "object_visible_fraction": 0.8611111111111112,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.734872405142364
+    }
+  },
+  {
+    "split": "familiar_test",
+    "episode_index": 15,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.015394819092114332,
+      "visible_object_rgb_mse": 0.2105127835249659,
+      "object_visible_fraction": 0.8611111111111112,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.3857306366904834
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 0,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9685990338164251,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 0,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002490787981423096,
+      "visible_object_rgb_mse": 0.0505299608874549,
+      "object_visible_fraction": 0.9685990338164251,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7152150135576494
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 0,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.010952533974615083,
+      "visible_object_rgb_mse": 0.23816510081887754,
+      "object_visible_fraction": 0.9685990338164251,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.3576853288393216
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 1,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9911347517730497,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 1,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0018358693040208803,
+      "visible_object_rgb_mse": 0.025333600831967323,
+      "object_visible_fraction": 0.9911347517730497,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8284477811636427
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 1,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009190224701471718,
+      "visible_object_rgb_mse": 0.20494555652717333,
+      "object_visible_fraction": 0.9911347517730497,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5462425807066339
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 2,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.8031400966183575,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 2,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002855017318458037,
+      "visible_object_rgb_mse": 0.08212786005084097,
+      "object_visible_fraction": 0.8031400966183575,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7229172287352897
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 2,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.012843579541509472,
+      "visible_object_rgb_mse": 0.3966493388332168,
+      "object_visible_fraction": 0.8031400966183575,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.3684662160644204
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 3,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.24822695035460993,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 3,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0016218846470138811,
+      "visible_object_rgb_mse": 0.04244836018711073,
+      "object_visible_fraction": 0.24822695035460993,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7593572468626365
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 3,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.0069797116243575435,
+      "visible_object_rgb_mse": 0.26261806830429235,
+      "object_visible_fraction": 0.24822695035460993,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.42320644735579704
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 4,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 4,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0017790812092126997,
+      "visible_object_rgb_mse": 0.014012942630347214,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8786437913484423
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 4,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009639402140193251,
+      "visible_object_rgb_mse": 0.146732327315339,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6543879683370778
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 5,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.2624113475177305,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 5,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0015666322274655634,
+      "visible_object_rgb_mse": 0.025393336497377083,
+      "object_visible_fraction": 0.2624113475177305,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8568541420231458
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 5,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.007106258395369219,
+      "visible_object_rgb_mse": 0.2633061459411621,
+      "object_visible_fraction": 0.2624113475177305,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6052954573774328
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 6,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.20772946859903382,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 6,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0017297615299639655,
+      "visible_object_rgb_mse": 0.06126018883568375,
+      "object_visible_fraction": 0.20772946859903382,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.739361508418922
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 6,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.007333908956417046,
+      "visible_object_rgb_mse": 0.3028614078064363,
+      "object_visible_fraction": 0.20772946859903382,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.3923845789168138
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 7,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.9858156028368794,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 7,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002088137685185887,
+      "visible_object_rgb_mse": 0.04414884873325986,
+      "object_visible_fraction": 0.9858156028368794,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.721768300945036
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 7,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009283544894221707,
+      "visible_object_rgb_mse": 0.22439614415828515,
+      "object_visible_fraction": 0.9858156028368794,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.3668412953853311
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 8,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 8,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.002159678526960475,
+      "visible_object_rgb_mse": 0.03213035208855909,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8017540144459238
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 8,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.011582060184656164,
+      "visible_object_rgb_mse": 0.24289894334305032,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4954515157329331
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 9,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.8918439716312057,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 9,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0019220862900527595,
+      "visible_object_rgb_mse": 0.03361497827909782,
+      "object_visible_fraction": 0.8918439716312057,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8286043834329825
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 9,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009880505852007527,
+      "visible_object_rgb_mse": 0.2743432453501385,
+      "object_visible_fraction": 0.8918439716312057,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.546553595662493
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 10,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.783816425120773,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 10,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0019888235476900086,
+      "visible_object_rgb_mse": 0.03146838378722241,
+      "object_visible_fraction": 0.783816425120773,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7869670208577076
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 10,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009465071653120834,
+      "visible_object_rgb_mse": 0.2010333156527158,
+      "object_visible_fraction": 0.783816425120773,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.4691330104481057
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 11,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 11,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0018280784642879223,
+      "visible_object_rgb_mse": 0.023190418404909378,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8614392828554644
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 11,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009887704300759118,
+      "visible_object_rgb_mse": 0.23473570338051805,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.6153425825037775
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 12,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 12,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0018809233369653582,
+      "visible_object_rgb_mse": 0.01856479666564214,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8539386941937951
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 12,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.01024541399134325,
+      "visible_object_rgb_mse": 0.17588639973521586,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5989835321908743
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 13,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 13,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0018825091783022689,
+      "visible_object_rgb_mse": 0.027473948205322205,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8348891255092412
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 13,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009757661107144029,
+      "visible_object_rgb_mse": 0.23346963822384392,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5591648223629206
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 14,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 0.16545893719806765,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 14,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.0016734831120010659,
+      "visible_object_rgb_mse": 0.05786961052374519,
+      "object_visible_fraction": 0.16545893719806765,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.7214920517573203
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 14,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.007032188166904671,
+      "visible_object_rgb_mse": 0.2914604903468252,
+      "object_visible_fraction": 0.16545893719806765,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.3664514935975459
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 15,
+    "condition": "clean",
+    "metrics": {
+      "visible_rgb_mse": 0.0,
+      "visible_object_rgb_mse": 0.0,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 1.0
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 15,
+    "condition": "low",
+    "metrics": {
+      "visible_rgb_mse": 0.001878662395351407,
+      "visible_object_rgb_mse": 0.026034497590598928,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.8375514732518904
+    }
+  },
+  {
+    "split": "heldout_test",
+    "episode_index": 15,
+    "condition": "high",
+    "metrics": {
+      "visible_rgb_mse": 0.009918524796433379,
+      "visible_object_rgb_mse": 0.23888351714793105,
+      "object_visible_fraction": 1.0,
+      "valid_pixel_fraction": 0.8125,
+      "mean_object_transmission": 0.5645844458998175
+    }
+  }
+]
