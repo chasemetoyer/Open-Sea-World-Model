@@ -1,0 +1,3588 @@
+{
+ "stage": "9.1",
+ "version": 1,
+ "mode": "pilot",
+ "smoke": false,
+ "question": "Does combining the camera and the sonar beat either sensor alone, and does the gain come from scene-specific evidence rather than pooled priors?",
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "test_seed": 919905,
+ "compositions_shapes_seed": 919906,
+ "metamer_seed": 919915,
+ "metamer_shapes_seed": 919916,
+ "test_scenes": 24,
+ "metamer_pairs": 8,
+ "scenes": "as Stage 8.5: experiments/stage_7_7c.py scene_arrays (optical) and src/underwater_sonar_imagination.py acoustic_scene (the same latents); eight families x 2 shapes x 12 frames",
+ "conditions": {
+  "optical": [
+   "clean",
+   "low",
+   "high"
+  ],
+  "acoustic": [
+   "clean",
+   "standard",
+   "degraded"
+  ],
+  "nominal_pair": [
+   "low",
+   "standard"
+  ]
+ },
+ "pose": {
+  "name": "south"
+ },
+ "training_run": "results/stage_9_1/20261201_fusion_v1",
+ "systems": {
+  "fusion": "FusionNet (three seeds, frozen training run), public inputs only; encodings: both, camera_only, sonar_only, sonar_last1, sonar_last3, sonar_last6, camera_last1, camera_last3, camera_last6",
+  "mismatches": {
+   "partner_sonar": "the camera of the sequence, the sonar of the same scene's other shape (same trajectory and draws)",
+   "partner_camera": "the sonar of the sequence, the camera of the same scene's other shape",
+   "cross_sonar": "the camera of the sequence, the sonar of the same family and shape slot in the next test scene ((i + 1) mod N)",
+   "cross_camera": "the sonar of the sequence, the camera of the same slot in the next scene"
+  },
+  "frozen": "the Stage 7.7E optical and Stage 8.4 acoustic arbiters (Stage 8.5 replicas; the acoustic one with placeholder privileged inputs, on which its arbiter does not depend: unit-tested) and the bare broad networks (v2_broad, Stage 7.7C; broad_network, Stage 8.4)",
+  "late_rules": {
+   "product": "logits added",
+   "prior_corrected_product": "logits added minus logit(prior_box)",
+   "pooled": "sigmoid(w_o logit p_o + w_a logit p_a + c); weights from the power pilot",
+   "gated_public": "the optical arbiter where the camera sees now (validity), else the acoustic arbiter where the frozen Stage 8.3 reader has evidence now, else pooled"
+  },
+  "privileged": {
+   "gated_cells": "as gated_public with the true acoustic evidence (EVALUATOR-ONLY cells)",
+   "oracle_select": "per pixel the better arbiter (truth)"
+  },
+  "instances": "three per system (FusionNet seeds; arbiter pairs), averaged per pixel's squared error"
+ },
+ "prior_box": 0.19002129117958083,
+ "pooling_weights": [
+  1.0,
+  1.0,
+  0.0
+ ],
+ "privileged": [
+  "gated_cells",
+  "oracle_select"
+ ],
+ "frozen_inputs_sha256": {
+  "research/stage_9_1/training_protocol.json": "80fcbdf25bffa256bf08860b60987f79a304b5eefd0130da883404be811746b8",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72012.pt": "68e0243a5fd98a484d60808f49a50c73892c164249c9b93ea7ec8aad3138769b",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72013.pt": "97363a143bd8e2abebecc1ec62fe228db0f7e703b9ce4fce55e0395cf95bb78d",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779611.pt": "9ef8eb1f128601f5785460bc7f011c62a0fd3259c392de454c6c0b8e0dfb922a",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779612.pt": "3e7092eef0a2379864028c48127a35d577fa8a5162e3e6cbb42631b0ab1a55b1",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779613.pt": "c6d62227f70b15bf5b18786a1150cbda31ce15b2c1614f81eec1a2da1a1448bf",
+  "results/stage_7_7c/20261130_compositional_v1/calibration.json": "382f5f25ca8b20785c97888dd515783b01bc8f827129bc45df0b1f7580739830",
+  "results/stage_7_7e/20261130_arbitration_v1/calibration.json": "4abce5cbca9dfdbed07eb6e1bdb1df5307d7cf42a104b25fa264e0b93f3e84fd",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820611.pt": "5fca412101cdacaa84566cc899be1556668e8e7eb632a0ec4a6ca2e7373114ca",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820612.pt": "e860510a1e47ce31b5b24c97b098aa6df764c11ce233363b0dd9007f22e844a8",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820613.pt": "36c738640e43724e9a670254f0034032dc4482a6a5611d6d7db16a83cdb4c141",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/dataset_sha256.json": "80cd1fd193afde286471f47ac330a5e86aaae6463fa94c0679478cd11f2af335",
+  "results/stage_8_3/20261130_acoustic_memory_v1/training/memory_fit.json": "4df97fc77c963852c80e950c45e7d84bb75f71b94ce2cbf56278e03f09940962",
+  "results/stage_9_1/20261201_fusion_v1/training/checkpoints/fusion_seed910611.pt": "3589723986ce4a392dde1f48c4a18c19887d8488422e4c14cdcf57fa591079bb",
+  "results/stage_9_1/20261201_fusion_v1/training/checkpoints/fusion_seed910612.pt": "9f26b0202c9aa468ceaf63dc242431fa45af28f613057b027a479654333d6842",
+  "results/stage_9_1/20261201_fusion_v1/training/checkpoints/fusion_seed910613.pt": "c0a639f92e78e352a98064fbc8546901ed748f14a71a43722aa82aaeae93a672",
+  "results/stage_9_1/20261201_fusion_v1/training/constants.json": "816d016814ddc272da78e1b30c0e7e6ef234f66a62ed6bd96f5a0ff49a63e09e",
+  "results/stage_9_1/20261201_fusion_v1/training/training_artifact_sha256.json": "fdbe0c35605e9e3fec71b91fc7a3343a2d00723789e649247779d3a08c17ddce",
+  "results/stage_8_4/20261130_imagination_v1/training/calibration.json": "2b2440d0e27f370f4eb840a650488c4d47ad17f02e5414eb2479bfc1944d1408",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840611.pt": "d96cf0aa5280ea527444f993dd14b081788c17b7e06693bd43fb8db37663607a",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840612.pt": "ca0d0e0621221bc86b30b0e0cdab249d551c665cb640635d5ce4b7f5cb70eb1d",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840613.pt": "46896d3d6684ea877ce6286aaf84e4a044353dacd5cb2598b502110e1ef08060",
+  "results/stage_8_4/20261130_imagination_v1/training/dataset_sha256.json": "5cc5ce4fce9f961e818d70ba24ef0ecd439d788b3c7b34e0f2fd4729ce8f0ec4",
+  "results/stage_8_4/20261130_imagination_v1/training/training_artifact_sha256.json": "5cb6ec32fcb828c1e5b7c3cd2d9e0e0a00ae96cd6e15471c79c70a45e763b906",
+  "results/stage_8_4/20261130_imagination_v1/training/training_protocol_used.json": "d3279d1314406f544233f917524e40a0a66734ca95bba02e5506371005ef5ef0"
+ },
+ "protected_manifest_sha256": "62d4a3d5e3764a0d9e635c0ea068f1a30e76f67a0c1035e1bc9424f50644fbdb",
+ "power_pilot": null,
+ "training_protocol_sha256": "80fcbdf25bffa256bf08860b60987f79a304b5eefd0130da883404be811746b8",
+ "regions": {
+  "new_information": {
+   "camera": [
+    "not_yet"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "the sonar senses it now; the camera has not seen it so far"
+  },
+  "sensing_vs_camera_memory": {
+   "camera": [
+    "before"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "the sonar senses it now; the camera saw it earlier and remembers it"
+  },
+  "camera_advantage": {
+   "camera": [
+    "now"
+   ],
+   "sonar": [
+    "before",
+    "not_yet"
+   ],
+   "meaning": "the camera sees it now; the sonar does not"
+  },
+  "prior_only": {
+   "camera": [
+    "not_yet"
+   ],
+   "sonar": [
+    "not_yet"
+   ],
+   "meaning": "neither modality has seen it so far: only priors answer"
+  },
+  "both_now": {
+   "camera": [
+    "now"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "both sense it now"
+  },
+  "camera_memory": {
+   "camera": [
+    "before"
+   ],
+   "sonar": [
+    "before",
+    "not_yet"
+   ],
+   "meaning": "the camera remembers it; the sonar does not sense it now (secondary)"
+  },
+  "box": {
+   "meaning": "every pixel inside the dilated object box"
+  },
+  "camera_not_yet": {
+   "camera": [
+    "not_yet"
+   ],
+   "meaning": "every box pixel the camera has not seen so far (new information, sonar memory and prior only)"
+  },
+  "definition": "evaluator-only, the Stage 8.5 bins inside the dilated object box (dilation 2): camera temporal category on its validity mask, sonar temporal category on the true acoustic evidence, pixel class, range band",
+  "last_frame": 11
+ },
+ "metamers": {
+  "kinds": [
+   "camera",
+   "sonar",
+   "double"
+  ],
+  "pairs_per_kind": "metamer_pairs (top level; set by the mode)",
+  "rules": "src/underwater_fusion_kit.py metamer_pair (pre-registered edits on latent geometry)",
+  "draws": "draw_scene(metamer_seed, i, CARDINAL_VELOCITIES, fraction): fraction 0.40 for camera and double, the test rotation (0.10, 0.25, 0.40 by i mod 3) for sonar",
+  "base_shapes": "even i: the familiar square and triangle on the 20 px canvas (alternating); odd i: held-out grammar shapes of metamer_shapes_seed (never a library or validation shape)",
+  "max_candidates": 4000,
+  "acceptance": {
+   "K1": "every pair bit-identical in its target sensor(s) in all three conditions",
+   "K2": "the other sensor differs at the nominal condition for >= 90% of camera and sonar pairs",
+   "K3": "FusionNet outputs bit-identical on both members wherever its inputs cannot see the edit (camera only for camera pairs, sonar only for sonar pairs, both for double pairs)"
+  }
+ },
+ "metrics": {
+  "brier": "PRIMARY: plain Brier, ratio of sums over families, shapes, frames and scenes; instances averaged",
+  "interval": "scene bootstrap, 2,000 replicates, 95% percentile (metamers: pair bootstrap)",
+  "ece": "10 equal-width bins, at the nominal pair, for fusion, fusion_camera_only, fusion_sonar_only, optical_arbiter, acoustic_arbiter, product, prior_corrected_product, pooled, gated_public in box, camera_not_yet, prior_only"
+ },
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 910900
+ },
+ "contrasts": [
+  {
+   "id": "U1_fusion_vs_camera_only",
+   "role": "primary: FusionNet both sensors - camera only, whole box",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "U2_fusion_vs_sonar_only",
+   "role": "primary: FusionNet both sensors - sonar only, whole box",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "U3_sonar_shape_evidence",
+   "role": "primary: FusionNet matched - partner-mismatched sonar, where the camera has not seen so far",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "U4_camera_evidence",
+   "role": "primary: FusionNet matched - partner-mismatched camera, where the camera sees and the sonar does not",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_ladder_sonar_fusion_cross_sonar_minus_fusion_camera_only",
+   "role": "secondary: sonar mismatch ladder step",
+   "terms": [
+    {
+     "system": "fusion_cross_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_ladder_sonar_fusion_partner_sonar_minus_fusion_cross_sonar",
+   "role": "secondary: sonar mismatch ladder step",
+   "terms": [
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_cross_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_ladder_sonar_fusion_minus_fusion_partner_sonar",
+   "role": "secondary: sonar mismatch ladder step",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_ladder_sonar_fusion_minus_fusion_camera_only",
+   "role": "secondary: sonar ladder, whole step",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_ladder_camera_fusion_cross_camera_minus_fusion_sonar_only",
+   "role": "secondary: camera mismatch ladder step",
+   "terms": [
+    {
+     "system": "fusion_cross_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_ladder_camera_fusion_partner_camera_minus_fusion_cross_camera",
+   "role": "secondary: camera mismatch ladder step",
+   "terms": [
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_cross_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_ladder_camera_fusion_minus_fusion_partner_camera",
+   "role": "secondary: camera mismatch ladder step",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_ladder_camera_fusion_minus_fusion_sonar_only",
+   "role": "secondary: camera ladder, whole step",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box_object",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box_object",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box_free",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box_free",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_familiar",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "familiar"
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": "familiar"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_polygons",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "polygons"
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": "polygons"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_scale_10",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "scale_10"
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": "scale_10"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_scale_20",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "scale_20"
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": "scale_20"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_geometry",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "geometry"
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": "geometry"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_motion",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "motion"
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": "motion"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_combined",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "combined"
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": "combined"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U1_fusion_vs_camera_only_compositions",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "compositions"
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": "compositions"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box_object",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box_object",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box_free",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box_free",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_familiar",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "familiar"
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "familiar"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_polygons",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "polygons"
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "polygons"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_scale_10",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "scale_10"
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "scale_10"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_scale_20",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "scale_20"
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "scale_20"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_geometry",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "geometry"
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "geometry"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_motion",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "motion"
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "motion"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_combined",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "combined"
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "combined"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U2_fusion_vs_sonar_only_compositions",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "compositions"
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": "compositions"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet_object",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet_object",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet_free",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet_free",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_familiar",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "familiar"
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "familiar"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_polygons",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "polygons"
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "polygons"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_scale_10",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "scale_10"
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "scale_10"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_scale_20",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "scale_20"
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "scale_20"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_geometry",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "geometry"
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "geometry"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_motion",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "motion"
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "motion"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_combined",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "combined"
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "combined"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U3_sonar_shape_evidence_compositions",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "compositions"
+    },
+    {
+     "system": "fusion_partner_sonar",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": "compositions"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage_object",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage_object",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage_free",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage_free",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_familiar",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "familiar"
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "familiar"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_polygons",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "polygons"
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "polygons"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_scale_10",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "scale_10"
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "scale_10"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_scale_20",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "scale_20"
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "scale_20"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_geometry",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "geometry"
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "geometry"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_motion",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "motion"
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "motion"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_combined",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "combined"
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "combined"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_U4_camera_evidence_compositions",
+   "role": "secondary: family",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "compositions"
+    },
+    {
+     "system": "fusion_partner_camera",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": "compositions"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V1_camera_only_vs_optical_broad_box",
+   "role": "secondary validity: FusionNet camera only - the frozen optical broad network (same experience)",
+   "terms": [
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_broad",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V2_sonar_only_vs_acoustic_broad_box",
+   "role": "secondary validity: FusionNet sonar only - the frozen acoustic broad network (same experience)",
+   "terms": [
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_broad",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V1_camera_only_vs_optical_broad_camera_advantage",
+   "role": "secondary validity: FusionNet camera only - the frozen optical broad network (same experience)",
+   "terms": [
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_broad",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V2_sonar_only_vs_acoustic_broad_camera_advantage",
+   "role": "secondary validity: FusionNet sonar only - the frozen acoustic broad network (same experience)",
+   "terms": [
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_broad",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V1_camera_only_vs_optical_broad_camera_not_yet",
+   "role": "secondary validity: FusionNet camera only - the frozen optical broad network (same experience)",
+   "terms": [
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_broad",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V2_sonar_only_vs_acoustic_broad_camera_not_yet",
+   "role": "secondary validity: FusionNet sonar only - the frozen acoustic broad network (same experience)",
+   "terms": [
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_broad",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_optical_arbiter_box",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_acoustic_arbiter_box",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_optical_arbiter_box",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_acoustic_arbiter_box",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_optical_arbiter_new_information",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "new_information",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "new_information",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_acoustic_arbiter_new_information",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "new_information",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "new_information",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_optical_arbiter_new_information",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "new_information",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "new_information",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_acoustic_arbiter_new_information",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "new_information",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "new_information",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_optical_arbiter_sensing_vs_camera_memory",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "sensing_vs_camera_memory",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "sensing_vs_camera_memory",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_acoustic_arbiter_sensing_vs_camera_memory",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "sensing_vs_camera_memory",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "sensing_vs_camera_memory",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_optical_arbiter_sensing_vs_camera_memory",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "sensing_vs_camera_memory",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "sensing_vs_camera_memory",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_acoustic_arbiter_sensing_vs_camera_memory",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "sensing_vs_camera_memory",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "sensing_vs_camera_memory",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_optical_arbiter_camera_advantage",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_acoustic_arbiter_camera_advantage",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_optical_arbiter_camera_advantage",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_acoustic_arbiter_camera_advantage",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_optical_arbiter_prior_only",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_acoustic_arbiter_prior_only",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_optical_arbiter_prior_only",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_acoustic_arbiter_prior_only",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_optical_arbiter_camera_not_yet",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_fusion_vs_acoustic_arbiter_camera_not_yet",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_optical_arbiter_camera_not_yet",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "optical_arbiter",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "V_pooled_vs_acoustic_arbiter_camera_not_yet",
+   "role": "secondary external: against a frozen single-sensor arbiter",
+   "terms": [
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "acoustic_arbiter",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_product_vs_pooled_box",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "product",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_prior_corrected_product_vs_pooled_box",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "prior_corrected_product",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_gated_public_vs_pooled_box",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "gated_public",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_fusion_vs_pooled_box",
+   "role": "secondary: early against late fusion",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_oracle_select_vs_pooled_box",
+   "role": "secondary, PRIVILEGED bound: oracle selection - pooling",
+   "terms": [
+    {
+     "system": "oracle_select",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_gated_cells_vs_gated_public_box",
+   "role": "secondary, PRIVILEGED: the value of the true visibility cells for gating",
+   "terms": [
+    {
+     "system": "gated_cells",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "gated_public",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_product_vs_pooled_prior_only",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "product",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_prior_corrected_product_vs_pooled_prior_only",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "prior_corrected_product",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_gated_public_vs_pooled_prior_only",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "gated_public",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_fusion_vs_pooled_prior_only",
+   "role": "secondary: early against late fusion",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_oracle_select_vs_pooled_prior_only",
+   "role": "secondary, PRIVILEGED bound: oracle selection - pooling",
+   "terms": [
+    {
+     "system": "oracle_select",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_gated_cells_vs_gated_public_prior_only",
+   "role": "secondary, PRIVILEGED: the value of the true visibility cells for gating",
+   "terms": [
+    {
+     "system": "gated_cells",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "gated_public",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "prior_only",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_product_vs_pooled_camera_not_yet",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "product",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_prior_corrected_product_vs_pooled_camera_not_yet",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "prior_corrected_product",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_gated_public_vs_pooled_camera_not_yet",
+   "role": "secondary: late-fusion rule against pooling",
+   "terms": [
+    {
+     "system": "gated_public",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_fusion_vs_pooled_camera_not_yet",
+   "role": "secondary: early against late fusion",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_oracle_select_vs_pooled_camera_not_yet",
+   "role": "secondary, PRIVILEGED bound: oracle selection - pooling",
+   "terms": [
+    {
+     "system": "oracle_select",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "pooled",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "L_gated_cells_vs_gated_public_camera_not_yet",
+   "role": "secondary, PRIVILEGED: the value of the true visibility cells for gating",
+   "terms": [
+    {
+     "system": "gated_cells",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "gated_public",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_only_clean_clean",
+   "role": "secondary: condition grid, both - camera only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "clean",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "clean",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sonar_only_clean_clean",
+   "role": "secondary: condition grid, both - sonar only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "clean",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_only_clean_standard",
+   "role": "secondary: condition grid, both - camera only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "clean",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "clean",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sonar_only_clean_standard",
+   "role": "secondary: condition grid, both - sonar only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "clean",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_only_clean_degraded",
+   "role": "secondary: condition grid, both - camera only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "clean",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "clean",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sonar_only_clean_degraded",
+   "role": "secondary: condition grid, both - sonar only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "clean",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_only_low_clean",
+   "role": "secondary: condition grid, both - camera only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sonar_only_low_clean",
+   "role": "secondary: condition grid, both - sonar only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_only_low_degraded",
+   "role": "secondary: condition grid, both - camera only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sonar_only_low_degraded",
+   "role": "secondary: condition grid, both - sonar only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_only_high_clean",
+   "role": "secondary: condition grid, both - camera only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "high",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "high",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sonar_only_high_clean",
+   "role": "secondary: condition grid, both - sonar only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "high",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "clean",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_only_high_standard",
+   "role": "secondary: condition grid, both - camera only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "high",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "high",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sonar_only_high_standard",
+   "role": "secondary: condition grid, both - sonar only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "high",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_only_high_degraded",
+   "role": "secondary: condition grid, both - camera only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "high",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "high",
+     "acoustic": "-",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sonar_only_high_degraded",
+   "role": "secondary: condition grid, both - sonar only (box)",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "high",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "degraded",
+     "region": "box",
+     "frame": "all",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "R_sonar_last1_vs_camera_only",
+   "role": "secondary: sonar reveal at the last frame, camera-not-yet pixels",
+   "terms": [
+    {
+     "system": "fusion_sonar_last1",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "last",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "last",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "R_camera_last1_vs_sonar_only",
+   "role": "secondary: camera reveal at the last frame, camera-advantage pixels",
+   "terms": [
+    {
+     "system": "fusion_camera_last1",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "last",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "last",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "R_sonar_last3_vs_camera_only",
+   "role": "secondary: sonar reveal at the last frame, camera-not-yet pixels",
+   "terms": [
+    {
+     "system": "fusion_sonar_last3",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "last",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "last",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "R_camera_last3_vs_sonar_only",
+   "role": "secondary: camera reveal at the last frame, camera-advantage pixels",
+   "terms": [
+    {
+     "system": "fusion_camera_last3",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "last",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "last",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "R_sonar_last6_vs_camera_only",
+   "role": "secondary: sonar reveal at the last frame, camera-not-yet pixels",
+   "terms": [
+    {
+     "system": "fusion_sonar_last6",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "last",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "last",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "R_camera_last6_vs_sonar_only",
+   "role": "secondary: camera reveal at the last frame, camera-advantage pixels",
+   "terms": [
+    {
+     "system": "fusion_camera_last6",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "last",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "last",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "R_sonar_last12_vs_camera_only",
+   "role": "secondary: sonar reveal, all 12 pings",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_not_yet",
+     "frame": "last",
+     "family": null
+    },
+    {
+     "system": "fusion_camera_only",
+     "optical": "low",
+     "acoustic": "-",
+     "region": "camera_not_yet",
+     "frame": "last",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "R_camera_last12_vs_sonar_only",
+   "role": "secondary: camera reveal, all 12 frames",
+   "terms": [
+    {
+     "system": "fusion",
+     "optical": "low",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "last",
+     "family": null
+    },
+    {
+     "system": "fusion_sonar_only",
+     "optical": "-",
+     "acoustic": "standard",
+     "region": "camera_advantage",
+     "frame": "last",
+     "family": null
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  }
+ ],
+ "verdict_rules": {
+  "U1_fusion_vs_camera_only": {
+   "contrast": "U1_fusion_vs_camera_only",
+   "negative": "both sensors better",
+   "positive": "camera only better",
+   "rule": "the first label if the 95% interval lies below 0, the second if above 0, otherwise inconclusive; undefined with pixels in fewer than 10 scenes in any term's region, or with fewer than 99% of the bootstrap replicates defined"
+  },
+  "U2_fusion_vs_sonar_only": {
+   "contrast": "U2_fusion_vs_sonar_only",
+   "negative": "both sensors better",
+   "positive": "sonar only better",
+   "rule": "the first label if the 95% interval lies below 0, the second if above 0, otherwise inconclusive; undefined with pixels in fewer than 10 scenes in any term's region, or with fewer than 99% of the bootstrap replicates defined"
+  },
+  "U3_sonar_shape_evidence": {
+   "contrast": "U3_sonar_shape_evidence",
+   "negative": "matched sonar better",
+   "positive": "partner-mismatched sonar better",
+   "rule": "the first label if the 95% interval lies below 0, the second if above 0, otherwise inconclusive; undefined with pixels in fewer than 10 scenes in any term's region, or with fewer than 99% of the bootstrap replicates defined"
+  },
+  "U4_camera_evidence": {
+   "contrast": "U4_camera_evidence",
+   "negative": "matched camera better",
+   "positive": "partner-mismatched camera better",
+   "rule": "the first label if the 95% interval lies below 0, the second if above 0, otherwise inconclusive; undefined with pixels in fewer than 10 scenes in any term's region, or with fewer than 99% of the bootstrap replicates defined"
+  }
+ },
+ "wording_rule": "Every claim names its contrast, region, condition pair and system. U1 and U2 compare FusionNet with itself with one sensor removed (like for like); they show what each sensor adds inside one model, not that fusion beats the best single-sensor system, which the secondary V contrasts address. U3 and U4 isolate scene-specific shape evidence: the partner sequence has the same trajectory and draws. A gain that survives mismatch is pooled prior, not evidence.",
+ "pilot_rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "U1_fusion_vs_camera_only",
+   "U2_fusion_vs_sonar_only",
+   "U3_sonar_shape_evidence",
+   "U4_camera_evidence"
+  ],
+  "precision": "all four primary contrasts must meet it: a primary meets it only if it has a defined verdict at the pilot (pixels in at least 10 scenes and at least 99% of the bootstrap replicates defined) and its scene-bootstrap 95% half-width scaled by sqrt(24 / N) is at most max(0.25 x |estimate|, 0.002)",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule whose projected evaluation time is within the cap; otherwise the largest candidate within the cap; if every candidate exceeds the cap, the smallest (flagged). Precommitted: the cap may bind, and an inconclusive primary is a reportable outcome",
+  "pooling": "the pilot also fits the pooling weights (w_o, w_a, c) on its box pixels at the nominal pair (every 8th pixel, all three arbiter pairs); the test run uses them unchanged"
+ },
+ "evaluation_device": "mps (networks; required for pilot and test runs and their verifies)",
+ "replay": {
+  "scenes": 2,
+  "relative_tolerance": 1e-06
+ },
+ "analysis_code_sha256": {
+  "src/underwater_fusion.py": "5f55d5039e143f751b80ce7846feb07be7b3bb0ca35c1a4e93a1b655a100bd65",
+  "src/underwater_fusion_kit.py": "2a4b52020c3fa91e7b023fa97fa940df7b9766f10acbfc6e4762b4bf8e6f1281",
+  "experiments/stage_9_1.py": "89ac33981e7bbfdbe26ed1896112177b1a6f9c9dcf953a7792cbfcb7208483b3",
+  "experiments/stage_9_1_train.py": "252e50b24930a2c4ff3751d432c12278fc9e7e19c816950be37a7c4b02e701e4"
+ }
+}

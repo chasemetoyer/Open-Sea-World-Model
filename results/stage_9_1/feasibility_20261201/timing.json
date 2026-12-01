@@ -1,0 +1,37 @@
+{
+ "context_seconds": 2.504484176635742,
+ "scene_seconds": 46.22891688346863,
+ "device": "mps",
+ "shapes": {
+  "counts": [
+   8,
+   2,
+   96
+  ],
+  "counts_last": [
+   8,
+   2,
+   96
+  ],
+  "sse": [
+   8,
+   2,
+   51,
+   96
+  ],
+  "sse_last": [
+   8,
+   2,
+   9,
+   96
+  ],
+  "calibration": [
+   8,
+   2,
+   9,
+   3,
+   10,
+   3
+  ]
+ }
+}

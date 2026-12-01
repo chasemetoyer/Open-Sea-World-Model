@@ -1,0 +1,22 @@
+{
+ "train": {
+  "sonar": {
+   "arrays": "b2f9a93596d240945945c2321b66da69b83231697f82b556f2a84fac9468cf5f",
+   "conditions": "d56c4ee0159968a1fb841670c359f118a9098302d1aaa4ab58ade8acaed77389",
+   "positions": "17fedfd6746e3d33dd88ae07094bde33ebd2cae6bb915835e5997516d2d22bdc"
+  },
+  "camera": {
+   "frames_masks": "2f4629d28557e995636eb825bba74eef420c7570513e7af2827271c5a383d1a9"
+  }
+ },
+ "validation": {
+  "sonar": {
+   "arrays": "79b36d9191b43935a1c703f0024b49b5758d9362901a6d3d86af4e16a115191c",
+   "conditions": "79320aa6c196367059c446215f4185a71f1d71ea5bb5683806f92ce249af8d3e",
+   "positions": "1ef0bf4e414b744298b659cfe7c3b0c2463ad0121d44478d4d14c5252eb65151"
+  },
+  "camera": {
+   "frames_masks": "0d339d9b4f94bb92e354eea103c1949c8dd25c743bf85ff262b3ea0322153544"
+  }
+ }
+}

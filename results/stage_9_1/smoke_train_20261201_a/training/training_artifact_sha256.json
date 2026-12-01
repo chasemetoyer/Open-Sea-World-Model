@@ -1,0 +1,8 @@
+{
+ "checkpoints/fusion_seed910611.pt": "c61f6b978850d84ce7dd89c7375522e8976dd1cc28d738398d147e9f61617e07",
+ "constants.json": "2f7daf6269f82891667bded19c6a9a4ce0dfcab893d9149d4bb5931a4beecad0",
+ "dataset_sha256.json": "1e3a5d555467e4b531ac026eeac59e8f052e095e3c913476e9ee46055c19adf6",
+ "training_environment.json": "c6ed145d7c5bdb19a9f8322cb95ad525ef1f5a5630d0262644a881d44e8e31bf",
+ "training_history.json": "a0c49b9799bbc317710c0ed5069b309bda378b325e3634e54056080142df2615",
+ "training_protocol_used.json": "aab25a80a971dff41b0589a719334dffee602845358aebae673b37b73ce142c4"
+}

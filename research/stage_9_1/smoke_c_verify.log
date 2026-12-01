@@ -1,0 +1,21 @@
+{
+ "artifacts_verified": 14,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 2,
+ "replay_scenes": 2,
+ "pooling_rows_replayed": false,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "U1_fusion_vs_camera_only": "undefined",
+  "U2_fusion_vs_sonar_only": "undefined",
+  "U3_sonar_shape_evidence": "undefined",
+  "U4_camera_evidence": "undefined"
+ },
+ "protected": {
+  "verified_files": 2448,
+  "changed_files": []
+ }
+}
+exit=0

@@ -1,0 +1,12 @@
+[12:18:00] Stage 9.1 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_1/pilot_20261201 (mode=pilot, device=mps, attempt 1)
+[12:18:03] systems, calibrations and FusionNet ready (3 s)
+[12:19:04] evaluated scene 1/24 (61 s)
+[12:22:44] evaluated scene 5/24 (281 s)
+[12:26:05] evaluated scene 9/24 (483 s)
+[12:29:28] evaluated scene 13/24 (686 s)
+[12:33:21] evaluated scene 17/24 (919 s)
+[12:36:49] evaluated scene 21/24 (1126 s)
+[12:39:47] evaluated scene 24/24 (1304 s)
+[12:39:53] metamers: accepted=True camera 8/33; sonar 8/8; double 8/29
+[12:39:53] evaluation finished in 1310 s
+[12:39:56] done: {'U1_fusion_vs_camera_only': 'both sensors better', 'U2_fusion_vs_sonar_only': 'both sensors better', 'U3_sonar_shape_evidence': 'matched sonar better', 'U4_camera_evidence': 'matched camera better'}; kit accepted True

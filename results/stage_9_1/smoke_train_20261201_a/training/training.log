@@ -1,0 +1,4 @@
+[10:44:30] Stage 9.1 training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_1/smoke_train_20261201_a/training (smoke=True, device=mps)
+[10:44:42] generated 64 training and 16 validation episodes, seen by both sensors (11 s)
+[10:44:43] fusion seed 910611 epoch 1: train 0.44688 val box Brier both 0.14283 camera 0.14042 sonar 0.14931 mean 0.14419
+[10:44:43] training done (13 s)

@@ -1,0 +1,262 @@
+{
+ "stage": "9.1",
+ "version": 1,
+ "smoke": true,
+ "part": "training: FusionNet (early fusion of camera and sonar) on the broad grammar experience; training and validation episodes only",
+ "optical_environment": {
+  "version": "7.1-v2",
+  "module": "src/underwater_environment_v2.py",
+  "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+  "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+  "occluder": {
+   "albedo_rgb": [
+    0.035,
+    0.045,
+    0.055
+   ],
+   "depth": 1.0
+  },
+  "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+  "differences_from_7_1": [
+   "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+   "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+  ],
+  "unchanged": [
+   "latent episodes and scene sampling",
+   "SensorPacket interface",
+   "validity masks",
+   "optical conditions and coefficients",
+   "depth-independent blur",
+   "noise stream",
+   "clipping",
+   "zero fill of strip pixels"
+  ],
+  "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+ },
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "pose": {
+  "name": "south",
+  "x": 3.2,
+  "y": 8.8,
+  "heading_deg": -90.0
+ },
+ "experience": {
+  "library": "experiments/stage_7_7c_train.py broad_library (Stage 7.7C, imported by function name)",
+  "library_size": 4096,
+  "library_sha256": "1e0586fc4f7e813fa1bc5fc296dc6d69ab1bdfa27cd80c39327d10a84107e3ff",
+  "validation_shapes": "experiments/stage_7_7c_train.py validation_shapes",
+  "validation_size": 512,
+  "validation_shapes_sha256": "2cada636af64142bc28717d10755da2895edc8b3d96690a213b6354d19c78fea",
+  "check": "experiments/stage_8_4_train.py experience: both arrays must hash to Stage 7.7C's record"
+ },
+ "data": {
+  "sonar": "src/underwater_sonar_imagination.py render_grammar_episode (unchanged): Stage 8.4's broad sonar experience, south pose, all 12 pings, the episode's Stage 8.2 acoustic condition",
+  "camera": "render_sensor_v2 of the same latent (grammar_episode) with training_optics(seed, i), the Stage 7.2 training optics; strip as drawn by draw_scene",
+  "train": "draws of SMOKE_TRAINING_SEEDS_9_1 smoke_train, shape i = library[i]",
+  "validation": "draws of SMOKE_TRAINING_SEEDS_9_1 smoke_validation, shape i = validation_shapes[i]",
+  "train_episodes": 64,
+  "validation_episodes": 16,
+  "check": null,
+  "seeds": [
+   919911,
+   919912
+  ]
+ },
+ "network": {
+  "architecture": "src/underwater_fusion.py FusionNet: the Stage 7.2 PerceptionNet design (imported unchanged) with an 8-channel first layer",
+  "width": 32,
+  "channels": 8,
+  "inputs": "camera RGB (zero under the strip) and validity mask; sonar mean, max and min (sonar_features) and the coverage map; public only"
+ },
+ "missing_sensor_encoding": {
+  "rule": "a missing camera frame: zero RGB and an all-false validity mask; a missing ping: zero features and zero coverage; identical in training and test (src/underwater_fusion.py pack_inputs, pack_tensors)",
+  "patterns": [
+   [
+    "both",
+    0.4
+   ],
+   [
+    "camera_only",
+    0.15
+   ],
+   [
+    "sonar_only",
+    0.15
+   ],
+   [
+    "sonar_last",
+    0.1
+   ],
+   [
+    "camera_last",
+    0.1
+   ],
+   [
+    "random_dropout",
+    0.1
+   ]
+  ],
+  "reveal_counts": [
+   1,
+   3,
+   6
+  ],
+  "random_dropout": 0.25,
+  "seed": 910650,
+  "draw": "one pattern per episode and epoch, from SeedSequence([seed, network seed, epoch]), in the order of the batch's sorted episode indices"
+ },
+ "training": {
+  "epochs": 1,
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0 over all steps",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "loss": "mean per-pixel binary cross-entropy on every frame, no class weights",
+  "seeds": [
+   910611
+  ],
+  "function": "experiments/stage_9_1_train.py train_fusion (the Stage 7.2 train_network recipe with FusionNet and the missing-sensor encoding)",
+  "selection": "epoch with the lowest mean of three validation box Briers (both sensors, camera only, sonar only; pixel-weighted within each, then averaged); box = Stage 7.7A pixel_categories != 0 at dilation 2 on the true positions",
+  "device": "mps"
+ },
+ "recipe_copied_from": {
+  "path": "research/stage_7_2/protocol.json",
+  "sha256": "76d74ceda2823683b534a5ef082769b56020c75659253661c08f6d5b56297247",
+  "keys": [
+   "epochs",
+   "batch_size",
+   "learning_rate",
+   "schedule",
+   "weight_decay",
+   "gradient_clip",
+   "loss"
+  ]
+ },
+ "constants": {
+  "prior_box": "mean occupancy over the box pixels of the training episodes (the shared prior of Stage 9.1's prior-corrected product rule)"
+ },
+ "frozen_inputs_sha256": {
+  "results/stage_8_4/20261130_imagination_v1/training/dataset_sha256.json": "5cc5ce4fce9f961e818d70ba24ef0ecd439d788b3c7b34e0f2fd4729ce8f0ec4",
+  "research/stage_7_7c/training_protocol.json": "741523f043e186d7f0d8a6f33ac2e5138e480d6587f7101ff5f7900aa0fb936d"
+ },
+ "checkpoints": "<run>/training/checkpoints/fusion_seed{seed}.pt",
+ "test_data": "none generated by this script",
+ "code_sha256": {
+  "src/underwater_fusion.py": "5f55d5039e143f751b80ce7846feb07be7b3bb0ca35c1a4e93a1b655a100bd65",
+  "experiments/stage_9_1_train.py": "252e50b24930a2c4ff3751d432c12278fc9e7e19c816950be37a7c4b02e701e4"
+ }
+}

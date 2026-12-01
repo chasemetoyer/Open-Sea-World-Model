@@ -1,0 +1,32 @@
+{
+ "camera": {
+  "accepted": 32,
+  "tried": 128,
+  "accept_rate": 0.25,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": 1.0,
+  "rejections": {
+   "edit too small": 77,
+   "edited shape too small": 7
+  }
+ },
+ "sonar": {
+  "accepted": 32,
+  "tried": 64,
+  "accept_rate": 0.5,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": 1.0,
+  "rejections": {}
+ },
+ "double": {
+  "accepted": 32,
+  "tried": 128,
+  "accept_rate": 0.25,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": null,
+  "rejections": {
+   "edit too small": 77
+  }
+ }
+}
+search 2 s, total 18 s

@@ -1,0 +1,38 @@
+{
+ "camera": {
+  "accepted": 2,
+  "tried": 64,
+  "rejections": {
+   "edit too small": 48,
+   "edited shape too small": 4
+  },
+  "K1_all_identical": true,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": 1.0,
+  "K3_blind_outputs_identical": true,
+  "edit_pixels_mean": 78.5
+ },
+ "sonar": {
+  "accepted": 2,
+  "tried": 64,
+  "rejections": {},
+  "K1_all_identical": true,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": 1.0,
+  "K3_blind_outputs_identical": true,
+  "edit_pixels_mean": 70.0
+ },
+ "double": {
+  "accepted": 2,
+  "tried": 64,
+  "rejections": {
+   "edit too small": 47
+  },
+  "K1_all_identical": true,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": null,
+  "K3_blind_outputs_identical": true,
+  "edit_pixels_mean": 24.5
+ },
+ "accepted": true
+}

@@ -1,0 +1,70 @@
+{
+ "rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "U1_fusion_vs_camera_only",
+   "U2_fusion_vs_sonar_only",
+   "U3_sonar_shape_evidence",
+   "U4_camera_evidence"
+  ],
+  "precision": "all four primary contrasts must meet it: a primary meets it only if it has a defined verdict at the pilot (pixels in at least 10 scenes and at least 99% of the bootstrap replicates defined) and its scene-bootstrap 95% half-width scaled by sqrt(24 / N) is at most max(0.25 x |estimate|, 0.002)",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule whose projected evaluation time is within the cap; otherwise the largest candidate within the cap; if every candidate exceeds the cap, the smallest (flagged). Precommitted: the cap may bind, and an inconclusive primary is a reportable outcome",
+  "pooling": "the pilot also fits the pooling weights (w_o, w_a, c) on its box pixels at the nominal pair (every 8th pixel, all three arbiter pairs); the test run uses them unchanged"
+ },
+ "contrasts": {
+  "U1_fusion_vs_camera_only": {
+   "estimate": -0.021387704398971873,
+   "half_width": 0.013052393298800768,
+   "scenes_with_pixels": 24,
+   "scenes": 24,
+   "bootstrap_replicates_defined": 1.0
+  },
+  "U2_fusion_vs_sonar_only": {
+   "estimate": -0.0708017595550174,
+   "half_width": 0.009601919334583913,
+   "scenes_with_pixels": 24,
+   "scenes": 24,
+   "bootstrap_replicates_defined": 1.0
+  },
+  "U3_sonar_shape_evidence": {
+   "estimate": -0.055947598814183916,
+   "half_width": 0.02024900661313044,
+   "scenes_with_pixels": 11,
+   "scenes": 24,
+   "bootstrap_replicates_defined": 1.0
+  },
+  "U4_camera_evidence": {
+   "estimate": -0.22888479592456593,
+   "half_width": 0.007409343888856085,
+   "scenes_with_pixels": 24,
+   "scenes": 24,
+   "bootstrap_replicates_defined": 1.0
+  }
+ },
+ "seconds_per_scene": 54.594565749168396,
+ "projected_minutes": {
+  "48": 43.67565259933472,
+  "96": 87.35130519866944,
+  "144": 131.02695779800416,
+  "192": 174.70261039733887,
+  "240": 218.37826299667358
+ },
+ "time_cap_exceeded_by_every_candidate": false,
+ "recommended_test_scenes": 96,
+ "pooling": {
+  "weights": [
+   0.6609968532609095,
+   0.964721924962337,
+   0.2571708053498994
+  ],
+  "fit_pixels": 676914,
+  "fit_data_sha256": "95073354f50cfc56337106c6c3ba745bf93ad2b742554adc6a92072fb7e71154"
+ }
+}

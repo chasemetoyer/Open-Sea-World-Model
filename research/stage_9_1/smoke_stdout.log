@@ -1,0 +1,8 @@
+[11:23:52] Stage 9.1 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_1/smoke_20261201_a (mode=smoke, device=mps, attempt 1)
+[11:23:55] systems, calibrations and FusionNet ready (2 s)
+[11:24:46] evaluated scene 1/2 (51 s)
+[11:25:42] evaluated scene 2/2 (107 s)
+[11:25:46] metamers: accepted=True camera 2/64; sonar 2/64; double 2/64
+[11:25:46] evaluation finished in 111 s
+[11:25:48] done: {'U1_fusion_vs_camera_only': 'undefined', 'U2_fusion_vs_sonar_only': 'undefined', 'U3_sonar_shape_evidence': 'undefined', 'U4_camera_evidence': 'undefined'}; kit accepted True
+exit=0

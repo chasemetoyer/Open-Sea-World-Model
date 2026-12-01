@@ -1,0 +1,14 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 2448,
+  "changed_files": []
+ },
+ "verdicts": {
+  "U1_fusion_vs_camera_only": "undefined",
+  "U2_fusion_vs_sonar_only": "undefined",
+  "U3_sonar_shape_evidence": "undefined",
+  "U4_camera_evidence": "undefined"
+ },
+ "kit_accepted": true
+}

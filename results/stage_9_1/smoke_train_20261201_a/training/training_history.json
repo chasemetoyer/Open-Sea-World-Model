@@ -1,0 +1,30 @@
+{
+ "fusion_s910611": {
+  "selected_epoch": 1,
+  "selected_validation": {
+   "both": 0.14283385813254806,
+   "camera_only": 0.14042280447660674,
+   "sonar_only": 0.1493109245285612,
+   "mean": 0.14418919571257202
+  },
+  "history": [
+   {
+    "epoch": 1,
+    "train_bce": 0.44688286632299423,
+    "val_both": 0.14283385813254806,
+    "val_camera_only": 0.14042280447660674,
+    "val_sonar_only": 0.1493109245285612,
+    "val_mean": 0.14418919571257202,
+    "pattern_shares": {
+     "both": 0.40625,
+     "camera_last": 0.046875,
+     "camera_only": 0.109375,
+     "random_dropout": 0.15625,
+     "sonar_last": 0.0625,
+     "sonar_only": 0.21875
+    },
+    "seconds": 1.1570360660552979
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "artifacts_verified": 14,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 96,
+ "replay_scenes": 2,
+ "pooling_rows_replayed": false,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "U1_fusion_vs_camera_only": "both sensors better",
+  "U2_fusion_vs_sonar_only": "both sensors better",
+  "U3_sonar_shape_evidence": "matched sonar better",
+  "U4_camera_evidence": "matched camera better"
+ },
+ "protected": {
+  "verified_files": 2448,
+  "changed_files": []
+ }
+}
+exit=0
