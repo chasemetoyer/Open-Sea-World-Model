@@ -1,0 +1,35 @@
+{
+ "python": "3.12.12",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_training_protocol_sha256": null,
+ "source_sha256": {
+  "src/underwater_sonar.py": "6f16d01ab96ea35f0a118c16fe67fc810043f113ae1bc3b3a66273ca4284fea4",
+  "src/underwater_multimodal.py": "f576e43b96baa5019f1feb5ad37f2be9ee1cf5c59397683f80707b2d899d5a89",
+  "src/underwater_sonar_perception.py": "f3e2d95b985cc9f1d8aebbe809e392fcb4caa435ddd1ed13f62872b6056b5aec",
+  "src/underwater_sonar_memory.py": "9f5acac776092ab1aaf8f975d2a89063cf809a9cf00ff83ea63a6468785ea394",
+  "src/underwater_sonar_imagination.py": "28f1dd9f811751c6ed24675b74327c4a0ccd3f27ea9e365387d0cef1a089643a",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "src/underwater_completion.py": "4106ec9e35c02917029422b82e10f87defbd6761d0590c5a5295f01577eff3d5",
+  "src/underwater_compositional.py": "afff8cc9bff9c361e37ea90db67d36ffff9b2fbc03fe72f64f86850a8073fa78",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "src/underwater_verification.py": "8af5ac6fadbc16bc9faa6de30b8190f8bcfa7a42fa63b7daec54e715f9142038",
+  "src/underwater_arbitration.py": "990318c10faaeabcb745878a601b06ae87b1057d5ab045fc4601cb792b0acf86",
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da",
+  "experiments/stage_7_7c_train.py": "1cafd76a1b7ffc2da5e25b785c75326b5989d5cce0d81f0f3757e939a31dfcd8",
+  "experiments/stage_7_7e.py": "d65c5b296356aac43f9266a73f26df9a013d6fe322138be84cda3492062e8b73",
+  "experiments/stage_8_2.py": "129700b8c105a8fffd71a05a9f465519e1cb45bab0432d92700901c3c3233ec3",
+  "experiments/stage_8_2_train.py": "4a89e2a20268342b849c9929da04824071305a1325843ed8080343f3b61f4529",
+  "experiments/stage_8_3_train.py": "2a3b683e10c2e79e9ba44a985791ccaa4f6cacf98f466a413dbfd6761ef731c9",
+  "experiments/stage_8_4_train.py": "8b3cffde974943eecb35ed91b880799fb38a6cb642d6b7c4e4f33bd3f9a42d93"
+ }
+}

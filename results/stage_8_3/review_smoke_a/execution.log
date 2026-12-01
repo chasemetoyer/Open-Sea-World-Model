@@ -1,0 +1,6 @@
+[20:00:51] Stage 8.3 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_3/review_smoke_a (mode=smoke, device=mps)
+[20:01:06] models, reader and perfect-geometry catalogs ready (16 s)
+[20:01:13] evaluated scene 1/2 (6 s)
+[20:01:18] evaluated scene 2/2 (12 s)
+[20:01:18] evaluation finished in 12 s
+[20:01:20] done: {'M1': 'supported', 'M2': 'supported', 'F1': 'contradicted', 'F2': 'descriptive (gap reported)'}

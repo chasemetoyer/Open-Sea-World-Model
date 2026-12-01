@@ -1,0 +1,12 @@
+{
+ "python": "3.12.12",
+ "machine": "arm64",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": "42cb3fed9f8ba43efe33336d3eebfd6e8394a3c376b8d39fcf9f7b9e25e8a270"
+}

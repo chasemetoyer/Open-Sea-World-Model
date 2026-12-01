@@ -1,0 +1,8 @@
+{
+ "checkpoints/forecaster_seed830611.pt": "9dc6419c3e5f8e51611118b2858d846aee80c59618b737bf0807de828d59eea2",
+ "dataset_sha256.json": "a9d24276b4015ef19897cdaae77750c14336db4e3605cd48ee8c848616aff260",
+ "memory_fit.json": "78c4d519ad6783eaa8405b007e5945cef7a69fc1a901df193adfebb0471cef36",
+ "training_environment.json": "5fe8f344f506210141639cedbdc445ef50f0eaeb083e42b741b2df02032e1933",
+ "training_history.json": "24b7f6b6db2a0e8bbc160d69064994e4cdd6ee7a7d56304a59b7d5e9e8d0fe75",
+ "training_protocol_used.json": "663a2f67330c7d4b6eaca0c9bd50f614c95cd0e0beadad4fa60c3d413a3f5a6e"
+}

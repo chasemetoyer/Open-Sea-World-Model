@@ -1,0 +1,50 @@
+start Sun Nov 29 11:45:06 CST 2026
+unittest (all tests) exit=0 (12 s)
+verify 7.1 exit=0 (1 s)
+verify 7.2 exit=0 (24 s)
+verify 7.3 exit=0 (39 s)
+verify 7.4 exit=0 (45 s)
+verify 7.5 exit=0 (1 s)
+verify 7.6 exit=0 (4 s)
+verify 7.1-v2 exit=0 (76 s)
+verify 7.4/7.6-v2 exit=0 (195 s)
+verify 7.7A (results/stage_7_7a/20261129_memory_v1) exit=0 (133 s)
+end Sun Nov 29 11:53:57 CST 2026
+
+Ran 108 tests in 11.399s
+OK
+  "replayed_arrays_exact": 1088,
+    "verified_files": 525,
+    "changed_files": []
+ "artifacts_verified": 25,
+ "replay_max_brier_difference": 0.0,
+  "verified_files": 792,
+  "changed_files": []
+ "artifacts_verified": 21,
+ "scene_0_replay_max_difference": 0.0,
+  "verified_files": 883,
+  "changed_files": []
+ "artifacts_verified": 22,
+ "scene_0_replay_max_difference": 0.0,
+  "verified_files": 966,
+  "changed_files": []
+ "artifacts_verified": 8,
+  "verified_files": 970,
+  "changed_files": []
+ "artifacts_verified": 9,
+  "verified_files": 1104,
+  "changed_files": []
+ "validation_replay_max_difference": 0.0
+ "artifacts_verified": 25,
+ "replay_max_metric_difference": 0.0,
+  "validation_replay_max_difference": 0.0
+  "verified_files": 1173,
+  "changed_files": []
+ "artifacts_verified": 28,
+ "replay_max_difference": {
+  "verified_files": 1318,
+  "changed_files": []
+ "artifacts_verified": 12,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1447,
+  "changed_files": []

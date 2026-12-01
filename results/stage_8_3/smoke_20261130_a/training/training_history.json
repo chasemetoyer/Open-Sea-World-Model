@@ -1,0 +1,15 @@
+{
+ "forecaster_s830611": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_bce": 0.5762196183204651,
+    "future_brier": 0.15729732262460808,
+    "bce": 0.5012588500976562,
+    "seconds": 1.7539441585540771
+   }
+  ],
+  "selected_validation_future_brier": 0.15729732262460808
+ }
+}

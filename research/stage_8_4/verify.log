@@ -1,0 +1,19 @@
+{
+ "artifacts_verified": 23,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 192,
+ "replay_scenes": 3,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1": "supported",
+  "R2": "contradicted",
+  "R3": "contradicted",
+  "R4": "contradicted",
+  "R5": "supported"
+ },
+ "protected": {
+  "verified_files": 2210,
+  "changed_files": []
+ }
+}
+exit=0

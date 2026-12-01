@@ -1,0 +1,5 @@
+[12:27:35] Stage 8.1 validation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_1/smoke_20261130_a (smoke=True)
+[12:28:27] scene 1/2 (52 s)
+[12:28:42] scene 2/2 (67 s)
+[12:28:45] evaluation finished in 70 s
+[12:28:47] done: environment rejected

@@ -1,0 +1,63 @@
+{
+ "label": "EXPLORATORY, announced before 7.6 ran; not prespecified in the 7.6 protocol",
+ "results": {
+  "exploratory": {
+   "scale_10": {
+    "auroc": 0.9715296084749072,
+    "interval": [
+     0.9572378191318365,
+     0.9835856335083223
+    ],
+    "familiar_mean_misfit": 0.10793112380158672,
+    "family_mean_misfit": 1.0241347158574454
+   },
+   "scale_20": {
+    "auroc": 0.9336630738811729,
+    "interval": [
+     0.9090650770399306,
+     0.9564236864631559
+    ],
+    "familiar_mean_misfit": 0.10793112380158672,
+    "family_mean_misfit": 0.3351191091404707
+   },
+   "geometry": {
+    "auroc": 0.9890560242747187,
+    "interval": [
+     0.9796324596021274,
+     0.9963632170704538
+    ],
+    "familiar_mean_misfit": 0.10793112380158672,
+    "family_mean_misfit": 2.437439848609937
+   },
+   "motion": {
+    "auroc": 0.5002760600706714,
+    "interval": [
+     0.49667237835165895,
+     0.5044197617429854
+    ],
+    "familiar_mean_misfit": 0.10793112380158672,
+    "family_mean_misfit": 0.09312674642641965
+   },
+   "combined": {
+    "auroc": 0.9904750201653559,
+    "interval": [
+     0.9807490222647128,
+     0.9975931021505009
+    ],
+    "familiar_mean_misfit": 0.10793112380158672,
+    "family_mean_misfit": 2.4922485609504976
+   }
+  },
+  "confirmatory": {
+   "polygons": {
+    "auroc": 0.9944177258673995,
+    "interval": [
+     0.9886636678102072,
+     0.9986130341013154
+    ],
+    "familiar_mean_misfit": 0.05447302355207717,
+    "family_mean_misfit": 1.0689849481759819
+   }
+  }
+ }
+}

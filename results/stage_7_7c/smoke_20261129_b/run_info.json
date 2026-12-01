@@ -1,0 +1,57 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 0,
+  "changed_files": []
+ },
+ "expressibility": {
+  "familiar": {
+   "square": 1.0,
+   "triangle": 0.8315217391304348
+  },
+  "polygons": {
+   "polygon_0": 0.8493150684931506,
+   "polygon_1": 0.868421052631579,
+   "polygon_2": 0.8051948051948052,
+   "polygon_3": 0.8666666666666667,
+   "polygon_4": 0.8974358974358975,
+   "polygon_5": 0.8701298701298701,
+   "polygon_6": 0.8354430379746836,
+   "polygon_7": 0.8405797101449275
+  },
+  "scale_10": {
+   "square": 1.0,
+   "triangle": 0.8571428571428571
+  },
+  "scale_20": {
+   "square": 1.0,
+   "triangle": 0.8571428571428571
+  },
+  "geometry": {
+   "crescent": 0.6666666666666666,
+   "chevron": 0.5471698113207547
+  },
+  "motion": {
+   "square": 1.0,
+   "triangle": 0.8315217391304348
+  },
+  "combined": {
+   "crescent": 0.6666666666666666,
+   "chevron": 0.5471698113207547
+  },
+  "compositions": {
+   "median": 0.8416512059369202,
+   "q10": 0.8223376623376624,
+   "q90": 0.8750493745885451,
+   "min": 0.8163265306122449,
+   "shapes": 4
+  }
+ },
+ "verdicts": {
+  "R1_library_beats_broad_network": "supported",
+  "R2_library_beats_smoothness": "supported",
+  "R3a_held_out_compositions_vs_broad_network": "supported",
+  "R3b_held_out_compositions_vs_smoothness": "supported",
+  "R4_how_much_memory_and_library_solve": "most"
+ }
+}

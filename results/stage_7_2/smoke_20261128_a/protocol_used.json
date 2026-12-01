@@ -1,0 +1,421 @@
+{
+ "stage": "7.2",
+ "version": 1,
+ "smoke": true,
+ "train_seed": 720100,
+ "validation_seed": 720200,
+ "test_seed": 720300,
+ "stage_7_test_seeds": {
+  "7.2": 720300,
+  "7.3": 730300,
+  "7.4": 740300,
+  "7.5": 750300,
+  "7.6": 760300,
+  "7.6_confirmatory": 760400
+ },
+ "train_episodes": 64,
+ "validation_episodes": 16,
+ "test_scenes": 6,
+ "familiar_shapes": [
+  "square",
+  "triangle"
+ ],
+ "test_shapes": [
+  "square",
+  "triangle",
+  "crescent",
+  "chevron"
+ ],
+ "object_size": 15,
+ "resolution": 64,
+ "steps": 12,
+ "familiar_velocities": [
+  [
+   -1,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   0,
+   -1
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   -2,
+   0
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   0,
+   -2
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   -3,
+   0
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   0,
+   -3
+  ],
+  [
+   0,
+   3
+  ]
+ ],
+ "training_distribution": {
+  "color": "each channel U[0.30, 0.95]",
+  "depth": "U[2, 6)",
+  "position": "uniform",
+  "occlusion_fraction": "U[0.05, 0.45]",
+  "turbidity": "U[0, 1.5]",
+  "scattering_scale": "U[0.8, 1.6]",
+  "attenuation_scale": "U[0.75, 1.25] x Stage 7.1 RGB coefficients",
+  "noise_sd": "U[0, 0.05]",
+  "shapes": "square/triangle alternating by index"
+ },
+ "test_design": "paired scenes: one nuisance draw rendered with all four shapes and the three exact Stage 7.1 conditions",
+ "test_occlusion_fractions": [
+  0.1,
+  0.25,
+  0.4
+ ],
+ "test_conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "reserved_for_stage_7_6": {
+  "velocities": [
+   [
+    -1,
+    -1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    -2,
+    -2
+   ],
+   [
+    -2,
+    2
+   ],
+   [
+    2,
+    -2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "sizes": [
+   10,
+   20
+  ],
+  "frozen_shape_seed": 760900,
+  "frozen_polygon_sha256": {
+   "polygon_0": "634abb9defd7568ffbec9921e2841e385b62c37de9c0a414198004e495c91792",
+   "polygon_1": "2de02c0a724e15d74fd6da617a46ce68dd7a9e411150a74c29f36a648d5d45cb",
+   "polygon_2": "cb8bacd8c45921f10cedc88a6e560123d433caff053ed6fdc2a59e9907626ed7",
+   "polygon_3": "c5a4df9114ec3a9d263f6bed7690fccb8b45520a25272ec731b6e0759addda77",
+   "polygon_4": "48d3bce6095c842e41794750614c5cb87d1d4d02555fea33a00a41c91ac63992",
+   "polygon_5": "ca0454270f4149aa4ed6c66facb8a72f7030a96a53a18b68e30b3f5728e78600",
+   "polygon_6": "c67c1cf067b5e3975ee59b92551960a412a76179c0f38de0f51621fbc1068112",
+   "polygon_7": "16dce4f8c5e2eb74ce82f6685052e4a52e73a67d9ba8962e0c442bea992b5882"
+  }
+ },
+ "network": {
+  "architecture": "PerceptionNet: encoder 64->8 px, ConvGRU memory at 8x8, decoder with skips",
+  "width": 32,
+  "inputs": "RGB (invalid pixels 0) + validity mask",
+  "frame_only": "memory reset before every frame (same parameters)"
+ },
+ "training": {
+  "seeds": [
+   72011
+  ],
+  "epochs": 1,
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0 over all steps",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "loss": "mean per-pixel binary cross-entropy on every frame, no class weights",
+  "selection": "epoch with lowest validation unseen-region Brier (pixel-weighted)"
+ },
+ "optical_intensity": {
+  "contrast": "max over channels |pixel - per-frame median of valid pixels|",
+  "fit": "2-parameter logistic regression on visible pixels of the first 512 training episodes (every 7th pixel)",
+  "occluded_fill": "coordinate prior"
+ },
+ "coordinate_prior": "per-pixel mean occupancy over all training frames",
+ "reference": {
+  "privileged": true,
+  "knows": [
+   "renderer",
+   "blur sigma",
+   "noise SD (floor 0.01)",
+   "background radiance",
+   "shape catalog",
+   "12 cardinal velocities",
+   "color/depth generating distribution"
+  ],
+  "infers": "shape, start position, velocity (uniform prior, exact enumeration)",
+  "radiance": "integrated out with a per-channel Gaussian prior",
+  "approximation": "clipping to [0,1] ignored",
+  "catalogs": {
+   "familiar": [
+    "square",
+    "triangle"
+   ],
+   "expanded": [
+    "square",
+    "triangle",
+    "crescent",
+    "chevron"
+   ]
+  }
+ },
+ "threshold": 0.5,
+ "calibration_bins": 15,
+ "metrics": [
+  "unseen_brier",
+  "unseen_balanced_brier",
+  "unseen_log_loss",
+  "unseen_iou",
+  "unseen_dice",
+  "unseen_precision",
+  "unseen_recall",
+  "visible_brier",
+  "visible_balanced_brier",
+  "visible_log_loss",
+  "visible_iou",
+  "visible_dice",
+  "visible_precision",
+  "visible_recall",
+  "full_iou",
+  "completion_agreement_iou",
+  "truth_iou_on_diagnostic_frames",
+  "completion_vs_truth_iou",
+  "unseen_object_pixels",
+  "visible_object_pixels"
+ ],
+ "aggregation": "frames -> sequence mean -> family mean per scene -> seeds averaged per scene; scenes are the bootstrap unit",
+ "bootstrap": {
+  "replicates": 50,
+  "seed": 720900
+ },
+ "contrasts": [
+  {
+   "id": "H1_brier",
+   "type": "predictor",
+   "first": "temporal",
+   "second": "frame_only",
+   "family": "familiar",
+   "metric": "unseen_brier"
+  },
+  {
+   "id": "H1_balanced",
+   "type": "predictor",
+   "first": "temporal",
+   "second": "frame_only",
+   "family": "familiar",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H2_temporal_vs_empty",
+   "type": "predictor",
+   "first": "temporal",
+   "second": "all_empty",
+   "family": "familiar",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H2_frame_vs_empty",
+   "type": "predictor",
+   "first": "frame_only",
+   "second": "all_empty",
+   "family": "familiar",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H2_temporal_vs_prior",
+   "type": "predictor",
+   "first": "temporal",
+   "second": "coordinate_prior",
+   "family": "familiar",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H2_frame_vs_prior",
+   "type": "predictor",
+   "first": "frame_only",
+   "second": "coordinate_prior",
+   "family": "familiar",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H3_turbidity",
+   "type": "condition",
+   "first": "high",
+   "second": "clean",
+   "predictor": "temporal",
+   "family": "familiar",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H3_occlusion",
+   "type": "occlusion",
+   "first": 0.4,
+   "second": 0.1,
+   "predictor": "temporal",
+   "family": "familiar",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H4_family_temporal",
+   "type": "family",
+   "first": "held_out",
+   "second": "familiar",
+   "predictor": "temporal",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H4_family_frame",
+   "type": "family",
+   "first": "held_out",
+   "second": "familiar",
+   "predictor": "frame_only",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "H4_completion_temporal",
+   "type": "metric",
+   "first": "completion_agreement_iou",
+   "second": "truth_iou_on_diagnostic_frames",
+   "predictor": "temporal",
+   "family": "held_out"
+  },
+  {
+   "id": "H5_reference_gap",
+   "type": "predictor",
+   "first": "temporal",
+   "second": "reference_temporal_familiar",
+   "family": "familiar",
+   "metric": "unseen_brier"
+  },
+  {
+   "id": "H5_reference_gap_balanced",
+   "type": "predictor",
+   "first": "temporal",
+   "second": "reference_temporal_familiar",
+   "family": "familiar",
+   "metric": "unseen_balanced_brier"
+  },
+  {
+   "id": "visible_temporal_vs_intensity",
+   "type": "predictor",
+   "first": "temporal",
+   "second": "optical_intensity",
+   "family": "familiar",
+   "metric": "visible_brier"
+  },
+  {
+   "id": "visible_frame_vs_intensity",
+   "type": "predictor",
+   "first": "frame_only",
+   "second": "optical_intensity",
+   "family": "familiar",
+   "metric": "visible_brier"
+  }
+ ],
+ "visualization": {
+  "scenes": [
+   0,
+   1
+  ],
+  "shapes": [
+   "square",
+   "crescent"
+  ],
+  "condition": "high",
+  "frames": [
+   0,
+   3,
+   6,
+   9,
+   11
+  ],
+  "model_seed": 72011
+ }
+}

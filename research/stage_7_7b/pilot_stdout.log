@@ -1,0 +1,12 @@
+{
+ "chosen_test_scenes": 192,
+ "projected": {
+  "P1_smooth_vs_network": 0.0014991961802253422,
+  "P2_convex_vs_network": 0.0013037026099332113,
+  "P3_smooth_vs_near": 0.0005695374253108515,
+  "P4_convex_vs_near": 0.0002518369918592384,
+  "removed_strip_smooth": 0.03716647431225356,
+  "removed_strip_convex": 0.03666974348109477
+ },
+ "seconds_per_scene": 5.188102609581417
+}

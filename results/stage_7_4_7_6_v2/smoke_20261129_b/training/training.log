@@ -1,0 +1,6 @@
+[08:49:20] Stage 7.4/7.6-v2 training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_4_7_6_v2/smoke_20261129_b/training (smoke=True, device=mps)
+[08:49:21] generated 64 training and 16 validation v2 episodes
+[08:49:23] frame_only_forecaster seed 74011 epoch 1: train 0.79154 selection 0.16230 val_rgb_mse 0.16327
+[08:49:24] temporal_forecaster seed 74021 epoch 1: train 0.64096 selection 0.11584 val_rgb_mse 0.14759
+[08:49:25] trajectory_cvae seed 74031 epoch 1: train 2.32747 selection 1.96131
+[08:49:25] training done

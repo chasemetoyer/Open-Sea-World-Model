@@ -1,0 +1,46 @@
+{
+ "python": "3.12.12",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": "41719e7783f77b28352c63538507f00c7f5b670765556ab3a6c7487e3864a4cc",
+ "source_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_reference.py": "d65897264560934c0c9b4d0dbdf91ec389accb2d6890daa69ce8f8707444b182",
+  "src/underwater_metrics.py": "68ccd7bd29b7f1a4ef33ba832004d44adaab3bde680f465e2cd659a56547bd1c",
+  "src/underwater_generative.py": "3cc6c0982dbdc8b003caaf7b0e316eba2bd4c3f130042fc45488b4978c6056e1",
+  "src/underwater_forecast.py": "3701725b9d81ead0da09c3d039a0717037f17794e888707732c7ef490e17ce6b",
+  "src/underwater_belief.py": "e59ed61cb98c33df9f7f1f89a21b895d79accf09c0dc4e1d7f11d9e21138cd88",
+  "src/underwater_discovery.py": "32e9a80f9f5651bb2b0838f4ff05b7b092e20a2a3ec077b9b7c98a5d5673d430",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_3.py": "5b310f39a2888160e695fb013ba3a77fba9dffb7259498ca8b61a351b3888222",
+  "experiments/stage_7_6.py": "0cba69b04aa6562dca963ceace775d78da34261b1a0c8855cdf752f2de379f83",
+  "tests/test_stage_7_6.py": "609d9ffc8043df0f80cc2a8a6076fa66c3afc98f8a159da51c1dca33d36a14f8"
+ },
+ "checkpoint_sha256": {
+  "results/stage_7_2/20261128_perception_v1/checkpoints/temporal_seed72011.pt": "3c66d3449d0074d46e3044fed7ecc9c8688842120d775fac54cf3c13ed618aec",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/temporal_seed72012.pt": "73376df7a5fccdb413c0213f69f194d77bd125905e4c7f10d7824146b1c44da2",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/temporal_seed72013.pt": "c4bccc4925de8aa51af3161e8586356dac6b38b7635118d1371af1b8d1c66611",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/frame_only_seed72011.pt": "4eb751278638217f6428ac6dc86c16c289ca47fe3242d2b76ef0a7f7525347f1",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/frame_only_seed72012.pt": "34614a9046da1ad2c72521786ff3899d9d832b070c4b4ca6f1958ac123d19599",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/frame_only_seed72013.pt": "4338a31b96b03b32bad672429f654e0b73b3facd1ffee9b94ef5063a3f77fd41",
+  "results/stage_7_3/20261128_imagination_v1/checkpoints/cvae_seed73011.pt": "210887c70b4fd53010c9b083952aa4c6df18acedd52e3c3995280f96f8f955d4",
+  "results/stage_7_3/20261128_imagination_v1/checkpoints/cvae_seed73012.pt": "87b699f9b723a72fbebb9cda9f8e37a5635dd6e5eaa5a5bc8ebf7fea09aad6a4",
+  "results/stage_7_3/20261128_imagination_v1/checkpoints/cvae_seed73013.pt": "59e957a26549606bb9cce479fe1f96de6b9d2a5aaee0f13c75e9b64e986d2b97",
+  "results/stage_7_3/20261128_imagination_v1/checkpoints/structured_seed73021.pt": "b2529e152dd1f59ed8b48a835606729198bcebf31f7e7989de2f43ac656e18b1",
+  "results/stage_7_3/20261128_imagination_v1/checkpoints/structured_seed73022.pt": "89ef2859ed040958b0f0bdf96b9c3e9e788e38551a399ecfdd6cdb53cb8f1943",
+  "results/stage_7_3/20261128_imagination_v1/checkpoints/structured_seed73023.pt": "ad1651ca63f39f0c1a2764e87c1e79dfeea46daf0d523393cb01dd7aa8e90079",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/temporal_forecaster_seed74021.pt": "89b6216016d3f6825f1bf7c2b00659191a8423465f68ea760036a2a7a7c242c4",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/temporal_forecaster_seed74022.pt": "e9a8b184ccf3878bb113f58a5b7307eecf88c2203bcaca1af221261165febabb",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/temporal_forecaster_seed74023.pt": "fbf46ef76838725238f8bfb73eab6d9d86263f0e5d82b6cfac402bed65f9359f",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/trajectory_cvae_seed74031.pt": "d5b494987195fb58908ca0c44cba7a57bb312624a73f20f5a0671ee634e158cc",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/trajectory_cvae_seed74032.pt": "272b40282e54c45d430e96ab009c24e1cc1007c6972153cfebce4d364503e21d",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/trajectory_cvae_seed74033.pt": "efa5bcbd07ab21bf658e39f7ddea4802a36b5bc20112160f4d0186c22f8862ea"
+ }
+}

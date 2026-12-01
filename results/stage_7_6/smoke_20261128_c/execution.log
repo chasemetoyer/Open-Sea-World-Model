@@ -1,0 +1,4 @@
+[21:25:32] Stage 7.6 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_6/smoke_20261128_c (smoke=True, device=mps)
+[21:26:08] exploratory: evaluated scene 1/1 (35 s)
+[21:26:19] confirmatory: evaluated scene 1/1 (11 s)
+[21:26:20] done

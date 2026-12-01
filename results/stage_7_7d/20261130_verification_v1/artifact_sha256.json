@@ -1,0 +1,11 @@
+{
+ "REPORT.md": "a9b806236d8670c6ec485cd95cd300675073b89dfdbcdca68ebb188d822db6ed",
+ "calibration.json": "f795b3a69d3899bd3e90d12272ef7abae3ab4d1f588ec977df4efb089ade6c91",
+ "dataset_sha256.json": "d0aae1ae884bed24f1065b9f720c38e2afb14e7bdb6244c3522a6de5a6032eb1",
+ "environment.json": "1731c8ed981a58f9701a4504fb0452306bf56de42b5612dd2994fff688bec841",
+ "protocol_used.json": "e655041cd7bb1dee09fb9ab498929ea894b91efeab4b6e399ba25fb83f582a24",
+ "raw_metrics.npz": "397bcd129c2ba51dbfbdd6e6cc19649a1e4e1e56bd04c8f5ba0328879a6e59d4",
+ "run_info.json": "9c585f03fab436435bb788d5ee25eb75c35dcf6354bb0c491199203cfceb82c9",
+ "summary.json": "56f31ef3d439e943b6e0a7ab93d1010038477054f3592796f58e41fd9207e48a",
+ "verification.png": "20112b68974586bbcbde34d45c8d4425986c63df79e3a8db936d70182027f8c7"
+}

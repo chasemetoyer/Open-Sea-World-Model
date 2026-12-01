@@ -1,0 +1,60 @@
+{
+ "label": "POWER PILOT on the dedicated pilot seed; not test data and not evidence",
+ "seed": 799812,
+ "scenes": 36,
+ "rule": "N = the smallest multiple of 12 (3 occluder widths x 4 polygon pairs) such that the projected 95% half-width is <= 0.0015 plain Brier for P1 and P2 (unfamiliar families pooled) and <= 0.003 for P1c and P2c (the single held-out compositions family) on the strip (1.96 * SD / sqrt(N * f), SD the scene-level SD on the pilot scenes, f the fraction of scenes where the contrast is defined), and <= 0.05 for the co-headline ratio removed_strip_library (pilot bootstrap half-width * sqrt(36 / N)); a ratio that is not estimable, or a contrast defined in fewer than two pilot scenes, forces the upper bound; bounded to [96, 288]",
+ "targets": {
+  "P1_library_vs_broad_network": 0.0015,
+  "P2_library_vs_smoothness": 0.0015,
+  "P1c_held_out_compositions": 0.003,
+  "P2c_held_out_compositions": 0.003,
+  "removed_strip_library": 0.05
+ },
+ "bounds": [
+  96,
+  288
+ ],
+ "scene_level_sd_and_defined_fraction": {
+  "P1_library_vs_broad_network": {
+   "sd": 0.001953370386523531,
+   "defined_fraction": 1.0
+  },
+  "P2_library_vs_smoothness": {
+   "sd": 0.0016296780757970345,
+   "defined_fraction": 1.0
+  },
+  "P1c_held_out_compositions": {
+   "sd": 0.0023472820303810957,
+   "defined_fraction": 1.0
+  },
+  "P2c_held_out_compositions": {
+   "sd": 0.0035023384525575967,
+   "defined_fraction": 1.0
+  }
+ },
+ "ratio_bootstrap_half_width_at_pilot": 0.10508539638261455,
+ "ratio_estimable_at_pilot": true,
+ "chosen_test_scenes": 168,
+ "projected_95_half_width_at_chosen_n": {
+  "P1_library_vs_broad_network": 0.0002953833624701806,
+  "P2_library_vs_smoothness": 0.00024643549072615316,
+  "P1c_held_out_compositions": 0.0003549496109817513,
+  "P2c_held_out_compositions": 0.0005296141048120725,
+  "removed_strip_library": 0.04864508608179516
+ },
+ "seconds_per_scene": 10.02445880572001,
+ "calibration_seconds": 135.87469720840454,
+ "estimated_evaluation_minutes": 28.068484656016032,
+ "sha256_at_pilot": {
+  "src/underwater_compositional.py": "afff8cc9bff9c361e37ea90db67d36ffff9b2fbc03fe72f64f86850a8073fa78",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "experiments/stage_7_7c.py": "66a3168842a8f96961beda75f93584310c4fe880809924dbb735d4e46270b597",
+  "experiments/stage_7_7c_pilot.py": "757f84a6c0f449ebc84b8ade5e01bd8205a97a7d8fe114e9abaf249a3d59d0fd",
+  "experiments/stage_7_7c_train.py": "1cafd76a1b7ffc2da5e25b785c75326b5989d5cce0d81f0f3757e939a31dfcd8",
+  "src/underwater_completion.py": "4106ec9e35c02917029422b82e10f87defbd6761d0590c5a5295f01577eff3d5",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da",
+  "experiments/stage_7_7b.py": "6554adb46e47752087f15febc7095be2f9cdbcfcef112627c557c8193afdbb5c"
+ },
+ "note": "means and ratio estimates are deliberately not recorded"
+}

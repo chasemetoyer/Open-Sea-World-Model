@@ -1,0 +1,896 @@
+{
+ "stage": "7.7E",
+ "part": "arbitration between imagination sources",
+ "version": 1,
+ "smoke": true,
+ "pilot": false,
+ "question": "Can a novelty signal available as soon as the object is seen (does it look like a familiar shape?), combined with Stage 7.7D's verification, decide whom to trust and close most of the gap between averaging the sources and a privileged per-family choice of source?",
+ "authorization": "the user, 2026-11-29 ('...then do the arbitration study if you still see it as a needed fit'); Stage 7.7D's frozen rule R4 returned 'needed'",
+ "environment": {
+  "version": "7.1-v2",
+  "module": "src/underwater_environment_v2.py",
+  "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+  "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+  "occluder": {
+   "albedo_rgb": [
+    0.035,
+    0.045,
+    0.055
+   ],
+   "depth": 1.0
+  },
+  "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+  "differences_from_7_1": [
+   "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+   "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+  ],
+  "unchanged": [
+   "latent episodes and scene sampling",
+   "SensorPacket interface",
+   "validity masks",
+   "optical conditions and coefficients",
+   "depth-independent blur",
+   "noise stream",
+   "clipping",
+   "zero fill of strip pixels"
+  ],
+  "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+ },
+ "test_seed": 799831,
+ "test_scenes": 2,
+ "compositions_shapes_seed": 799835,
+ "seeds": {
+  "test": 773300,
+  "bootstrap": 773900,
+  "compositions_shapes": 773400,
+  "smoke_pilot_unit_design": {
+   "test": 799831,
+   "pilot": 799832,
+   "unit_tests": 799833,
+   "design_checks": 799834,
+   "test_shapes": 799835,
+   "pilot_shapes": 799836
+  },
+  "check": "occur in no earlier file (tests/test_stage_7_7e.py)"
+ },
+ "scenes_and_sources": "Stage 7.7C exactly (experiments/stage_7_7c.py scene_evaluation, unchanged) with this study's seeds; verification exactly Stage 7.7D's (src/underwater_verification.py, eta frozen there)",
+ "source_calibration": {
+  "settings": {
+   "smoke": true,
+   "memory": {
+    "calibration_data": {
+     "train_episodes": 64,
+     "validation_episodes": 16
+    }
+   },
+   "calibration": {
+    "episodes": {
+     "validation_episodes": 16
+    }
+   }
+  },
+  "reproduction_check": "outside smoke runs it must equal results/stage_7_7c/20261130_compositional_v1/calibration.json"
+ },
+ "verification": {
+  "eta": 3.0,
+  "reproduction_check": "outside smoke runs it must equal the eta of results/stage_7_7d/20261130_verification_v1/calibration.json"
+ },
+ "novelty": {
+  "module": "src/underwater_arbitration.py",
+  "definition": "on the Stage 7.7A memory window of every frame with noise-filtered object cells: log evidence of the broad library minus log evidence of the familiar shape space (Stage 7.7C library_familiar: square and triangle), with the Stage 7.7C likelihood, prior form and placements, at the broad library's calibrated temperature; 0 in other frames",
+  "temperature": "Stage 7.7C calibration priors['library']['tau']"
+ },
+ "arbiter": {
+  "prior_trust": "g = sigmoid(a - b * novelty) on hybrid; (1 - g) * epsilon on hybrid_broad and on smooth; (1 - g) * (1 - 2 epsilon) on library",
+  "posterior_trust": "prior times exp(-eta * cumulative verification loss), normalized (Stage 7.7D losses); computed in log space from log g = -log(1 + exp(-z)) and log(1 - g) = -log(1 + exp(z)), so no prior share rounds to 0",
+  "novelty_gate": "the prior trust alone (no verification)",
+  "fixed_prior": "CONTROL for the prior's shape: the arbiter with b = 0 (no novelty), so g = sigmoid(a) in every frame; its own (a, epsilon) chosen the same way from fixed_prior_a x epsilon, a family that contains the uniform prior (a = -log 3, epsilon = 1/3), i.e. Stage 7.7D's mixture",
+  "grid": {
+   "a": [
+    -3.0,
+    -2.0,
+    -1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "b": [
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0
+   ],
+   "epsilon": [
+    0.0,
+    0.16666666666666666,
+    0.3333333333333333
+   ],
+   "fixed_prior_a": [
+    -3.0,
+    -2.0,
+    -1.0986122886681098,
+    -1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  "selection": "for the arbiter and, separately, for the fixed prior: lowest plain Brier on every hidden pixel of validation episodes first_index..first_index+episodes-1 of both the Stage 7.2 familiar and the Stage 7.7C grammar validation sets (the episodes Stage 7.7D used to choose eta; they also served network checkpoint selection); no test data",
+  "episodes": {
+   "first_index": 256,
+   "episodes": 8
+  },
+  "design_motivation": "Stage 7.7D's saved outputs (no tuning): a perfect familiar/broad split with only the library on the broad side would close 0.755 of the gap (0.44 with the four-source average, which includes the familiar network); superseded by design check 5 on the design-check seed: a perfect split closes 0.71 / 0.84 / 0.85 of the gap for epsilon 0 / 1/6 / 1/3 without verification and 0.71 / 0.74 / 0.73 with it"
+ },
+ "regions": {
+  "memory": [
+   "memory_unverified",
+   "memory_verified"
+  ],
+  "predictive": [
+   "predictive_unverified",
+   "predictive_verified"
+  ],
+  "never_seen": [
+   "never_seen_unverified",
+   "never_seen_verified"
+  ],
+  "completion": [
+   "predictive_unverified",
+   "never_seen_unverified",
+   "predictive_verified",
+   "never_seen_verified"
+  ],
+  "far": [
+   "far_unverified",
+   "far_verified"
+  ],
+  "strip": [
+   "memory_unverified",
+   "predictive_unverified",
+   "never_seen_unverified",
+   "far_unverified",
+   "memory_verified",
+   "predictive_verified",
+   "never_seen_verified",
+   "far_verified"
+  ],
+  "strip_unverified": [
+   "memory_unverified",
+   "predictive_unverified",
+   "never_seen_unverified",
+   "far_unverified"
+  ],
+  "strip_verified": [
+   "memory_verified",
+   "predictive_verified",
+   "never_seen_verified",
+   "far_verified"
+  ],
+  "completion_unverified": [
+   "predictive_unverified",
+   "never_seen_unverified"
+  ],
+  "completion_verified": [
+   "predictive_verified",
+   "never_seen_verified"
+  ]
+ },
+ "metrics": {
+  "brier": "PRIMARY: plain Brier (proper)",
+  "pooling": "as Stage 7.7D; all_families = mean of the eight families"
+ },
+ "family_groups": {
+  "all_families": [
+   "familiar",
+   "polygons",
+   "scale_10",
+   "scale_20",
+   "geometry",
+   "motion",
+   "combined",
+   "compositions"
+  ],
+  "unfamiliar_pooled": [
+   "polygons",
+   "scale_10",
+   "scale_20",
+   "geometry",
+   "motion",
+   "combined"
+  ],
+  "shape_unfamiliar": [
+   "polygons",
+   "geometry",
+   "combined"
+  ],
+  "size_or_motion": [
+   "scale_10",
+   "scale_20",
+   "motion"
+  ],
+  "held_out_compositions": [
+   "compositions"
+  ]
+ },
+ "descriptive": "novelty AUROC (familiar sequences as negatives) for each other family, and the mean familiar gate weight per family",
+ "contrasts": [
+  {
+   "id": "A1_arbiter_vs_fixed_prior",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary (MECHANISM HEADLINE): negative = novelty improves on the same arbiter with a fitted fixed prior"
+  },
+  {
+   "id": "A2_arbiter_vs_verification",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary: negative = the novelty-gated arbiter improves on Stage 7.7D's verification alone (uniform prior)"
+  },
+  {
+   "id": "A3_arbiter_vs_library",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary (practical): negative = the arbiter beats the best single source"
+  },
+  {
+   "id": "A4_arbiter_vs_uniform",
+   "first": "arbiter",
+   "second": "uniform",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: against plain averaging"
+  },
+  {
+   "id": "A5_arbiter_vs_novelty_gate",
+   "first": "arbiter",
+   "second": "novelty_gate",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: does verification add to the novelty prior? (where the gate saturates it cannot move trust between the familiar network and the broad side; with epsilon > 0 it still reallocates among the broad sources)"
+  },
+  {
+   "id": "A6_novelty_gate_vs_uniform",
+   "first": "novelty_gate",
+   "second": "uniform",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: novelty alone against averaging"
+  },
+  {
+   "id": "A7_fixed_prior_vs_verification",
+   "first": "fixed_prior",
+   "second": "mixture",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: what a fitted fixed prior alone adds to Stage 7.7D's verification"
+  },
+  {
+   "id": "A1_strip_unverified",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip_unverified",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A1_strip_verified",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip_verified",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A1_completion",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "completion",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A2_strip_unverified",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip_unverified",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A2_strip_verified",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip_verified",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A2_completion",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "completion",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A3_strip_unverified",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip_unverified",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A3_strip_verified",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip_verified",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A3_completion",
+   "first": "arbiter",
+   "second": "library",
+   "region": "completion",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "A1_unfamiliar_pooled",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A2_unfamiliar_pooled",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A3_unfamiliar_pooled",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A1_shape_unfamiliar",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A2_shape_unfamiliar",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A3_shape_unfamiliar",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A1_size_or_motion",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A2_size_or_motion",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A3_size_or_motion",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A1_held_out_compositions",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A2_held_out_compositions",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "A3_held_out_compositions",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "F_arbiter_vs_hybrid_familiar",
+   "first": "arbiter",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: familiar shapes"
+  },
+  {
+   "id": "F_arbiter_vs_library_familiar",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: familiar shapes"
+  },
+  {
+   "id": "F_arbiter_vs_mixture_familiar",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: familiar shapes"
+  },
+  {
+   "id": "F_arbiter_vs_hybrid_familiar_high",
+   "first": "arbiter",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "high",
+   "role": "secondary: familiar shapes in high water, where blur can make them look novel"
+  },
+  {
+   "id": "S_arbiter_vs_best_by_family",
+   "first": "arbiter",
+   "second": "best_source_by_family",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: gap to the PRIVILEGED per-family best source (chosen in-sample)"
+  },
+  {
+   "id": "A1_clean",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "clean",
+   "role": "secondary (clean water)"
+  },
+  {
+   "id": "A2_clean",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "clean",
+   "role": "secondary (clean water)"
+  },
+  {
+   "id": "A3_clean",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "clean",
+   "role": "secondary (clean water)"
+  },
+  {
+   "id": "A1_high",
+   "first": "arbiter",
+   "second": "fixed_prior",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "high",
+   "role": "secondary (high water)"
+  },
+  {
+   "id": "A2_high",
+   "first": "arbiter",
+   "second": "mixture",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "high",
+   "role": "secondary (high water)"
+  },
+  {
+   "id": "A3_high",
+   "first": "arbiter",
+   "second": "library",
+   "region": "strip",
+   "family": "all_families",
+   "metric": "brier",
+   "condition": "high",
+   "role": "secondary (high water)"
+  }
+ ],
+ "ratios": {
+  "removed_strip_hybrid": {
+   "numerator": [
+    "gain",
+    "strip",
+    "hybrid"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by hybrid"
+  },
+  "removed_strip_hybrid_broad": {
+   "numerator": [
+    "gain",
+    "strip",
+    "hybrid_broad"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by hybrid_broad"
+  },
+  "removed_strip_smooth": {
+   "numerator": [
+    "gain",
+    "strip",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by smooth"
+  },
+  "removed_strip_library": {
+   "numerator": [
+    "gain",
+    "strip",
+    "library"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by library"
+  },
+  "removed_strip_uniform": {
+   "numerator": [
+    "gain",
+    "strip",
+    "uniform"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by uniform"
+  },
+  "removed_strip_mixture": {
+   "numerator": [
+    "gain",
+    "strip",
+    "mixture"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by mixture"
+  },
+  "removed_strip_fixed_prior": {
+   "numerator": [
+    "gain",
+    "strip",
+    "fixed_prior"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by fixed_prior"
+  },
+  "removed_strip_novelty_gate": {
+   "numerator": [
+    "gain",
+    "strip",
+    "novelty_gate"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by novelty_gate"
+  },
+  "removed_strip_arbiter": {
+   "numerator": [
+    "gain",
+    "strip",
+    "arbiter"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "CO-HEADLINE: fraction of the familiar network's whole-strip excess over the oracle removed by arbiter"
+  },
+  "removed_strip_best_source_by_family": {
+   "numerator": [
+    "gain",
+    "strip",
+    "best_source_by_family"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "all_families",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by best_source_by_family"
+  },
+  "closure_mixture": {
+   "numerator": [
+    "added",
+    "strip",
+    "mixture",
+    "uniform"
+   ],
+   "denominator": [
+    "added",
+    "strip",
+    "best_source_by_family",
+    "uniform"
+   ],
+   "families": "all_families",
+   "meaning": "share of the gap between plain averaging and the PRIVILEGED per-family best source closed by mixture"
+  },
+  "closure_fixed_prior": {
+   "numerator": [
+    "added",
+    "strip",
+    "fixed_prior",
+    "uniform"
+   ],
+   "denominator": [
+    "added",
+    "strip",
+    "best_source_by_family",
+    "uniform"
+   ],
+   "families": "all_families",
+   "meaning": "share of the gap between plain averaging and the PRIVILEGED per-family best source closed by fixed_prior"
+  },
+  "closure_novelty_gate": {
+   "numerator": [
+    "added",
+    "strip",
+    "novelty_gate",
+    "uniform"
+   ],
+   "denominator": [
+    "added",
+    "strip",
+    "best_source_by_family",
+    "uniform"
+   ],
+   "families": "all_families",
+   "meaning": "share of the gap between plain averaging and the PRIVILEGED per-family best source closed by novelty_gate"
+  },
+  "closure_arbiter": {
+   "numerator": [
+    "added",
+    "strip",
+    "arbiter",
+    "uniform"
+   ],
+   "denominator": [
+    "added",
+    "strip",
+    "best_source_by_family",
+    "uniform"
+   ],
+   "families": "all_families",
+   "meaning": "DECISION: share of the gap between plain averaging and the PRIVILEGED per-family best source closed by arbiter"
+  }
+ },
+ "decision_rules": {
+  "interval": "scene-paired percentile bootstrap 95% interval (2,000 resamples); 'above 0' means lower end > 0, 'below 0' means upper end < 0; three-way rules return 'undefined' when no scene defines the contrast",
+  "R1_novelty_adds_to_a_fixed_prior": {
+   "uses": "A1_arbiter_vs_fixed_prior",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R2_arbiter_beats_verification_alone": {
+   "uses": "A2_arbiter_vs_verification",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R3_arbiter_beats_best_single_source": {
+   "uses": "A3_arbiter_vs_library",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R4_arbitration_gap": {
+   "uses": "closure_arbiter and its denominator (uniform minus best_source_by_family)",
+   "most_closed": "denominator interval above 0 and closure lower end >= 0.5",
+   "less_than_half_closed": "denominator interval above 0 and closure upper end < 0.5",
+   "unresolved": "denominator interval above 0 otherwise",
+   "averaging_beats_selection": "denominator interval below 0",
+   "not_estimable": "denominator interval contains 0"
+  },
+  "R5_how_much": {
+   "uses": "removed_strip_arbiter",
+   "negative_excess": "the denominator (excess) interval lies below 0",
+   "most": "interval lower end >= 0.5",
+   "less_than_half": "interval upper end < 0.5",
+   "unresolved": "otherwise",
+   "not_estimable": "the denominator interval includes 0"
+  },
+  "ratio_definition": "ratio of sums over scenes; numerator and denominator resampled jointly by scene; excess = familiar network minus oracle; gain = familiar network minus predictor; added = base minus predictor",
+  "best_source_by_family": "PRIVILEGED and in-sample: for each family, the source with the lowest strip squared error summed over the test scenes, shapes and conditions",
+  "restart_policy": "an evaluation may be restarted after a crash only if no metrics file (raw_metrics.npz, summary.json) was written; every attempt is logged in execution.log and any restart is disclosed"
+ },
+ "bootstrap": {
+  "replicates": 50,
+  "seed": 773900
+ },
+ "analysis_code_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_benchmark_v2.py": "a3a16c5ec4fbd64ff1fde51186e8774f2cea561b14eded9bffc620c8ca5fb059",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_reference.py": "d65897264560934c0c9b4d0dbdf91ec389accb2d6890daa69ce8f8707444b182",
+  "src/underwater_reference_v2.py": "ac64d5d7c5e8aacbb4a25a2a692fbe7bfd177d3279b971bdcf4cf6b7aa89888f",
+  "src/underwater_metrics.py": "68ccd7bd29b7f1a4ef33ba832004d44adaab3bde680f465e2cd659a56547bd1c",
+  "src/underwater_generative.py": "3cc6c0982dbdc8b003caaf7b0e316eba2bd4c3f130042fc45488b4978c6056e1",
+  "src/underwater_forecast.py": "3701725b9d81ead0da09c3d039a0717037f17794e888707732c7ef490e17ce6b",
+  "src/underwater_discovery.py": "32e9a80f9f5651bb2b0838f4ff05b7b092e20a2a3ec077b9b7c98a5d5673d430",
+  "src/underwater_retest_v2.py": "cd71d97f34360904144e190fcd0abfd4b48d78162785f430211620647c322b39",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "src/underwater_completion.py": "4106ec9e35c02917029422b82e10f87defbd6761d0590c5a5295f01577eff3d5",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "src/underwater_compositional.py": "afff8cc9bff9c361e37ea90db67d36ffff9b2fbc03fe72f64f86850a8073fa78",
+  "src/underwater_verification.py": "8af5ac6fadbc16bc9faa6de30b8190f8bcfa7a42fa63b7daec54e715f9142038",
+  "src/underwater_arbitration.py": "990318c10faaeabcb745878a601b06ae87b1057d5ab045fc4601cb792b0acf86",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_3.py": "5b310f39a2888160e695fb013ba3a77fba9dffb7259498ca8b61a351b3888222",
+  "experiments/stage_7_4.py": "cefae179306982ddbade215e11c29f90f623da6cdf61a5b1e428e35770160f6e",
+  "experiments/stage_7_4_7_6_v2.py": "36823d19eabeaf3c952f48aa0ac2e54297b167e9f0a443015631b902893cc725",
+  "experiments/stage_7_4_7_6_v2_train.py": "64b4efe2f0349ffc87653b10534c3655978ec47838cab4dd035bcab56f9ecdf2",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da",
+  "experiments/stage_7_7b.py": "6554adb46e47752087f15febc7095be2f9cdbcfcef112627c557c8193afdbb5c",
+  "experiments/stage_7_7c_train.py": "1cafd76a1b7ffc2da5e25b785c75326b5989d5cce0d81f0f3757e939a31dfcd8",
+  "experiments/stage_7_7c.py": "66a3168842a8f96961beda75f93584310c4fe880809924dbb735d4e46270b597",
+  "experiments/stage_7_7d.py": "bc79cbd8ba9a11a85a865917c62e70299c62a36dc4638e0abe5b053593cbb891",
+  "experiments/stage_7_7e.py": "3cf9521e0f287d6d09832bb919fad7f1403211025fc179194d425a8e78cd85d4",
+  "experiments/stage_7_7e_pilot.py": "15841cf41b1af817c69f3d831915b22fe0e5b74466fbd084b20ac78c12b525be"
+ },
+ "power_pilot": null,
+ "known_caveats": [
+  "one simplified 2-D toy; the sources, their calibrations and eta are Stages 7.7C-D's",
+  "the gate is fitted on a 50/50 mix of familiar and grammar validation shapes; the test mix is 1/8 familiar (2/8 familiar-shaped with the motion family), and validation contains no out-of-grammar shapes, on which both libraries fit poorly and novelty may shrink",
+  "in frames without filtered object cells novelty is 0, so the prior is sigmoid(a) on the familiar network; there every broad source equals hybrid_broad, so the gate is then a familiar-versus-broad-network split",
+  "novelty is computed on perceived evidence: blur at high turbidity can make familiar shapes look novel (seen on the design-check seed), so novelty partly measures image quality, not only shape",
+  "with novelty of tens of nats the gate saturates for clearly unfamiliar shapes; there verification cannot bring the familiar network back (nor the broad side in, for clearly familiar shapes), but with epsilon > 0 it still reallocates among the broad sources, so A5 (arbiter - novelty_gate) measures mainly that reallocation (design check 5: with a perfect split it lowers the attainable closure)",
+  "novelty separates familiar from unfamiliar shapes only; which broad source suits an unfamiliar object is left to epsilon and to verification, so how much of the arbitration gap can close depends on the selected epsilon",
+  "the per-family best source is privileged and chosen in-sample on the test data",
+  "the validity mask is supplied; categories use the true positions (evaluator-only)",
+  "no multiplicity correction; primaries A1-A3 and the decision ratio closure_arbiter"
+ ]
+}

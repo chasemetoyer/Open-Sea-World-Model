@@ -1,0 +1,764 @@
+{
+ "stage": "7.1-v2",
+ "part": "evaluation: turbidity re-test in the physically ordered simulator",
+ "version": 1,
+ "smoke": true,
+ "question": "Once light from a hidden object can no longer leak into visible pixels, does turbidity hurt hidden-region reconstruction? And was the Stage 7.2 reversal (high turbidity better) a leakage artifact?",
+ "environment": {
+  "version": "7.1-v2",
+  "module": "src/underwater_environment_v2.py",
+  "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+  "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+  "occluder": {
+   "albedo_rgb": [
+    0.035,
+    0.045,
+    0.055
+   ],
+   "depth": 1.0
+  },
+  "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+  "differences_from_7_1": [
+   "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+   "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+  ],
+  "unchanged": [
+   "latent episodes and scene sampling",
+   "SensorPacket interface",
+   "validity masks",
+   "optical conditions and coefficients",
+   "depth-independent blur",
+   "noise stream",
+   "clipping",
+   "zero fill of strip pixels"
+  ],
+  "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+ },
+ "training_protocol": {
+  "path": "research/stage_7_1_v2/training_protocol.json",
+  "sha256": null,
+  "settings": {
+   "stage": "7.1-v2",
+   "part": "training: Stage 7.2 perception networks retrained on v2-rendered data",
+   "version": 1,
+   "smoke": true,
+   "environment": {
+    "version": "7.1-v2",
+    "module": "src/underwater_environment_v2.py",
+    "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+    "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+    "occluder": {
+     "albedo_rgb": [
+      0.035,
+      0.045,
+      0.055
+     ],
+     "depth": 1.0
+    },
+    "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+    "differences_from_7_1": [
+     "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+     "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+    ],
+    "unchanged": [
+     "latent episodes and scene sampling",
+     "SensorPacket interface",
+     "validity masks",
+     "optical conditions and coefficients",
+     "depth-independent blur",
+     "noise stream",
+     "clipping",
+     "zero fill of strip pixels"
+    ],
+    "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+   },
+   "train_seed": 799772,
+   "validation_seed": 799773,
+   "data": "Stage 7.2 familiar training/validation scene draws and random optics (src/underwater_benchmark.py: draw_scene, build_episode, training_optics), rendered with render_sensor_v2 (src/underwater_benchmark_v2.py: familiar_dataset_v2); occupancy and masks identical to Stage 7.2's",
+   "copied_from_stage_7_2_protocol": {
+    "path": "research/stage_7_2/protocol.json",
+    "sha256": "76d74ceda2823683b534a5ef082769b56020c75659253661c08f6d5b56297247",
+    "blocks": [
+     "training_distribution",
+     "network",
+     "training",
+     "familiar_shapes",
+     "familiar_velocities",
+     "object_size",
+     "resolution",
+     "steps",
+     "train_episodes",
+     "validation_episodes"
+    ]
+   },
+   "training_distribution": {
+    "color": "each channel U[0.30, 0.95]",
+    "depth": "U[2, 6)",
+    "position": "uniform",
+    "occlusion_fraction": "U[0.05, 0.45]",
+    "turbidity": "U[0, 1.5]",
+    "scattering_scale": "U[0.8, 1.6]",
+    "attenuation_scale": "U[0.75, 1.25] x Stage 7.1 RGB coefficients",
+    "noise_sd": "U[0, 0.05]",
+    "shapes": "square/triangle alternating by index"
+   },
+   "network": {
+    "architecture": "PerceptionNet: encoder 64->8 px, ConvGRU memory at 8x8, decoder with skips",
+    "width": 32,
+    "inputs": "RGB (invalid pixels 0) + validity mask",
+    "frame_only": "memory reset before every frame (same parameters)"
+   },
+   "training": {
+    "seeds": [
+     72011
+    ],
+    "epochs": 1,
+    "batch_size": 16,
+    "learning_rate": 0.002,
+    "schedule": "cosine decay to 0 over all steps",
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0,
+    "loss": "mean per-pixel binary cross-entropy on every frame, no class weights",
+    "selection": "epoch with lowest validation unseen-region Brier (pixel-weighted)"
+   },
+   "familiar_shapes": [
+    "square",
+    "triangle"
+   ],
+   "familiar_velocities": [
+    [
+     -1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     -2
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     -3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     0,
+     -3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "object_size": 15,
+   "resolution": 64,
+   "steps": 12,
+   "train_episodes": 64,
+   "validation_episodes": 16,
+   "network_kinds": [
+    "frame_only",
+    "temporal"
+   ],
+   "training_function": "experiments/stage_7_2.py: train_network (imported unchanged)",
+   "checkpoints": "<run>/training/checkpoints/{kind}_seed{seed}.pt",
+   "test_data": "none generated by this script"
+  }
+ },
+ "test_seed": 799771,
+ "test_scenes": 3,
+ "test_shapes": [
+  "square",
+  "triangle"
+ ],
+ "test_design": "Stage 7.2 paired-scene design (src/underwater_benchmark.py draw_scene/build_episode): one nuisance draw per scene rendered with square and triangle, in the three exact Stage 7.1 conditions, by both renderers from the same latent episode; occluder width 0.10/0.25/0.40 by scene index modulo 3",
+ "test_occlusion_fractions": [
+  0.1,
+  0.25,
+  0.4
+ ],
+ "test_conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "renderers": {
+  "7.1": "frozen src/underwater_environment.py render_sensor (optics, then validity mask)",
+  "v2": "src/underwater_environment_v2.py render_sensor_v2 (occluder, then optics)"
+ },
+ "seeds": {
+  "test": 771300,
+  "bootstrap": 771900,
+  "smoke_and_pilot": {
+   "test": 799771,
+   "train": 799772,
+   "validation": 799773,
+   "pilot": 799774,
+   "unit_tests": 799775
+  },
+  "training_scenes": [
+   799772,
+   799773
+  ],
+  "networks": [
+   72011
+  ],
+  "check": "test, bootstrap, smoke and pilot seeds occur in no earlier file (tests/test_stage_7_1_v2.py)"
+ },
+ "predictors": {
+  "all_empty": "p = 0 everywhere",
+  "coordinate_prior": "per-pixel mean occupancy over all v2 training frames (equal to Stage 7.2's; occupancy does not depend on the renderer)",
+  "frozen_frame_only, frozen_temporal": "Stage 7.2 checkpoints from results/stage_7_2/20261128_perception_v1 (trained on 7.1 images), unchanged",
+  "v2_frame_only, v2_temporal": "same architecture, recipe and seeds, trained on v2 images (part 1)",
+  "reference_frame, reference_temporal": "PRIVILEGED exact-enumeration reference matched to the renderer of the images: Stage 7.2 SimulatorReference for 7.1, SimulatorReferenceV2 for v2; familiar catalog, 12 cardinal velocities, radiance integrated out, noise floor 0.01, clipping ignored"
+ },
+ "frozen_checkpoint_sha256": {
+  "frozen_frame_only_s72011": "4eb751278638217f6428ac6dc86c16c289ca47fe3242d2b76ef0a7f7525347f1",
+  "frozen_temporal_s72011": "3c66d3449d0074d46e3044fed7ecc9c8688842120d775fac54cf3c13ed618aec"
+ },
+ "regions": {
+  "unseen": "pixels under the strip (validity mask false)",
+  "deep": "unseen pixels more than 5 columns from every valid column (Stage 7.2 definition)",
+  "visible": "pixels where the validity mask is true"
+ },
+ "metrics": [
+  "unseen_brier",
+  "unseen_balanced_brier",
+  "unseen_log_loss",
+  "unseen_iou",
+  "unseen_dice",
+  "unseen_precision",
+  "unseen_recall",
+  "deep_brier",
+  "deep_balanced_brier",
+  "deep_log_loss",
+  "deep_iou",
+  "deep_dice",
+  "deep_precision",
+  "deep_recall",
+  "visible_brier",
+  "visible_balanced_brier",
+  "visible_log_loss",
+  "visible_iou",
+  "visible_dice",
+  "visible_precision",
+  "visible_recall",
+  "full_iou",
+  "unseen_object_pixels",
+  "deep_object_pixels",
+  "visible_object_pixels"
+ ],
+ "threshold": 0.5,
+ "fully_hidden_frames": "frames with no visible object pixel and at least one object pixel under the strip (the Stage 7.2 E1 selection)",
+ "aggregation": "frames -> sequence mean over defined frames -> mean over square and triangle per scene -> network seeds averaged per scene; scenes are the bootstrap unit",
+ "bootstrap": {
+  "replicates": 50,
+  "seed": 771900
+ },
+ "contrasts": [
+  {
+   "id": "T1_unseen",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "primary",
+   "renderer": "v2"
+  },
+  {
+   "id": "T1_deep",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "primary",
+   "renderer": "v2"
+  },
+  {
+   "id": "T1_unseen_plain",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "co-reported (proper score)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T1_frame_unseen",
+   "type": "condition",
+   "label": "v2_frame_only",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary",
+   "renderer": "v2"
+  },
+  {
+   "id": "T1_frame_deep",
+   "type": "condition",
+   "label": "v2_frame_only",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary",
+   "renderer": "v2"
+  },
+  {
+   "id": "T1_high_minus_low_unseen",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "low",
+   "table": "all_frames",
+   "role": "secondary (noise SD held at 0.025)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T1_high_minus_low_deep",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "low",
+   "table": "all_frames",
+   "role": "secondary (noise SD held at 0.025)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T2_reference_unseen_plain",
+   "type": "condition",
+   "label": "reference_temporal",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "positive control (proper score)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T2_reference_frame_unseen_plain",
+   "type": "condition",
+   "label": "reference_frame",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "positive control (proper score)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T2_reference_unseen",
+   "type": "condition",
+   "label": "reference_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "descriptive",
+   "renderer": "v2"
+  },
+  {
+   "id": "T2_reference_deep",
+   "type": "condition",
+   "label": "reference_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "descriptive",
+   "renderer": "v2"
+  },
+  {
+   "id": "T3_frozen_unseen",
+   "type": "condition",
+   "label": "frozen_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary (confounded: trained on 7.1 images)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T3_frozen_deep",
+   "type": "condition",
+   "label": "frozen_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary (confounded: trained on 7.1 images)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T3_frozen_unseen_plain",
+   "type": "condition",
+   "label": "frozen_temporal",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary (confounded: trained on 7.1 images)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T3_frozen_frame_unseen",
+   "type": "condition",
+   "label": "frozen_frame_only",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary (confounded: trained on 7.1 images)",
+   "renderer": "v2"
+  },
+  {
+   "id": "T3_frozen_frame_deep",
+   "type": "condition",
+   "label": "frozen_frame_only",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary (confounded: trained on 7.1 images)",
+   "renderer": "v2"
+  },
+  {
+   "id": "A1_replication_frozen_unseen",
+   "type": "condition",
+   "label": "frozen_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "artifact rule",
+   "renderer": "7.1"
+  },
+  {
+   "id": "A1_replication_frozen_deep",
+   "type": "condition",
+   "label": "frozen_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary",
+   "renderer": "7.1"
+  },
+  {
+   "id": "A1_interaction_frozen_unseen",
+   "type": "interaction",
+   "label": "frozen_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "artifact rule"
+  },
+  {
+   "id": "A1_interaction_frozen_deep",
+   "type": "interaction",
+   "label": "frozen_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary"
+  },
+  {
+   "id": "A1_interaction_reference_unseen",
+   "type": "interaction",
+   "label": "reference_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "artifact rule"
+  },
+  {
+   "id": "A1_interaction_reference_deep",
+   "type": "interaction",
+   "label": "reference_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary"
+  },
+  {
+   "id": "A1_interaction_reference_unseen_plain",
+   "type": "interaction",
+   "label": "reference_temporal",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "co-reported (proper score)"
+  },
+  {
+   "id": "A1_world_unseen",
+   "type": "world",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary (each network in its own world)",
+   "label_7_1": "frozen_temporal"
+  },
+  {
+   "id": "A1_world_deep",
+   "type": "world",
+   "label": "v2_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "all_frames",
+   "role": "secondary (each network in its own world)",
+   "label_7_1": "frozen_temporal"
+  },
+  {
+   "id": "A2_replication_frozen_frame",
+   "type": "condition",
+   "label": "frozen_frame_only",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "secondary",
+   "renderer": "7.1"
+  },
+  {
+   "id": "A2_replication_reference_frame",
+   "type": "condition",
+   "label": "reference_frame",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "secondary",
+   "renderer": "7.1"
+  },
+  {
+   "id": "A2_v2_frozen_frame",
+   "type": "condition",
+   "label": "frozen_frame_only",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "secondary (hedging only: no object information)",
+   "renderer": "v2"
+  },
+  {
+   "id": "A2_v2_v2_frame",
+   "type": "condition",
+   "label": "v2_frame_only",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "secondary (hedging only: no object information)",
+   "renderer": "v2"
+  },
+  {
+   "id": "A2_v2_reference_frame",
+   "type": "condition",
+   "label": "reference_frame",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "secondary (hedging only: no object information)",
+   "renderer": "v2"
+  },
+  {
+   "id": "A2_interaction_frozen_frame",
+   "type": "interaction",
+   "label": "frozen_frame_only",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "artifact rule"
+  },
+  {
+   "id": "A2_interaction_reference_frame",
+   "type": "interaction",
+   "label": "reference_frame",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "artifact rule"
+  },
+  {
+   "id": "A2_interaction_frozen_frame_plain",
+   "type": "interaction",
+   "label": "frozen_frame_only",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "co-reported (proper score)"
+  },
+  {
+   "id": "A2_interaction_reference_frame_plain",
+   "type": "interaction",
+   "label": "reference_frame",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "table": "fully_hidden",
+   "role": "co-reported (proper score)"
+  }
+ ],
+ "decision_rules": {
+  "interval": "scene-paired percentile bootstrap 95% interval; 'above 0' means its lower end > 0, 'below 0' means its upper end < 0",
+  "Q1_turbidity_hurts_in_v2": {
+   "uses": [
+    "T1_unseen",
+    "T1_deep"
+   ],
+   "supported": "both intervals above 0",
+   "partially_supported": "exactly one interval above 0 and neither below 0",
+   "mixed": "one interval above 0 and the other below 0",
+   "contradicted": "at least one interval below 0 and none above 0",
+   "null": "both intervals include 0",
+   "meaning_of_null": "no detectable effect of turbidity on hidden-region reconstruction at this sample size; effects outside the intervals are excluded. If neither interval lies below 0, the Stage 7.2 reversal does not recur, but 'turbidity hurts' is not shown",
+   "meaning_of_contradicted": "high turbidity still helps without leakage, so some mechanism other than leaked light exists"
+  },
+  "T2_positive_control": {
+   "uses": [
+    "T2_reference_unseen_plain"
+   ],
+   "passes": "interval above 0",
+   "fails": "interval below 0",
+   "inconclusive": "interval includes 0",
+   "note": "exact Bayes cannot do better at high than at clean turbidity in expected plain Brier, because in v2 the high observation is a garbling of the clean one (occluder known, object depth independent of geometry, independent noise). The reference is approximate (noise floor 0.01, clipping ignored) and balanced Brier is not a proper score, so balanced-Brier contrasts of the reference are descriptive and a failure is a flag to investigate, not by itself proof of a renderer bug"
+  },
+  "Q2_reversal_was_leakage": {
+   "uses": [
+    "A1_replication_frozen_unseen",
+    "A1_interaction_frozen_unseen",
+    "A1_interaction_reference_unseen",
+    "A2_interaction_frozen_frame",
+    "A2_interaction_reference_frame"
+   ],
+   "supported": "A1_replication_frozen_unseen below 0 (the reversal replicates under 7.1 on fresh scenes) and all four interactions above 0 (removing the leak makes high turbidity worse relative to clean)",
+   "not_supported": "any of the four interactions below 0, or none of them above 0",
+   "partially_supported": "otherwise",
+   "meaning_of_not_supported": "the renderer change does not remove the turbidity advantage; leakage was not the explanation"
+  },
+  "frozen_networks": "T3 contrasts are reported with a stated confound: the frozen networks learned from 7.1 images, which are bit-identical to v2 in clean water and differ (leaked light, no occluder halo) only when turbid, so their train/test mismatch is largest at high turbidity. A positive T3 is therefore not by itself evidence that turbidity hurts; a negative T3 would mean the reversal survives without leakage",
+  "fully_hidden_frames": "in v2 a fully hidden frame is bit-identical to an empty-scene frame, so a frame-only predictor has no object information there; any v2 high - clean difference on such frames is a change in hedging (balanced Brier rewards p near 0.5). A2 is judged by the 7.1 -> v2 interaction, plain Brier co-reported"
+ },
+ "runtime_checks": [
+  "every test scene and shape: v2 clean packet bit-identical to the 7.1 clean packet",
+  "every test scene, shape and condition: v2 frames bit-identical to the v2 frames of the same episode with all hidden object pixels removed (no leakage)",
+  "coordinate prior bit-identical to the Stage 7.2 coordinate prior (non-smoke runs)",
+  "v2 training data regenerate to the hashes recorded by part 1; part-1 code unchanged",
+  "protected earlier files unchanged before and after the evaluation"
+ ],
+ "power_pilot": null,
+ "visualization": {
+  "scenes": [
+   0,
+   1
+  ],
+  "shape": "square",
+  "condition": "high",
+  "frames": [
+   0,
+   3,
+   6,
+   9,
+   11
+  ],
+  "model_seed": 72011
+ },
+ "known_caveats": [
+  "one simplified 2-D unitless optical toy; v2 neglects scattering of hidden light behind the occluder",
+  "the occluder halo (dark blurred silhouette at turbidity > 0) is new relative to 7.1",
+  "the validity mask is supplied",
+  "two familiar shapes; the learned shape prior is close to two templates",
+  "three network seeds; intervals are scene-bootstrap intervals conditional on those networks",
+  "deep and fully hidden scores exist only on some scenes (wide strips)",
+  "no multiplicity correction; primary contrasts are T1_unseen and T1_deep"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "selected_epochs": {
+  "frame_only_s72011": 13,
+  "frame_only_s72012": 13,
+  "frame_only_s72013": 13,
+  "temporal_s72011": 11,
+  "temporal_s72012": 10,
+  "temporal_s72013": 12
+ },
+ "device": "mps",
+ "intensity_weights": [
+  57.7506882475386,
+  -10.473526667484858
+ ],
+ "parameters": 444801,
+ "protected": {
+  "verified_files": 792,
+  "changed_files": []
+ }
+}

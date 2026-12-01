@@ -1,0 +1,24 @@
+Stage 7.1-v2 final checks (after the study), 2026-11-29 05:20 CST
+
+start Sun Nov 29 05:16:46 CST 2026
+unittest exit=0
+verify 7.1 exit=0 (1 s)
+verify 7.2 exit=0 (22 s)
+verify 7.3 exit=0 (38 s)
+verify 7.4 exit=0 (45 s)
+verify 7.5 exit=0 (1 s)
+verify 7.6 exit=0 (4 s)
+end Sun Nov 29 05:18:43 CST 2026
+verify 7.1-v2 exit=0 (77 s)
+verify 7.1-v2 smoke_d exit=0
+final end Sun Nov 29 05:20:05 CST 2026
+
+unittest: Ran 82 tests in 4.709s  OK 
+7.1: "replayed_arrays_exact":1088 "verified_files":525 "changed_files":[] 
+7.2: "verified_files":792 "changed_files":[] 
+7.3: "verified_files":883 "changed_files":[] 
+7.4: "verified_files":966 "changed_files":[] 
+7.5: "verified_files":970 "changed_files":[] 
+7.6: "verified_files":1104 "changed_files":[] 
+7.1-v2: "artifacts_verified":25 "replay_max_metric_difference":0.0 "verified_files":1173 "changed_files":[] 
+7.1-v2 smoke_20261129_d: "artifacts_verified":21

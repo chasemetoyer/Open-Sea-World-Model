@@ -1,0 +1,580 @@
+{
+ "stage": "8.3",
+ "version": 1,
+ "mode": "smoke",
+ "smoke": true,
+ "question": "Does acoustic memory in object coordinates reconstruct what one ping misses; can motion be estimated from sonar alone; can future occupancy be predicted?",
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "test_seed": 839902,
+ "test_scenes": 2,
+ "scenes": "Stage 8.1 multimodal_scene(seed, index, frozen polygons, no optical conditions): the seven Stage 7.6 families x 2 shapes x 12 pings, paired by one nuisance draw per scene",
+ "families": {
+  "familiar": {
+   "shapes": [
+    "square",
+    "triangle"
+   ],
+   "size": 15,
+   "motion": "cardinal"
+  },
+  "polygons": {
+   "shapes": "the scene's pair of the eight frozen Stage 7.6 polygons, cycled by scene index",
+   "size": 15,
+   "motion": "cardinal"
+  },
+  "scale_10": {
+   "shapes": [
+    "square",
+    "triangle"
+   ],
+   "size": 10,
+   "motion": "cardinal"
+  },
+  "scale_20": {
+   "shapes": [
+    "square",
+    "triangle"
+   ],
+   "size": 20,
+   "motion": "cardinal"
+  },
+  "geometry": {
+   "shapes": [
+    "crescent",
+    "chevron"
+   ],
+   "size": 15,
+   "motion": "cardinal"
+  },
+  "motion": {
+   "shapes": [
+    "square",
+    "triangle"
+   ],
+   "size": 15,
+   "motion": "diagonal"
+  },
+  "combined": {
+   "shapes": [
+    "crescent",
+    "chevron"
+   ],
+   "size": 15,
+   "motion": "diagonal"
+  }
+ },
+ "family_groups": {
+  "familiar": [
+   "familiar"
+  ],
+  "shape_unfamiliar": [
+   "polygons",
+   "geometry",
+   "combined"
+  ],
+  "size_or_motion": [
+   "scale_10",
+   "scale_20",
+   "motion"
+  ],
+  "unfamiliar_pooled": [
+   "polygons",
+   "scale_10",
+   "scale_20",
+   "geometry",
+   "motion",
+   "combined"
+  ]
+ },
+ "pose": {
+  "name": "south",
+  "x": 3.2,
+  "y": 8.8,
+  "heading_deg": -90.0
+ },
+ "conditions": [
+  "standard",
+  "degraded"
+ ],
+ "primary_condition": "standard",
+ "acoustic_conditions": {
+  "standard": {
+   "speckle": true,
+   "snr_db": 10.0,
+   "false_returns_per_ping": 1.0,
+   "extra_attenuation_db_per_m": 0.0
+  },
+  "degraded": {
+   "speckle": true,
+   "snr_db": 0.0,
+   "false_returns_per_ping": 3.0,
+   "extra_attenuation_db_per_m": 0.5
+  }
+ },
+ "training_run": "results/stage_8_3/review_smoke_a",
+ "training_artifacts_sha256": {
+  "results/stage_8_3/review_smoke_a/training/checkpoints/forecaster_seed830611.pt": "3a322ec0c2967c5ad40838e4b40676767f7d174776faf9f3e109c2e8f4eb1fc9",
+  "results/stage_8_3/review_smoke_a/training/memory_fit.json": "a94455e90853b2be84ad08ac5962bda8026cdad6950e372f6587b44cc64e657d",
+  "results/stage_8_3/review_smoke_a/training/training_protocol_used.json": "663a2f67330c7d4b6eaca0c9bd50f614c95cd0e0beadad4fa60c3d413a3f5a6e"
+ },
+ "stage_8_2_networks": {
+  "network_1": {
+   "path": "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820611.pt",
+   "sha256": "5fca412101cdacaa84566cc899be1556668e8e7eb632a0ec4a6ca2e7373114ca"
+  },
+  "network_2": {
+   "path": "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820612.pt",
+   "sha256": "e860510a1e47ce31b5b24c97b098aa6df764c11ce233363b0dd9007f22e844a8"
+  },
+  "network_3": {
+   "path": "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820613.pt",
+   "sha256": "36c738640e43724e9a670254f0034032dc4482a6a5611d6d7db16a83cdb4c141"
+  }
+ },
+ "predictors": {
+  "network": "the frozen Stage 8.2 temporal sonar networks (3; averaged per scene)",
+  "mem_est": "Stage 7.7A memory fed by the shape-agnostic evidence reader, motion estimated causally by the Stage 7.7A estimate_offsets; hidden pixels it never saw get the fallback",
+  "mem_true": "PRIVILEGED motion: the same memory and reader with the true positions as offsets",
+  "mem_perfect": "PRIVILEGED evidence and motion: the true acoustic evidence (object 1 on observed pixels, 0 on lit floor) and the true positions",
+  "hybrid_est": "mem_est on the hidden pixels it remembers, the network everywhere else (one per network)",
+  "hybrid_true": "PRIVILEGED motion: mem_true on the hidden pixels it remembers, the network elsewhere",
+  "hybrid_perfect": "PRIVILEGED: mem_perfect on the hidden pixels it remembers, the network elsewhere",
+  "pure_memories": "mem_est, mem_true and mem_perfect answer hidden pixels they never saw with the fallback 0.5; they are tabled for reference, and every memory contrast uses the hybrids, which fall back to the network instead",
+  "reference_temporal": "PRIVILEGED Stage 8.2 perfect-geometry familiar-catalog reference (pings 0..t)",
+  "family_oracle": "PRIVILEGED Stage 8.2 perfect-geometry family oracle (pings 0..t)",
+  "persistence": "forecast: the network's reconstruction at t, held for t+1..t+4",
+  "extrapolation": "forecast: the network's reconstruction at t shifted by h times the memory's last estimated step (constant velocity; no wall reflection; zero beyond the tile)",
+  "forecaster": "forecast: the Stage 8.3 temporal sonar forecasters (3; PerceptionNet with 4 outputs)",
+  "reference_forecast": "PRIVILEGED forecast: the familiar-catalog path posterior at t rolled forward",
+  "oracle_forecast": "PRIVILEGED forecast: the family oracle's path posterior at t rolled forward"
+ },
+ "privileged": [
+  "mem_true",
+  "mem_perfect",
+  "hybrid_true",
+  "hybrid_perfect",
+  "reference_temporal",
+  "family_oracle",
+  "reference_forecast",
+  "oracle_forecast"
+ ],
+ "reference_observation_model": {
+  "sigma_bins": 1.0,
+  "epsilon": 0.01
+ },
+ "categories": {
+  "definition": "src/underwater_memory.py pixel_categories(true positions, size, true acoustic evidence = observed or wholly lit pixels, dilation 2), evaluator-only",
+  "rows": [
+   "now",
+   "before",
+   "later",
+   "never",
+   "unobserved"
+  ],
+  "box_hidden": "before + later + never (hidden pixels inside the dilated box)"
+ },
+ "memory": {
+  "fallback": 0.5,
+  "min_count": 1.0,
+  "dilation": 2,
+  "alpha": "selected in training (memory_fit.json)"
+ },
+ "forecast": {
+  "horizons": 4,
+  "origins": "every frame t with t + h inside the sequence",
+  "region": "the whole tile",
+  "log_loss_clip": 1e-06,
+  "metrics": "Brier (primary), balanced Brier, log loss with probabilities clipped to [1e-6, 1 - 1e-6] and the clipping rate reported, IoU at 0.5"
+ },
+ "aggregation": "per scene, family, condition and predictor: sums over the family's two shapes and all frames, then ratios; networks averaged per scene; groups = mean of their families per scene; scenes are the bootstrap unit. Cross-family comparisons (D3, D4) use balanced Brier; D1, D2 compare the share of category-2 pixels among the box's hidden pixels",
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 830900,
+  "interval": "95% percentile, scene-paired"
+ },
+ "contrasts": [
+  {
+   "id": "M1_memory_vs_network",
+   "type": "recon",
+   "role": "primary",
+   "first": "hybrid_est",
+   "second": "network",
+   "region": "before",
+   "group": "shape_unfamiliar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "M2_hybrid_vs_network",
+   "type": "recon",
+   "role": "primary",
+   "first": "hybrid_est",
+   "second": "network",
+   "region": "box_hidden",
+   "group": "shape_unfamiliar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "F1_forecaster_vs_persistence",
+   "type": "forecast",
+   "role": "primary",
+   "first": "forecaster",
+   "second": "persistence",
+   "group": "familiar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "F2_forecaster_vs_reference",
+   "type": "forecast",
+   "role": "primary",
+   "first": "forecaster",
+   "second": "reference_forecast",
+   "group": "familiar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S1_memory_vs_network_familiar",
+   "type": "recon",
+   "role": "secondary",
+   "first": "hybrid_est",
+   "second": "network",
+   "region": "before",
+   "group": "familiar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S2_hybrid_vs_network_familiar",
+   "type": "recon",
+   "role": "secondary",
+   "first": "hybrid_est",
+   "second": "network",
+   "region": "box_hidden",
+   "group": "familiar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S3_motion_cost",
+   "type": "recon",
+   "role": "secondary",
+   "first": "hybrid_est",
+   "second": "hybrid_true",
+   "region": "before",
+   "group": "shape_unfamiliar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S4_perception_cost",
+   "type": "recon",
+   "role": "secondary",
+   "first": "hybrid_true",
+   "second": "hybrid_perfect",
+   "region": "before",
+   "group": "shape_unfamiliar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S5_hybrid_ceiling",
+   "type": "recon",
+   "role": "secondary",
+   "first": "hybrid_perfect",
+   "second": "network",
+   "region": "box_hidden",
+   "group": "shape_unfamiliar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S6_memory_vs_network_degraded",
+   "type": "recon",
+   "role": "secondary",
+   "first": "hybrid_est",
+   "second": "network",
+   "region": "before",
+   "group": "shape_unfamiliar",
+   "condition": "degraded",
+   "metric": "brier"
+  },
+  {
+   "id": "S7_hybrid_vs_network_degraded",
+   "type": "recon",
+   "role": "secondary",
+   "first": "hybrid_est",
+   "second": "network",
+   "region": "box_hidden",
+   "group": "shape_unfamiliar",
+   "condition": "degraded",
+   "metric": "brier"
+  },
+  {
+   "id": "D1_before_share_motion_vs_familiar",
+   "type": "share",
+   "role": "secondary",
+   "first": "motion",
+   "second": "familiar"
+  },
+  {
+   "id": "D2_before_share_combined_vs_geometry",
+   "type": "share",
+   "role": "secondary",
+   "first": "combined",
+   "second": "geometry"
+  },
+  {
+   "id": "D3_hybrid_gain_motion_vs_familiar",
+   "type": "gain",
+   "role": "secondary",
+   "first": "motion",
+   "second": "familiar",
+   "region": "box_hidden",
+   "condition": "standard",
+   "metric": "balanced_brier"
+  },
+  {
+   "id": "D4_hybrid_gain_combined_vs_geometry",
+   "type": "gain",
+   "role": "secondary",
+   "first": "combined",
+   "second": "geometry",
+   "region": "box_hidden",
+   "condition": "standard",
+   "metric": "balanced_brier"
+  },
+  {
+   "id": "S8_extrapolation_vs_persistence",
+   "type": "forecast",
+   "role": "secondary",
+   "first": "extrapolation",
+   "second": "persistence",
+   "group": "familiar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S9_forecaster_vs_persistence_unfamiliar",
+   "type": "forecast",
+   "role": "secondary",
+   "first": "forecaster",
+   "second": "persistence",
+   "group": "shape_unfamiliar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S10_forecaster_vs_oracle_unfamiliar",
+   "type": "forecast",
+   "role": "secondary",
+   "first": "forecaster",
+   "second": "oracle_forecast",
+   "group": "shape_unfamiliar",
+   "condition": "standard",
+   "metric": "brier"
+  },
+  {
+   "id": "S11_forecaster_vs_persistence_degraded",
+   "type": "forecast",
+   "role": "secondary",
+   "first": "forecaster",
+   "second": "persistence",
+   "group": "familiar",
+   "condition": "degraded",
+   "metric": "brier"
+  },
+  {
+   "id": "S12_forecaster_vs_extrapolation",
+   "type": "forecast",
+   "role": "secondary",
+   "first": "forecaster",
+   "second": "extrapolation",
+   "group": "familiar",
+   "condition": "standard",
+   "metric": "brier"
+  }
+ ],
+ "verdict_rules": {
+  "M1": {
+   "contrast": "M1_memory_vs_network",
+   "direction": "below",
+   "question": "On pixels hidden now but evidenced in an earlier ping (category 2), does adding the acoustic memory (shape-agnostic reader, estimated motion) to the Stage 8.2 temporal network help on shape-unfamiliar objects (hybrid - network)? Category 2 is mostly free floor near the object (lit at one aspect, shadowed later); where the memory has no data the hybrid equals the network."
+  },
+  "M2": {
+   "contrast": "M2_hybrid_vs_network",
+   "direction": "below",
+   "question": "Does the hybrid (memory on remembered hidden pixels, network elsewhere) beat the network on all hidden pixels near shape-unfamiliar objects (categories 2-4 inside the dilated box)?"
+  },
+  "F1": {
+   "contrast": "F1_forecaster_vs_persistence",
+   "direction": "below",
+   "question": "Does a temporal sonar forecaster beat persistence of the network's reconstruction, 1-4 pings ahead, on familiar shapes (whole tile)?"
+  },
+  "F2": {
+   "contrast": "F2_forecaster_vs_reference",
+   "descriptive": true,
+   "question": "How far is the forecaster from the PRIVILEGED perfect-geometry trajectory reference rolled forward (familiar shapes)?",
+   "flag": "95% interval entirely below 0: the reference is not a bound"
+  }
+ },
+ "pilot_rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "M1_memory_vs_network",
+   "M2_hybrid_vs_network",
+   "F1_forecaster_vs_persistence"
+  ],
+  "precision": "1.96 x SD / sqrt(N) <= max(0.25 x |mean|, 0.002), with the pilot's per-scene paired differences",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule for all three contrasts whose projected evaluation time is within the cap; otherwise the largest candidate within the cap"
+ },
+ "evaluation_device": "mps (networks); numpy CPU for everything else",
+ "replay": {
+  "scenes": 3,
+  "relative_tolerance": 1e-06
+ },
+ "visualization": {
+  "scenes": [
+   0
+  ],
+  "families": [
+   "familiar",
+   "geometry",
+   "combined"
+  ],
+  "frames": [
+   0,
+   6,
+   11
+  ],
+  "forecast_origin": 5
+ },
+ "analysis_code_sha256": {
+  "src/underwater_sonar_memory.py": "9f5acac776092ab1aaf8f975d2a89063cf809a9cf00ff83ea63a6468785ea394",
+  "experiments/stage_8_3_train.py": "a4dd8ac33a0dd46447f1790cc752ccab563d5bbaa7d9938bad252f0e6b6eb696",
+  "experiments/stage_8_3.py": "1e48748e2d44b3f149389ac544366bcff5ed8002dd0544230781331d4d843e12"
+ },
+ "training_protocol_sha256": null
+}

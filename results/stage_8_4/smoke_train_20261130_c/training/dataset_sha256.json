@@ -1,0 +1,16 @@
+{
+ "train": {
+  "arrays": "9889019879a66e7bd6f15da2be9ecb57b1faec64db3dc07357187137e7be912f",
+  "conditions": "18d5b6132add2186dd2c56c09efe91723c5fa4e9118ac959b71e766a82020a38",
+  "positions": "10d3b2d9e2f02f21e203c22d7042b6c1faa8ad22b1905fc8d6b4ac89eb7bcbab"
+ },
+ "validation": {
+  "arrays": "3918e594a7229a02640d2c378de61a64c5d3ac1ba2a011d35e19c389e48bb397",
+  "conditions": "fd0328955f0d32dd2a016e84673852ecd9a7665d9029f92ea4ddfcfd8acda0a8",
+  "positions": "941b15a825cca1278e6676fb87cabddc33a1889531c62bba2e0f7fc7582c62b8"
+ },
+ "familiar_validation": {
+  "arrays": "548fe82d01f231e39c533c60e4364d4caee680faa955a99782075598cd1ef112",
+  "conditions": "fd0328955f0d32dd2a016e84673852ecd9a7665d9029f92ea4ddfcfd8acda0a8"
+ }
+}

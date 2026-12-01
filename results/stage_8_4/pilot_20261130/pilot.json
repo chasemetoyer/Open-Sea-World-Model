@@ -1,0 +1,58 @@
+{
+ "rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "I1_broad_vs_familiar_network",
+   "I2_library_vs_broad_network",
+   "I3_library_vs_smoothness",
+   "I4_compositions_library_vs_broad_network",
+   "I5_arbiter_vs_fixed_prior"
+  ],
+  "precision": "1.96 x SD / sqrt(N) <= max(0.25 x |mean|, 0.002), with the pilot's per-scene paired differences",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule for all five primary contrasts whose projected evaluation time is within the cap; otherwise the largest candidate within the cap; if no candidate is within the cap, the smallest candidate (flagged)"
+ },
+ "contrasts": {
+  "I1_broad_vs_familiar_network": {
+   "mean": -0.1348576419918536,
+   "sd": 0.07708772756221047,
+   "scenes": 24
+  },
+  "I2_library_vs_broad_network": {
+   "mean": 0.013150194016892847,
+   "sd": 0.00936824267246215,
+   "scenes": 24
+  },
+  "I3_library_vs_smoothness": {
+   "mean": 0.012839382801141839,
+   "sd": 0.007876681442201256,
+   "scenes": 24
+  },
+  "I4_compositions_library_vs_broad_network": {
+   "mean": 0.015271145350573037,
+   "sd": 0.024677812149349367,
+   "scenes": 24
+  },
+  "I5_arbiter_vs_fixed_prior": {
+   "mean": -0.012260968304706072,
+   "sd": 0.006310855429859231,
+   "scenes": 24
+  }
+ },
+ "seconds_per_scene": 24.8693130115668,
+ "projected_minutes": {
+  "48": 19.89545040925344,
+  "96": 39.79090081850688,
+  "144": 59.68635122776031,
+  "192": 79.58180163701375,
+  "240": 99.4772520462672
+ },
+ "time_cap_exceeded_by_every_candidate": false,
+ "recommended_test_scenes": 192
+}

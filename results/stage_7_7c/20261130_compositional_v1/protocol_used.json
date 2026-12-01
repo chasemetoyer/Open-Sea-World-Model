@@ -1,0 +1,1077 @@
+{
+ "stage": "7.7C",
+ "part": "compositional imagination for unfamiliar objects",
+ "version": 1,
+ "smoke": false,
+ "pilot": false,
+ "question": "Does a broad compositional shape prior (objects as unions of generic parts), used by explicit Bayesian inference over shape and position, reconstruct the unseen extent of unfamiliar objects better than a network trained on the same shapes and better than generic smoothness? Does it generalize to held-out combinations of the parts? How much of the hidden-region problem do memory and the library solve?",
+ "authorization": "the user, 2026-11-29: 'Proceed with 7.7C, then 7.7D, and then do the arbitration study if you still see it as a needed fit' (research/stage_7_7/PROPOSAL.md)",
+ "environment": {
+  "version": "7.1-v2",
+  "module": "src/underwater_environment_v2.py",
+  "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+  "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+  "occluder": {
+   "albedo_rgb": [
+    0.035,
+    0.045,
+    0.055
+   ],
+   "depth": 1.0
+  },
+  "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+  "differences_from_7_1": [
+   "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+   "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+  ],
+  "unchanged": [
+   "latent episodes and scene sampling",
+   "SensorPacket interface",
+   "validity masks",
+   "optical conditions and coefficients",
+   "depth-independent blur",
+   "noise stream",
+   "clipping",
+   "zero fill of strip pixels"
+  ],
+  "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+ },
+ "renderer": "Stage 7.1-v2 render_sensor_v2 only (the corrected simulator)",
+ "test_seed": 779300,
+ "test_scenes": 168,
+ "compositions_shapes_seed": 779400,
+ "seeds": {
+  "test": 779300,
+  "bootstrap": 779900,
+  "compositions_shapes": 779400,
+  "smoke_pilot_unit_design": {
+   "test": 799811,
+   "pilot": 799812,
+   "unit_tests": 799813,
+   "design_checks": 799814,
+   "test_shapes": 799816,
+   "pilot_shapes": 799817
+  },
+  "experience": "experiments/stage_7_7c_train.py",
+  "check": "occur in no earlier file (tests/test_stage_7_7c.py)"
+ },
+ "design": "the Stage 7.6 shifted-family scene (src/underwater_retest_v2.py shifted_scene_both_renderers, frozen) with an eighth family added to its families dictionary: 'compositions' = two held-out grammar shapes per scene (2-3 parts; never byte-identical to a library or validation shape), 20 px canvas, cardinal motion, the scene's nuisance draw; their template names carry the prefix 'polygon_' only so that the frozen template lookup (src/underwater_discovery.py family_template) returns them; the other seven families are rendered exactly as in Stages 7.7A-B; occluder width 0.10/0.25/0.40 by scene index modulo 3; three conditions; runtime no-leak checks on every scene",
+ "families": [
+  "familiar",
+  "polygons",
+  "scale_10",
+  "scale_20",
+  "geometry",
+  "motion",
+  "combined",
+  "compositions"
+ ],
+ "family_groups": {
+  "unfamiliar_pooled": [
+   "polygons",
+   "scale_10",
+   "scale_20",
+   "geometry",
+   "motion",
+   "combined"
+  ],
+  "shape_unfamiliar": [
+   "polygons",
+   "geometry",
+   "combined"
+  ],
+  "size_or_motion": [
+   "scale_10",
+   "scale_20",
+   "motion"
+  ],
+  "held_out_compositions": [
+   "compositions"
+  ]
+ },
+ "conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "experience": {
+  "training_protocol": "research/stage_7_7c/training_protocol.json",
+  "training_protocol_sha256": "741523f043e186d7f0d8a6f33ac2e5138e480d6587f7101ff5f7900aa0fb936d",
+  "library_size": 4096,
+  "broad_networks": "results/stage_7_7c/20261129_broad_v1/training (Stage 7.2 temporal PerceptionNet and recipe, trained on the Stage 7.2 familiar training draws with library shape i in episode i)"
+ },
+ "memory": {
+  "source": "Stage 7.7A, unchanged (src/underwater_memory.py; experiments/stage_7_7a.py calibrate)",
+  "reproduction_check": "outside smoke runs the calibration must equal results/stage_7_7a/20261129_memory_v1/calibration.json",
+  "calibration_data": {
+   "train_episodes": 512,
+   "validation_episodes": 256
+  }
+ },
+ "answer_mask": "hidden pixels whose object-relative cell has never been observed (memory count 0), in frames whose memory window holds a noise-filtered object cell (Stage 7.7B object_cells); every completion predictor answers exactly these pixels and equals hybrid_broad elsewhere",
+ "library_inference": {
+  "module": "src/underwater_compositional.py",
+  "likelihood": "evidence weight logit(clip(m, 0.05, 1 - 0.05)) on known cells, 0 on unknown; score of shape s at canvas position p = sum of the weights it covers (exact log-likelihood up to a constant)",
+  "prior": "uniform over library shapes; for each shape uniform over the positions keeping it inside the image",
+  "placements": "canvases covering the bounding box of the noise-filtered object cells (modelling assumption: the object covers every filtered object cell); every canvas position when none covers it ('relaxed', counted)",
+  "temperature": {
+   "grid": [
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0
+   ],
+   "selection": "lowest plain Brier on answered pixels of the grammar validation episodes, separately per library and evidence type"
+  },
+  "libraries": {
+   "library": "the 4096 grammar shapes of the training protocol",
+   "library_familiar": "the familiar square and triangle (15 px), centred on the 20 px canvas"
+  }
+ },
+ "calibration": {
+  "method": "isotonic regression (Stage 7.7B fit_isotonic) of each predictor's raw value (harmonic h; library predictive at the selected temperature) on every answered pixel",
+  "data": "held-out grammar validation episodes (Stage 7.2 VALIDATION_SEED draws with the training protocol's validation shapes); estimated evidence for smooth/library/library_familiar, perfect evidence for the *_perfect controls; no test data",
+  "episodes": {
+   "validation_episodes": 256
+  }
+ },
+ "predictors": {
+  "v2_temporal, hybrid": "familiar networks (results/stage_7_1_v2/20261129_turbidity_v1) and the Stage 7.7A hybrid; reference only",
+  "v2_broad": "broad networks trained on the library's shapes",
+  "hybrid_broad": "memory on remembered hidden pixels, the broad network elsewhere",
+  "smooth, library, library_familiar": "hybrid_broad, except on the answer mask",
+  "hybrid_broad_perfect, smooth_perfect, library_perfect": "PRIVILEGED: the same with the Stage 7.7A perfect memory",
+  "family_oracle": "PRIVILEGED v2 trajectory reference that knows the family's two templates, size and motion"
+ },
+ "network_checkpoint_sha256": {
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72012.pt": "68e0243a5fd98a484d60808f49a50c73892c164249c9b93ea7ec8aad3138769b",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72013.pt": "97363a143bd8e2abebecc1ec62fe228db0f7e703b9ce4fce55e0395cf95bb78d",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779611.pt": "9ef8eb1f128601f5785460bc7f011c62a0fd3259c392de454c6c0b8e0dfb922a",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779612.pt": "3e7092eef0a2379864028c48127a35d577fa8a5162e3e6cbb42631b0ab1a55b1",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779613.pt": "c6d62227f70b15bf5b18786a1150cbda31ce15b2c1614f81eec1a2da1a1448bf"
+ },
+ "regions": {
+  "completion": "categories 3 + 4",
+  "far": "hidden pixels outside the dilated box",
+  "strip": "every hidden pixel (PRIMARY)",
+  "categories": "Stage 7.7A pixel_categories, dilation 2"
+ },
+ "metrics": {
+  "brier": "PRIMARY: plain Brier (proper)",
+  "others": [
+   "balanced_brier",
+   "object_recall",
+   "false_positive_rate",
+   "object_brier",
+   "background_brier"
+  ],
+  "pooling": "sequence sums; shapes averaged per scene; network seeds averaged; conditions averaged ('all'); a family group = mean of its families"
+ },
+ "expressibility": "descriptive covariate computed in the run, after the grammar and library were frozen: for every test template, the best IoU with any library shape over all translations; never used to change anything",
+ "contrasts": [
+  {
+   "id": "P1_library_vs_broad_network",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary: negative = explicit compositional inference beats a network trained on the same shapes, where memory is silent"
+  },
+  {
+   "id": "P2_library_vs_smoothness",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary: negative = the compositional prior beats generic smoothness (the Stage 7.7B harmonic field, answering on this study's answer mask and calibrated on grammar validation)"
+  },
+  {
+   "id": "P1c_held_out_compositions",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary (held-out combinations of the parts)"
+  },
+  {
+   "id": "P2c_held_out_compositions",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary (held-out combinations of the parts)"
+  },
+  {
+   "id": "P1_completion",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P1_predictive",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "predictive",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P1_never_seen",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "never_seen",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P1_far",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "far",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P2_completion",
+   "first": "library",
+   "second": "smooth",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P2_predictive",
+   "first": "library",
+   "second": "smooth",
+   "region": "predictive",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P2_never_seen",
+   "first": "library",
+   "second": "smooth",
+   "region": "never_seen",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P2_far",
+   "first": "library",
+   "second": "smooth",
+   "region": "far",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P1c_completion",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "completion",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism (held-out compositions)"
+  },
+  {
+   "id": "P2c_completion",
+   "first": "library",
+   "second": "smooth",
+   "region": "completion",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism (held-out compositions)"
+  },
+  {
+   "id": "S1_broad_vs_familiar_network",
+   "first": "hybrid_broad",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: does broad experience help the network?"
+  },
+  {
+   "id": "S1c_broad_vs_familiar_network",
+   "first": "hybrid_broad",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary"
+  },
+  {
+   "id": "S1_familiar",
+   "first": "hybrid_broad",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: cost of breadth on familiar shapes"
+  },
+  {
+   "id": "S2_library_breadth",
+   "first": "library",
+   "second": "library_familiar",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary: breadth within the same inference"
+  },
+  {
+   "id": "S2c_library_breadth",
+   "first": "library",
+   "second": "library_familiar",
+   "region": "strip",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary"
+  },
+  {
+   "id": "P1_shape_unfamiliar",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P2_shape_unfamiliar",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P1_size_or_motion",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P2_size_or_motion",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P1_familiar",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_polygons",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "polygons",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_scale_10",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "scale_10",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_scale_20",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "scale_20",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_geometry",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "geometry",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_motion",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_combined",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "combined",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_familiar",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_polygons",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "polygons",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_scale_10",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "scale_10",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_scale_20",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "scale_20",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_geometry",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "geometry",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_motion",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_combined",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "combined",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_clean",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "clean",
+   "role": "secondary (clean water)"
+  },
+  {
+   "id": "P2_clean",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "clean",
+   "role": "secondary (clean water)"
+  },
+  {
+   "id": "P1_high",
+   "first": "library",
+   "second": "hybrid_broad",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "high",
+   "role": "secondary (high water)"
+  },
+  {
+   "id": "P2_high",
+   "first": "library",
+   "second": "smooth",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "high",
+   "role": "secondary (high water)"
+  },
+  {
+   "id": "C1_library_perfect_vs_broad_network",
+   "first": "library_perfect",
+   "second": "hybrid_broad_perfect",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling (privileged evidence)"
+  },
+  {
+   "id": "C2_library_perfect_vs_smoothness",
+   "first": "library_perfect",
+   "second": "smooth_perfect",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling (privileged evidence)"
+  },
+  {
+   "id": "C1_completion",
+   "first": "library_perfect",
+   "second": "hybrid_broad_perfect",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling, mechanism"
+  },
+  {
+   "id": "C1c_completion",
+   "first": "library_perfect",
+   "second": "hybrid_broad_perfect",
+   "region": "completion",
+   "family": "held_out_compositions",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling, mechanism"
+  },
+  {
+   "id": "E1_library_evidence_cost",
+   "first": "library",
+   "second": "library_perfect",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "cost of estimated evidence (perception + alignment); positive = estimated evidence costs accuracy"
+  }
+ ],
+ "ratios": {
+  "removed_strip_hybrid": {
+   "numerator": [
+    "gain",
+    "strip",
+    "hybrid"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by hybrid"
+  },
+  "removed_strip_hybrid_broad": {
+   "numerator": [
+    "gain",
+    "strip",
+    "hybrid_broad"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by hybrid_broad"
+  },
+  "removed_strip_smooth": {
+   "numerator": [
+    "gain",
+    "strip",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by smooth"
+  },
+  "removed_strip_library": {
+   "numerator": [
+    "gain",
+    "strip",
+    "library"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "CO-HEADLINE: fraction of the familiar network's whole-strip excess over the oracle removed by library"
+  },
+  "removed_strip_library_familiar": {
+   "numerator": [
+    "gain",
+    "strip",
+    "library_familiar"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by library_familiar"
+  },
+  "removed_strip_library_perfect": {
+   "numerator": [
+    "gain",
+    "strip",
+    "library_perfect"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "fraction of the familiar network's whole-strip excess over the oracle removed by library_perfect"
+  },
+  "removed_strip_hybrid_compositions": {
+   "numerator": [
+    "gain",
+    "strip",
+    "hybrid"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "same, held-out compositions family"
+  },
+  "removed_strip_hybrid_broad_compositions": {
+   "numerator": [
+    "gain",
+    "strip",
+    "hybrid_broad"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "same, held-out compositions family"
+  },
+  "removed_strip_smooth_compositions": {
+   "numerator": [
+    "gain",
+    "strip",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "same, held-out compositions family"
+  },
+  "removed_strip_library_compositions": {
+   "numerator": [
+    "gain",
+    "strip",
+    "library"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "same, held-out compositions family"
+  },
+  "removed_strip_library_perfect_compositions": {
+   "numerator": [
+    "gain",
+    "strip",
+    "library_perfect"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "same, held-out compositions family"
+  },
+  "added_strip_library": {
+   "numerator": [
+    "added",
+    "strip",
+    "library",
+    "hybrid_broad"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "what the library adds beyond memory + the broad network (equals removed_strip_library - removed_strip_hybrid_broad)"
+  },
+  "added_strip_library_compositions": {
+   "numerator": [
+    "added",
+    "strip",
+    "library",
+    "hybrid_broad"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "same, held-out compositions"
+  },
+  "removed_completion_hybrid_broad": {
+   "numerator": [
+    "gain",
+    "completion",
+    "hybrid_broad"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: category 3+4 excess removed by hybrid_broad (box region)"
+  },
+  "removed_completion_smooth": {
+   "numerator": [
+    "gain",
+    "completion",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: category 3+4 excess removed by smooth (box region)"
+  },
+  "removed_completion_library": {
+   "numerator": [
+    "gain",
+    "completion",
+    "library"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: category 3+4 excess removed by library (box region)"
+  },
+  "removed_completion_library_perfect": {
+   "numerator": [
+    "gain",
+    "completion",
+    "library_perfect"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: category 3+4 excess removed by library_perfect (box region)"
+  },
+  "removed_completion_hybrid_broad_compositions": {
+   "numerator": [
+    "gain",
+    "completion",
+    "hybrid_broad"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "mechanism, held-out compositions"
+  },
+  "removed_completion_smooth_compositions": {
+   "numerator": [
+    "gain",
+    "completion",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "mechanism, held-out compositions"
+  },
+  "removed_completion_library_compositions": {
+   "numerator": [
+    "gain",
+    "completion",
+    "library"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "mechanism, held-out compositions"
+  },
+  "removed_completion_library_perfect_compositions": {
+   "numerator": [
+    "gain",
+    "completion",
+    "library_perfect"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "held_out_compositions",
+   "meaning": "mechanism, held-out compositions"
+  },
+  "removed_strip_library_shape_unfamiliar": {
+   "numerator": [
+    "gain",
+    "strip",
+    "library"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "shape_unfamiliar",
+   "meaning": "library, shape_unfamiliar families"
+  },
+  "removed_strip_library_size_or_motion": {
+   "numerator": [
+    "gain",
+    "strip",
+    "library"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "size_or_motion",
+   "meaning": "library, size_or_motion families"
+  }
+ },
+ "decision_rules": {
+  "interval": "scene-paired percentile bootstrap 95% interval (2,000 resamples); 'above 0' means lower end > 0, 'below 0' means upper end < 0; every three-way rule returns 'undefined' when no scene defines the contrast",
+  "R1_library_beats_broad_network": {
+   "uses": "P1_library_vs_broad_network",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R2_library_beats_smoothness": {
+   "uses": "P2_library_vs_smoothness",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R3a_held_out_compositions_vs_broad_network": {
+   "uses": "P1c_held_out_compositions",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R3b_held_out_compositions_vs_smoothness": {
+   "uses": "P2c_held_out_compositions",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R4_how_much_memory_and_library_solve": {
+   "uses": "removed_strip_library",
+   "most": "interval lower end >= 0.5",
+   "less_than_half": "interval upper end < 0.5",
+   "unresolved": "otherwise",
+   "not_estimable": "the bootstrap interval of the denominator (the familiar network's strip excess over the oracle) includes 0"
+  },
+  "descriptive": "every other ratio, the ceilings and the expressibility covariate carry no verdict",
+  "ratio_definition": "ratio of sums over scenes; numerator and denominator resampled jointly by scene; excess = familiar network minus oracle squared error; gain = familiar network minus predictor; added = base minus predictor",
+  "restart_policy": "an evaluation may be restarted after a crash only if no metrics file (raw_metrics.npz, summary.json) was written; every attempt is logged in execution.log and any restart is disclosed"
+ },
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 779900
+ },
+ "analysis_code_sha256": {
+  "src/underwater_compositional.py": "afff8cc9bff9c361e37ea90db67d36ffff9b2fbc03fe72f64f86850a8073fa78",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "experiments/stage_7_7c.py": "66a3168842a8f96961beda75f93584310c4fe880809924dbb735d4e46270b597",
+  "experiments/stage_7_7c_pilot.py": "757f84a6c0f449ebc84b8ade5e01bd8205a97a7d8fe114e9abaf249a3d59d0fd",
+  "experiments/stage_7_7c_train.py": "1cafd76a1b7ffc2da5e25b785c75326b5989d5cce0d81f0f3757e939a31dfcd8",
+  "src/underwater_completion.py": "4106ec9e35c02917029422b82e10f87defbd6761d0590c5a5295f01577eff3d5",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da",
+  "experiments/stage_7_7b.py": "6554adb46e47752087f15febc7095be2f9cdbcfcef112627c557c8193afdbb5c"
+ },
+ "power_pilot": {
+  "file": "research/stage_7_7c/power_pilot.json",
+  "sha256": "f7788ce2ce4c2af6b2773917cddff3ab373454aa356c2a8bbe4b4e4dd735d69b",
+  "rule": "N = the smallest multiple of 12 (3 occluder widths x 4 polygon pairs) such that the projected 95% half-width is <= 0.0015 plain Brier for P1 and P2 (unfamiliar families pooled) and <= 0.003 for P1c and P2c (the single held-out compositions family) on the strip (1.96 * SD / sqrt(N * f), SD the scene-level SD on the pilot scenes, f the fraction of scenes where the contrast is defined), and <= 0.05 for the co-headline ratio removed_strip_library (pilot bootstrap half-width * sqrt(36 / N)); a ratio that is not estimable, or a contrast defined in fewer than two pilot scenes, forces the upper bound; bounded to [96, 288]",
+  "chosen_test_scenes": 168
+ },
+ "visualization": {
+  "candidate_families": [
+   "compositions",
+   "geometry",
+   "combined",
+   "scale_20",
+   "scale_10",
+   "motion",
+   "familiar"
+  ],
+  "min_object_pixel_frames": 100,
+  "rule": "the first scene in which some candidate (family, shape) has at least min_object_pixel_frames category 3+4 object pixel-frames; in it the candidate with the most (ties: candidate order, shape 0 first); else scene 0's best; geometry only",
+  "conditions": [
+   "clean",
+   "high"
+  ],
+  "frames": [
+   0,
+   3,
+   6,
+   9,
+   11
+  ],
+  "network_seed": 779611
+ },
+ "known_caveats": [
+  "one simplified 2-D toy; rigidity and pure translation are exactly true in this simulator",
+  "the grammar was designed knowing the test families: squares, triangles and (approximately) chevrons are expressible, crescents and the frozen star polygons only roughly; the expressibility covariate reports this",
+  "the library is a finite Monte Carlo sample of the grammar; held-out compositions are matched only approximately",
+  "the grammar is given, not learned from raw experience; learning primitives is not tested",
+  "the validity mask is supplied; categories use the true positions (evaluator-only)",
+  "the family oracle and the *_perfect controls are privileged",
+  "three network seeds per network kind; intervals are conditional on those networks",
+  "predictions are stored as float32; execution.log is not hashed",
+  "no multiplicity correction; primaries P1, P2, P1c, P2c and the co-headline removed_strip_library"
+ ]
+}

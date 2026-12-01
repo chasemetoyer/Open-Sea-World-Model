@@ -1,0 +1,6 @@
+[10:53:59] Stage 7.7A evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_7a/smoke_20261129_a (smoke=True, device=mps)
+[10:54:00] calibration (training/validation data only): [57.40762020222963, -10.35449198403889], alpha 0.1
+[10:54:00] evaluating the test scenes once
+[10:54:05] evaluated scene 1/2 (5 s)
+[10:54:09] evaluated scene 2/2 (9 s)
+[10:54:10] done: {'R1_memory_beats_network_on_seen_parts': 'null', 'R2_alignment_costs_accuracy': 'supported', 'R3_how_much_memory_solves': 'unresolved'}

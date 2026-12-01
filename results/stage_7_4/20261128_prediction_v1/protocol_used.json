@@ -1,0 +1,324 @@
+{
+ "stage": "7.4",
+ "version": 1,
+ "smoke": false,
+ "train_seed": 720100,
+ "validation_seed": 720200,
+ "test_seed": 740300,
+ "train_episodes": 4096,
+ "validation_episodes": 512,
+ "test_scenes": 150,
+ "test_shapes": [
+  "square",
+  "triangle",
+  "crescent",
+  "chevron"
+ ],
+ "test_conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "test_occlusion_fractions": [
+  0.1,
+  0.25,
+  0.4
+ ],
+ "prefixes": [
+  2,
+  4,
+  6,
+  8
+ ],
+ "horizons": 4,
+ "samples_per_forecast": 32,
+ "reused": {
+  "stage_7_2_temporal": {
+   "run": "results/stage_7_2/20261128_perception_v1",
+   "seeds": [
+    72011,
+    72012,
+    72013
+   ]
+  },
+  "stage_7_3_cvae": {
+   "run": "results/stage_7_3/20261128_imagination_v1",
+   "seeds": [
+    73011,
+    73012,
+    73013
+   ]
+  },
+  "stage_7_3_structured": {
+   "run": "results/stage_7_3/20261128_imagination_v1",
+   "seeds": [
+    73021,
+    73022,
+    73023
+   ]
+  }
+ },
+ "frame_only_forecaster": {
+  "seeds": [
+   74011,
+   74012,
+   74013
+  ],
+  "network": "PerceptionNet(temporal=False, outputs=16)"
+ },
+ "temporal_forecaster": {
+  "seeds": [
+   74021,
+   74022,
+   74023
+  ],
+  "network": "PerceptionNet(temporal=True, outputs=16)"
+ },
+ "forecaster_outputs": "channels 0-3: occupancy logits for t+1..t+4; 4-15: RGB (sigmoid) for t+1..t+4",
+ "forecaster_loss": "mean BCE on available future occupancy + mean squared error of RGB on future pixels that will be valid",
+ "forecaster_selection": "lowest validation future-occupancy Brier",
+ "trajectory_cvae": {
+  "seeds": [
+   74031,
+   74032,
+   74033
+  ],
+  "latent": 16,
+  "outputs": "current + 4 future masks from one z",
+  "loss": "per-pixel negative ELBO over available frames; beta 0->1 over 2 epochs",
+  "selection": "lowest validation per-pixel negative ELBO (beta = 1)"
+ },
+ "training": {
+  "epochs": 10,
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0
+ },
+ "dynamics": {
+  "learned": [
+   "frame_only_forecaster",
+   "temporal_forecaster",
+   "trajectory_cvae"
+  ],
+  "supplied (hard-coded Stage 7.1 transition)": [
+   "structured_rollout",
+   "reference_familiar",
+   "reference_expanded"
+  ],
+  "none": [
+   "persistence",
+   "static_imagination"
+  ]
+ },
+ "metrics": {
+  "marginal": [
+   "future_brier",
+   "future_balanced_brier",
+   "future_iou"
+  ],
+  "joint": [
+   "energy_score",
+   "nearest_error",
+   "best_mean_iou",
+   "coverage_all_iou90",
+   "consistent_rate",
+   "valid_rate",
+   "log_lik_true_future"
+  ],
+  "sensory": [
+   "rgb_mse_valid",
+   "rgb_mse_object"
+  ]
+ },
+ "consistency": "all future masks structurally valid and each consecutive pair a translate (IoU >= 0.9 after the best shift of at most 4 px)",
+ "log_lik_true_future": "exact for catalog rollouts and independent Bernoulli forecasts; IWAE lower bound (32 samples) for the trajectory CVAE",
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 740900
+ },
+ "contrasts": [
+  {
+   "id": "H1_temporal_vs_frame",
+   "kind": "marginal",
+   "first": "temporal_forecaster",
+   "second": "frame_only_forecaster",
+   "family": "familiar",
+   "metric": "future_brier"
+  },
+  {
+   "id": "H1_temporal_vs_persistence",
+   "kind": "marginal",
+   "first": "temporal_forecaster",
+   "second": "persistence",
+   "family": "familiar",
+   "metric": "future_brier"
+  },
+  {
+   "id": "H1_balanced",
+   "kind": "marginal",
+   "first": "temporal_forecaster",
+   "second": "frame_only_forecaster",
+   "family": "familiar",
+   "metric": "future_balanced_brier"
+  },
+  {
+   "id": "H2_joint_vs_independent_coverage",
+   "kind": "joint",
+   "first": "trajectory_cvae",
+   "second": "temporal_independent",
+   "family": "familiar",
+   "metric": "coverage_all_iou90"
+  },
+  {
+   "id": "H2_joint_vs_independent_energy",
+   "kind": "joint",
+   "first": "trajectory_cvae",
+   "second": "temporal_independent",
+   "family": "familiar",
+   "metric": "energy_score"
+  },
+  {
+   "id": "H2_joint_vs_independent_consistency",
+   "kind": "joint",
+   "first": "trajectory_cvae",
+   "second": "temporal_independent",
+   "family": "familiar",
+   "metric": "consistent_rate"
+  },
+  {
+   "id": "H2_time_shuffle_consistency",
+   "kind": "joint",
+   "first": "trajectory_cvae_time_shuffled",
+   "second": "trajectory_cvae",
+   "family": "familiar",
+   "metric": "consistent_rate"
+  },
+  {
+   "id": "H2_time_shuffle_coverage",
+   "kind": "joint",
+   "first": "trajectory_cvae_time_shuffled",
+   "second": "trajectory_cvae",
+   "family": "familiar",
+   "metric": "coverage_all_iou90"
+  },
+  {
+   "id": "H2_static_vs_trajectory",
+   "kind": "joint",
+   "first": "static_imagination",
+   "second": "trajectory_cvae",
+   "family": "familiar",
+   "metric": "energy_score"
+  },
+  {
+   "id": "H3_learned_vs_supplied_dynamics_energy",
+   "kind": "joint",
+   "first": "trajectory_cvae",
+   "second": "structured_rollout",
+   "family": "familiar",
+   "metric": "energy_score"
+  },
+  {
+   "id": "H3_learned_vs_supplied_dynamics_coverage",
+   "kind": "joint",
+   "first": "trajectory_cvae",
+   "second": "structured_rollout",
+   "family": "familiar",
+   "metric": "coverage_all_iou90"
+  },
+  {
+   "id": "H3_structured_vs_reference",
+   "kind": "joint",
+   "first": "structured_rollout",
+   "second": "reference_familiar",
+   "family": "familiar",
+   "metric": "energy_score"
+  },
+  {
+   "id": "H4_cvae_turbidity",
+   "kind": "joint_condition",
+   "first": "high",
+   "second": "clean",
+   "predictor": "trajectory_cvae",
+   "family": "familiar",
+   "metric": "energy_score"
+  },
+  {
+   "id": "H4_forecaster_turbidity",
+   "kind": "marginal_condition",
+   "first": "high",
+   "second": "clean",
+   "predictor": "temporal_forecaster",
+   "family": "familiar",
+   "metric": "future_brier"
+  },
+  {
+   "id": "H5_sensory_object",
+   "kind": "sensory",
+   "first": "temporal_forecaster",
+   "second": "persistence_rgb",
+   "family": "familiar",
+   "metric": "rgb_mse_object"
+  },
+  {
+   "id": "H5_sensory_valid",
+   "kind": "sensory",
+   "first": "temporal_forecaster",
+   "second": "persistence_rgb",
+   "family": "familiar",
+   "metric": "rgb_mse_valid"
+  },
+  {
+   "id": "H5_sensory_vs_background",
+   "kind": "sensory",
+   "first": "temporal_forecaster",
+   "second": "background_rgb",
+   "family": "familiar",
+   "metric": "rgb_mse_object"
+  }
+ ],
+ "examples": "familiar sequences, high turbidity, prefix 4, scenes 0-29, first trajectory-CVAE seed: lowest, median and highest nearest-trajectory error"
+}

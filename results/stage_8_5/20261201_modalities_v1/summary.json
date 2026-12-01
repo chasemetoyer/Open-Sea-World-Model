@@ -1,0 +1,5537 @@
+{
+ "contrasts": [
+  {
+   "id": "P1_new_information",
+   "role": "primary: acoustic - optical arbiter where the sonar senses and the camera has not seen so far",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.08035640526050346,
+   "low": -0.08744283909676126,
+   "high": -0.07166692588005875,
+   "term_values": [
+    0.005673493115551798,
+    0.08602989837605525
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "P2_sensing_vs_camera_memory",
+   "role": "primary: acoustic - optical arbiter where the sonar senses and the camera remembers",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.005045625716960722,
+   "low": -0.010763109256233895,
+   "high": -4.104746649881357e-05,
+   "term_values": [
+    0.006987649409776037,
+    0.01203327512673676
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "P3_camera_advantage",
+   "role": "primary: acoustic - optical arbiter where the camera sees and the sonar does not (camera expected to win)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.10475995786057844,
+   "low": 0.10193057978890949,
+   "high": 0.10762358992473944,
+   "term_values": [
+    0.10498129548105481,
+    0.00022133762047636346
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "P4_prior_only",
+   "role": "primary: acoustic - optical arbiter where neither has seen so far (two-sided)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.10077946526854384,
+   "low": -0.13415960016262835,
+   "high": -0.06491531958864458,
+   "term_values": [
+    0.10948492511041921,
+    0.21026439037896305
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_hybrid_broad_new_information",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "hybrid_broad",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "hybrid_broad",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.09418594438560844,
+   "low": -0.10003939631285522,
+   "high": -0.08722276310319427,
+   "term_values": [
+    0.004621672747072211,
+    0.09880761713268066
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_hybrid_broad_sensing_vs_camera_memory",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "hybrid_broad",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "hybrid_broad",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.004390091395262792,
+   "low": -0.009572191863536913,
+   "high": 0.00035760098715372076,
+   "term_values": [
+    0.0062291273499905965,
+    0.010619218745253388
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_hybrid_broad_camera_advantage",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "hybrid_broad",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "hybrid_broad",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.1465097811489159,
+   "low": 0.1413335890808614,
+   "high": 0.15169465142087224,
+   "term_values": [
+    0.14661106930663112,
+    0.00010128815771519724
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_hybrid_broad_prior_only",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "hybrid_broad",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "hybrid_broad",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.1170304986952207,
+   "low": -0.14952589880463768,
+   "high": -0.08127022466872351,
+   "term_values": [
+    0.15586236261915065,
+    0.27289286131437135
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_network_new_information",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "network",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "network",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.13828476196944867,
+   "low": -0.16459823197065748,
+   "high": -0.11396876287569693,
+   "term_values": [
+    0.10623895093531206,
+    0.24452371290476071
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_network_sensing_vs_camera_memory",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "network",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "network",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.15800098150333725,
+   "low": -0.17685706257444422,
+   "high": -0.13781909693958094,
+   "term_values": [
+    0.1039441153914858,
+    0.26194509689482304
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_network_camera_advantage",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "network",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "network",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.19816039299183794,
+   "low": 0.19508084370333725,
+   "high": 0.20150306908024504,
+   "term_values": [
+    0.24606101280737508,
+    0.047900619815537136
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_network_prior_only",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "network",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "network",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.05859731211893843,
+   "low": -0.07747654773928207,
+   "high": -0.041098296272304435,
+   "term_values": [
+    0.2393488512786615,
+    0.29794616339759994
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_new_information_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.08125423412933383,
+   "low": -0.08837318491334614,
+   "high": -0.07258157810420206,
+   "term_values": [
+    0.004261546965439533,
+    0.08551578109477337
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_new_information_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.07984228797922158,
+   "low": -0.08697126655038968,
+   "high": -0.0710221033550391,
+   "term_values": [
+    0.005673493115551798,
+    0.08551578109477337
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_new_information_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.07933002182506804,
+   "low": -0.08637933706315995,
+   "high": -0.07069775582597161,
+   "term_values": [
+    0.006185759269705322,
+    0.08551578109477337
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_new_information_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.08176835141061571,
+   "low": -0.08885716779501009,
+   "high": -0.0730437034859738,
+   "term_values": [
+    0.004261546965439533,
+    0.08602989837605525
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_new_information_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.07984413910634992,
+   "low": -0.08685897563986157,
+   "high": -0.07124903283755517,
+   "term_values": [
+    0.006185759269705322,
+    0.08602989837605525
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_new_information_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.09198312283292598,
+   "low": -0.09920466807895824,
+   "high": -0.08329641921295769,
+   "term_values": [
+    0.004261546965439533,
+    0.09624466979836552
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_new_information_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.09057117668281373,
+   "low": -0.09778305184318295,
+   "high": -0.0819488755803107,
+   "term_values": [
+    0.005673493115551798,
+    0.09624466979836552
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_new_information_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.09005891052866019,
+   "low": -0.09721140176775919,
+   "high": -0.08163561621577246,
+   "term_values": [
+    0.006185759269705322,
+    0.09624466979836552
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_new_information_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.405074108444614,
+   "low": -0.473674056486002,
+   "high": -0.33428457642402276,
+   "term_values": [
+    0.016206167960234025,
+    0.42128027640484805
+   ],
+   "scenes_with_pixels": 85,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_new_information_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.04395889303669798,
+   "low": -0.05244659676252042,
+   "high": -0.03517726445315231,
+   "term_values": [
+    0.004492888677760095,
+    0.04845178171445807
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.007048847397077436,
+   "low": -0.012682978349443833,
+   "high": -0.0019838921733011205,
+   "term_values": [
+    0.004969749507663686,
+    0.012018596904741122
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.005030947494965085,
+   "low": -0.010713553979153773,
+   "high": -3.0959925147149345e-05,
+   "term_values": [
+    0.006987649409776037,
+    0.012018596904741122
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.003758750279937672,
+   "low": -0.009300605932229046,
+   "high": 0.0013483676221470106,
+   "term_values": [
+    0.00825984662480345,
+    0.012018596904741122
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.007063525619073073,
+   "low": -0.012715500442962619,
+   "high": -0.0019811711664891687,
+   "term_values": [
+    0.004969749507663686,
+    0.01203327512673676
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0037734285019333097,
+   "low": -0.009319967658239278,
+   "high": 0.0013540921606540798,
+   "term_values": [
+    0.00825984662480345,
+    0.01203327512673676
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.07535341821162614,
+   "low": -0.08437876949643933,
+   "high": -0.06516610117913614,
+   "term_values": [
+    0.004969749507663686,
+    0.08032316771928982
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.07333551830951379,
+   "low": -0.08232975049520454,
+   "high": -0.06338182582534642,
+   "term_values": [
+    0.006987649409776037,
+    0.08032316771928982
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.07206332109448638,
+   "low": -0.0807842828036386,
+   "high": -0.06233444947261022,
+   "term_values": [
+    0.00825984662480345,
+    0.08032316771928982
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_sensing_vs_camera_memory_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.03721976698235284,
+   "low": -0.07246239601496776,
+   "high": -0.007946342600388779,
+   "term_values": [
+    0.020742402233197923,
+    0.05796216921555076
+   ],
+   "scenes_with_pixels": 95,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_sensing_vs_camera_memory_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0010927830819483396,
+   "low": -0.005825528256440022,
+   "high": 0.002902133430811401,
+   "term_values": [
+    0.005297771412846803,
+    0.006390554494795143
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_advantage_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.10302983243441349,
+   "low": 0.10051770495308973,
+   "high": 0.10550095068644763,
+   "term_values": [
+    0.10315509325011843,
+    0.00012526081570494007
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_advantage_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.10485603466534987,
+   "low": 0.10202085219695593,
+   "high": 0.1077272783691072,
+   "term_values": [
+    0.10498129548105481,
+    0.00012526081570494007
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_advantage_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.11685719606676848,
+   "low": 0.11318907479059606,
+   "high": 0.12099606107735307,
+   "term_values": [
+    0.11698245688247341,
+    0.00012526081570494007
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_advantage_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.10293375562964206,
+   "low": 0.10042160956348828,
+   "high": 0.10539324851858782,
+   "term_values": [
+    0.10315509325011843,
+    0.00022133762047636346
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_advantage_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.11676111926199705,
+   "low": 0.11309861816223485,
+   "high": 0.12090006866604033,
+   "term_values": [
+    0.11698245688247341,
+    0.00022133762047636346
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_advantage_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.08628555515305267,
+   "low": 0.08368220562059843,
+   "high": 0.08888215628099091,
+   "term_values": [
+    0.10315509325011843,
+    0.01686953809706577
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_advantage_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.08811175738398905,
+   "low": 0.08511946119067734,
+   "high": 0.09106619454269019,
+   "term_values": [
+    0.10498129548105481,
+    0.01686953809706577
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_advantage_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.10011291878540765,
+   "low": 0.09661727285601247,
+   "high": 0.1038952741120369,
+   "term_values": [
+    0.11698245688247341,
+    0.01686953809706577
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_camera_advantage_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.11329557079930233,
+   "low": 0.10719609010187249,
+   "high": 0.11958327542890118,
+   "term_values": [
+    0.11343257151942376,
+    0.00013700072012142684
+   ],
+   "scenes_with_pixels": 143,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_camera_advantage_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.09480161421899799,
+   "low": 0.09188517538241697,
+   "high": 0.09776665351430694,
+   "term_values": [
+    0.09512134616000288,
+    0.00031973194100488395
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_prior_only_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.10181808217830349,
+   "low": -0.13431394508359432,
+   "high": -0.06640512770281425,
+   "term_values": [
+    0.10725843441408062,
+    0.2090765165923841
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_prior_only_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.09959159148196489,
+   "low": -0.1323723920909107,
+   "high": -0.06426843687184089,
+   "term_values": [
+    0.10948492511041921,
+    0.2090765165923841
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_prior_only_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0892111178920679,
+   "low": -0.12412263361819674,
+   "high": -0.05230653435813183,
+   "term_values": [
+    0.1198653987003162,
+    0.2090765165923841
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_prior_only_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.10300595596488243,
+   "low": -0.13608911426539816,
+   "high": -0.06704084873349626,
+   "term_values": [
+    0.10725843441408062,
+    0.21026439037896305
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_prior_only_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.09039899167864685,
+   "low": -0.1258854936154817,
+   "high": -0.05282759267203571,
+   "term_values": [
+    0.1198653987003162,
+    0.21026439037896305
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_prior_only_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.16781169639387805,
+   "low": -0.1929499337017522,
+   "high": -0.1400357528497769,
+   "term_values": [
+    0.10725843441408062,
+    0.27507013080795867
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_prior_only_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.16558520569753946,
+   "low": -0.19076220136438904,
+   "high": -0.137961863763599,
+   "term_values": [
+    0.10948492511041921,
+    0.27507013080795867
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_prior_only_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.15520473210764246,
+   "low": -0.18202921622491294,
+   "high": -0.1265455793749296,
+   "term_values": [
+    0.1198653987003162,
+    0.27507013080795867
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_prior_only_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.195611299337422,
+   "low": -0.265170082087278,
+   "high": -0.1234099695967175,
+   "term_values": [
+    0.11804698896802403,
+    0.313658288305446
+   ],
+   "scenes_with_pixels": 84,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_prior_only_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.020212756904024243,
+   "low": 0.003919748600990701,
+   "high": 0.03488170357166899,
+   "term_values": [
+    0.09856092324241132,
+    0.07834816633838708
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.004410002235211217,
+   "low": 0.004009929902482172,
+   "high": 0.004840215296582865,
+   "term_values": [
+    0.004516132706614884,
+    0.00010613047140366654
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.006043496944065469,
+   "low": 0.005597752738552998,
+   "high": 0.00648161632389356,
+   "term_values": [
+    0.006149627415469135,
+    0.00010613047140366654
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.006978150505495951,
+   "low": 0.006409513585966486,
+   "high": 0.007561975088652951,
+   "term_values": [
+    0.007084280976899618,
+    0.00010613047140366654
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.004371947006383471,
+   "low": 0.00397872360342008,
+   "high": 0.004801970242752807,
+   "term_values": [
+    0.004516132706614884,
+    0.00014418570023141285
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_low_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.006005441715237723,
+   "low": 0.00555562197176164,
+   "high": 0.006444941773238979,
+   "term_values": [
+    0.006149627415469135,
+    0.00014418570023141285
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.006940095276668205,
+   "low": 0.006372674148895744,
+   "high": 0.007526158345059438,
+   "term_values": [
+    0.007084280976899618,
+    0.00014418570023141285
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.008031469750567103,
+   "low": -0.009190151983403269,
+   "high": -0.00700255581903598,
+   "term_values": [
+    0.004516132706614884,
+    0.012547602457181986
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.006397975041712851,
+   "low": -0.007557789986035384,
+   "high": -0.005374182206115505,
+   "term_values": [
+    0.006149627415469135,
+    0.012547602457181986
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_both_now_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.005463321480282369,
+   "low": -0.00663004954998586,
+   "high": -0.004408988532518484,
+   "term_values": [
+    0.007084280976899618,
+    0.012547602457181986
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_both_now_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.017564146619354314,
+   "low": 0.01563755643963111,
+   "high": 0.019982609940233393,
+   "term_values": [
+    0.018315172566212144,
+    0.0007510259468578323
+   ],
+   "scenes_with_pixels": 143,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_both_now_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.004616373276062241,
+   "low": 0.0042500165784499135,
+   "high": 0.004969543490182198,
+   "term_values": [
+    0.004687631893095084,
+    7.125861703284324e-05
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.08542622523564178,
+   "low": 0.06938069491648347,
+   "high": 0.09828337587338537,
+   "term_values": [
+    0.10386359151181804,
+    0.018437366276176266
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.08861251034312823,
+   "low": 0.072066545973673,
+   "high": 0.1026146943073729,
+   "term_values": [
+    0.10704987661930448,
+    0.018437366276176266
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.10399301547759082,
+   "low": 0.08799578874464702,
+   "high": 0.11722364637494125,
+   "term_values": [
+    0.1224303817537671,
+    0.018437366276176266
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.08541812031810456,
+   "low": 0.06940331719694204,
+   "high": 0.0982627014999526,
+   "term_values": [
+    0.10386359151181804,
+    0.018445471193713488
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_low_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.088604405425591,
+   "low": 0.07206331159578988,
+   "high": 0.10260140637698874,
+   "term_values": [
+    0.10704987661930448,
+    0.018445471193713488
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.1039849105600536,
+   "low": 0.08799587176993662,
+   "high": 0.11720591799116388,
+   "term_values": [
+    0.1224303817537671,
+    0.018445471193713488
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0889453249822269,
+   "low": -0.12354372015685564,
+   "high": -0.05665604782044385,
+   "term_values": [
+    0.10386359151181804,
+    0.19280891649404494
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.08575903987474046,
+   "low": -0.12138505050213065,
+   "high": -0.05289974105772155,
+   "term_values": [
+    0.10704987661930448,
+    0.19280891649404494
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_camera_memory_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.07037853474027785,
+   "low": -0.10459520484384537,
+   "high": -0.03791561012752733,
+   "term_values": [
+    0.1224303817537671,
+    0.19280891649404494
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_camera_memory_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.0876944673272312,
+   "low": 0.057002174544522874,
+   "high": 0.1143307457713881,
+   "term_values": [
+    0.11531899113997451,
+    0.027624523812743315
+   ],
+   "scenes_with_pixels": 95,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_camera_memory_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.08973377824956463,
+   "low": 0.08020577330493808,
+   "high": 0.09959115600394752,
+   "term_values": [
+    0.09678663647714067,
+    0.007052858227576035
+   ],
+   "scenes_with_pixels": 102,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.037203491972538444,
+   "low": 0.02812469015384666,
+   "high": 0.04501584953167813,
+   "term_values": [
+    0.06346279358671797,
+    0.02625930161417953
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.039067288075053844,
+   "low": 0.030025242645625016,
+   "high": 0.0469624752022035,
+   "term_values": [
+    0.06532658968923337,
+    0.02625930161417953
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.04666313937237242,
+   "low": 0.037431538095134984,
+   "high": 0.05505887951269478,
+   "term_values": [
+    0.07292244098655194,
+    0.02625930161417953
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.037009581079766846,
+   "low": 0.027885082758585342,
+   "high": 0.044886868260064154,
+   "term_values": [
+    0.06346279358671797,
+    0.026453212506951127
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_low_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.038873377182282245,
+   "low": 0.029778469799628376,
+   "high": 0.04683046858160025,
+   "term_values": [
+    0.06532658968923337,
+    0.026453212506951127
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.04646922847960082,
+   "low": 0.03716880992722558,
+   "high": 0.05496327620191735,
+   "term_values": [
+    0.07292244098655194,
+    0.026453212506951127
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.005014562881600015,
+   "low": -0.006118376065446646,
+   "high": 0.015094517748966788,
+   "term_values": [
+    0.06346279358671797,
+    0.058448230705117954
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.006878358984115415,
+   "low": -0.004279687400694038,
+   "high": 0.017074462312440343,
+   "term_values": [
+    0.06532658968923337,
+    0.058448230705117954
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_grid_box_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.014474210281433988,
+   "low": 0.003519802408810437,
+   "high": 0.024663457403733675,
+   "term_values": [
+    0.07292244098655194,
+    0.058448230705117954
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_box_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.04875982712810653,
+   "low": 0.02558038311007007,
+   "high": 0.06841100943197184,
+   "term_values": [
+    0.10303585738607124,
+    0.05427603025796471
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_box_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.033180450869240034,
+   "low": 0.029924361983801728,
+   "high": 0.03602673748080246,
+   "term_values": [
+    0.043612416907976015,
+    0.010431966038735979
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_turbidity_new_information_clean",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0005141172812818812,
+   "low": -0.0008118440017825725,
+   "high": -0.0002347449874121742,
+   "term_values": [
+    0.08551578109477337,
+    0.08602989837605525
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_turbidity_new_information_high",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.010214771422310268,
+   "low": 0.006188255997412989,
+   "high": 0.014808949200760023,
+   "term_values": [
+    0.09624466979836552,
+    0.08602989837605525
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_degradation_new_information_clean",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0014119461501122654,
+   "low": -0.0017695453546442562,
+   "high": -0.001029881690158569,
+   "term_values": [
+    0.004261546965439533,
+    0.005673493115551798
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_degradation_new_information_degraded",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.0005122661541535241,
+   "low": -0.00011626672111947657,
+   "high": 0.0011174563822023158,
+   "term_values": [
+    0.006185759269705322,
+    0.005673493115551798
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_optical_new_information_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0026181785327910184,
+   "low": -0.006569838544565818,
+   "high": 0.0014069894931141018,
+   "term_values": [
+    0.08602989837605525,
+    0.08864807690884627
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_optical_new_information_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.059937633032622104,
+   "low": 0.04922308243780017,
+   "high": 0.07054329970641772,
+   "term_values": [
+    0.08602989837605525,
+    0.026092265343433146
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_acoustic_new_information_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.004292850069486225,
+   "low": 0.0035300957630301465,
+   "high": 0.005107997241871473,
+   "term_values": [
+    0.005673493115551798,
+    0.001380643046065573
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_acoustic_new_information_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.005673493114984241,
+   "low": 0.0048104710521434755,
+   "high": 0.006599912341901914,
+   "term_values": [
+    0.005673493115551798,
+    5.675569756176362e-13
+   ],
+   "scenes_with_pixels": 99,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_turbidity_sensing_vs_camera_memory_clean",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -1.4678221995637758e-05,
+   "low": -5.69247217452292e-05,
+   "high": 2.0504674554942227e-05,
+   "term_values": [
+    0.012018596904741122,
+    0.01203327512673676
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_turbidity_sensing_vs_camera_memory_high",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.06828989259255307,
+   "low": 0.058525145099047694,
+   "high": 0.07725688790665217,
+   "term_values": [
+    0.08032316771928982,
+    0.01203327512673676
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_degradation_sensing_vs_camera_memory_clean",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.002017899902112351,
+   "low": -0.002565595770014093,
+   "high": -0.0014247853599537966,
+   "term_values": [
+    0.004969749507663686,
+    0.006987649409776037
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_degradation_sensing_vs_camera_memory_degraded",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.0012721972150274126,
+   "low": 0.00039179443237175087,
+   "high": 0.0022109641716595626,
+   "term_values": [
+    0.00825984662480345,
+    0.006987649409776037
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_optical_sensing_vs_camera_memory_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.012011649080393696,
+   "low": 0.007291988765782014,
+   "high": 0.017498905481877904,
+   "term_values": [
+    0.01203327512673676,
+    2.1626046343064043e-05
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_optical_sensing_vs_camera_memory_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.011546385519772738,
+   "low": 0.007018343186062734,
+   "high": 0.01666928521452817,
+   "term_values": [
+    0.01203327512673676,
+    0.00048688960696402207
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_acoustic_sensing_vs_camera_memory_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.005119919533256577,
+   "low": 0.0041582563599604485,
+   "high": 0.006098083985926429,
+   "term_values": [
+    0.006987649409776037,
+    0.001867729876519461
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_acoustic_sensing_vs_camera_memory_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.00698764940922277,
+   "low": 0.005668006505733367,
+   "high": 0.008354744238556536,
+   "term_values": [
+    0.006987649409776037,
+    5.532671777937073e-13
+   ],
+   "scenes_with_pixels": 104,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_turbidity_camera_advantage_clean",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -9.607680477142339e-05,
+   "low": -0.00011304660273984,
+   "high": -8.095477993982683e-05,
+   "term_values": [
+    0.00012526081570494007,
+    0.00022133762047636346
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_turbidity_camera_advantage_high",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.016648200476589405,
+   "low": 0.015573046753987704,
+   "high": 0.017847415626924226,
+   "term_values": [
+    0.01686953809706577,
+    0.00022133762047636346
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_degradation_camera_advantage_clean",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0018262022309363801,
+   "low": -0.0029006739406637156,
+   "high": -0.0008367980509565639,
+   "term_values": [
+    0.10315509325011843,
+    0.10498129548105481
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_degradation_camera_advantage_degraded",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.012001161401418603,
+   "low": 0.009056399935850348,
+   "high": 0.015409732118782538,
+   "term_values": [
+    0.11698245688247341,
+    0.10498129548105481
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_optical_camera_advantage_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.00012004946276116622,
+   "low": 8.03256475438508e-05,
+   "high": 0.00016672089745373993,
+   "term_values": [
+    0.00022133762047636346,
+    0.00010128815771519724
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_optical_camera_advantage_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.00022133762047636123,
+   "low": 0.00017471112979578504,
+   "high": 0.00027616105095639587,
+   "term_values": [
+    0.00022133762047636346,
+    2.218475851696858e-18
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_acoustic_camera_advantage_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.0014255619898727034,
+   "low": -0.0005852544980832229,
+   "high": 0.0035223969824946352,
+   "term_values": [
+    0.10498129548105481,
+    0.1035557334911821
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_acoustic_camera_advantage_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.09797941049532677,
+   "low": 0.09622292564425299,
+   "high": 0.09970674639619304,
+   "term_values": [
+    0.10498129548105481,
+    0.007001884985728048
+   ],
+   "scenes_with_pixels": 144,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_turbidity_prior_only_clean",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0011878737865789468,
+   "low": -0.001999098238907747,
+   "high": -0.00036164496402304737,
+   "term_values": [
+    0.2090765165923841,
+    0.21026439037896305
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_turbidity_prior_only_high",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.06480574042899562,
+   "low": 0.04849553341719209,
+   "high": 0.08415159432857425,
+   "term_values": [
+    0.27507013080795867,
+    0.21026439037896305
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_degradation_prior_only_clean",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.0022264906963385955,
+   "low": -0.0031283756486448593,
+   "high": -0.0012044628845613743,
+   "term_values": [
+    0.10725843441408062,
+    0.10948492511041921
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_degradation_prior_only_degraded",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.010380473589896994,
+   "low": 0.005050063886008078,
+   "high": 0.017856842395634624,
+   "term_values": [
+    0.1198653987003162,
+    0.10948492511041921
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_optical_prior_only_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.02535461295727029,
+   "low": -0.033090508935071074,
+   "high": -0.017005089161642617,
+   "term_values": [
+    0.21026439037896305,
+    0.23561900333623334
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_optical_prior_only_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.10756479233094707,
+   "low": 0.09492350658783923,
+   "high": 0.12260590223434893,
+   "term_values": [
+    0.21026439037896305,
+    0.10269959804801598
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_acoustic_prior_only_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": -0.004270548117945194,
+   "low": -0.008951461371940877,
+   "high": 0.0004002372129531608,
+   "term_values": [
+    0.10948492511041921,
+    0.1137554732283644
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_reference_acoustic_prior_only_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.09945354036346762,
+   "low": 0.09465767518989024,
+   "high": 0.1041562582131371,
+   "term_values": [
+    0.10948492511041921,
+    0.010031384746951586
+   ],
+   "scenes_with_pixels": 94,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_range_near",
+   "role": "secondary: range band",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_near"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_near"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.015907684502600928,
+   "low": 0.01251721579324135,
+   "high": 0.02099004758114439,
+   "term_values": [
+    0.016509482464048503,
+    0.0006017979614475744
+   ],
+   "scenes_with_pixels": 105,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_range_mid",
+   "role": "secondary: range band",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_mid"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_mid"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.017536162725023906,
+   "low": 0.015816828132518956,
+   "high": 0.01924682736848216,
+   "term_values": [
+    0.01834699373190821,
+    0.0008108310068843026
+   ],
+   "scenes_with_pixels": 140,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_range_far",
+   "role": "secondary: range band",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_far"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_far"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ],
+   "estimate": 0.024197067698227666,
+   "low": 0.020163363508350348,
+   "high": 0.02845612867190195,
+   "term_values": [
+    0.0252846527958304,
+    0.0010875850976027326
+   ],
+   "scenes_with_pixels": 75,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  },
+  {
+   "id": "S_range_far_minus_near",
+   "role": "secondary: range dependence (C5), far - near of acoustic - optical",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_far"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_far"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_near"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_near"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0,
+    -1.0,
+    1.0
+   ],
+   "estimate": 0.008289383195626736,
+   "low": 0.0017909104348626155,
+   "high": 0.014268836680210728,
+   "term_values": [
+    0.0252846527958304,
+    0.0010875850976027326,
+    0.016509482464048503,
+    0.0006017979614475744
+   ],
+   "scenes_with_pixels": 75,
+   "scenes": 144,
+   "bootstrap_replicates_defined": 1.0
+  }
+ ],
+ "verdicts": {
+  "P1_new_information": "acoustic better",
+  "P2_sensing_vs_camera_memory": "acoustic better",
+  "P3_camera_advantage": "optical better",
+  "P4_prior_only": "acoustic better"
+ },
+ "brier": {
+  "new_information": {
+   "optical": {
+    "network": {
+     "clean": 0.24368679979134034,
+     "low": 0.24452371290476071,
+     "high": 0.23882704358694296
+    },
+    "hybrid_broad": {
+     "clean": 0.0972049606963689,
+     "low": 0.09880761713268066,
+     "high": 0.10028566874125353
+    },
+    "arbiter": {
+     "clean": 0.08551578109477337,
+     "low": 0.08602989837605525,
+     "high": 0.09624466979836552
+    },
+    "library_perfect": {
+     "clean": 0.0886747308478087,
+     "low": 0.08864807690884627,
+     "high": 0.08828795549286331
+    },
+    "family_oracle": {
+     "clean": 0.02609226374320632,
+     "low": 0.026092265343433146,
+     "high": 0.027273248721604765
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.10524559070667021,
+     "standard": 0.10623895093531206,
+     "degraded": 0.10960956027738657
+    },
+    "hybrid_broad": {
+     "clean": 0.0029907339199465427,
+     "standard": 0.004621672747072211,
+     "degraded": 0.004808929854815145
+    },
+    "arbiter": {
+     "clean": 0.004261546965439533,
+     "standard": 0.005673493115551798,
+     "degraded": 0.006185759269705322
+    },
+    "library_perfect": {
+     "clean": 0.0005962814185553907,
+     "standard": 0.001380643046065573,
+     "degraded": 0.0014731923575354883
+    },
+    "family_oracle": {
+     "clean": 5.675569756176362e-13,
+     "standard": 5.675569756176362e-13,
+     "degraded": 5.675569756176362e-13
+    }
+   }
+  },
+  "new_information_object": {
+   "optical": {
+    "network": {
+     "clean": 0.4339731583703599,
+     "low": 0.438470957208188,
+     "high": 0.45434846926046
+    },
+    "hybrid_broad": {
+     "clean": 0.5894713714255283,
+     "low": 0.5780959219975209,
+     "high": 0.6639104814989376
+    },
+    "arbiter": {
+     "clean": 0.4202520975120186,
+     "low": 0.42128027640484805,
+     "high": 0.5408062919330032
+    },
+    "library_perfect": {
+     "clean": 0.47797700491544987,
+     "low": 0.47930239043340106,
+     "high": 0.4914278623358471
+    },
+    "family_oracle": {
+     "clean": 0.23659268546568527,
+     "low": 0.23659272677741036,
+     "high": 0.24843802621587058
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.05752738255292916,
+     "standard": 0.0672192306251528,
+     "degraded": 0.06446568996924201
+    },
+    "hybrid_broad": {
+     "clean": 0.007403965918174205,
+     "standard": 0.015578720124737044,
+     "degraded": 0.024803368976206417
+    },
+    "arbiter": {
+     "clean": 0.00851995198844695,
+     "standard": 0.016206167960234025,
+     "degraded": 0.032370618207747996
+    },
+    "library_perfect": {
+     "clean": 0.005651036878611094,
+     "standard": 0.012698916727478388,
+     "degraded": 0.012007284367865027
+    },
+    "family_oracle": {
+     "clean": 5.630974398639805e-12,
+     "standard": 5.630974398639805e-12,
+     "degraded": 5.630974398639805e-12
+    }
+   }
+  },
+  "new_information_free": {
+   "optical": {
+    "network": {
+     "clean": 0.22235765760263626,
+     "low": 0.22278422310766485,
+     "high": 0.2146693101202335
+    },
+    "hybrid_broad": {
+     "clean": 0.04202696292725876,
+     "low": 0.045084331447963887,
+     "high": 0.03710912859322094
+    },
+    "arbiter": {
+     "clean": 0.04799528544862014,
+     "low": 0.04845178171445807,
+     "high": 0.04641388780769007
+    },
+    "library_perfect": {
+     "clean": 0.045037952993728335,
+     "low": 0.044859749348120606,
+     "high": 0.04310012143473142
+    },
+    "family_oracle": {
+     "clean": 0.0024973331384648243,
+     "low": 0.0024973302874414416,
+     "high": 0.002482953602528355
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.11059431067956658,
+     "standard": 0.11061265995404466,
+     "degraded": 0.11466972347532269
+    },
+    "hybrid_broad": {
+     "clean": 0.002496056038122202,
+     "standard": 0.0033935005163784862,
+     "degraded": 0.002567759031072436
+    },
+    "arbiter": {
+     "clean": 0.0037842235939110425,
+     "standard": 0.004492888677760095,
+     "degraded": 0.0032507061021986037
+    },
+    "library_perfect": {
+     "clean": 2.969535982914229e-05,
+     "standard": 0.00011198106480603982,
+     "degraded": 0.0002924290700615372
+    },
+    "family_oracle": {
+     "clean": 5.247650586922421e-57,
+     "standard": 5.247650586922421e-57,
+     "degraded": 5.247650586922421e-57
+    }
+   }
+  },
+  "sensing_vs_camera_memory": {
+   "optical": {
+    "network": {
+     "clean": 0.2602698586279532,
+     "low": 0.26194509689482304,
+     "high": 0.2620518015689571
+    },
+    "hybrid_broad": {
+     "clean": 0.01059225764940066,
+     "low": 0.010619218745253388,
+     "high": 0.07740544145547683
+    },
+    "arbiter": {
+     "clean": 0.012018596904741122,
+     "low": 0.01203327512673676,
+     "high": 0.08032316771928982
+    },
+    "library_perfect": {
+     "clean": 2.1626046343064043e-05,
+     "low": 2.1626046343064043e-05,
+     "high": 2.1626046343064043e-05
+    },
+    "family_oracle": {
+     "clean": 0.00048688960465788963,
+     "low": 0.00048688960696402207,
+     "high": 0.000577977449282208
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.10328073138434347,
+     "standard": 0.1039441153914858,
+     "degraded": 0.10920861047715309
+    },
+    "hybrid_broad": {
+     "clean": 0.0037968648399777046,
+     "standard": 0.0062291273499905965,
+     "degraded": 0.00717042587368148
+    },
+    "arbiter": {
+     "clean": 0.004969749507663686,
+     "standard": 0.006987649409776037,
+     "degraded": 0.00825984662480345
+    },
+    "library_perfect": {
+     "clean": 0.0009030027034664873,
+     "standard": 0.001867729876519461,
+     "degraded": 0.0020296727672886525
+    },
+    "family_oracle": {
+     "clean": 5.532671777937073e-13,
+     "standard": 5.532671777937073e-13,
+     "degraded": 5.532671777937073e-13
+    }
+   }
+  },
+  "sensing_vs_camera_memory_object": {
+   "optical": {
+    "network": {
+     "clean": 0.28599577058546716,
+     "low": 0.28434854803186127,
+     "high": 0.2965105507760393
+    },
+    "hybrid_broad": {
+     "clean": 0.05937598358330796,
+     "low": 0.05921617850931203,
+     "high": 0.5387810229168704
+    },
+    "arbiter": {
+     "clean": 0.05801587503175209,
+     "low": 0.05796216921555076,
+     "high": 0.5355674805179907
+    },
+    "library_perfect": {
+     "clean": 2.138375332805608e-05,
+     "low": 2.138375332805608e-05,
+     "high": 2.138375332805608e-05
+    },
+    "family_oracle": {
+     "clean": 0.0016797733088063022,
+     "low": 0.0016797733088063022,
+     "high": 0.0025404449159228504
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.06025557473786645,
+     "standard": 0.06989409458075523,
+     "degraded": 0.06913252753984331
+    },
+    "hybrid_broad": {
+     "clean": 0.011413906640273598,
+     "standard": 0.020660521183915193,
+     "degraded": 0.041894738718442244
+    },
+    "arbiter": {
+     "clean": 0.01376574871347181,
+     "standard": 0.020742402233197923,
+     "degraded": 0.04864730160541308
+    },
+    "library_perfect": {
+     "clean": 0.008039230518225877,
+     "standard": 0.015846177116504566,
+     "degraded": 0.015349249038754438
+    },
+    "family_oracle": {
+     "clean": 5.056582381431654e-12,
+     "standard": 5.056582381431654e-12,
+     "degraded": 5.056582381431654e-12
+    }
+   }
+  },
+  "sensing_vs_camera_memory_free": {
+   "optical": {
+    "network": {
+     "clean": 0.2571092309433965,
+     "low": 0.25919265927433066,
+     "high": 0.2578182771403978
+    },
+    "hybrid_broad": {
+     "clean": 0.004598798797595064,
+     "low": 0.004648705565031255,
+     "high": 0.020721875168163848
+    },
+    "arbiter": {
+     "clean": 0.0063674747636649,
+     "low": 0.006390554494795143,
+     "high": 0.02439287531042144
+    },
+    "library_perfect": {
+     "clean": 2.1655813917961825e-05,
+     "low": 2.1655813917961825e-05,
+     "high": 2.1655813917961825e-05
+    },
+    "family_oracle": {
+     "clean": 0.0003403345956065275,
+     "low": 0.00034033459819598604,
+     "high": 0.0003368731099938745
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.10856670536473428,
+     "standard": 0.10812742436851482,
+     "degraded": 0.11413226789421331
+    },
+    "hybrid_broad": {
+     "clean": 0.0028610522154068167,
+     "standard": 0.00445611876030208,
+     "degraded": 0.0029042748938596505
+    },
+    "arbiter": {
+     "clean": 0.003889092827771108,
+     "standard": 0.005297771412846803,
+     "degraded": 0.003297934738790867
+    },
+    "library_perfect": {
+     "clean": 2.6261803789878452e-05,
+     "standard": 0.00015036928666842608,
+     "degraded": 0.0003932595828043144
+    },
+    "family_oracle": {
+     "clean": 2.7542545299847547e-107,
+     "standard": 2.7542545299847547e-107,
+     "degraded": 2.7542545299847547e-107
+    }
+   }
+  },
+  "camera_advantage": {
+   "optical": {
+    "network": {
+     "clean": 0.04492131052420785,
+     "low": 0.047900619815537136,
+     "high": 0.07876633021318158
+    },
+    "hybrid_broad": {
+     "clean": 2.9009003572876637e-05,
+     "low": 0.00010128815771519724,
+     "high": 0.017551726021970634
+    },
+    "arbiter": {
+     "clean": 0.00012526081570494007,
+     "low": 0.00022133762047636346,
+     "high": 0.01686953809706577
+    },
+    "library_perfect": {
+     "clean": 2.9009003572876637e-05,
+     "low": 0.00010128815771519724,
+     "high": 0.017551726021970634
+    },
+    "family_oracle": {
+     "clean": 7.063917156137818e-29,
+     "low": 2.218475851696858e-18,
+     "high": 7.764403087827262e-06
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.2431386422261471,
+     "standard": 0.24606101280737508,
+     "degraded": 0.24243823996263378
+    },
+    "hybrid_broad": {
+     "clean": 0.14193153944725748,
+     "standard": 0.14661106930663112,
+     "degraded": 0.14603326010274623
+    },
+    "arbiter": {
+     "clean": 0.10315509325011843,
+     "standard": 0.10498129548105481,
+     "degraded": 0.11698245688247341
+    },
+    "library_perfect": {
+     "clean": 0.10355426238954339,
+     "standard": 0.1035557334911821,
+     "degraded": 0.10355443935462369
+    },
+    "family_oracle": {
+     "clean": 0.007001884985728048,
+     "standard": 0.007001884985728048,
+     "degraded": 0.007001884985728048
+    }
+   }
+  },
+  "camera_advantage_object": {
+   "optical": {
+    "network": {
+     "clean": 0.017772579309146636,
+     "low": 0.018886127690008945,
+     "high": 0.03580013649681347
+    },
+    "hybrid_broad": {
+     "clean": 1.6256868273603747e-05,
+     "low": 7.443817877109917e-05,
+     "high": 0.011514429132061901
+    },
+    "arbiter": {
+     "clean": 7.211903870173014e-05,
+     "low": 0.00013700072012142684,
+     "high": 0.010640503892784996
+    },
+    "library_perfect": {
+     "clean": 1.6256868273603747e-05,
+     "low": 7.443817877109917e-05,
+     "high": 0.011514429132061901
+    },
+    "family_oracle": {
+     "clean": 0.0,
+     "low": 0.0,
+     "high": 8.188637645372142e-06
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.11917632651452421,
+     "standard": 0.12295481279111187,
+     "degraded": 0.12290814296804875
+    },
+    "hybrid_broad": {
+     "clean": 0.1840536618397591,
+     "standard": 0.19025940807845138,
+     "degraded": 0.18865817923199274
+    },
+    "arbiter": {
+     "clean": 0.10618525527317908,
+     "standard": 0.11343257151942376,
+     "degraded": 0.1485952383776883
+    },
+    "library_perfect": {
+     "clean": 0.09486035995061866,
+     "standard": 0.09486034577236502,
+     "degraded": 0.09486044252361807
+    },
+    "family_oracle": {
+     "clean": 0.006501711630932048,
+     "standard": 0.006501711630932048,
+     "degraded": 0.006501711630932048
+    }
+   }
+  },
+  "camera_advantage_free": {
+   "optical": {
+    "network": {
+     "clean": 0.07659523913523274,
+     "low": 0.08175129758714848,
+     "high": 0.1288942032868493
+    },
+    "hybrid_broad": {
+     "clean": 4.3886686802626394e-05,
+     "low": 0.00013261353751088678,
+     "high": 0.02459532998193937
+    },
+    "arbiter": {
+     "clean": 0.00018726035585762632,
+     "low": 0.00031973194100488395,
+     "high": 0.024136838478034106
+    },
+    "library_perfect": {
+     "clean": 4.3886686802626394e-05,
+     "low": 0.00013261353751088678,
+     "high": 0.02459532998193937
+    },
+    "family_oracle": {
+     "clean": 1.5305260220950316e-28,
+     "low": 4.806731088941487e-18,
+     "high": 7.269456381715569e-06
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.38776321076322307,
+     "standard": 0.3896867668067551,
+     "degraded": 0.38189181991391435
+    },
+    "hybrid_broad": {
+     "clean": 0.09278842896315516,
+     "standard": 0.09568735006182558,
+     "degraded": 0.0963035458536518
+    },
+    "arbiter": {
+     "clean": 0.09961985858894881,
+     "standard": 0.09512134616000288,
+     "degraded": 0.08010040238263451
+    },
+    "library_perfect": {
+     "clean": 0.11369727949853266,
+     "standard": 0.1137004834490808,
+     "degraded": 0.11369756658912886
+    },
+    "family_oracle": {
+     "clean": 0.007585428098938307,
+     "standard": 0.007585428098938307,
+     "degraded": 0.007585428098938307
+    }
+   }
+  },
+  "prior_only": {
+   "optical": {
+    "network": {
+     "clean": 0.29590522799214364,
+     "low": 0.29794616339759994,
+     "high": 0.299529809301464
+    },
+    "hybrid_broad": {
+     "clean": 0.2747829173250408,
+     "low": 0.27289286131437135,
+     "high": 0.31198575640902376
+    },
+    "arbiter": {
+     "clean": 0.2090765165923841,
+     "low": 0.21026439037896305,
+     "high": 0.27507013080795867
+    },
+    "library_perfect": {
+     "clean": 0.23460566298971117,
+     "low": 0.23561900333623334,
+     "high": 0.24021121870500245
+    },
+    "family_oracle": {
+     "clean": 0.10269957759858675,
+     "low": 0.10269959804801598,
+     "high": 0.10708284903461164
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.23605363123859002,
+     "standard": 0.2393488512786615,
+     "degraded": 0.23631527590959822
+    },
+    "hybrid_broad": {
+     "clean": 0.15152200912467614,
+     "standard": 0.15586236261915065,
+     "degraded": 0.15503464322387675
+    },
+    "arbiter": {
+     "clean": 0.10725843441408062,
+     "standard": 0.10948492511041921,
+     "degraded": 0.1198653987003162
+    },
+    "library_perfect": {
+     "clean": 0.1137554643293355,
+     "standard": 0.1137554732283644,
+     "degraded": 0.11375547286429032
+    },
+    "family_oracle": {
+     "clean": 0.010031384746951586,
+     "standard": 0.010031384746951586,
+     "degraded": 0.010031384746951586
+    }
+   }
+  },
+  "prior_only_object": {
+   "optical": {
+    "network": {
+     "clean": 0.34775068311477025,
+     "low": 0.35129233868870025,
+     "high": 0.3644288417245926
+    },
+    "hybrid_broad": {
+     "clean": 0.4373626417838631,
+     "low": 0.430012548155778,
+     "high": 0.5104997914410896
+    },
+    "arbiter": {
+     "clean": 0.31215610895360546,
+     "low": 0.313658288305446,
+     "high": 0.43838783397969583
+    },
+    "library_perfect": {
+     "clean": 0.35721667430188364,
+     "low": 0.358986952132757,
+     "high": 0.37045242239000653
+    },
+    "family_oracle": {
+     "clean": 0.17892805037649814,
+     "low": 0.17892809060932974,
+     "high": 0.18649961416366642
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.12060320617989198,
+     "standard": 0.1254273646416409,
+     "degraded": 0.12545947626423137
+    },
+    "hybrid_broad": {
+     "clean": 0.19241582445641076,
+     "standard": 0.19703855968323364,
+     "degraded": 0.1961292848747302
+    },
+    "arbiter": {
+     "clean": 0.11126414607374656,
+     "standard": 0.11804698896802403,
+     "degraded": 0.1467354303113473
+    },
+    "library_perfect": {
+     "clean": 0.10693630217720482,
+     "standard": 0.10693630217720482,
+     "degraded": 0.10693630217720482
+    },
+    "family_oracle": {
+     "clean": 0.008946914582387546,
+     "standard": 0.008946914582387546,
+     "degraded": 0.008946914582387546
+    }
+   }
+  },
+  "prior_only_free": {
+   "optical": {
+    "network": {
+     "clean": 0.22975764278063518,
+     "low": 0.2298838681119306,
+     "high": 0.21672767616945465
+    },
+    "hybrid_broad": {
+     "clean": 0.06735381574097365,
+     "low": 0.07243000783636841,
+     "high": 0.058709475645251134
+    },
+    "arbiter": {
+     "clean": 0.07756130271000658,
+     "low": 0.07834816633838708,
+     "high": 0.06669947109345635
+    },
+    "library_perfect": {
+     "clean": 0.07817107678619317,
+     "low": 0.07821867024849037,
+     "high": 0.07404156895602428
+    },
+    "family_oracle": {
+     "clean": 0.0054426553342578786,
+     "low": 0.005442650542819066,
+     "high": 0.005758109456737476
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.38335230594811587,
+     "standard": 0.38469681335017797,
+     "degraded": 0.377751848042834
+    },
+    "hybrid_broad": {
+     "clean": 0.09934719210587316,
+     "standard": 0.10332726580998794,
+     "degraded": 0.10260359977162443
+    },
+    "arbiter": {
+     "clean": 0.10214770382614818,
+     "standard": 0.09856092324241132,
+     "degraded": 0.08558297796695263
+    },
+    "library_perfect": {
+     "clean": 0.12245576618727597,
+     "standard": 0.12245578644022724,
+     "degraded": 0.12245578561164529
+    },
+    "family_oracle": {
+     "clean": 0.011415017747186,
+     "standard": 0.011415017747186,
+     "degraded": 0.011415017747186
+    }
+   }
+  },
+  "both_now": {
+   "optical": {
+    "network": {
+     "clean": 0.05478853356993068,
+     "low": 0.05507066010857547,
+     "high": 0.056226909797517426
+    },
+    "hybrid_broad": {
+     "clean": 9.287057589529978e-06,
+     "low": 3.3488123449547976e-05,
+     "high": 0.012111061942876766
+    },
+    "arbiter": {
+     "clean": 0.00010613047140366654,
+     "low": 0.00014418570023141285,
+     "high": 0.012547602457181986
+    },
+    "library_perfect": {
+     "clean": 9.287057589529978e-06,
+     "low": 3.3488123449547976e-05,
+     "high": 0.012111061942876766
+    },
+    "family_oracle": {
+     "clean": 2.0873205125873054e-28,
+     "low": 7.602508055685611e-17,
+     "high": 2.0713057617241703e-05
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.10411983030833195,
+     "standard": 0.10411336718686809,
+     "degraded": 0.10843803243451042
+    },
+    "hybrid_broad": {
+     "clean": 0.0031093202610806446,
+     "standard": 0.005056770970191666,
+     "degraded": 0.005756377723729519
+    },
+    "arbiter": {
+     "clean": 0.004516132706614884,
+     "standard": 0.006149627415469135,
+     "degraded": 0.007084280976899618
+    },
+    "library_perfect": {
+     "clean": 0.0007879978422823513,
+     "standard": 0.0016457731921483369,
+     "degraded": 0.0017443789992799036
+    },
+    "family_oracle": {
+     "clean": 5.102231587960977e-13,
+     "standard": 5.102231587960977e-13,
+     "degraded": 5.102231587960977e-13
+    }
+   }
+  },
+  "both_now_object": {
+   "optical": {
+    "network": {
+     "clean": 0.06908339529309604,
+     "low": 0.07794671002671356,
+     "high": 0.13217734582924293
+    },
+    "hybrid_broad": {
+     "clean": 3.1229902871560334e-05,
+     "low": 0.00014737183900965172,
+     "high": 0.07761560215129562
+    },
+    "arbiter": {
+     "clean": 0.0005645691785674143,
+     "low": 0.0007510259468578323,
+     "high": 0.07141017281416101
+    },
+    "library_perfect": {
+     "clean": 3.1229902871560334e-05,
+     "low": 0.00014737183900965172,
+     "high": 0.07761560215129562
+    },
+    "family_oracle": {
+     "clean": 0.0,
+     "low": 0.0,
+     "high": 0.00017447439649643148
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.059297158376354964,
+     "standard": 0.06780559995477958,
+     "degraded": 0.06610102575617612
+    },
+    "hybrid_broad": {
+     "clean": 0.008705704809331853,
+     "standard": 0.017204254730977378,
+     "degraded": 0.03022486598632064
+    },
+    "arbiter": {
+     "clean": 0.010307443835291821,
+     "standard": 0.018315172566212144,
+     "degraded": 0.03749122403558674
+    },
+    "library_perfect": {
+     "clean": 0.007028225450972175,
+     "standard": 0.013873184724581543,
+     "degraded": 0.013490991830085834
+    },
+    "family_oracle": {
+     "clean": 4.7558879233565386e-12,
+     "standard": 4.7558879233565386e-12,
+     "degraded": 4.7558879233565386e-12
+    }
+   }
+  },
+  "both_now_free": {
+   "optical": {
+    "network": {
+     "clean": 0.05307064723000389,
+     "low": 0.052321528677512504,
+     "high": 0.04709955906848267
+    },
+    "hybrid_broad": {
+     "clean": 6.650074112590134e-06,
+     "low": 1.9802137317638137e-05,
+     "high": 0.004239047718012341
+    },
+    "arbiter": {
+     "clean": 5.103755704171425e-05,
+     "low": 7.125861703284324e-05,
+     "high": 0.0054737875782757996
+    },
+    "library_perfect": {
+     "clean": 6.650074112590134e-06,
+     "low": 1.9802137317638137e-05,
+     "high": 0.004239047718012341
+    },
+    "family_oracle": {
+     "clean": 2.3381644497351422e-28,
+     "low": 8.516140169865565e-17,
+     "high": 2.2347743861868976e-06
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.10950639908543183,
+     "standard": 0.10847665649803147,
+     "degraded": 0.11352588615807864
+    },
+    "hybrid_broad": {
+     "clean": 0.0024367742263863516,
+     "standard": 0.003596945977039135,
+     "degraded": 0.0028158748661995018
+    },
+    "arbiter": {
+     "clean": 0.003820161351949896,
+     "standard": 0.004687631893095084,
+     "degraded": 0.0034301237607580744
+    },
+    "library_perfect": {
+     "clean": 3.8077907790779174e-05,
+     "standard": 0.0001763428715884408,
+     "degraded": 0.0003327287075006658
+    },
+    "family_oracle": {
+     "clean": 4.895834028314498e-57,
+     "standard": 4.895834028314498e-57,
+     "degraded": 4.895834028314498e-57
+    }
+   }
+  },
+  "camera_memory": {
+   "optical": {
+    "network": {
+     "clean": 0.2582317448855298,
+     "low": 0.2591336926801966,
+     "high": 0.25887971900688
+    },
+    "hybrid_broad": {
+     "clean": 0.018326511936527963,
+     "low": 0.018321359792235054,
+     "high": 0.1916677995126856
+    },
+    "arbiter": {
+     "clean": 0.018437366276176266,
+     "low": 0.018445471193713488,
+     "high": 0.19280891649404494
+    },
+    "library_perfect": {
+     "clean": 2.1151567900705494e-05,
+     "low": 2.1151567900705494e-05,
+     "high": 2.1151567900705494e-05
+    },
+    "family_oracle": {
+     "clean": 0.0003097158375596856,
+     "low": 0.000309715837375223,
+     "high": 0.00034131622810200287
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.24412905011817318,
+     "standard": 0.24707383654661363,
+     "degraded": 0.24365778303687888
+    },
+    "hybrid_broad": {
+     "clean": 0.14484843564653016,
+     "standard": 0.15216291271592164,
+     "degraded": 0.15251991028261846
+    },
+    "arbiter": {
+     "clean": 0.10386359151181804,
+     "standard": 0.10704987661930448,
+     "degraded": 0.1224303817537671
+    },
+    "library_perfect": {
+     "clean": 0.10213186573414729,
+     "standard": 0.10214445601449067,
+     "degraded": 0.10213477670410569
+    },
+    "family_oracle": {
+     "clean": 0.0063698142231406315,
+     "standard": 0.0063698142231406315,
+     "degraded": 0.0063698142231406315
+    }
+   }
+  },
+  "camera_memory_object": {
+   "optical": {
+    "network": {
+     "clean": 0.18429312959817343,
+     "low": 0.18329818864146452,
+     "high": 0.18556243164314662
+    },
+    "hybrid_broad": {
+     "clean": 0.02794549746780156,
+     "low": 0.027883978137714396,
+     "high": 0.3067379360987116
+    },
+    "arbiter": {
+     "clean": 0.027648225270315335,
+     "low": 0.027624523812743315,
+     "high": 0.3067934015146092
+    },
+    "library_perfect": {
+     "clean": 2.1063959860498137e-05,
+     "low": 2.1063959860498137e-05,
+     "high": 2.1063959860498137e-05
+    },
+    "family_oracle": {
+     "clean": 0.0004017909187977349,
+     "low": 0.0004017909187977349,
+     "high": 0.00044281268943069884
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.11366332934363593,
+     "standard": 0.1189267831185451,
+     "degraded": 0.11986247159680301
+    },
+    "hybrid_broad": {
+     "clean": 0.1791182970707906,
+     "standard": 0.191742959801847,
+     "degraded": 0.19173691648378524
+    },
+    "arbiter": {
+     "clean": 0.10530315229397656,
+     "standard": 0.11531899113997451,
+     "degraded": 0.15972822085940092
+    },
+    "library_perfect": {
+     "clean": 0.09357060226188536,
+     "standard": 0.0935731918065555,
+     "degraded": 0.09357256541058574
+    },
+    "family_oracle": {
+     "clean": 0.005750993613910014,
+     "standard": 0.005750993613910014,
+     "degraded": 0.005750993613910014
+    }
+   }
+  },
+  "camera_memory_free": {
+   "optical": {
+    "network": {
+     "clean": 0.35000091346776824,
+     "low": 0.35325719130946415,
+     "high": 0.3498777242836358
+    },
+    "hybrid_broad": {
+     "clean": 0.00638787471186646,
+     "low": 0.00645268289555042,
+     "high": 0.04884810073818101
+    },
+    "arbiter": {
+     "clean": 0.007005276717353834,
+     "low": 0.007052858227576035,
+     "high": 0.051336677922104605
+    },
+    "library_perfect": {
+     "clean": 2.1260302923395636e-05,
+     "low": 2.1260302923395636e-05,
+     "high": 2.1260302923395636e-05
+    },
+    "family_oracle": {
+     "clean": 0.00019543653141473056,
+     "low": 0.00019543653100132142,
+     "high": 0.00021534354340977963
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.40605703155832756,
+     "standard": 0.4061239959748563,
+     "degraded": 0.3973067628167006
+    },
+    "hybrid_broad": {
+     "clean": 0.1023142783849904,
+     "standard": 0.1030380001191025,
+     "degraded": 0.10384558713795737
+    },
+    "arbiter": {
+     "clean": 0.10207687565855436,
+     "standard": 0.09678663647714067,
+     "degraded": 0.07613803950018669
+    },
+    "library_perfect": {
+     "clean": 0.1127577075599586,
+     "standard": 0.11278271028803823,
+     "degraded": 0.11276179492155587
+    },
+    "family_oracle": {
+     "clean": 0.007137865566676663,
+     "standard": 0.007137865566676663,
+     "degraded": 0.007137865566676663
+    }
+   }
+  },
+  "box": {
+   "optical": {
+    "network": {
+     "clean": 0.10759867098467622,
+     "low": 0.10935827329921854,
+     "high": 0.12294392563207247
+    },
+    "hybrid_broad": {
+     "clean": 0.03279743235283345,
+     "low": 0.03277977436066531,
+     "high": 0.06201024206175096
+    },
+    "arbiter": {
+     "clean": 0.02625930161417953,
+     "low": 0.026453212506951127,
+     "high": 0.058448230705117954
+    },
+    "library_perfect": {
+     "clean": 0.026953337507190495,
+     "low": 0.02707901204126431,
+     "high": 0.03863736398402565
+    },
+    "family_oracle": {
+     "clean": 0.010878870799668771,
+     "low": 0.010878872705063249,
+     "high": 0.01136117600203738
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.18621939165441115,
+     "standard": 0.18809798741022116,
+     "degraded": 0.18773684925242531
+    },
+    "hybrid_broad": {
+     "clean": 0.08649222266827096,
+     "standard": 0.09021655021749335,
+     "degraded": 0.09018569592355423
+    },
+    "arbiter": {
+     "clean": 0.06346279358671797,
+     "standard": 0.06532658968923337,
+     "degraded": 0.07292244098655194
+    },
+    "library_perfect": {
+     "clean": 0.06243839780496962,
+     "standard": 0.06278766536625015,
+     "degraded": 0.06282889542791528
+    },
+    "family_oracle": {
+     "clean": 0.004370676569728527,
+     "standard": 0.004370676569728527,
+     "degraded": 0.004370676569728527
+    }
+   }
+  },
+  "box_object": {
+   "optical": {
+    "network": {
+     "clean": 0.09530824270812992,
+     "low": 0.09723112343691452,
+     "high": 0.11528537006041002
+    },
+    "hybrid_broad": {
+     "clean": 0.07431250693057552,
+     "low": 0.07313213492116258,
+     "high": 0.13417253708289814
+    },
+    "arbiter": {
+     "clean": 0.05399982637485404,
+     "low": 0.05427603025796471,
+     "high": 0.12080027950845615
+    },
+    "library_perfect": {
+     "clean": 0.057585814741139885,
+     "low": 0.0578968470612945,
+     "high": 0.07371537207891524
+    },
+    "family_oracle": {
+     "clean": 0.028713331893004495,
+     "low": 0.028713338090513123,
+     "high": 0.029994618784687364
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.1118754802742753,
+     "standard": 0.11656823795113329,
+     "degraded": 0.11643094786244461
+    },
+    "hybrid_broad": {
+     "clean": 0.16396085362972992,
+     "standard": 0.17091157715114774,
+     "degraded": 0.17143827865212244
+    },
+    "arbiter": {
+     "clean": 0.09553439629311229,
+     "standard": 0.10303585738607124,
+     "degraded": 0.13659097161568
+    },
+    "library_perfect": {
+     "clean": 0.08586443301612084,
+     "standard": 0.08669018882778225,
+     "degraded": 0.08663769780075421
+    },
+    "family_oracle": {
+     "clean": 0.005980440576872789,
+     "standard": 0.005980440576872789,
+     "degraded": 0.005980440576872789
+    }
+   }
+  },
+  "box_free": {
+   "optical": {
+    "network": {
+     "clean": 0.114675883019079,
+     "low": 0.11634146452879397,
+     "high": 0.12735396085935122
+    },
+    "hybrid_broad": {
+     "clean": 0.008891757237231316,
+     "low": 0.009543626250164928,
+     "high": 0.02045694129286188
+    },
+    "arbiter": {
+     "clean": 0.010285442017151456,
+     "low": 0.010431966038735979,
+     "high": 0.02254397576530086
+    },
+    "library_perfect": {
+     "clean": 0.009314201453861972,
+     "low": 0.009333141191978795,
+     "high": 0.018438352570747826
+    },
+    "family_oracle": {
+     "clean": 0.0006092317084334392,
+     "low": 0.0006092311422946853,
+     "high": 0.000631458327725091
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.2290289351841606,
+     "standard": 0.2292870487105266,
+     "degraded": 0.22879701185099985
+    },
+    "hybrid_broad": {
+     "clean": 0.04188336811961465,
+     "standard": 0.04374983621199913,
+     "degraded": 0.04339792389690502
+    },
+    "arbiter": {
+     "clean": 0.044994964188989184,
+     "standard": 0.043612416907976015,
+     "degraded": 0.036260114740274976
+    },
+    "library_perfect": {
+     "clean": 0.048948955892592946,
+     "standard": 0.04902384665397935,
+     "degraded": 0.049119044242393904
+    },
+    "family_oracle": {
+     "clean": 0.0034437242335230984,
+     "standard": 0.0034437242335230984,
+     "degraded": 0.0034437242335230984
+    }
+   }
+  },
+  "both_now_object_near": {
+   "optical": {
+    "network": {
+     "clean": 0.06100339394831793,
+     "low": 0.06783628246934252,
+     "high": 0.12230639810674197
+    },
+    "hybrid_broad": {
+     "clean": 5.030186159849883e-05,
+     "low": 0.00014245249462609678,
+     "high": 0.06850257723590951
+    },
+    "arbiter": {
+     "clean": 0.00046598368582442866,
+     "low": 0.0006017979614475744,
+     "high": 0.0626745018082872
+    },
+    "library_perfect": {
+     "clean": 5.030186159849883e-05,
+     "low": 0.00014245249462609678,
+     "high": 0.06850257723590951
+    },
+    "family_oracle": {
+     "clean": 0.0,
+     "low": 0.0,
+     "high": 0.00011332835400257084
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.044518861545888334,
+     "standard": 0.05019510402326499,
+     "degraded": 0.04772807388473516
+    },
+    "hybrid_broad": {
+     "clean": 0.012759450941694893,
+     "standard": 0.017039414259656712,
+     "degraded": 0.02019282108303145
+    },
+    "arbiter": {
+     "clean": 0.011818205998034756,
+     "standard": 0.016509482464048503,
+     "degraded": 0.021968843590131147
+    },
+    "library_perfect": {
+     "clean": 0.011529191787519525,
+     "standard": 0.014519238415332088,
+     "degraded": 0.012463335534573882
+    },
+    "family_oracle": {
+     "clean": 3.3417883488575366e-13,
+     "standard": 3.3417883488575366e-13,
+     "degraded": 3.3417883488575366e-13
+    }
+   }
+  },
+  "both_now_object_mid": {
+   "optical": {
+    "network": {
+     "clean": 0.07417797414390265,
+     "low": 0.0841526286811477,
+     "high": 0.13884954425393609
+    },
+    "hybrid_broad": {
+     "clean": 1.7222961288703178e-05,
+     "low": 0.00014000745288342357,
+     "high": 0.08139324829806593
+    },
+    "arbiter": {
+     "clean": 0.000600212423171002,
+     "low": 0.0008108310068843026,
+     "high": 0.07588237928339461
+    },
+    "library_perfect": {
+     "clean": 1.7222961288703178e-05,
+     "low": 0.00014000745288342357,
+     "high": 0.08139324829806593
+    },
+    "family_oracle": {
+     "clean": 0.0,
+     "low": 0.0,
+     "high": 0.00018226486979867605
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.06832788205139248,
+     "standard": 0.07878403443816967,
+     "degraded": 0.07733020382915048
+    },
+    "hybrid_broad": {
+     "clean": 0.005382064345752712,
+     "standard": 0.015505313414611019,
+     "degraded": 0.031055408825423826
+    },
+    "arbiter": {
+     "clean": 0.0091622777595076,
+     "standard": 0.01834699373190821,
+     "degraded": 0.041229762450582776
+    },
+    "library_perfect": {
+     "clean": 0.0034290762282770983,
+     "standard": 0.011769992513155336,
+     "degraded": 0.011791910704348934
+    },
+    "family_oracle": {
+     "clean": 5.336493565879343e-12,
+     "standard": 5.336493565879343e-12,
+     "degraded": 5.336493565879343e-12
+    }
+   }
+  },
+  "both_now_object_far": {
+   "optical": {
+    "network": {
+     "clean": 0.07953279411217518,
+     "low": 0.09172911945994498,
+     "high": 0.14306521220830434
+    },
+    "hybrid_broad": {
+     "clean": 1.4863784899112696e-05,
+     "low": 0.00019756051878779405,
+     "high": 0.09764307187987409
+    },
+    "arbiter": {
+     "clean": 0.0008031021068059751,
+     "low": 0.0010875850976027326,
+     "high": 0.08704484517698743
+    },
+    "library_perfect": {
+     "clean": 1.4863784899112696e-05,
+     "low": 0.00019756051878779405,
+     "high": 0.09764307187987409
+    },
+    "family_oracle": {
+     "clean": 0.0,
+     "low": 0.0,
+     "high": 0.0003823714751099686
+    }
+   },
+   "acoustic": {
+    "network": {
+     "clean": 0.07961191120464113,
+     "standard": 0.09110486229959595,
+     "degraded": 0.0913494425915151
+    },
+    "hybrid_broad": {
+     "clean": 0.006677900699987093,
+     "standard": 0.024966961673435432,
+     "degraded": 0.06620829612073377
+    },
+    "arbiter": {
+     "clean": 0.009160193115100756,
+     "standard": 0.0252846527958304,
+     "degraded": 0.08289383123768605
+    },
+    "library_perfect": {
+     "clean": 0.004394959124410632,
+     "standard": 0.02013901466337645,
+     "degraded": 0.024648193717811587
+    },
+    "family_oracle": {
+     "clean": 1.971751955616542e-11,
+     "standard": 1.971751955616542e-11,
+     "degraded": 1.971751955616542e-11
+    }
+   }
+  }
+ },
+ "region_shares": {
+  "new_information": {
+   "share_of_all_box_pixels": 0.06780645691351025,
+   "scenes_with_pixels": 99,
+   "empty_scene_share": 0.3125
+  },
+  "new_information_object": {
+   "share_of_all_box_pixels": 0.006834346045415421,
+   "scenes_with_pixels": 85,
+   "empty_scene_share": 0.4097222222222222
+  },
+  "new_information_free": {
+   "share_of_all_box_pixels": 0.06097211086809483,
+   "scenes_with_pixels": 99,
+   "empty_scene_share": 0.3125
+  },
+  "sensing_vs_camera_memory": {
+   "share_of_all_box_pixels": 0.045007962786053374,
+   "scenes_with_pixels": 104,
+   "empty_scene_share": 0.2777777777777778
+  },
+  "sensing_vs_camera_memory_object": {
+   "share_of_all_box_pixels": 0.004924557076401017,
+   "scenes_with_pixels": 95,
+   "empty_scene_share": 0.3402777777777778
+  },
+  "sensing_vs_camera_memory_free": {
+   "share_of_all_box_pixels": 0.04008340570965236,
+   "scenes_with_pixels": 104,
+   "empty_scene_share": 0.2777777777777778
+  },
+  "camera_advantage": {
+   "share_of_all_box_pixels": 0.43803465049888196,
+   "scenes_with_pixels": 144,
+   "empty_scene_share": 0.0
+  },
+  "camera_advantage_object": {
+   "share_of_all_box_pixels": 0.23586621703400082,
+   "scenes_with_pixels": 143,
+   "empty_scene_share": 0.006944444444444444
+  },
+  "camera_advantage_free": {
+   "share_of_all_box_pixels": 0.20216843346488111,
+   "scenes_with_pixels": 144,
+   "empty_scene_share": 0.0
+  },
+  "prior_only": {
+   "share_of_all_box_pixels": 0.0878416686186481,
+   "scenes_with_pixels": 94,
+   "empty_scene_share": 0.3472222222222222
+  },
+  "prior_only_object": {
+   "share_of_all_box_pixels": 0.049244550726202006,
+   "scenes_with_pixels": 84,
+   "empty_scene_share": 0.4166666666666667
+  },
+  "prior_only_free": {
+   "share_of_all_box_pixels": 0.0385971178924461,
+   "scenes_with_pixels": 94,
+   "empty_scene_share": 0.3472222222222222
+  },
+  "both_now": {
+   "share_of_all_box_pixels": 0.29282985750813667,
+   "scenes_with_pixels": 144,
+   "empty_scene_share": 0.0
+  },
+  "both_now_object": {
+   "share_of_all_box_pixels": 0.031415495338705406,
+   "scenes_with_pixels": 143,
+   "empty_scene_share": 0.006944444444444444
+  },
+  "both_now_free": {
+   "share_of_all_box_pixels": 0.26141436216943126,
+   "scenes_with_pixels": 144,
+   "empty_scene_share": 0.0
+  },
+  "camera_memory": {
+   "share_of_all_box_pixels": 0.0663182217513975,
+   "scenes_with_pixels": 102,
+   "empty_scene_share": 0.2916666666666667
+  },
+  "camera_memory_object": {
+   "share_of_all_box_pixels": 0.03672711039795013,
+   "scenes_with_pixels": 95,
+   "empty_scene_share": 0.3402777777777778
+  },
+  "camera_memory_free": {
+   "share_of_all_box_pixels": 0.029591111353447365,
+   "scenes_with_pixels": 102,
+   "empty_scene_share": 0.2916666666666667
+  },
+  "box": {
+   "share_of_all_box_pixels": 1.0,
+   "scenes_with_pixels": 144,
+   "empty_scene_share": 0.0
+  },
+  "box_object": {
+   "share_of_all_box_pixels": 0.36541426424580165,
+   "scenes_with_pixels": 144,
+   "empty_scene_share": 0.0
+  },
+  "box_free": {
+   "share_of_all_box_pixels": 0.6345857357541983,
+   "scenes_with_pixels": 144,
+   "empty_scene_share": 0.0
+  },
+  "both_now_object_near": {
+   "share_of_all_box_pixels": 0.013548234898757538,
+   "scenes_with_pixels": 105,
+   "empty_scene_share": 0.2708333333333333
+  },
+  "both_now_object_mid": {
+   "share_of_all_box_pixels": 0.014422963684613955,
+   "scenes_with_pixels": 140,
+   "empty_scene_share": 0.027777777777777776
+  },
+  "both_now_object_far": {
+   "share_of_all_box_pixels": 0.003444296755333917,
+   "scenes_with_pixels": 75,
+   "empty_scene_share": 0.4791666666666667
+  }
+ },
+ "diagnostics": {
+  "optical_gate": {
+   "familiar": {
+    "clean": 0.9173134484038409,
+    "low": 0.917314303280624,
+    "high": 0.633438686786628
+   },
+   "polygons": {
+    "clean": 0.06087218634019023,
+    "low": 0.06087003039684655,
+    "high": 0.06881091076137374
+   },
+   "scale_10": {
+    "clean": 0.07205747890065156,
+    "low": 0.07205783622503487,
+    "high": 0.06850487372850934
+   },
+   "scale_20": {
+    "clean": 0.03247191521880724,
+    "low": 0.03247191593520012,
+    "high": 0.12552745673958154
+   },
+   "geometry": {
+    "clean": 0.06780267890022895,
+    "low": 0.06780391057991887,
+    "high": 0.14449677396745006
+   },
+   "motion": {
+    "clean": 0.9004181581917222,
+    "low": 0.9004181844477611,
+    "high": 0.6326333882242428
+   },
+   "combined": {
+    "clean": 0.08365077332310425,
+    "low": 0.08365152259497581,
+    "high": 0.1528604540068055
+   },
+   "compositions": {
+    "clean": 0.07497066478095725,
+    "low": 0.07497865408138385,
+    "high": 0.08182266627393954
+   }
+  },
+  "acoustic_gate": {
+   "familiar": {
+    "clean": 0.7596311047232898,
+    "standard": 0.786060799684685,
+    "degraded": 0.8400785902099047
+   },
+   "polygons": {
+    "clean": 1.927908662448655e-07,
+    "standard": 8.406820722382014e-06,
+    "degraded": 5.148315275048573e-05
+   },
+   "scale_10": {
+    "clean": 0.003850537942650328,
+    "standard": 0.0031699332389885653,
+    "degraded": 0.0027080266053523473
+   },
+   "scale_20": {
+    "clean": 0.3800134031918667,
+    "standard": 0.38057105056106555,
+    "degraded": 0.502236798667411
+   },
+   "geometry": {
+    "clean": 3.1019699528718464e-08,
+    "standard": 1.758831567671267e-05,
+    "degraded": 5.942505176253042e-05
+   },
+   "motion": {
+    "clean": 0.765542742700522,
+    "standard": 0.8031991677171887,
+    "degraded": 0.7912864231396678
+   },
+   "combined": {
+    "clean": 3.553377594924514e-08,
+    "standard": 1.7416081855483204e-05,
+    "degraded": 5.993621342906361e-05
+   },
+   "compositions": {
+    "clean": 0.0470391466098978,
+    "standard": 0.044057047630727694,
+    "degraded": 0.039912794426156334
+   }
+  },
+  "optical_novelty": {
+   "familiar": {
+    "clean": -15.528152092171618,
+    "low": -15.527833910081398,
+    "high": -0.4467041299991852
+   },
+   "polygons": {
+    "clean": 44.46157211378141,
+    "low": 44.46041223346666,
+    "high": 50.38055603933512
+   },
+   "scale_10": {
+    "clean": 39.74298901106586,
+    "low": 39.742848339434964,
+    "high": 41.88653182725737
+   },
+   "scale_20": {
+    "clean": 67.6262343267262,
+    "low": 67.62632626556808,
+    "high": 39.783704287908904
+   },
+   "geometry": {
+    "clean": 48.29376408331318,
+    "low": 48.29163971168091,
+    "high": 54.817899599442896
+   },
+   "motion": {
+    "clean": -14.922458920299,
+    "low": -14.922074501341678,
+    "high": 0.04860793795450138
+   },
+   "combined": {
+    "clean": 48.67206436523436,
+    "low": 48.66974816088895,
+    "high": 53.76189560837499
+   },
+   "compositions": {
+    "clean": 32.55874212293178,
+    "low": 32.55610251762066,
+    "high": 35.51112106844567
+   }
+  },
+  "acoustic_novelty": {
+   "familiar": {
+    "clean": -1.5186322824221803,
+    "standard": -1.6965052471735762,
+    "degraded": -1.4326717172361432
+   },
+   "polygons": {
+    "clean": 49.50136027315021,
+    "standard": 52.55367103425217,
+    "degraded": 65.00484169225011
+   },
+   "scale_10": {
+    "clean": 40.78347692465957,
+    "standard": 43.1649323882002,
+    "degraded": 59.26230237992637
+   },
+   "scale_20": {
+    "clean": 0.6853765842016514,
+    "standard": 0.6574553948368433,
+    "degraded": 0.6934950237035775
+   },
+   "geometry": {
+    "clean": 69.62653715670754,
+    "standard": 73.45637248060723,
+    "degraded": 85.47796502914184
+   },
+   "motion": {
+    "clean": -1.6049629073054104,
+    "standard": -1.9745775841539437,
+    "degraded": -1.2108257840885963
+   },
+   "combined": {
+    "clean": 72.08430816693503,
+    "standard": 75.25271338652007,
+    "degraded": 86.01908315622164
+   },
+   "compositions": {
+    "clean": 43.54914174738558,
+    "standard": 44.97110587215538,
+    "degraded": 52.75222658856454
+   }
+  }
+ },
+ "scenes": 144
+}

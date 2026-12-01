@@ -1,0 +1,8 @@
+{
+ "device": "cpu (numpy)",
+ "protected": {
+  "verified_files": 0,
+  "changed_files": []
+ },
+ "verdict": "environment validated"
+}

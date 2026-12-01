@@ -1,0 +1,56 @@
+{
+ "rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "P1_new_information",
+   "P2_sensing_vs_camera_memory",
+   "P3_camera_advantage",
+   "P4_prior_only"
+  ],
+  "precision": "the pilot's scene-bootstrap 95% half-width scaled by sqrt(24 / N) <= max(0.25 x |estimate|, 0.002), for all four primary contrasts",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule whose projected evaluation time is within the cap; otherwise the largest candidate within the cap; if every candidate exceeds the cap, the smallest (flagged). Precommitted: the cap may bind, and an inconclusive primary is a reportable outcome"
+ },
+ "contrasts": {
+  "P1_new_information": {
+   "estimate": -0.06729329366852732,
+   "half_width": 0.019111582333547296,
+   "scenes_with_pixels": 13,
+   "scenes": 24
+  },
+  "P2_sensing_vs_camera_memory": {
+   "estimate": -0.009191819252860734,
+   "half_width": 0.0132297667405113,
+   "scenes_with_pixels": 18,
+   "scenes": 24
+  },
+  "P3_camera_advantage": {
+   "estimate": 0.10592906259362951,
+   "half_width": 0.00701177300421503,
+   "scenes_with_pixels": 24,
+   "scenes": 24
+  },
+  "P4_prior_only": {
+   "estimate": -0.05532264035588297,
+   "half_width": 0.06135261927515263,
+   "scenes_with_pixels": 11,
+   "scenes": 24
+  }
+ },
+ "seconds_per_scene": 45.61947165926298,
+ "projected_minutes": {
+  "48": 36.49557732741038,
+  "96": 72.99115465482076,
+  "144": 109.48673198223113,
+  "192": 145.98230930964152,
+  "240": 182.4778866370519
+ },
+ "time_cap_exceeded_by_every_candidate": false,
+ "recommended_test_scenes": 144
+}

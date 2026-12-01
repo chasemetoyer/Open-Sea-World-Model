@@ -1,0 +1,68 @@
+{
+ "label": "POWER PILOT on dedicated smoke seeds; not test data and not evidence",
+ "seeds": {
+  "forecasting": 799785,
+  "discovery": 799786
+ },
+ "scenes": {
+  "forecasting": 45,
+  "discovery": 36
+ },
+ "run": "results/stage_7_4_7_6_v2/20261129_retest_v1",
+ "rule": "for each part, N = the smallest multiple of 3 (forecasting) or 12 (discovery: 3 occluder widths x 4 polygon pairs) such that 1.96 * SD / sqrt(N * f) <= target for both of the part's primary contrasts, where SD is the scene-level SD of the paired high - clean difference on the pilot scenes and f the fraction of scenes where it is defined; targets: F1_forecaster_brier 0.00025, F1_cvae_energy 0.0008, D1_polygons_unseen 0.0025, D1_polygons_deep 0.004; bounded to [150, 450] (forecasting) and [96, 288] (discovery). The upper bounds keep the single evaluation near 3 hours at the smoke-run timing (about 12-15 s per scene and part)",
+ "targets": {
+  "F1_forecaster_brier": 0.00025,
+  "F1_cvae_energy": 0.0008,
+  "D1_polygons_unseen": 0.0025,
+  "D1_polygons_deep": 0.004
+ },
+ "bounds": {
+  "forecasting": [
+   150,
+   450
+  ],
+  "discovery": [
+   96,
+   288
+  ]
+ },
+ "scene_level_sd_and_defined_fraction": {
+  "F1_forecaster_brier": {
+   "sd": 0.0004070698494172689,
+   "defined_fraction": 1.0
+  },
+  "F1_cvae_energy": {
+   "sd": 0.0026650283966088346,
+   "defined_fraction": 1.0
+  },
+  "D1_polygons_unseen": {
+   "sd": 0.008916959598820938,
+   "defined_fraction": 0.5277777777777778
+  },
+  "D1_polygons_deep": {
+   "sd": 0.018101370692562114,
+   "defined_fraction": 0.3055555555555556
+  }
+ },
+ "chosen_test_scenes": {
+  "forecasting": 150,
+  "discovery": 264
+ },
+ "projected_95_half_width_at_chosen_n": {
+  "F1_forecaster_brier": 6.514474348860102e-05,
+  "F1_cvae_energy": 0.00042649336848565704,
+  "D1_polygons_unseen": 0.0014806259501494836,
+  "D1_polygons_deep": 0.003950212673173817
+ },
+ "seconds_per_scene": {
+  "forecasting": 6.843124442630344,
+  "discovery": 10.936784419748518
+ },
+ "estimated_evaluation_hours": 1.0871610425578224,
+ "sha256_at_pilot": {
+  "experiments/stage_7_4_7_6_v2.py": "82d408c2cdb7c0f4177ef5185757f74245291489f9707e9f801892ee2e7541ed",
+  "src/underwater_retest_v2.py": "cd71d97f34360904144e190fcd0abfd4b48d78162785f430211620647c322b39",
+  "experiments/stage_7_4_7_6_v2_pilot.py": "3d3e63db53388ad6109e0f7a78584487c5b4f538e7a82e1faf1ddc0cf576c0cc"
+ },
+ "note": "mean differences are deliberately not recorded"
+}

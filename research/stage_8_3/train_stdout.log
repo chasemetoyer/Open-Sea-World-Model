@@ -1,0 +1,50 @@
+[20:29:21] Stage 8.3 training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_3/20261130_acoustic_memory_v1/training (smoke=False, device=mps)
+[20:34:03] regenerated 4096 training and 512 validation episodes (282 s); identical to the Stage 8.2 episodes
+[20:34:16] evidence reader values {'lit': 0.0002068405074028951, 'first': 0.01192451961358033, 'near': 0.7992609974782853, 'echo': 0.5760494853426567, 'behind': 0.20272185972792867, 'uncovered': 0.0}; alpha 0.03
+[20:34:51] forecaster_s830611 epoch 1: train 0.1161775 val future Brier 0.0120788 val BCE 0.0445803
+[20:35:25] forecaster_s830611 epoch 2: train 0.0378920 val future Brier 0.0097598 val BCE 0.0329268
+[20:35:58] forecaster_s830611 epoch 3: train 0.0307124 val future Brier 0.0093183 val BCE 0.0306807
+[20:36:32] forecaster_s830611 epoch 4: train 0.0268880 val future Brier 0.0079274 val BCE 0.0259685
+[20:37:05] forecaster_s830611 epoch 5: train 0.0243480 val future Brier 0.0073743 val BCE 0.0240867
+[20:37:38] forecaster_s830611 epoch 6: train 0.0219556 val future Brier 0.0067335 val BCE 0.0219431
+[20:38:12] forecaster_s830611 epoch 7: train 0.0206563 val future Brier 0.0064714 val BCE 0.0208849
+[20:38:45] forecaster_s830611 epoch 8: train 0.0191945 val future Brier 0.0059414 val BCE 0.0192062
+[20:39:18] forecaster_s830611 epoch 9: train 0.0180721 val future Brier 0.0056669 val BCE 0.0182952
+[20:39:51] forecaster_s830611 epoch 10: train 0.0172273 val future Brier 0.0055177 val BCE 0.0178636
+[20:40:23] forecaster_s830611 epoch 11: train 0.0165515 val future Brier 0.0052911 val BCE 0.0171100
+[20:40:56] forecaster_s830611 epoch 12: train 0.0159104 val future Brier 0.0053229 val BCE 0.0171962
+[20:41:29] forecaster_s830611 epoch 13: train 0.0155177 val future Brier 0.0051629 val BCE 0.0167257
+[20:42:01] forecaster_s830611 epoch 14: train 0.0152331 val future Brier 0.0051378 val BCE 0.0166189
+[20:42:32] forecaster_s830611 epoch 15: train 0.0150944 val future Brier 0.0051313 val BCE 0.0166161
+[20:43:03] forecaster_s830612 epoch 1: train 0.1142896 val future Brier 0.0124397 val BCE 0.0450771
+[20:43:35] forecaster_s830612 epoch 2: train 0.0378465 val future Brier 0.0097796 val BCE 0.0328244
+[20:44:06] forecaster_s830612 epoch 3: train 0.0309898 val future Brier 0.0086536 val BCE 0.0284302
+[20:44:37] forecaster_s830612 epoch 4: train 0.0274523 val future Brier 0.0080869 val BCE 0.0262922
+[20:45:09] forecaster_s830612 epoch 5: train 0.0242842 val future Brier 0.0073156 val BCE 0.0237372
+[20:45:43] forecaster_s830612 epoch 6: train 0.0223108 val future Brier 0.0066235 val BCE 0.0215543
+[20:46:19] forecaster_s830612 epoch 7: train 0.0206838 val future Brier 0.0061769 val BCE 0.0200123
+[20:46:52] forecaster_s830612 epoch 8: train 0.0190595 val future Brier 0.0061580 val BCE 0.0198501
+[20:47:24] forecaster_s830612 epoch 9: train 0.0179672 val future Brier 0.0058506 val BCE 0.0187861
+[20:47:55] forecaster_s830612 epoch 10: train 0.0170901 val future Brier 0.0055649 val BCE 0.0179429
+[20:48:27] forecaster_s830612 epoch 11: train 0.0162574 val future Brier 0.0053490 val BCE 0.0172625
+[20:48:58] forecaster_s830612 epoch 12: train 0.0157956 val future Brier 0.0051840 val BCE 0.0167079
+[20:49:29] forecaster_s830612 epoch 13: train 0.0153676 val future Brier 0.0051790 val BCE 0.0166848
+[20:50:01] forecaster_s830612 epoch 14: train 0.0150807 val future Brier 0.0050707 val BCE 0.0163871
+[20:50:33] forecaster_s830612 epoch 15: train 0.0149423 val future Brier 0.0050906 val BCE 0.0164195
+[20:51:06] forecaster_s830613 epoch 1: train 0.1023553 val future Brier 0.0113805 val BCE 0.0410518
+[20:51:38] forecaster_s830613 epoch 2: train 0.0362322 val future Brier 0.0094145 val BCE 0.0313036
+[20:52:10] forecaster_s830613 epoch 3: train 0.0293648 val future Brier 0.0084911 val BCE 0.0275680
+[20:52:43] forecaster_s830613 epoch 4: train 0.0256321 val future Brier 0.0077305 val BCE 0.0249227
+[20:53:15] forecaster_s830613 epoch 5: train 0.0229908 val future Brier 0.0070666 val BCE 0.0229353
+[20:53:47] forecaster_s830613 epoch 6: train 0.0207058 val future Brier 0.0062025 val BCE 0.0200935
+[20:54:19] forecaster_s830613 epoch 7: train 0.0191382 val future Brier 0.0057029 val BCE 0.0185521
+[20:54:52] forecaster_s830613 epoch 8: train 0.0179511 val future Brier 0.0056238 val BCE 0.0183134
+[20:55:23] forecaster_s830613 epoch 9: train 0.0167603 val future Brier 0.0053742 val BCE 0.0173311
+[20:55:55] forecaster_s830613 epoch 10: train 0.0159789 val future Brier 0.0051613 val BCE 0.0166493
+[20:56:26] forecaster_s830613 epoch 11: train 0.0153093 val future Brier 0.0049620 val BCE 0.0160572
+[20:56:57] forecaster_s830613 epoch 12: train 0.0148081 val future Brier 0.0049780 val BCE 0.0160224
+[20:57:28] forecaster_s830613 epoch 13: train 0.0144500 val future Brier 0.0048499 val BCE 0.0156601
+[20:57:59] forecaster_s830613 epoch 14: train 0.0141941 val future Brier 0.0048394 val BCE 0.0156259
+[20:58:30] forecaster_s830613 epoch 15: train 0.0140666 val future Brier 0.0048362 val BCE 0.0156222
+[20:58:30] training done (1748 s)
+exit=0

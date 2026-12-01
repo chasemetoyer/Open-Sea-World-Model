@@ -1,0 +1,282 @@
+......................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 294 tests in 272.110s
+
+OK
+{
+  "replayed_arrays_exact": 1088,
+  "reconstructed_metric_rows": 192,
+  "artifact_checksums_verified": 265,
+  "preservation": {
+    "verified_files": 525,
+    "changed_files": []
+  }
+}
+{
+ "artifacts_verified": 25,
+ "summary_reconstructed": true,
+ "data_regenerated": true,
+ "replay_max_brier_difference": 0.0,
+ "protected": {
+  "verified_files": 792,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 21,
+ "summary_reconstructed": true,
+ "data_regenerated": true,
+ "scene_0_replay_max_difference": 0.0,
+ "protected": {
+  "verified_files": 883,
+  "changed_files": []
+ }
+}
+[07:57:35] loaded frame_only_forecaster_seed74011.pt
+[07:57:35] loaded frame_only_forecaster_seed74012.pt
+[07:57:35] loaded frame_only_forecaster_seed74013.pt
+[07:57:35] loaded temporal_forecaster_seed74021.pt
+[07:57:35] loaded temporal_forecaster_seed74022.pt
+[07:57:35] loaded temporal_forecaster_seed74023.pt
+[07:57:35] loaded trajectory_cvae_seed74031.pt
+[07:57:35] loaded trajectory_cvae_seed74032.pt
+[07:57:35] loaded trajectory_cvae_seed74033.pt
+{
+ "artifacts_verified": 22,
+ "summary_reconstructed": true,
+ "data_regenerated": true,
+ "scene_0_replay_max_difference": 0.0,
+ "protected": {
+  "verified_files": 966,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 8,
+ "summary_reconstructed": true,
+ "protected": {
+  "verified_files": 970,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 9,
+ "summary_reconstructed": true,
+ "protected": {
+  "verified_files": 1104,
+  "changed_files": []
+ }
+}
+{
+ "training_artifacts_verified": 10,
+ "data_regenerated": true,
+ "training_code_unchanged": true,
+ "validation_replay_max_difference": 0.0
+}
+{
+ "artifacts_verified": 25,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_checks_rerun_on_all_test_scenes": true,
+ "replay_scenes": 2,
+ "replay_max_metric_difference": 0.0,
+ "training": {
+  "training_artifacts_verified": 10,
+  "data_regenerated": true,
+  "training_code_unchanged": true,
+  "validation_replay_max_difference": 0.0
+ },
+ "verdicts": {
+  "Q1_turbidity_hurts_in_v2": "supported",
+  "T2_ideal_observer": "turbidity_costs_information",
+  "Q2_reversal_was_leakage": "supported"
+ },
+ "protected": {
+  "verified_files": 1173,
+  "changed_files": []
+ }
+}
+{
+ "training_artifacts_verified": 13,
+ "data_regenerated": true,
+ "training_code_unchanged": true,
+ "validation_replay_difference": {
+  "frame_only_forecaster_s74011": 0.0,
+  "frame_only_forecaster_s74012": 0.0,
+  "frame_only_forecaster_s74013": 0.0,
+  "temporal_forecaster_s74021": 0.0,
+  "temporal_forecaster_s74022": 0.0,
+  "temporal_forecaster_s74023": 0.0,
+  "trajectory_cvae_s74031": 0.0,
+  "trajectory_cvae_s74032": 0.0,
+  "trajectory_cvae_s74033": 0.0
+ },
+ "replay_tolerance": {
+  "frame_only_forecaster": 1e-05,
+  "temporal_forecaster": 1e-05,
+  "trajectory_cvae": 0.0001
+ }
+}
+{
+ "artifacts_verified": 28,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_checks_rerun_on_all_test_scenes": true,
+ "replay_scenes_per_part": 2,
+ "replay_max_difference": {
+  "forecasting": 0.0,
+  "discovery": 0.0
+ },
+ "replay_note": "forecasting NLL compared relative to max(1, |value|)",
+ "training": {
+  "training_artifacts_verified": 13,
+  "data_regenerated": true,
+  "training_code_unchanged": true,
+  "validation_replay_difference": {
+   "frame_only_forecaster_s74011": 0.0,
+   "frame_only_forecaster_s74012": 0.0,
+   "frame_only_forecaster_s74013": 0.0,
+   "temporal_forecaster_s74021": 0.0,
+   "temporal_forecaster_s74022": 0.0,
+   "temporal_forecaster_s74023": 0.0,
+   "trajectory_cvae_s74031": 0.0,
+   "trajectory_cvae_s74032": 0.0,
+   "trajectory_cvae_s74033": 0.0
+  },
+  "replay_tolerance": {
+   "frame_only_forecaster": 1e-05,
+   "temporal_forecaster": 1e-05,
+   "trajectory_cvae": 0.0001
+  }
+ },
+ "verdicts": {
+  "R_F1_turbidity_degrades_forecasts_in_v2": "supported",
+  "R_FA_stage_7_4_result_was_leakage": "supported",
+  "stage_7_4_claim": "overturned (turbidity degrades forecasts once leakage is removed)",
+  "R_D1_turbidity_hurts_unfamiliar_reconstruction_in_v2": "null",
+  "R_DA_stage_7_6_benefit_was_leakage": "supported",
+  "stage_7_6_claim": "not upheld (no detectable benefit, or cost, without leakage)",
+  "ideal_observer_forecasting": "turbidity_costs_information",
+  "ideal_observer_discovery": "turbidity_costs_information",
+  "v2_interval_excludes_original_estimate": {
+   "F1_forecaster_brier": true,
+   "F1_cvae_energy": true,
+   "D1_polygons_unseen": true,
+   "D1_polygons_deep": true
+  }
+ },
+ "protected": {
+  "verified_files": 1318,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 12,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_checks_rerun_on_all_test_scenes": true,
+ "calibration_rederived": true,
+ "replay_scenes": 2,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_memory_beats_network_on_seen_parts": "supported",
+  "R2_alignment_costs_accuracy": "supported",
+  "R3_how_much_memory_solves": "less_than_half"
+ },
+ "protected": {
+  "verified_files": 1447,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 12,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_no_leak_checks_rerun_on_all_test_scenes": true,
+ "calibration_rederived": true,
+ "replay_scenes": 2,
+ "completion_consistency_checked_on_replayed_scenes": true,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_smooth_beats_network": "supported",
+  "R2_convex_beats_network": "supported",
+  "R3_smoothness_beyond_proximity": "supported",
+  "R3m_smoothness_beyond_proximity_completion": "supported",
+  "R4_closure_beyond_proximity": "supported",
+  "R4m_closure_beyond_proximity_completion": "supported",
+  "R5_how_much_memory_and_smooth_solve": "unresolved",
+  "R5_how_much_memory_and_convex_solve": "unresolved"
+ },
+ "protected": {
+  "verified_files": 1511,
+  "changed_files": []
+ }
+}
+{
+ "training_artifacts_verified": 7,
+ "data_regenerated": true,
+ "training_code_unchanged": true,
+ "validation_replay_max_difference": 0.0
+}
+{
+ "artifacts_verified": 13,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_no_leak_checks_rerun_on_all_test_scenes": true,
+ "calibration_rederived": true,
+ "expressibility_rederived": true,
+ "replay_scenes": 2,
+ "completion_consistency_checked_on_replayed_scenes": true,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_library_beats_broad_network": "supported",
+  "R2_library_beats_smoothness": "supported",
+  "R3a_held_out_compositions_vs_broad_network": "null",
+  "R3b_held_out_compositions_vs_smoothness": "supported",
+  "R4_how_much_memory_and_library_solve": "most"
+ },
+ "protected": {
+  "verified_files": 1589,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 9,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_no_leak_checks_rerun_on_all_test_scenes": true,
+ "calibration_and_eta_rederived": true,
+ "replay_scenes": 2,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_mixture_beats_library": "null",
+  "R2_verification_beats_averaging": "supported",
+  "R3_mixture_beats_every_source": "not_supported",
+  "R4_separate_arbitration_study": "needed",
+  "R5_how_much": "most"
+ },
+ "protected": {
+  "verified_files": 1674,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 9,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_no_leak_checks_rerun_on_all_test_scenes": true,
+ "calibration_and_gate_rederived": true,
+ "replay_scenes": 2,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_novelty_rule_beats_no_novelty_rule": "supported",
+  "R2_arbiter_beats_verification_alone": "supported",
+  "R3_arbiter_beats_best_single_source": "supported",
+  "R4_arbitration_gap": "less_than_half_closed",
+  "R5_how_much": "most"
+ },
+ "protected": {
+  "verified_files": 1723,
+  "changed_files": []
+ }
+}

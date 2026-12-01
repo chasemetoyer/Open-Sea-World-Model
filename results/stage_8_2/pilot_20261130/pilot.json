@@ -1,0 +1,45 @@
+{
+ "rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "P1_frame_only_vs_carving",
+   "P2_temporal_vs_reference",
+   "P3_forcing_temporal"
+  ],
+  "precision": "1.96 x SD / sqrt(N) <= max(0.25 x |mean|, 0.002), with the pilot's per-scene paired differences",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule for all three contrasts whose projected evaluation time is within the cap; otherwise the largest candidate within the cap"
+ },
+ "contrasts": {
+  "P1_frame_only_vs_carving": {
+   "mean": -0.22974061121997122,
+   "sd": 0.10635374147873107,
+   "scenes": 24
+  },
+  "P2_temporal_vs_reference": {
+   "mean": 0.0013035775523195885,
+   "sd": 0.0024615289455282544,
+   "scenes": 24
+  },
+  "P3_forcing_temporal": {
+   "mean": -0.18432306023048592,
+   "sd": 0.24846753290592954,
+   "scenes": 24
+  }
+ },
+ "seconds_per_scene": 10.944057792425156,
+ "projected_minutes": {
+  "48": 8.755246233940124,
+  "96": 17.510492467880248,
+  "144": 26.265738701820375,
+  "192": 35.020984935760495,
+  "240": 43.77623116970062
+ },
+ "recommended_test_scenes": 144
+}

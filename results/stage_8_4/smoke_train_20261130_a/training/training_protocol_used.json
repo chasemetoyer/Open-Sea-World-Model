@@ -1,0 +1,298 @@
+{
+ "stage": "8.4",
+ "version": 1,
+ "smoke": true,
+ "part": "training: broad sonar networks and calibration of the imagination sources (training and validation episodes only)",
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "pose": {
+  "name": "south",
+  "x": 3.2,
+  "y": 8.8,
+  "heading_deg": -90.0
+ },
+ "experience": {
+  "library": "experiments/stage_7_7c_train.py broad_library (Stage 7.7C, imported by function name)",
+  "library_size": 4096,
+  "library_sha256": "1e0586fc4f7e813fa1bc5fc296dc6d69ab1bdfa27cd80c39327d10a84107e3ff",
+  "validation_shapes": "experiments/stage_7_7c_train.py validation_shapes (never byte-identical to a library shape)",
+  "validation_size": 512,
+  "validation_shapes_sha256": "2cada636af64142bc28717d10755da2895edc8b3d96690a213b6354d19c78fea",
+  "check": "both arrays must hash to the values in research/stage_7_7c/training_protocol.json",
+  "canvas": 20
+ },
+ "data": {
+  "episodes": "src/underwater_sonar_imagination.py grammar_episode_task: build_episode(draw_scene(seed, i), shape i) with the Stage 8.2 acoustic condition training_condition(seed, i), south pose, all 12 pings; latent label 'sonar_grammar'",
+  "train": "draws of SMOKE_SEEDS_8_4 smoke_train, shape i = library[i]",
+  "validation": "draws of SMOKE_SEEDS_8_4 smoke_validation, shape i = validation_shapes[i]",
+  "train_episodes": 64,
+  "validation_episodes": 16,
+  "difference_from_stage_8_2": "only the shape and, through the 20 px canvas, the start position; every acoustic draw and condition is the Stage 8.2 episode's",
+  "seeds": [
+   849910,
+   849911
+  ]
+ },
+ "familiar_validation": {
+  "source": "familiar episodes of the smoke validation draws (sonar_dataset with SMOKE_SEEDS_8_4 smoke_validation, 16 episodes)",
+  "check": null
+ },
+ "network": {
+  "architecture": "PerceptionNet: encoder 64->8 px, ConvGRU memory at 8x8, decoder with skips (src/underwater_models.py PerceptionNet(temporal=True), imported unchanged)",
+  "width": 32,
+  "inputs": "as Stage 8.2: 3 sonar data channels + coverage mask"
+ },
+ "training": {
+  "epochs": 1,
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0 over all steps",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "loss": "mean per-pixel binary cross-entropy on every frame, no class weights",
+  "seeds": [
+   840611
+  ],
+  "function": "experiments/stage_8_2_train.py train_network('temporal', ...), unchanged",
+  "selection": "epoch with lowest validation shadow-region Brier (pixel-weighted; true acoustic regions of the grammar validation episodes)",
+  "device": "mps"
+ },
+ "recipe_copied_from": {
+  "path": "research/stage_7_2/protocol.json",
+  "sha256": "76d74ceda2823683b534a5ef082769b56020c75659253661c08f6d5b56297247",
+  "keys": [
+   "epochs",
+   "batch_size",
+   "learning_rate",
+   "schedule",
+   "weight_decay",
+   "gradient_clip",
+   "loss"
+  ]
+ },
+ "frozen_inputs_sha256": {
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820611.pt": "5fca412101cdacaa84566cc899be1556668e8e7eb632a0ec4a6ca2e7373114ca",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820612.pt": "e860510a1e47ce31b5b24c97b098aa6df764c11ce233363b0dd9007f22e844a8",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820613.pt": "36c738640e43724e9a670254f0034032dc4482a6a5611d6d7db16a83cdb4c141",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/dataset_sha256.json": "80cd1fd193afde286471f47ac330a5e86aaae6463fa94c0679478cd11f2af335",
+  "results/stage_8_3/20261130_acoustic_memory_v1/training/memory_fit.json": "4df97fc77c963852c80e950c45e7d84bb75f71b94ce2cbf56278e03f09940962",
+  "research/stage_7_7c/training_protocol.json": "741523f043e186d7f0d8a6f33ac2e5138e480d6587f7101ff5f7900aa0fb936d"
+ },
+ "evidence": {
+  "reader": "the frozen Stage 8.3 evidence reader and memory alpha (results/stage_8_3/20261130_acoustic_memory_v1/training/memory_fit.json)",
+  "memory": "Stage 7.7A memory_predictions (fallback, min_count as Stage 7.7A), estimated motion (estimate_offsets on the reader's output)",
+  "perfect": "PRIVILEGED: the true acoustic evidence (observed object pixels = 1, wholly lit pixels = 0; Stage 8.2 regions) with the true positions"
+ },
+ "calibration": {
+  "episodes": {
+   "priors": [
+    0,
+    8
+   ],
+   "selection_grammar": [
+    8,
+    14
+   ],
+   "selection_familiar": [
+    8,
+    10
+   ]
+  },
+  "priors": {
+   "names": [
+    "smooth",
+    "library",
+    "library_familiar",
+    "smooth_perfect",
+    "library_perfect"
+   ],
+   "episodes": "grammar validation episodes priors[0]..priors[1]-1",
+   "rule": "Stage 7.7C calibrate: per library, the temperature with the lowest raw Brier on the answer-mask pixels, then an isotonic map (src/underwater_completion.py fit_isotonic) of that temperature's predictive; smooth: an isotonic map of the harmonic field",
+   "tau_grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0,
+    256.0,
+    512.0
+   ],
+   "tau_grid_note": "the Stage 7.7C grid extended at both ends (0.25, 0.5 and 256, 512): on the feasibility smoke seed the library chose the lower edge and library_familiar the upper edge of the Stage 7.7C grid; an edge flag is recorded",
+   "likelihood_floor": 0.05
+  },
+  "eta": {
+   "rule": "Stage 7.7D select_eta: lowest plain Brier of the verified mixture (uniform prior) over ETA_GRID, here on the true acoustic shadow pixels of the selection episodes",
+   "grid": [
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0,
+    10.0,
+    30.0,
+    100.0
+   ]
+  },
+  "gate": {
+   "rule": "Stage 7.7E select_gate: arbiter (a, b, epsilon, verification on/off) and fixed prior (a, epsilon, verification on/off), each by lowest plain Brier on the true acoustic shadow pixels of the selection episodes, verification at the selected eta; novelty at the library's temperature",
+   "a_grid": [
+    -3.0,
+    -2.0,
+    -1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "b_grid": [
+    0.03,
+    0.1,
+    0.3,
+    1.0,
+    3.0
+   ],
+   "epsilon_grid": [
+    0.0,
+    0.16666666666666666,
+    0.3333333333333333
+   ],
+   "fixed_prior_a_grid": [
+    -3.0,
+    -2.0,
+    -1.0986122886681098,
+    -1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0
+   ],
+   "verification_options": [
+    false,
+    true
+   ]
+  },
+  "selection_episodes": "grammar validation episodes selection_grammar[0]..[1]-1 and Stage 8.2 familiar validation episodes selection_familiar[0]..[1]-1",
+  "selection_mix": "one quarter familiar: the test pool's share of familiar shapes at the familiar size (familiar and motion, 2 of 8 families); chosen before any fit (Stage 7.7E fitted on a half familiar mix and disclosed the mismatch)",
+  "selection_caveat": "validation holds no 20 px familiar-shaped episodes and no out-of-grammar shapes",
+  "pairs": "source pair i: familiar network i (Stage 8.2 temporal, checkpoint order) with broad network i (seed order)"
+ },
+ "checkpoints": "<run>/training/checkpoints/broad_seed{seed}.pt",
+ "test_data": "none generated by this script"
+}

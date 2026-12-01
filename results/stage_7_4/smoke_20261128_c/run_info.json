@@ -1,0 +1,31 @@
+{
+ "training": {
+  "frame_only_forecaster_s74011": {
+   "kind": "frame_only_forecaster",
+   "seed": 74011,
+   "selected_epoch": 1,
+   "score": 0.16193291544914246
+  },
+  "temporal_forecaster_s74021": {
+   "kind": "temporal_forecaster",
+   "seed": 74021,
+   "selected_epoch": 1,
+   "score": 0.11496591567993164
+  },
+  "trajectory_cvae_s74031": {
+   "kind": "trajectory_cvae",
+   "seed": 74031,
+   "selected_epoch": 1,
+   "score": 1.9673320055007935
+  }
+ },
+ "parameters": {
+  "frame_only_forecaster": 445296,
+  "temporal_forecaster": 445296,
+  "trajectory_cvae": 622469
+ },
+ "device": "mps",
+ "protected": {
+  "verified_files": 0
+ }
+}

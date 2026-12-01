@@ -1,0 +1,53 @@
+{
+ "scenes": 24,
+ "box_dilation": 2,
+ "cross_tab_shares_of_class": {
+  "camera_now__sonar_now_object": 0.09492182979785983,
+  "camera_now__sonar_now_free": 0.02936787049180364,
+  "camera_now__sonar_before_object": 0.00757340446913084,
+  "camera_now__sonar_before_free": 0.0011399967372204324,
+  "camera_now__sonar_not_yet_object": 0.7129430000060903,
+  "camera_now__sonar_not_yet_free": 0.021082529220650188,
+  "camera_before__sonar_now_object": 0.009205629959864306,
+  "camera_before__sonar_now_free": 0.003087564352618205,
+  "camera_before__sonar_before_object": 0.0027756968932902133,
+  "camera_before__sonar_before_free": 0.0004210215222689097,
+  "camera_before__sonar_not_yet_object": 0.06933151839603394,
+  "camera_before__sonar_not_yet_free": 0.002029905592373439,
+  "camera_not_yet__sonar_now_object": 0.011900629137661167,
+  "camera_not_yet__sonar_now_free": 0.00348701332491949,
+  "camera_not_yet__sonar_before_object": 0.0007719573916062195,
+  "camera_not_yet__sonar_before_free": 9.139515444299018e-05,
+  "camera_not_yet__sonar_not_yet_object": 0.0905763339484631,
+  "camera_not_yet__sonar_not_yet_free": 0.0024131065372181926,
+  "outside_box_object": 0.0,
+  "outside_box_free": 0.9368795970664845
+ },
+ "per_scene_box_pixels_of_candidate_cells": {
+  "new_information": {
+   "all_scenes_nonempty": false,
+   "empty_scene_share": 0.4583333333333333
+  },
+  "sensing_vs_camera_memory": {
+   "q0": 0.0,
+   "q10": 0.0,
+   "q50": 1633.5,
+   "q90": 5717.999999999999,
+   "q100": 9541.0,
+   "empty_scene_share": 0.16666666666666666
+  },
+  "prior_only": {
+   "all_scenes_nonempty": false,
+   "empty_scene_share": 0.5
+  },
+  "optical_only": {
+   "all_scenes_nonempty": true,
+   "empty_scene_share": 0.0
+  }
+ },
+ "both_now_object_pixels_by_range_band": [
+  0.381492412819608,
+  0.5212858105290173,
+  0.09722177665137467
+ ]
+}

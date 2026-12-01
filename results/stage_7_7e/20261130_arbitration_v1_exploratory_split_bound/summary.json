@@ -1,0 +1,175 @@
+{
+ "note": "POST HOC, exploratory, descriptive; not a prespecified estimand; no intervals",
+ "independent_recomputation": {
+  "closure_mixture": {
+   "recomputed": -0.00380769256395771,
+   "frozen": -0.0038076925639575518,
+   "match": true
+  },
+  "closure_fixed_prior": {
+   "recomputed": -0.015713596740573682,
+   "frozen": -0.015713596740573738,
+   "match": true
+  },
+  "closure_novelty_gate": {
+   "recomputed": 0.37254962438241485,
+   "frozen": 0.3725496243824151,
+   "match": true
+  },
+  "closure_novelty_verified": {
+   "recomputed": 0.2239558246761572,
+   "frozen": 0.22395582467615716,
+   "match": true
+  },
+  "closure_arbiter": {
+   "recomputed": 0.37254962438241485,
+   "frozen": 0.3725496243824151,
+   "match": true
+  },
+  "removed_strip_library": {
+   "recomputed": 0.6931961718438752,
+   "frozen": 0.6931961718438752,
+   "match": true
+  },
+  "removed_strip_uniform": {
+   "recomputed": 0.6969024618453266,
+   "frozen": 0.6969024618453266,
+   "match": true
+  },
+  "removed_strip_mixture": {
+   "recomputed": 0.6967022176760314,
+   "frozen": 0.6967022176760314,
+   "match": true
+  },
+  "removed_strip_arbiter": {
+   "recomputed": 0.7164946134706567,
+   "frozen": 0.7164946134706568,
+   "match": true
+  }
+ },
+ "perfect_split_closure": {
+  "0": {
+   "closure": 0.7788054586984121,
+   "kind": "exact",
+   "per_family_closure": {
+    "familiar": 1.0,
+    "polygons": 1.0,
+    "scale_10": 1.0,
+    "scale_20": 1.0,
+    "geometry": 0.4017503769890911,
+    "motion": 1.0,
+    "combined": 0.4133545555947991,
+    "compositions": 1.0
+   }
+  },
+  "1/6": {
+   "closure": 0.6581644059896344,
+   "kind": "lower bound (convexity)",
+   "per_family_closure": {
+    "familiar": 1.0,
+    "polygons": 0.94460629355767,
+    "scale_10": 0.5603117667516517,
+    "scale_20": -4.679930120522909,
+    "geometry": 0.5465501752163214,
+    "motion": 1.0,
+    "combined": 0.545495834975738,
+    "compositions": -3.465962638179807
+   }
+  },
+  "1/3": {
+   "closure": 0.5375233532808574,
+   "kind": "lower bound (convexity)",
+   "per_family_closure": {
+    "familiar": 1.0,
+    "polygons": 0.8892125871153408,
+    "scale_10": 0.1206235335033059,
+    "scale_20": -10.359860241045808,
+    "geometry": 0.6913499734435524,
+    "motion": 1.0,
+    "combined": 0.6776371143566766,
+    "compositions": -7.931925276359589
+   }
+  }
+ },
+ "design_check_5_reference": {
+  "0": 0.71,
+  "1/6": 0.84,
+  "1/3": 0.85,
+  "basis": "6 design-check scenes, actual predictions (not bounds)"
+ },
+ "per_family": {
+  "familiar": {
+   "best_source": "hybrid",
+   "share_of_gap": 0.27740363980352567,
+   "share_of_arbiter_residual": 0.11501970409463406,
+   "share_of_arbiter_minus_fixed_prior": 0.37880706159583405,
+   "arbiter_closure_within_family": 0.739840628664006,
+   "gap_squared_error": 68809.70506881828,
+   "arbiter_residual_squared_error": 17901.4896125189
+  },
+  "polygons": {
+   "best_source": "library",
+   "share_of_gap": 0.06422643397442315,
+   "share_of_arbiter_residual": 0.1252846140767697,
+   "share_of_arbiter_minus_fixed_prior": -0.052235642681828974,
+   "arbiter_closure_within_family": -0.2239489770345677,
+   "gap_squared_error": 15931.304948024761,
+   "arbiter_residual_squared_error": 19499.10439396064
+  },
+  "scale_10": {
+   "best_source": "library",
+   "share_of_gap": 0.042801322928400005,
+   "share_of_arbiter_residual": 0.1206737704548311,
+   "share_of_arbiter_minus_fixed_prior": 0.01365984842710513,
+   "arbiter_closure_within_family": -0.7690294929840503,
+   "gap_squared_error": 10616.826835236869,
+   "arbiter_residual_squared_error": 18781.479793438535
+  },
+  "scale_20": {
+   "best_source": "library",
+   "share_of_gap": 0.023367634219819525,
+   "share_of_arbiter_residual": -0.09664971624243938,
+   "share_of_arbiter_minus_fixed_prior": 0.4335833450854678,
+   "arbiter_closure_within_family": 3.5951664678239723,
+   "gap_squared_error": 5796.319110883458,
+   "arbiter_residual_squared_error": -15042.412993372016
+  },
+  "geometry": {
+   "best_source": "smooth",
+   "share_of_gap": 0.1968151536240104,
+   "share_of_arbiter_residual": 0.33958513491078907,
+   "share_of_arbiter_minus_fixed_prior": -0.08518651865743608,
+   "arbiter_closure_within_family": -0.08260373518276218,
+   "gap_squared_error": 48819.80886600535,
+   "arbiter_residual_squared_error": 52852.50742924597
+  },
+  "motion": {
+   "best_source": "hybrid",
+   "share_of_gap": 0.21516196621946426,
+   "share_of_arbiter_residual": 0.07962687261506703,
+   "share_of_arbiter_minus_fixed_prior": 0.32442612227794315,
+   "arbiter_closure_within_family": 0.7677939460702989,
+   "gap_squared_error": 53370.71801968551,
+   "arbiter_residual_squared_error": 12393.00382674596
+  },
+  "combined": {
+   "best_source": "smooth",
+   "share_of_gap": 0.17634152081088303,
+   "share_of_arbiter_residual": 0.285270347940127,
+   "share_of_arbiter_minus_fixed_prior": -0.002474408360355024,
+   "arbiter_closure_within_family": -0.015035971928314937,
+   "gap_squared_error": 43741.34401040229,
+   "arbiter_residual_squared_error": 44399.037631049505
+  },
+  "compositions": {
+   "best_source": "library",
+   "share_of_gap": 0.003882328419473976,
+   "share_of_arbiter_residual": 0.03118927215022145,
+   "share_of_arbiter_minus_fixed_prior": -0.010579807686730124,
+   "arbiter_closure_within_family": -4.040717428163151,
+   "gap_squared_error": 963.0078167449498,
+   "arbiter_residual_squared_error": 4854.250285323607
+  }
+ },
+ "closure_arbiter_scene_equal_brier_means": 0.4612182034316753
+}

@@ -1,0 +1,1144 @@
+{
+ "stage": "7.7B",
+ "part": "generic structural completion of unfamiliar objects",
+ "version": 1,
+ "smoke": true,
+ "pilot": false,
+ "question": "Do generic, shape-agnostic structural priors (smoothness; closure/convexity), applied to object-centric memory, reconstruct the not-yet-seen parts of unfamiliar objects better than the learned network? Do they add anything beyond proximity to the seen part? How much of the hidden-region problem do memory and a generic prior solve together, and how much would the priors solve with perfect evidence?",
+ "authorization": "the user, 2026-11-29: 'You are authorized to proceed with 7.7B' (research/stage_7_7/PROPOSAL.md)",
+ "environment": {
+  "version": "7.1-v2",
+  "module": "src/underwater_environment_v2.py",
+  "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+  "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+  "occluder": {
+   "albedo_rgb": [
+    0.035,
+    0.045,
+    0.055
+   ],
+   "depth": 1.0
+  },
+  "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+  "differences_from_7_1": [
+   "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+   "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+  ],
+  "unchanged": [
+   "latent episodes and scene sampling",
+   "SensorPacket interface",
+   "validity masks",
+   "optical conditions and coefficients",
+   "depth-independent blur",
+   "noise stream",
+   "clipping",
+   "zero fill of strip pixels"
+  ],
+  "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+ },
+ "renderer": "Stage 7.1-v2 render_sensor_v2 only (the corrected simulator)",
+ "test_seed": 799801,
+ "test_scenes": 2,
+ "seeds": {
+  "test": 778300,
+  "bootstrap": 778900,
+  "smoke_pilot_unit_design": {
+   "test": 799801,
+   "pilot": 799802,
+   "unit_tests": 799803,
+   "design_checks": 799804
+  },
+  "check": "occur in no earlier file (tests/test_stage_7_7b.py)"
+ },
+ "design": "the Stage 7.7A scene design (experiments/stage_7_7a.py scene_arrays, imported unchanged): one nuisance draw per scene rendered for the seven Stage 7.6 families (familiar, frozen polygons cycled by scene index, scale 10, scale 20, geometry, diagonal motion, combined); occluder width 0.10/0.25/0.40 by scene index modulo 3; three conditions; runtime no-leak checks on every scene",
+ "families": [
+  "familiar",
+  "polygons",
+  "scale_10",
+  "scale_20",
+  "geometry",
+  "motion",
+  "combined"
+ ],
+ "family_groups": {
+  "unfamiliar_pooled": [
+   "polygons",
+   "scale_10",
+   "scale_20",
+   "geometry",
+   "motion",
+   "combined"
+  ],
+  "shape_unfamiliar": [
+   "polygons",
+   "geometry",
+   "combined"
+  ],
+  "size_or_motion": [
+   "scale_10",
+   "scale_20",
+   "motion"
+  ]
+ },
+ "family_shapes": "familiar, scale_10, scale_20, motion: square and triangle (about convex); geometry and combined: crescent and chevron (non-convex); polygons: frozen random star-shaped polygons (generally non-convex). The closure prior is right for the first group and wrong for the second by construction; the frozen polygon generator is not part of any prior",
+ "conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "memory": {
+  "source": "Stage 7.7A, unchanged: src/underwater_memory.py (ObjectMemory, estimate_offsets, memory_predictions) and experiments/stage_7_7a.py calibrate (intensity perception refit on v2 familiar training episodes, alpha chosen on v2 familiar validation episodes)",
+  "reproduction_check": "outside smoke runs the calibration must equal results/stage_7_7a/20261129_memory_v1/calibration.json",
+  "alpha_grid": [
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "fallback": 0.5,
+  "min_count": 1.0
+ },
+ "unknown_pixels": "hidden pixels whose object-relative cell has never been observed (memory count 0), in evidence frames (the memory window holds a known cell with soft value >= 0.5); these are the only pixels on which the completion predictors differ from the hybrid",
+ "priors": {
+  "near": "Chebyshev distance to the nearest known object cell, capped at 8; p = sigmoid(a d + b)",
+  "smooth": "harmonic interpolation h of the soft memory values of all known cells into the unknown cells (5-point Laplacian, zero flux across the image border), solved exactly by block-tridiagonal elimination; p = sigmoid(a logit(clip(h, 0.001, 1 - 0.001)) + b)",
+  "convex": "signed distance d (positive inside) to the convex hull of the known object cells, clipped to [-5.0, 5.0] (fewer than 3 hull vertices: minus the distance to the point or segment; no cells: -5.0); p = sigmoid(a d + b)",
+  "object_cells": "known cells with soft value >= 0.5, without 8-connected components of fewer than 4 cells (sensor-noise detections); used by near and convex",
+  "calibration": "(a, b) per prior and evidence type by maximum-likelihood logistic regression (experiments/stage_7_2.py fit_logistic) on every unknown pixel of every evidence frame of the v2 familiar validation episodes (the Stage 7.7A alpha-selection episodes): estimated evidence for near/smooth/convex, perfect evidence for the *_perfect controls; no test data",
+  "calibration_data": {
+   "train_episodes": 64,
+   "validation_episodes": 16
+  }
+ },
+ "predictors": {
+  "v2_temporal": "Stage 7.1-v2 retrained Stage 7.2 temporal networks from results/stage_7_1_v2/20261129_turbidity_v1/training (three seeds)",
+  "hybrid": "Stage 7.7A hybrid: memory (estimated motion) on remembered hidden pixels, the network elsewhere",
+  "near, smooth, convex": "the hybrid, except that unknown pixels are answered by the calibrated prior",
+  "hybrid_perfect, near_perfect, smooth_perfect, convex_perfect": "PRIVILEGED: the same with the 7.7A perfect memory (true visible occupancy, true positions)",
+  "family_oracle": "PRIVILEGED v2 trajectory reference that knows the family's two templates, size and motion",
+  "seeds": "every predictor but the oracle uses the network on visible pixels and on hidden pixels that neither its memory nor (in evidence frames) its prior answers, so each is evaluated once per network seed and averaged; outside evidence frames each completion predictor equals its hybrid"
+ },
+ "network_checkpoint_sha256": {
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72012.pt": "68e0243a5fd98a484d60808f49a50c73892c164249c9b93ea7ec8aad3138769b",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72013.pt": "97363a143bd8e2abebecc1ec62fe228db0f7e703b9ce4fce55e0395cf95bb78d"
+ },
+ "regions": {
+  "memory": "category 2",
+  "predictive": "category 3",
+  "never_seen": "category 4",
+  "completion": "categories 3 + 4",
+  "hidden": "categories 2 + 3 + 4 (the 7.7A hidden region)",
+  "far": "hidden pixels outside the object's box dilated by 2 px (background only)",
+  "strip": "every hidden pixel (PRIMARY: defined by the validity mask only)",
+  "categories": "Stage 7.7A pixel_categories (evaluator-only, true positions, dilation 2)"
+ },
+ "metrics": {
+  "brier": "PRIMARY: mean squared error over all pixels of the region (proper)",
+  "balanced_brier": "0.5 (object mean + background mean); improper, rewards hedging; co-reported only",
+  "object_recall": "object pixels with p >= 0.5",
+  "false_positive_rate": "background pixels with p >= 0.5",
+  "object_brier": "mean squared error on object pixels",
+  "background_brier": "mean squared error on background pixels",
+  "pooling": "statistics summed over the 12 frames of a sequence, then the metric; shapes averaged per scene; network seeds averaged; conditions averaged ('all'); a family group = mean of its families"
+ },
+ "contrasts": [
+  {
+   "id": "P1_smooth_vs_network",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary (practical): negative = the smoothness prior beats the learned network where memory is silent"
+  },
+  {
+   "id": "P2_convex_vs_network",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary (practical): negative = the closure prior beats the learned network where memory is silent"
+  },
+  {
+   "id": "P3_smooth_vs_near",
+   "first": "smooth",
+   "second": "near",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary (structure): negative = smoothness adds to proximity"
+  },
+  {
+   "id": "P4_convex_vs_near",
+   "first": "convex",
+   "second": "near",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "primary (structure): negative = closure adds to proximity"
+  },
+  {
+   "id": "P3_completion",
+   "first": "smooth",
+   "second": "near",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "structure, mechanism (categories 3+4)"
+  },
+  {
+   "id": "P4_completion",
+   "first": "convex",
+   "second": "near",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "structure, mechanism (categories 3+4)"
+  },
+  {
+   "id": "P1_completion",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P1_predictive",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "predictive",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P1_never_seen",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "never_seen",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P1_far",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "far",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P2_completion",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P2_predictive",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "predictive",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P2_never_seen",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "never_seen",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P2_far",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "far",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "mechanism"
+  },
+  {
+   "id": "P1_completion_balanced",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "co-reported (balanced Brier; improper, for comparability with Stage 7.7A)"
+  },
+  {
+   "id": "P2_completion_balanced",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "co-reported (balanced Brier; improper, for comparability with Stage 7.7A)"
+  },
+  {
+   "id": "N1_near_vs_network",
+   "first": "near",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "reference: proximity alone vs the learned network"
+  },
+  {
+   "id": "N1_completion",
+   "first": "near",
+   "second": "hybrid",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "reference, mechanism"
+  },
+  {
+   "id": "S1_smooth_vs_convex",
+   "first": "smooth",
+   "second": "convex",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary"
+  },
+  {
+   "id": "S1_completion",
+   "first": "smooth",
+   "second": "convex",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary, mechanism"
+  },
+  {
+   "id": "P1_shape_unfamiliar",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P2_shape_unfamiliar",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P3_shape_unfamiliar",
+   "first": "smooth",
+   "second": "near",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P4_shape_unfamiliar",
+   "first": "convex",
+   "second": "near",
+   "region": "strip",
+   "family": "shape_unfamiliar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P1_size_or_motion",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P2_size_or_motion",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P3_size_or_motion",
+   "first": "smooth",
+   "second": "near",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P4_size_or_motion",
+   "first": "convex",
+   "second": "near",
+   "region": "strip",
+   "family": "size_or_motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (family group)"
+  },
+  {
+   "id": "P1_familiar",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_polygons",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "polygons",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_scale_10",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "scale_10",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_scale_20",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "scale_20",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_geometry",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "geometry",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_motion",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_combined",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "combined",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_familiar",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_polygons",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "polygons",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_scale_10",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "scale_10",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_scale_20",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "scale_20",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_geometry",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "geometry",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_motion",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "motion",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P2_combined",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "combined",
+   "metric": "brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_clean",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "clean",
+   "role": "secondary (clean water)"
+  },
+  {
+   "id": "P2_clean",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "clean",
+   "role": "secondary (clean water)"
+  },
+  {
+   "id": "P1_high",
+   "first": "smooth",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "high",
+   "role": "secondary (high water)"
+  },
+  {
+   "id": "P2_high",
+   "first": "convex",
+   "second": "hybrid",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "high",
+   "role": "secondary (high water)"
+  },
+  {
+   "id": "C1_smooth_perfect_vs_network",
+   "first": "smooth_perfect",
+   "second": "hybrid_perfect",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling (privileged evidence)"
+  },
+  {
+   "id": "C2_convex_perfect_vs_network",
+   "first": "convex_perfect",
+   "second": "hybrid_perfect",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling (privileged evidence)"
+  },
+  {
+   "id": "C3_smooth_perfect_vs_near_perfect",
+   "first": "smooth_perfect",
+   "second": "near_perfect",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling, structure"
+  },
+  {
+   "id": "C4_convex_perfect_vs_near_perfect",
+   "first": "convex_perfect",
+   "second": "near_perfect",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling, structure"
+  },
+  {
+   "id": "C1_completion",
+   "first": "smooth_perfect",
+   "second": "hybrid_perfect",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling, mechanism"
+  },
+  {
+   "id": "C2_completion",
+   "first": "convex_perfect",
+   "second": "hybrid_perfect",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "ceiling, mechanism"
+  },
+  {
+   "id": "E1_smooth_evidence_cost",
+   "first": "smooth",
+   "second": "smooth_perfect",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "cost of estimated evidence (perception + alignment); positive = estimated evidence costs accuracy"
+  },
+  {
+   "id": "E2_convex_evidence_cost",
+   "first": "convex",
+   "second": "convex_perfect",
+   "region": "completion",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "cost of estimated evidence"
+  }
+ ],
+ "ratios": {
+  "share_memory": {
+   "numerator": [
+    "excess",
+    "memory"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "replication of 7.7A: share of the network's box hidden-region excess over the family oracle in the memory category (2)"
+  },
+  "share_predictive": {
+   "numerator": [
+    "excess",
+    "predictive"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "replication: share in category 3"
+  },
+  "share_never_seen": {
+   "numerator": [
+    "excess",
+    "never_seen"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "replication: share in category 4"
+  },
+  "removed_hidden_hybrid": {
+   "numerator": [
+    "gain",
+    "hidden",
+    "hybrid"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "replication of the 7.7A headline (box categories 2-4, memory + network)"
+  },
+  "removed_strip_hybrid": {
+   "numerator": [
+    "gain",
+    "strip",
+    "hybrid"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "fraction of the network's whole-strip excess over the oracle removed by hybrid (proper region: defined by the validity mask only)"
+  },
+  "removed_strip_near": {
+   "numerator": [
+    "gain",
+    "strip",
+    "near"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "fraction of the network's whole-strip excess over the oracle removed by near (proper region: defined by the validity mask only)"
+  },
+  "removed_strip_smooth": {
+   "numerator": [
+    "gain",
+    "strip",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "CO-HEADLINE: fraction of the network's whole-strip excess over the oracle removed by smooth (proper region: defined by the validity mask only)"
+  },
+  "removed_strip_convex": {
+   "numerator": [
+    "gain",
+    "strip",
+    "convex"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "CO-HEADLINE: fraction of the network's whole-strip excess over the oracle removed by convex (proper region: defined by the validity mask only)"
+  },
+  "removed_completion_near": {
+   "numerator": [
+    "gain",
+    "completion",
+    "near"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: fraction of the network's category 3+4 excess removed by near (box region, selected with the true position)"
+  },
+  "removed_completion_smooth": {
+   "numerator": [
+    "gain",
+    "completion",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: fraction of the network's category 3+4 excess removed by smooth (box region, selected with the true position)"
+  },
+  "removed_completion_convex": {
+   "numerator": [
+    "gain",
+    "completion",
+    "convex"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: fraction of the network's category 3+4 excess removed by convex (box region, selected with the true position)"
+  },
+  "removed_completion_near_perfect": {
+   "numerator": [
+    "gain",
+    "completion",
+    "near_perfect"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: fraction of the network's category 3+4 excess removed by near_perfect (box region, selected with the true position)"
+  },
+  "removed_completion_smooth_perfect": {
+   "numerator": [
+    "gain",
+    "completion",
+    "smooth_perfect"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: fraction of the network's category 3+4 excess removed by smooth_perfect (box region, selected with the true position)"
+  },
+  "removed_completion_convex_perfect": {
+   "numerator": [
+    "gain",
+    "completion",
+    "convex_perfect"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "mechanism: fraction of the network's category 3+4 excess removed by convex_perfect (box region, selected with the true position)"
+  },
+  "removed_hidden_smooth": {
+   "numerator": [
+    "gain",
+    "hidden",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "box categories 2-4 removed by smooth (comparable with the 7.7A headline)"
+  },
+  "removed_hidden_convex": {
+   "numerator": [
+    "gain",
+    "hidden",
+    "convex"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "families": "unfamiliar_pooled",
+   "meaning": "box categories 2-4 removed by convex (comparable with the 7.7A headline)"
+  },
+  "removed_strip_smooth_shape_unfamiliar": {
+   "numerator": [
+    "gain",
+    "strip",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "shape_unfamiliar",
+   "meaning": "strip ratio for smooth, shape_unfamiliar families"
+  },
+  "removed_strip_smooth_size_or_motion": {
+   "numerator": [
+    "gain",
+    "strip",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "size_or_motion",
+   "meaning": "strip ratio for smooth, size_or_motion families"
+  },
+  "removed_strip_convex_shape_unfamiliar": {
+   "numerator": [
+    "gain",
+    "strip",
+    "convex"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "shape_unfamiliar",
+   "meaning": "strip ratio for convex, shape_unfamiliar families"
+  },
+  "removed_strip_convex_size_or_motion": {
+   "numerator": [
+    "gain",
+    "strip",
+    "convex"
+   ],
+   "denominator": [
+    "excess",
+    "strip"
+   ],
+   "families": "size_or_motion",
+   "meaning": "strip ratio for convex, size_or_motion families"
+  },
+  "removed_completion_smooth_shape_unfamiliar": {
+   "numerator": [
+    "gain",
+    "completion",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "shape_unfamiliar",
+   "meaning": "completion ratio for smooth, shape_unfamiliar families"
+  },
+  "removed_completion_smooth_size_or_motion": {
+   "numerator": [
+    "gain",
+    "completion",
+    "smooth"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "size_or_motion",
+   "meaning": "completion ratio for smooth, size_or_motion families"
+  },
+  "removed_completion_convex_shape_unfamiliar": {
+   "numerator": [
+    "gain",
+    "completion",
+    "convex"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "shape_unfamiliar",
+   "meaning": "completion ratio for convex, shape_unfamiliar families"
+  },
+  "removed_completion_convex_size_or_motion": {
+   "numerator": [
+    "gain",
+    "completion",
+    "convex"
+   ],
+   "denominator": [
+    "excess",
+    "completion"
+   ],
+   "families": "size_or_motion",
+   "meaning": "completion ratio for convex, size_or_motion families"
+  }
+ },
+ "decision_rules": {
+  "interval": "scene-paired percentile bootstrap 95% interval (2,000 resamples); 'above 0' means lower end > 0, 'below 0' means upper end < 0; every three-way rule returns 'undefined' when no scene defines the contrast",
+  "R1_smooth_beats_network": {
+   "uses": "P1_smooth_vs_network",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R2_convex_beats_network": {
+   "uses": "P2_convex_vs_network",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R3_smoothness_beyond_proximity": {
+   "uses": "P3_smooth_vs_near (strip)",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R3m_smoothness_beyond_proximity_completion": {
+   "uses": "P3_completion (categories 3+4, mechanism)",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R4_closure_beyond_proximity": {
+   "uses": "P4_convex_vs_near (strip)",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R4m_closure_beyond_proximity_completion": {
+   "uses": "P4_completion (categories 3+4, mechanism)",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0"
+  },
+  "R5_how_much_memory_and_smooth_solve": {
+   "uses": "removed_strip_smooth",
+   "most": "interval lower end >= 0.5",
+   "less_than_half": "interval upper end < 0.5",
+   "unresolved": "otherwise",
+   "not_estimable": "the bootstrap interval of the denominator (the network's strip excess over the oracle) includes 0"
+  },
+  "R5_how_much_memory_and_convex_solve": {
+   "uses": "removed_strip_convex",
+   "most": "interval lower end >= 0.5",
+   "less_than_half": "interval upper end < 0.5",
+   "unresolved": "otherwise",
+   "not_estimable": "the bootstrap interval of the denominator (the network's strip excess over the oracle) includes 0"
+  },
+  "descriptive": "removed_completion_* (mechanism; box region selected with the true position, which can favour hedging) and the *_perfect ceilings carry no verdict",
+  "ratio_definition": "ratio of sums over scenes (not a mean of per-scene ratios); numerator and denominator resampled jointly by scene; excess = network minus oracle squared error, gain = network minus predictor squared error, both summed over the named region, the group's families, both shapes and the three conditions",
+  "restart_policy": "an evaluation may be restarted after a crash only if no metrics file (raw_metrics.npz, summary.json) was written; every attempt is logged in execution.log and any restart is disclosed"
+ },
+ "bootstrap": {
+  "replicates": 50,
+  "seed": 778900
+ },
+ "analysis_code_sha256": {
+  "src/underwater_completion.py": "6c0dc79dd4d7d7348ec0f48be28fcf1af480ecdca3a50b3f84bfd9a311829e27",
+  "experiments/stage_7_7b.py": "2ed4a3b925ba19d7cb7067b23cdefe821c64c280dd3a5dd9d02e80b18c1ad73b",
+  "experiments/stage_7_7b_pilot.py": "8d08ef7e7955b493498cae2a4d5d3ec93ba9d24bf63715356f300e560ab7af22",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da"
+ },
+ "power_pilot": null,
+ "visualization": {
+  "candidate_families": [
+   "geometry",
+   "combined",
+   "scale_20",
+   "scale_10",
+   "motion",
+   "familiar"
+  ],
+  "min_object_pixel_frames": 100,
+  "rule": "the first scene (in order) in which some candidate (family, shape) has at least min_object_pixel_frames category 3+4 object pixel-frames; in it, the candidate with the most (ties: candidate order, shape 0 first); if no scene qualifies, scene 0's best. Geometry only (true positions, masks, occupancy), applied before any prediction is looked at",
+  "conditions": [
+   "clean",
+   "high"
+  ],
+  "frames": [
+   0,
+   3,
+   6,
+   9,
+   11
+  ],
+  "network_seed": 72011
+ },
+ "known_caveats": [
+  "one simplified 2-D unitless toy; rigidity and pure translation are exactly true in this simulator",
+  "calibration uses familiar shapes only (squares and triangles, where closure is exactly true), so the closure prior's confidence is tuned where it is right; its losses on non-convex families are partly overconfidence",
+  "the priors answer only in evidence frames; elsewhere each completion predictor equals its hybrid, so P1-P4 isolate the priors exactly where they answer",
+  "predictions are stored as float32 (as in Stage 7.7A); this can move a probability within 6e-8 of 0.5 across the 0.5 threshold of recall and false-positive counts, and does not affect any Brier score",
+  "execution.log is not hashed (it records restarts and is appended after hashing), as in Stage 7.7A",
+  "the validity mask is supplied; the categories use the true positions (evaluator-only); the box regions favour predictors that put object mass near the seen object, which is why the primary region is the whole strip",
+  "the family oracle and the *_perfect controls are privileged",
+  "three network seeds; intervals are conditional on those networks",
+  "no multiplicity correction; the primaries are P1-P4 and the co-headlines removed_strip_smooth/convex"
+ ]
+}

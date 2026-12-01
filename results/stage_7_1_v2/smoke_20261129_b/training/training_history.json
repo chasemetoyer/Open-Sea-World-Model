@@ -1,0 +1,28 @@
+{
+ "frame_only_s72011": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_bce": 0.3723033368587494,
+    "unseen_brier": 0.05589584692066494,
+    "bce": 0.23760942618052164,
+    "seconds": 1.4703850746154785
+   }
+  ],
+  "selected_validation_unseen_brier": 0.05589584692066494
+ },
+ "temporal_s72011": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_bce": 0.3700772561132908,
+    "unseen_brier": 0.05554564063765275,
+    "bce": 0.23568067948023477,
+    "seconds": 0.9265499114990234
+   }
+  ],
+  "selected_validation_unseen_brier": 0.05554564063765275
+ }
+}

@@ -1,0 +1,1990 @@
+{
+ "exploratory": {
+  "means": {
+   "familiar": {
+    "clean": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.013475787186630393,
+     "trajectory_cvae_coverage": 0.75,
+     "structured_rollout_future_balanced_brier": 9.751835228181657e-11,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.0,
+     "temporal_unseen_entropy": 0.00023207537985096377
+    },
+    "low": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.013353041466844668,
+     "trajectory_cvae_coverage": 0.25,
+     "structured_rollout_future_balanced_brier": 7.758361613385677e-11,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.0,
+     "temporal_unseen_entropy": 0.0002378624695767131
+    },
+    "high": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.013529641054158296,
+     "trajectory_cvae_coverage": 0.25,
+     "structured_rollout_future_balanced_brier": 5.381737005204902e-11,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.0,
+     "temporal_unseen_entropy": 0.00018181470093420811
+    },
+    "all": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.013452823235877785,
+     "trajectory_cvae_coverage": 0.4166666666666667,
+     "structured_rollout_future_balanced_brier": 7.630644615590745e-11,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.0,
+     "temporal_unseen_entropy": 0.00021725085012062832
+    }
+   },
+   "scale_10": {
+    "clean": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.71875,
+     "cvae_valid_rate": 0.71875,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.015431469259812255,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.26353149248492425,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.7375729090422289,
+     "trajectory_misfit": 0.7375729090422289,
+     "temporal_unseen_entropy": 0.00018779302869612974
+    },
+    "low": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.625,
+     "cvae_valid_rate": 0.7916666865348816,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.015063476370518887,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.26396591561156457,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.7177064592048029,
+     "trajectory_misfit": 0.7177064592048029,
+     "temporal_unseen_entropy": 0.0001926439840139614
+    },
+    "high": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.25,
+     "cvae_valid_rate": 0.8645833432674408,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.014376655798698481,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.3087157765717481,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.5726912623883327,
+     "trajectory_misfit": 0.5777837679619192,
+     "temporal_unseen_entropy": 0.00011890400330432587
+    },
+    "all": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.53125,
+     "cvae_valid_rate": 0.7916666766007742,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.01495720047634321,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.2787377282227456,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.6759902102117882,
+     "trajectory_misfit": 0.6776877120696504,
+     "temporal_unseen_entropy": 0.00016644700533813902
+    }
+   },
+   "scale_20": {
+    "clean": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.06694013533335548,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.1783641622185767,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.2795849683469102,
+     "trajectory_misfit": 0.2795849683469102,
+     "temporal_unseen_entropy": 0.00013522988107676306
+    },
+    "low": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.06633854279031473,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.17715152688396274,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.27025680447816436,
+     "trajectory_misfit": 0.27025680447816436,
+     "temporal_unseen_entropy": 0.0001365778928933044
+    },
+    "high": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.07801570323725501,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.17672272290131108,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.22715591565219787,
+     "trajectory_misfit": 0.22715591565219787,
+     "temporal_unseen_entropy": 0.0001242512953467667
+    },
+    "all": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.6666666666666666,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.07043146045364175,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.17741280400128354,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.25899922949242415,
+     "trajectory_misfit": 0.25899922949242415,
+     "temporal_unseen_entropy": 0.00013201968977227807
+    }
+   },
+   "geometry": {
+    "clean": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.027039244259832874,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.11095257639308717,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.8000909380092559,
+     "trajectory_misfit": 0.7807317614382974,
+     "temporal_unseen_entropy": 0.00020239912878928913
+    },
+    "low": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.027476043660030973,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.10406966860011531,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.813356175186383,
+     "trajectory_misfit": 0.8752710934132628,
+     "temporal_unseen_entropy": 0.00021076970733702183
+    },
+    "high": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.020380844500524613,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.07421934982380252,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.7448351602929322,
+     "trajectory_misfit": 0.7711470094403985,
+     "temporal_unseen_entropy": 0.0001194678673831125
+    },
+    "all": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.02496537747346282,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.09641386493900167,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.7860940911628571,
+     "trajectory_misfit": 0.8090499547639863,
+     "temporal_unseen_entropy": 0.00017754556783647452
+    }
+   },
+   "motion": {
+    "clean": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.06463542405919277,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.09157498265458042,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.44999999999999996,
+     "temporal_unseen_entropy": 0.00023122768228252727
+    },
+    "low": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.06697579124271777,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.09062544952308074,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.44999999999999996,
+     "temporal_unseen_entropy": 0.00023628991200692122
+    },
+    "high": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.06996377154649401,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.08468342957706303,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.44999999999999996,
+     "temporal_unseen_entropy": 0.0001814312870717711
+    },
+    "all": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.06719166228280153,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.08896128725157472,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.44999999999999996,
+     "temporal_unseen_entropy": 0.00021631629378707318
+    }
+   },
+   "combined": {
+    "clean": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.11313318570993006,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.14209229577329666,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.7926143454175653,
+     "trajectory_misfit": 1.0009940780917908,
+     "temporal_unseen_entropy": 0.00021733875231196484
+    },
+    "low": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.11040789235093391,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.14272716042462189,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.7849635576338803,
+     "trajectory_misfit": 0.995896694175582,
+     "temporal_unseen_entropy": 0.0002243838066028224
+    },
+    "high": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.08629034273713862,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.12828428904220623,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.83454359962793,
+     "trajectory_misfit": 1.0570363131801308,
+     "temporal_unseen_entropy": 0.0001263426060581373
+    },
+    "all": {
+     "temporal_unseen_balanced_brier": null,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": null,
+     "temporal_unseen_recall": null,
+     "temporal_completion_agreement": null,
+     "temporal_truth_agreement": null,
+     "frame_unseen_balanced_brier": null,
+     "cvae_best_unseen_iou": null,
+     "cvae_coverage90": null,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": null,
+     "reference_familiar_unseen_balanced_brier": null,
+     "family_oracle_unseen_balanced_brier": null,
+     "forecaster_future_balanced_brier": 0.10327714026600088,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.13770124841337492,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.8040405008931252,
+     "trajectory_misfit": 1.0179756951491679,
+     "temporal_unseen_entropy": 0.00018935505499097485
+    }
+   }
+  },
+  "differences_vs_familiar": {
+   "scale_10": {
+    "temporal_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_deep_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_recall": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_completion_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_truth_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "frame_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_best_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_coverage90": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_familiar_like_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_truth_match_rate": {
+     "mean": -0.46875,
+     "low": -0.46875,
+     "high": -0.46875,
+     "scenes": 1
+    },
+    "cvae_valid_rate": {
+     "mean": -0.20833332339922583,
+     "low": -0.20833332339922583,
+     "high": -0.20833332339922583,
+     "scenes": 1
+    },
+    "cvae_unseen_diversity": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "structured_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "reference_familiar_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "family_oracle_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "forecaster_future_balanced_brier": {
+     "mean": 0.0015043772404654248,
+     "low": 0.0015043772404654248,
+     "high": 0.0015043772404654248,
+     "scenes": 1
+    },
+    "trajectory_cvae_coverage": {
+     "mean": -0.4166666666666667,
+     "low": -0.4166666666666667,
+     "high": -0.4166666666666667,
+     "scenes": 1
+    },
+    "structured_rollout_future_balanced_brier": {
+     "mean": 0.27873772814643916,
+     "low": 0.27873772814643916,
+     "high": 0.27873772814643916,
+     "scenes": 1
+    },
+    "family_oracle_future_balanced_brier": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "static_misfit": {
+     "mean": 0.6759902102117882,
+     "low": 0.6759902102117882,
+     "high": 0.6759902102117882,
+     "scenes": 1
+    },
+    "trajectory_misfit": {
+     "mean": 0.6776877120696504,
+     "low": 0.6776877120696504,
+     "high": 0.6776877120696504,
+     "scenes": 1
+    },
+    "temporal_unseen_entropy": {
+     "mean": -5.0803844782489304e-05,
+     "low": -5.0803844782489304e-05,
+     "high": -5.0803844782489304e-05,
+     "scenes": 1
+    }
+   },
+   "scale_20": {
+    "temporal_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_deep_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_recall": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_completion_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_truth_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "frame_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_best_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_coverage90": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_familiar_like_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_truth_match_rate": {
+     "mean": -0.33333333333333337,
+     "low": -0.33333333333333337,
+     "high": -0.33333333333333337,
+     "scenes": 1
+    },
+    "cvae_valid_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_unseen_diversity": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "structured_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "reference_familiar_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "family_oracle_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "forecaster_future_balanced_brier": {
+     "mean": 0.056978637217763965,
+     "low": 0.056978637217763965,
+     "high": 0.056978637217763965,
+     "scenes": 1
+    },
+    "trajectory_cvae_coverage": {
+     "mean": -0.4166666666666667,
+     "low": -0.4166666666666667,
+     "high": -0.4166666666666667,
+     "scenes": 1
+    },
+    "structured_rollout_future_balanced_brier": {
+     "mean": 0.1774128039249771,
+     "low": 0.1774128039249771,
+     "high": 0.1774128039249771,
+     "scenes": 1
+    },
+    "family_oracle_future_balanced_brier": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "static_misfit": {
+     "mean": 0.25899922949242415,
+     "low": 0.25899922949242415,
+     "high": 0.25899922949242415,
+     "scenes": 1
+    },
+    "trajectory_misfit": {
+     "mean": 0.25899922949242415,
+     "low": 0.25899922949242415,
+     "high": 0.25899922949242415,
+     "scenes": 1
+    },
+    "temporal_unseen_entropy": {
+     "mean": -8.523116034835025e-05,
+     "low": -8.523116034835025e-05,
+     "high": -8.523116034835025e-05,
+     "scenes": 1
+    }
+   },
+   "geometry": {
+    "temporal_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_deep_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_recall": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_completion_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_truth_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "frame_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_best_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_coverage90": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_familiar_like_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_truth_match_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_valid_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_unseen_diversity": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "structured_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "reference_familiar_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "family_oracle_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "forecaster_future_balanced_brier": {
+     "mean": 0.011512554237585036,
+     "low": 0.011512554237585036,
+     "high": 0.011512554237585036,
+     "scenes": 1
+    },
+    "trajectory_cvae_coverage": {
+     "mean": -0.4166666666666667,
+     "low": -0.4166666666666667,
+     "high": -0.4166666666666667,
+     "scenes": 1
+    },
+    "structured_rollout_future_balanced_brier": {
+     "mean": 0.09641386486269522,
+     "low": 0.09641386486269522,
+     "high": 0.09641386486269522,
+     "scenes": 1
+    },
+    "family_oracle_future_balanced_brier": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "static_misfit": {
+     "mean": 0.7860940911628571,
+     "low": 0.7860940911628571,
+     "high": 0.7860940911628571,
+     "scenes": 1
+    },
+    "trajectory_misfit": {
+     "mean": 0.8090499547639863,
+     "low": 0.8090499547639863,
+     "high": 0.8090499547639863,
+     "scenes": 1
+    },
+    "temporal_unseen_entropy": {
+     "mean": -3.97052822841538e-05,
+     "low": -3.97052822841538e-05,
+     "high": -3.97052822841538e-05,
+     "scenes": 1
+    }
+   },
+   "motion": {
+    "temporal_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_deep_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_recall": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_completion_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_truth_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "frame_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_best_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_coverage90": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_familiar_like_rate": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "cvae_truth_match_rate": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "cvae_valid_rate": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "cvae_unseen_diversity": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "structured_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "reference_familiar_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "family_oracle_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "forecaster_future_balanced_brier": {
+     "mean": 0.053738839046923746,
+     "low": 0.053738839046923746,
+     "high": 0.053738839046923746,
+     "scenes": 1
+    },
+    "trajectory_cvae_coverage": {
+     "mean": -0.4166666666666667,
+     "low": -0.4166666666666667,
+     "high": -0.4166666666666667,
+     "scenes": 1
+    },
+    "structured_rollout_future_balanced_brier": {
+     "mean": 0.08896128717526827,
+     "low": 0.08896128717526827,
+     "high": 0.08896128717526827,
+     "scenes": 1
+    },
+    "family_oracle_future_balanced_brier": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "static_misfit": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "trajectory_misfit": {
+     "mean": 0.44999999999999996,
+     "low": 0.44999999999999996,
+     "high": 0.44999999999999996,
+     "scenes": 1
+    },
+    "temporal_unseen_entropy": {
+     "mean": -9.345563335551397e-07,
+     "low": -9.345563335551397e-07,
+     "high": -9.345563335551397e-07,
+     "scenes": 1
+    }
+   },
+   "combined": {
+    "temporal_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_deep_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_recall": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_completion_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_truth_agreement": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "frame_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_best_unseen_iou": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_coverage90": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "cvae_familiar_like_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_truth_match_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_valid_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_unseen_diversity": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "structured_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "reference_familiar_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "family_oracle_unseen_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "forecaster_future_balanced_brier": {
+     "mean": 0.08982431703012309,
+     "low": 0.08982431703012309,
+     "high": 0.08982431703012309,
+     "scenes": 1
+    },
+    "trajectory_cvae_coverage": {
+     "mean": -0.4166666666666667,
+     "low": -0.4166666666666667,
+     "high": -0.4166666666666667,
+     "scenes": 1
+    },
+    "structured_rollout_future_balanced_brier": {
+     "mean": 0.13770124833706848,
+     "low": 0.13770124833706848,
+     "high": 0.13770124833706848,
+     "scenes": 1
+    },
+    "family_oracle_future_balanced_brier": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "static_misfit": {
+     "mean": 0.8040405008931252,
+     "low": 0.8040405008931252,
+     "high": 0.8040405008931252,
+     "scenes": 1
+    },
+    "trajectory_misfit": {
+     "mean": 1.0179756951491679,
+     "low": 1.0179756951491679,
+     "high": 1.0179756951491679,
+     "scenes": 1
+    },
+    "temporal_unseen_entropy": {
+     "mean": -2.7895795129653474e-05,
+     "low": -2.7895795129653474e-05,
+     "high": -2.7895795129653474e-05,
+     "scenes": 1
+    }
+   }
+  },
+  "novelty_auroc": {
+   "scale_10": {
+    "static_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "trajectory_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "cvae_unseen_diversity": {
+     "auroc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ]
+    },
+    "temporal_unseen_entropy": {
+     "auroc": 0.19444444444444445,
+     "interval": [
+      0.19444444444444445,
+      0.19444444444444445
+     ]
+    }
+   },
+   "scale_20": {
+    "static_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "trajectory_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "cvae_unseen_diversity": {
+     "auroc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ]
+    },
+    "temporal_unseen_entropy": {
+     "auroc": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "geometry": {
+    "static_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "trajectory_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "cvae_unseen_diversity": {
+     "auroc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ]
+    },
+    "temporal_unseen_entropy": {
+     "auroc": 0.2777777777777778,
+     "interval": [
+      0.2777777777777778,
+      0.2777777777777778
+     ]
+    }
+   },
+   "motion": {
+    "static_misfit": {
+     "auroc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ]
+    },
+    "trajectory_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "cvae_unseen_diversity": {
+     "auroc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ]
+    },
+    "temporal_unseen_entropy": {
+     "auroc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ]
+    }
+   },
+   "combined": {
+    "static_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "trajectory_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "cvae_unseen_diversity": {
+     "auroc": 0.5,
+     "interval": [
+      0.5,
+      0.5
+     ]
+    },
+    "temporal_unseen_entropy": {
+     "auroc": 0.4444444444444444,
+     "interval": [
+      0.4444444444444444,
+      0.4444444444444444
+     ]
+    }
+   }
+  },
+  "risk_coverage": {
+   "scale_10": null,
+   "scale_20": null,
+   "geometry": null,
+   "motion": null,
+   "combined": null
+  },
+  "forcing": {
+   "familiar": {
+    "familiar_like": 1.0,
+    "truth_match": 1.0,
+    "difference": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    }
+   },
+   "scale_10": {
+    "familiar_like": 0.0,
+    "truth_match": 0.53125,
+    "difference": {
+     "mean": -0.53125,
+     "low": -0.53125,
+     "high": -0.53125,
+     "scenes": 1
+    }
+   },
+   "scale_20": {
+    "familiar_like": 0.0,
+    "truth_match": 0.6666666666666666,
+    "difference": {
+     "mean": -0.6666666666666666,
+     "low": -0.6666666666666666,
+     "high": -0.6666666666666666,
+     "scenes": 1
+    }
+   },
+   "geometry": {
+    "familiar_like": 0.0,
+    "truth_match": 0.0,
+    "difference": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    }
+   },
+   "motion": {
+    "familiar_like": 1.0,
+    "truth_match": 1.0,
+    "difference": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    }
+   },
+   "combined": {
+    "familiar_like": 0.0,
+    "truth_match": 0.0,
+    "difference": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    }
+   }
+  }
+ },
+ "confirmatory": {
+  "means": {
+   "familiar": {
+    "clean": {
+     "temporal_unseen_balanced_brier": 0.0008171499643265395,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": 0.9975823045267489,
+     "temporal_unseen_recall": 0.9975823045267489,
+     "temporal_completion_agreement": 0.9975823045267489,
+     "temporal_truth_agreement": 0.9975823045267489,
+     "frame_unseen_balanced_brier": 6.0740190529264543e-05,
+     "cvae_best_unseen_iou": 0.9972369074821472,
+     "cvae_coverage90": 1.0,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 7.233796350192279e-05,
+     "structured_unseen_balanced_brier": 2.570912675289893e-06,
+     "reference_familiar_unseen_balanced_brier": 0.0,
+     "family_oracle_unseen_balanced_brier": 0.0,
+     "forecaster_future_balanced_brier": 0.024008335238579755,
+     "trajectory_cvae_coverage": 0.25,
+     "structured_rollout_future_balanced_brier": 1.819102610942595e-08,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.0,
+     "temporal_unseen_entropy": 0.003104010907312234
+    },
+    "low": {
+     "temporal_unseen_balanced_brier": 0.000570874332821669,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": 0.9994855967078189,
+     "temporal_unseen_recall": 0.9994855967078189,
+     "temporal_completion_agreement": 0.9994855967078189,
+     "temporal_truth_agreement": 0.9994855967078189,
+     "frame_unseen_balanced_brier": 3.219890266598042e-05,
+     "cvae_best_unseen_iou": 0.9988242089748383,
+     "cvae_coverage90": 1.0,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 1.0,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": 1.351389129752869e-06,
+     "reference_familiar_unseen_balanced_brier": 0.0,
+     "family_oracle_unseen_balanced_brier": 0.0,
+     "forecaster_future_balanced_brier": 0.02385994342585002,
+     "trajectory_cvae_coverage": 0.25,
+     "structured_rollout_future_balanced_brier": 1.6303680216223618e-08,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.0,
+     "temporal_unseen_entropy": 0.0027212657862239415
+    },
+    "high": {
+     "temporal_unseen_balanced_brier": 0.00019199795842252357,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": 1.0,
+     "temporal_unseen_recall": 1.0,
+     "temporal_completion_agreement": 1.0,
+     "temporal_truth_agreement": 1.0,
+     "frame_unseen_balanced_brier": 2.1625754712056912e-05,
+     "cvae_best_unseen_iou": 0.9976851940155029,
+     "cvae_coverage90": 1.0,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 0.9583333432674408,
+     "cvae_unseen_diversity": 0.0,
+     "structured_unseen_balanced_brier": 2.1041415164199887e-06,
+     "reference_familiar_unseen_balanced_brier": 0.0,
+     "family_oracle_unseen_balanced_brier": 0.0,
+     "forecaster_future_balanced_brier": 0.019514788509500988,
+     "trajectory_cvae_coverage": 0.25,
+     "structured_rollout_future_balanced_brier": 1.0540865734127978e-08,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.0,
+     "temporal_unseen_entropy": 0.0022061835560533735
+    },
+    "all": {
+     "temporal_unseen_balanced_brier": 0.000526674085190244,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": 0.9990226337448559,
+     "temporal_unseen_recall": 0.9990226337448559,
+     "temporal_completion_agreement": 0.9990226337448559,
+     "temporal_truth_agreement": 0.9990226337448559,
+     "frame_unseen_balanced_brier": 3.818828263576729e-05,
+     "cvae_best_unseen_iou": 0.9979154368241628,
+     "cvae_coverage90": 1.0,
+     "cvae_familiar_like_rate": 1.0,
+     "cvae_truth_match_rate": 1.0,
+     "cvae_valid_rate": 0.9861111144224802,
+     "cvae_unseen_diversity": 2.411265450064093e-05,
+     "structured_unseen_balanced_brier": 2.0088144404875835e-06,
+     "reference_familiar_unseen_balanced_brier": 0.0,
+     "family_oracle_unseen_balanced_brier": 0.0,
+     "forecaster_future_balanced_brier": 0.022461022391310256,
+     "trajectory_cvae_coverage": 0.25,
+     "structured_rollout_future_balanced_brier": 1.5011857353259183e-08,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.0,
+     "trajectory_misfit": 0.0,
+     "temporal_unseen_entropy": 0.00267715341652985
+    }
+   },
+   "polygons": {
+    "clean": {
+     "temporal_unseen_balanced_brier": 0.07641951371372979,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": 0.43223734588139473,
+     "temporal_unseen_recall": 0.9464949544038491,
+     "temporal_completion_agreement": 0.8099055156130575,
+     "temporal_truth_agreement": 0.43223734588139473,
+     "frame_unseen_balanced_brier": 0.07366026428607157,
+     "cvae_best_unseen_iou": 0.4206050634384155,
+     "cvae_coverage90": 0.0,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.4583333283662796,
+     "cvae_unseen_diversity": 0.00043402779556345195,
+     "structured_unseen_balanced_brier": 0.2981749973817618,
+     "reference_familiar_unseen_balanced_brier": 0.051274717825963156,
+     "family_oracle_unseen_balanced_brier": 0.0,
+     "forecaster_future_balanced_brier": 0.014144544687377159,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.246822768911718,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.5750444462151445,
+     "trajectory_misfit": 0.9066164094372308,
+     "temporal_unseen_entropy": 0.013449485517210431
+    },
+    "low": {
+     "temporal_unseen_balanced_brier": 0.07538723538038047,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": 0.4339711129842869,
+     "temporal_unseen_recall": 0.9484625469964417,
+     "temporal_completion_agreement": 0.8113533251241825,
+     "temporal_truth_agreement": 0.4339711129842869,
+     "frame_unseen_balanced_brier": 0.0731870916226593,
+     "cvae_best_unseen_iou": 0.4205342233181,
+     "cvae_coverage90": 0.0,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.4583333283662796,
+     "cvae_unseen_diversity": 0.00021701389050576836,
+     "structured_unseen_balanced_brier": 0.2772511733392893,
+     "reference_familiar_unseen_balanced_brier": 0.05564396424232232,
+     "family_oracle_unseen_balanced_brier": 0.0,
+     "forecaster_future_balanced_brier": 0.013914198084582097,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.23245488533770547,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.581054353990923,
+     "trajectory_misfit": 0.8990046921451225,
+     "temporal_unseen_entropy": 0.013258721265527938
+    },
+    "high": {
+     "temporal_unseen_balanced_brier": 0.06797358138238618,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": 0.44516688852668373,
+     "temporal_unseen_recall": 0.9641463961468606,
+     "temporal_completion_agreement": 0.8179706182722302,
+     "temporal_truth_agreement": 0.44516688852668373,
+     "frame_unseen_balanced_brier": 0.0697590140002059,
+     "cvae_best_unseen_iou": 0.42825186252593994,
+     "cvae_coverage90": 0.0,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.6458333432674408,
+     "cvae_unseen_diversity": 0.00045211229007691145,
+     "structured_unseen_balanced_brier": 0.2288659943875424,
+     "reference_familiar_unseen_balanced_brier": 0.053634043629036954,
+     "family_oracle_unseen_balanced_brier": 7.640990741437413e-183,
+     "forecaster_future_balanced_brier": 0.011633580891965214,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.3822068142290243,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.4762170524242827,
+     "trajectory_misfit": 0.7887499203709267,
+     "temporal_unseen_entropy": 0.012707994629939396
+    },
+    "all": {
+     "temporal_unseen_balanced_brier": 0.07326011015883215,
+     "temporal_deep_balanced_brier": null,
+     "temporal_unseen_iou": 0.43712511579745517,
+     "temporal_unseen_recall": 0.9530346325157172,
+     "temporal_completion_agreement": 0.81307648633649,
+     "temporal_truth_agreement": 0.43712511579745517,
+     "frame_unseen_balanced_brier": 0.07220212330297893,
+     "cvae_best_unseen_iou": 0.4231303830941518,
+     "cvae_coverage90": 0.0,
+     "cvae_familiar_like_rate": 0.0,
+     "cvae_truth_match_rate": 0.0,
+     "cvae_valid_rate": 0.5208333333333334,
+     "cvae_unseen_diversity": 0.0003677179920487106,
+     "structured_unseen_balanced_brier": 0.2680973883695312,
+     "reference_familiar_unseen_balanced_brier": 0.05351757523244081,
+     "family_oracle_unseen_balanced_brier": 2.5469969138124707e-183,
+     "forecaster_future_balanced_brier": 0.013230774554641491,
+     "trajectory_cvae_coverage": 0.0,
+     "structured_rollout_future_balanced_brier": 0.2871614894928159,
+     "family_oracle_future_balanced_brier": 0.0,
+     "static_misfit": 0.5441052842101167,
+     "trajectory_misfit": 0.8647903406510933,
+     "temporal_unseen_entropy": 0.013138733804225922
+    }
+   }
+  },
+  "differences_vs_familiar": {
+   "polygons": {
+    "temporal_unseen_balanced_brier": {
+     "mean": 0.0727334360736419,
+     "low": 0.0727334360736419,
+     "high": 0.0727334360736419,
+     "scenes": 1
+    },
+    "temporal_deep_balanced_brier": {
+     "mean": null,
+     "low": null,
+     "high": null,
+     "scenes": 0
+    },
+    "temporal_unseen_iou": {
+     "mean": -0.5618975179474007,
+     "low": -0.5618975179474007,
+     "high": -0.5618975179474007,
+     "scenes": 1
+    },
+    "temporal_unseen_recall": {
+     "mean": -0.04598800122913871,
+     "low": -0.04598800122913871,
+     "high": -0.04598800122913871,
+     "scenes": 1
+    },
+    "temporal_completion_agreement": {
+     "mean": -0.1859461474083659,
+     "low": -0.1859461474083659,
+     "high": -0.1859461474083659,
+     "scenes": 1
+    },
+    "temporal_truth_agreement": {
+     "mean": -0.5618975179474007,
+     "low": -0.5618975179474007,
+     "high": -0.5618975179474007,
+     "scenes": 1
+    },
+    "frame_unseen_balanced_brier": {
+     "mean": 0.07216393502034316,
+     "low": 0.07216393502034316,
+     "high": 0.07216393502034316,
+     "scenes": 1
+    },
+    "cvae_best_unseen_iou": {
+     "mean": -0.574785053730011,
+     "low": -0.574785053730011,
+     "high": -0.574785053730011,
+     "scenes": 1
+    },
+    "cvae_coverage90": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_familiar_like_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_truth_match_rate": {
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0,
+     "scenes": 1
+    },
+    "cvae_valid_rate": {
+     "mean": -0.46527778108914686,
+     "low": -0.46527778108914686,
+     "high": -0.46527778108914686,
+     "scenes": 1
+    },
+    "cvae_unseen_diversity": {
+     "mean": 0.00034360533754806966,
+     "low": 0.00034360533754806966,
+     "high": 0.00034360533754806966,
+     "scenes": 1
+    },
+    "structured_unseen_balanced_brier": {
+     "mean": 0.26809537955509066,
+     "low": 0.26809537955509066,
+     "high": 0.26809537955509066,
+     "scenes": 1
+    },
+    "reference_familiar_unseen_balanced_brier": {
+     "mean": 0.05351757523244081,
+     "low": 0.05351757523244081,
+     "high": 0.05351757523244081,
+     "scenes": 1
+    },
+    "family_oracle_unseen_balanced_brier": {
+     "mean": 2.5469969138124707e-183,
+     "low": 2.5469969138124707e-183,
+     "high": 2.5469969138124707e-183,
+     "scenes": 1
+    },
+    "forecaster_future_balanced_brier": {
+     "mean": -0.009230247836668764,
+     "low": -0.009230247836668764,
+     "high": -0.009230247836668764,
+     "scenes": 1
+    },
+    "trajectory_cvae_coverage": {
+     "mean": -0.25,
+     "low": -0.25,
+     "high": -0.25,
+     "scenes": 1
+    },
+    "structured_rollout_future_balanced_brier": {
+     "mean": 0.2871614744809585,
+     "low": 0.2871614744809585,
+     "high": 0.2871614744809585,
+     "scenes": 1
+    },
+    "family_oracle_future_balanced_brier": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    },
+    "static_misfit": {
+     "mean": 0.5441052842101167,
+     "low": 0.5441052842101167,
+     "high": 0.5441052842101167,
+     "scenes": 1
+    },
+    "trajectory_misfit": {
+     "mean": 0.8647903406510933,
+     "low": 0.8647903406510933,
+     "high": 0.8647903406510933,
+     "scenes": 1
+    },
+    "temporal_unseen_entropy": {
+     "mean": 0.010461580387696071,
+     "low": 0.010461580387696071,
+     "high": 0.010461580387696071,
+     "scenes": 1
+    }
+   }
+  },
+  "novelty_auroc": {
+   "polygons": {
+    "static_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "trajectory_misfit": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "cvae_unseen_diversity": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    },
+    "temporal_unseen_entropy": {
+     "auroc": 1.0,
+     "interval": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "risk_coverage": {
+   "polygons": [
+    {
+     "coverage": 1.0,
+     "mean_risk": 0.0368933921220112
+    },
+    {
+     "coverage": 0.9,
+     "mean_risk": 0.03333970329238707
+    },
+    {
+     "coverage": 0.75,
+     "mean_risk": 0.02399580727283298
+    },
+    {
+     "coverage": 0.5,
+     "mean_risk": 0.000526674085190244
+    },
+    {
+     "coverage": 0.25,
+     "mean_risk": 0.00028622341620607536
+    }
+   ]
+  },
+  "forcing": {
+   "familiar": {
+    "familiar_like": 1.0,
+    "truth_match": 1.0,
+    "difference": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    }
+   },
+   "polygons": {
+    "familiar_like": 0.0,
+    "truth_match": 0.0,
+    "difference": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "scenes": 1
+    }
+   }
+  }
+ },
+ "confirmatory_tests": {
+  "C1": {
+   "mean": 0.0727334360736419,
+   "low": 0.0727334360736419,
+   "high": 0.0727334360736419,
+   "scenes": 1
+  },
+  "C2": {
+   "mean": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "scenes": 1
+  },
+  "C3": {
+   "auroc": 1.0,
+   "interval": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

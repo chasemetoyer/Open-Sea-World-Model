@@ -1,0 +1,40 @@
+{
+ "frame_only_forecaster_s74011": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.7915394008159637,
+    "selection": 0.16229529678821564,
+    "val_rgb_mse": 0.1632656306028366,
+    "seconds": 1.500899076461792
+   }
+  ],
+  "selected_validation_score": 0.16229529678821564
+ },
+ "temporal_forecaster_s74021": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.6409606039524078,
+    "selection": 0.11583955585956573,
+    "val_rgb_mse": 0.1475897580385208,
+    "seconds": 0.6139137744903564
+   }
+  ],
+  "selected_validation_score": 0.11583955585956573
+ },
+ "trajectory_cvae_s74031": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 2.3274671733379364,
+    "selection": 1.9613052606582642,
+    "seconds": 0.9208588600158691
+   }
+  ],
+  "selected_validation_score": 1.9613052606582642
+ }
+}

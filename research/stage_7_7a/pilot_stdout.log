@@ -1,0 +1,10 @@
+{
+ "chosen_test_scenes": 288,
+ "projected": {
+  "P1_memory_vs_network": 0.01229116984074904,
+  "P2_alignment_cost": 0.006733642748729439,
+  "removed_hidden_hybrid": 0.05291273366120667
+ },
+ "seconds_per_scene": 3.6514464683002896
+}
+exit=0

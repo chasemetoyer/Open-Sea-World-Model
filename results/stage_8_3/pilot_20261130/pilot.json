@@ -1,0 +1,45 @@
+{
+ "rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "M1_memory_vs_network",
+   "M2_hybrid_vs_network",
+   "F1_forecaster_vs_persistence"
+  ],
+  "precision": "1.96 x SD / sqrt(N) <= max(0.25 x |mean|, 0.002), with the pilot's per-scene paired differences",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule for all three contrasts whose projected evaluation time is within the cap; otherwise the largest candidate within the cap"
+ },
+ "contrasts": {
+  "M1_memory_vs_network": {
+   "mean": -0.08767137882822611,
+   "sd": 0.05031566772714936,
+   "scenes": 24
+  },
+  "M2_hybrid_vs_network": {
+   "mean": -0.009193425654992884,
+   "sd": 0.007073658811185873,
+   "scenes": 24
+  },
+  "F1_forecaster_vs_persistence": {
+   "mean": -0.025080627933762284,
+   "sd": 0.011952778195157774,
+   "scenes": 24
+  }
+ },
+ "seconds_per_scene": 5.530851384003957,
+ "projected_minutes": {
+  "48": 4.424681107203166,
+  "96": 8.849362214406332,
+  "144": 13.274043321609497,
+  "192": 17.698724428812664,
+  "240": 22.123405536015827
+ },
+ "recommended_test_scenes": 48
+}

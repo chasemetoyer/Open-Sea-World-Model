@@ -1,0 +1,697 @@
+{
+ "schema": 1,
+ "status_words": [
+  "implemented",
+  "tested",
+  "executed",
+  "supported",
+  "unsupported",
+  "blocked"
+ ],
+ "stages": {
+  "7.1": {
+   "protocol": {
+    "path": null,
+    "exists": false,
+    "sha256": null
+   },
+   "run_folder": "results/stage_7_1/20261128_optical_v2",
+   "run_exists": true,
+   "artifact_count": 265,
+   "readme": {
+    "path": "research/stage_7_1/README.md",
+    "exists": true,
+    "sha256": "9511573f8438f191c8ad95e04fc1326f55fe29c33d027806e4eada0d038d0870"
+   },
+   "verification_log": {
+    "path": "research/stage_7_1/replay_final.log",
+    "exists": true,
+    "sha256": "31571b21f2cdf466ad07942b713f39717cb1949d4a7b6e076d0198e547bd3287"
+   },
+   "verification_text": "{\n  \"replayed_arrays_exact\": 1088,\n  \"reconstructed_metric_rows\": 192,\n  \"artifact_checksums_verified\": 265,\n  \"preservation\": {\n    \"verified_files\": 525,\n    \"changed_files\": []\n  }\n}\n",
+   "status": "complete (verified, frozen)",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "environment_validation": {
+     "verdict": "supported",
+     "evidence": "32 tests pass; 1,088 arrays replay exactly; 192 metric rows reconstruct; 525 pre-existing files unchanged (re-verified 2026-11-28)"
+    }
+   }
+  },
+  "7.2": {
+   "protocol": {
+    "path": "research/stage_7_2/protocol.json",
+    "exists": true,
+    "sha256": "76d74ceda2823683b534a5ef082769b56020c75659253661c08f6d5b56297247"
+   },
+   "run_folder": "results/stage_7_2/20261128_perception_v1",
+   "run_exists": true,
+   "artifact_count": 25,
+   "readme": {
+    "path": "research/stage_7_2/README.md",
+    "exists": true,
+    "sha256": "521fd989487066d81c1e6fe77bcc4f89cc5d94b78c2516c2c35f4cbc0c17f0b6"
+   },
+   "verification_log": {
+    "path": "research/stage_7_2/verify.log",
+    "exists": true,
+    "sha256": "b2374bfe4efa0aa7edc4e335ab9651d96c7991fa0d7621545ae5b03ad7c13089"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 25,\n \"summary_reconstructed\": true,\n \"data_regenerated\": true,\n \"replay_max_brier_difference\": 0.0,\n \"protected\": {\n  \"verified_files\": 792,\n  \"changed_files\": []\n }\n}\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "H1_temporal_beats_frame_only": {
+     "verdict": "supported",
+     "evidence": "unseen balanced Brier -0.0081 [-0.0123, -0.0043]; deep -0.0183 [-0.0260, -0.0112]; every temporal seed beats every frame-only seed"
+    },
+    "H2_not_background_dominance": {
+     "verdict": "supported",
+     "evidence": "vs coordinate prior -0.42 balanced Brier; unseen recall 0.92-0.95, precision ~0.98"
+    },
+    "H3_occlusion_hurts": {
+     "verdict": "supported",
+     "evidence": "26-px minus 6-px occluder +0.0365 [+0.0216, +0.0539] (different scenes)"
+    },
+    "H3_turbidity_hurts": {
+     "verdict": "unsupported (contradicted)",
+     "evidence": "high minus clean -0.0101 [-0.0153, -0.0055]; exploratory E1 attributes it to blur-before-mask leakage in the simulator",
+     "superseded_by": "Stage 7.1-v2: the reversal was leakage (Q2 supported); without leakage turbidity costs a little (Q1 supported, +0.0013 [+0.0009, +0.0018] unseen balanced Brier)"
+    },
+    "H4_familiar_dependent_completion": {
+     "verdict": "supported",
+     "evidence": "held-out minus familiar +0.1086 [+0.1014, +0.1164]; completion agreement minus truth agreement +0.49 [+0.46, +0.52]"
+    },
+    "H5_gap_to_reference": {
+     "verdict": "descriptive",
+     "evidence": "temporal minus simulator-informed reference +0.0039 [+0.0020, +0.0059] balanced Brier"
+    }
+   },
+   "exploratory": {
+    "E1_leakage": "fully hidden frames, memoryless predictors improve 0.34 -> 0.14 at high turbidity",
+    "E2_visible_forcing": "held-out, clean water: visible IoU 0.52-0.61 (networks) vs 1.00 (intensity threshold)",
+    "E3_narrow_strip": "temporal slightly worse than frame-only with a 6-px occluder (+0.0023 [+0.0013, +0.0039])"
+   }
+  },
+  "7.3": {
+   "protocol": {
+    "path": "research/stage_7_3/protocol.json",
+    "exists": true,
+    "sha256": "4be46b9f3e86fe90bf24364687fd92d35cc4afe3b2ccd88b32b56781131354f1"
+   },
+   "run_folder": "results/stage_7_3/20261128_imagination_v1",
+   "run_exists": true,
+   "artifact_count": 21,
+   "readme": {
+    "path": "research/stage_7_3/README.md",
+    "exists": true,
+    "sha256": "ca7b44dcd4cefdc0287b961304eaa2e9f2c677a951a68c5bdab9269c554d8d7a"
+   },
+   "verification_log": {
+    "path": "research/stage_7_3/verify.log",
+    "exists": true,
+    "sha256": "2f504400e95a6d96a812e3d11171e73f6521d5deb408979c9d3ce767a6918d17"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 21,\n \"summary_reconstructed\": true,\n \"data_regenerated\": true,\n \"scene_0_replay_max_difference\": 0.0,\n \"protected\": {\n  \"verified_files\": 883,\n  \"changed_files\": []\n }\n}\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "H1_cvae_beats_factorized": {
+     "verdict": "unsupported (mixed)",
+     "evidence": "validity +0.238 and nearest error -0.0015 as predicted; coverage null (-0.0009 [-0.0041, +0.0025]); energy score opposite (+0.0106 [+0.0073, +0.0142])"
+    },
+    "H2_joint_structure_matters_cvae": {
+     "verdict": "unsupported (untestable: CVAE collapsed, samples identical)",
+     "evidence": "shuffle changes coverage by -0.0003, energy by 0.0000"
+    },
+    "H2_joint_structure_matters_structured": {
+     "verdict": "supported",
+     "evidence": "coverage -0.0272 [-0.0380, -0.0173]; validity 1.0 -> 0.85 after shuffling"
+    },
+    "H3_diversity_useful": {
+     "verdict": "unsupported",
+     "evidence": "CVAE vs single reconstruction energy -0.0001 [-0.0008, +0.0006]; CVAE diversity 0.0001"
+    },
+    "H4_structured_vs_cvae": {
+     "verdict": "supported (familiar)",
+     "evidence": "coverage +0.050 [+0.036, +0.066]; energy -0.017 [-0.021, -0.014]; held-out: no generator covers the truth"
+    },
+    "H5_gap_to_reference": {
+     "verdict": "descriptive",
+     "evidence": "CVAE energy +0.025, coverage -0.072 vs privileged reference"
+    }
+   },
+   "notes": "CVAE posterior collapse (validation KL ~0.0007 nats/frame) reported, not fixed post hoc. Structured model: log p(exact true mask) -0.48 nats vs ~-29 for pixel models."
+  },
+  "7.4": {
+   "protocol": {
+    "path": "research/stage_7_4/protocol.json",
+    "exists": true,
+    "sha256": "d54d8a13d58bfbe912ed04dbb4d0a423c58291f7460aac4fd0065f7572fdcbb1"
+   },
+   "run_folder": "results/stage_7_4/20261128_prediction_v1",
+   "run_exists": true,
+   "artifact_count": 22,
+   "readme": {
+    "path": "research/stage_7_4/README.md",
+    "exists": true,
+    "sha256": "6bed84fccc45d3195b8ee46db4c78490681cbf42e9b3e0cf7a54e131efa1628f"
+   },
+   "verification_log": {
+    "path": "research/stage_7_4/verify.log",
+    "exists": true,
+    "sha256": "d013d9f3c92cd7275b62bbdfaa42ce90d8013b4eb2ba32ad103d4abef565dee8"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 22,\n \"summary_reconstructed\": true,\n \"data_regenerated\": true,\n \"scene_0_replay_max_difference\": 0.0,\n \"protected\": {\n  \"verified_files\": 966,\n  \"changed_files\": []\n }\n}\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "H1_temporal_evidence_improves_forecasting": {
+     "verdict": "supported",
+     "evidence": "temporal - frame-only future Brier -0.0193 [-0.0202, -0.0182]; vs persistence -0.0301"
+    },
+    "H2_joint_beats_independent": {
+     "verdict": "mostly supported (energy score opposite)",
+     "evidence": "coverage +0.432 [+0.402, +0.463]; consistency +0.090; time-shuffle -0.104 coverage; energy +0.0047 [+0.0035, +0.0060]"
+    },
+    "H3_learned_vs_supplied_dynamics": {
+     "verdict": "supplied dynamics far better (familiar)",
+     "evidence": "coverage -0.424 [-0.466, -0.381] for learned; on held-out shapes (exploratory) learned forecaster beats catalog rollout 0.083 vs 0.159 balanced Brier"
+    },
+    "H4_degradation_hurts": {
+     "verdict": "unsupported (predicted in advance from 7.2 leakage)",
+     "evidence": "forecaster high - clean -0.0007 [-0.0012, -0.0002]; CVAE -0.0015 [-0.0035, +0.0000]",
+     "superseded_by": "Stage 7.4/7.6-v2: overturned; without leakage turbidity degrades forecasts by about 4% (R_F1 supported)"
+    },
+    "H5_sensory_forecasts_beat_persistence": {
+     "verdict": "supported",
+     "evidence": "object-region RGB MSE -0.091 [-0.098, -0.084]"
+    }
+   },
+   "notes": "trajectory CVAE did not collapse (time-shuffle matters) but only 39% valid / 9% rigid imagined futures"
+  },
+  "7.5": {
+   "protocol": {
+    "path": "research/stage_7_5/protocol.json",
+    "exists": true,
+    "sha256": "1ed4b43892c22f2f827784ad98c8ae8b51c378e4a4e329b6548f831b631a8862"
+   },
+   "run_folder": "results/stage_7_5/20261128_belief_v1",
+   "run_exists": true,
+   "artifact_count": 8,
+   "readme": {
+    "path": "research/stage_7_5/README.md",
+    "exists": true,
+    "sha256": "271463861d5e7889671392c4f8297d9ce1946cd54dc97f8b45b3d110e3f63437"
+   },
+   "verification_log": {
+    "path": "research/stage_7_5/verify.log",
+    "exists": true,
+    "sha256": "1b163eb399cead26272d59df117e46b340bb1c7a1925616423e2179c3c43e4c1"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 8,\n \"summary_reconstructed\": true,\n \"protected\": {\n  \"verified_files\": 970,\n  \"changed_files\": []\n }\n}\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "H1_regeneration_recovers_vs_persistent_resample": {
+     "verdict": "supported",
+     "evidence": "+0.932 [+0.907, +0.950] and +0.915 [+0.888, +0.933] final P(true identity), strongly incorrect prior"
+    },
+    "H1_regeneration_recovers_vs_fresh": {
+     "verdict": "unsupported (null)",
+     "evidence": "-0.004 [-0.018, +0.003]"
+    },
+    "H2_regeneration_brier_vs_fresh": {
+     "verdict": "unsupported (null)",
+     "evidence": "+0.000 [-0.000, +0.000]; regenerative vs exact +0.000 [+0.000, +0.001]"
+    },
+    "H3_blackout_retention": {
+     "verdict": "supported (dominated by resample's failure to generate)",
+     "evidence": "+0.411 [+0.384, +0.438]; descriptive: end-of-blackout 0.966 regenerative vs 0.897 fresh"
+    },
+    "H4_conflict_resistance": {
+     "verdict": "supported for final belief; dip smaller than exact Bayes reflects impoverishment",
+     "evidence": "final +0.417 [+0.389, +0.444]; dip vs exact +0.069 [+0.044, +0.096]; fresh minimum 0.020"
+    },
+    "H5_learned_vs_reference": {
+     "verdict": "approximately equal",
+     "evidence": "-0.009 [-0.037, +0.000]; worse only in 26-px scenes"
+    }
+   },
+   "mechanism": "failures of persistent/resample inference are almost entirely 'cannot generate'; regeneration fails only where exact inference also fails",
+   "notes": "beta = 0.03 for all agents (validation rule); prior manipulation weak relative to evidence"
+  },
+  "7.6": {
+   "protocol": {
+    "path": "research/stage_7_6/protocol.json",
+    "exists": true,
+    "sha256": "41719e7783f77b28352c63538507f00c7f5b670765556ab3a6c7487e3864a4cc"
+   },
+   "run_folder": "results/stage_7_6/20261128_discovery_v1",
+   "run_exists": true,
+   "artifact_count": 9,
+   "readme": {
+    "path": "research/stage_7_6/README.md",
+    "exists": true,
+    "sha256": "471b5c5bff3085a129ebdba84945e91722410f6808e3b543ef3db291e4fc0abc"
+   },
+   "verification_log": {
+    "path": "research/stage_7_6/verify.log",
+    "exists": true,
+    "sha256": "d5561e311556eefd7e93b20dbcb020c960ba928ea3464f8988ffb8eca36341da"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 9,\n \"summary_reconstructed\": true,\n \"protected\": {\n  \"verified_files\": 1104,\n  \"changed_files\": []\n }\n}\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "C1_reconstruction_worse_on_frozen_polygons": {
+     "verdict": "supported",
+     "evidence": "+0.0734 [+0.0606, +0.0892] temporal unseen balanced Brier"
+    },
+    "C2_cvae_samples_forced_into_familiar_shapes": {
+     "verdict": "unsupported (null)",
+     "evidence": "familiar-like 0.027 vs truth-match 0.019: +0.0070 [-0.0059, +0.0213]; samples are mostly hybrids"
+    },
+    "C3_trajectory_misfit_detects_novelty": {
+     "verdict": "supported",
+     "evidence": "AUROC 0.996 [0.991, 1.000]"
+    },
+    "open_world_reconstruction": {
+     "verdict": "unsupported",
+     "evidence": "CVAE coverage 0 for crescent/chevron/polygons and <= 3% for size shifts; partial success only for pure size change (19-32% truth-matching samples); a family-aware privileged oracle shows the evidence suffices"
+    }
+   },
+   "exploratory": {
+    "motion_generalization": "static reconstruction unaffected by diagonal motion (+0.003 [-0.011, +0.015]); forecasting degrades (0.033 -> 0.125)",
+    "size_imposed": "20-px objects under-completed (recall 0.31), 10-px over-completed (IoU 0.38)",
+    "own_uncertainty_weak": "entropy/diversity novelty AUROC 0.51-0.80",
+    "abstention": "misfit-based abstention reliably rejects unfamiliar objects (rejection, not better handling)",
+    "intensity_misfit_check": "announced prediction (frozen novelty score understates novelty) not borne out"
+   },
+   "notes": "turbidity statement ('turbidity again slightly helps') not upheld by Stage 7.4/7.6-v2: the benefit was leakage (R_D1 null, R_DA supported)"
+  },
+  "7.1-v2": {
+   "protocol": {
+    "path": "research/stage_7_1_v2/protocol.json",
+    "exists": true,
+    "sha256": "0fa052d3801488cd2d17feb98a25c97345d4a7204c85518e62ee33432c874249"
+   },
+   "training_protocol": {
+    "path": "research/stage_7_1_v2/training_protocol.json",
+    "exists": true,
+    "sha256": "69ecf52848e27b74a3f4255b71f295b8e8b2df6e9fd0d9d7525e1df00503f3dc"
+   },
+   "run_folder": "results/stage_7_1_v2/20261129_turbidity_v1",
+   "run_exists": true,
+   "artifact_count": 25,
+   "readme": {
+    "path": "research/stage_7_1_v2/README.md",
+    "exists": true,
+    "sha256": "21b0e817b747baa50b76f8c4057dc696e3174dee750e3d947bcab58d15a915b8"
+   },
+   "verification_log": {
+    "path": "research/stage_7_1_v2/verify.log",
+    "exists": true,
+    "sha256": "7a51e61d30b43d0e275b46de659eb83264475ee16807cf4744c8e755f520512e"
+   },
+   "verification_text": "{\n \"training_artifacts_verified\": 10,\n \"data_regenerated\": true,\n \"training_code_unchanged\": true,\n \"validation_replay_max_difference\": 0.0\n}\n{\n \"artifacts_verified\": 25,\n \"summary_reconstructed\": true,\n \"test_data_regenerated\": true,\n \"runtime_checks_rerun_on_all_test_scenes\": true,\n \"replay_scenes\": 2,\n \"replay_max_metric_difference\": 0.0,\n \"training\": {\n  \"training_artifacts_verified\": 10,\n  \"data_regenerated\": true,\n  \"training_code_unchanged\": true,\n  \"validation_replay_max_difference\": 0.0\n },\n \"verdicts\": {\n  \"Q1_turbidity_hurts_in_v2\": \"supported\",\n  \"T2_ideal_observer\": \"turbidity_costs_information\",\n  \"Q2_reversal_was_leakage\": \"supported\"\n },\n \"protected\": {\n  \"verified_files\": 1173,\n  \"changed_files\": []\n }\n}\nverify exit=0\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "Q1_turbidity_hurts_in_v2": {
+     "verdict": "supported",
+     "evidence": "v2-retrained temporal network, high - clean unseen balanced Brier +0.0013 [+0.0009, +0.0018] (+6%); deep +0.0021 [+0.0014, +0.0029]; all three seeds agree; conditional on the occluder's halo in turbid water"
+    },
+    "Q2_reversal_was_leakage": {
+     "verdict": "supported",
+     "evidence": "7.1 renderer on the same fresh scenes replicates the reversal (-0.0109 [-0.0148, -0.0075]); reference interaction +0.0108 [+0.0072, +0.0149]; fully hidden frames: the ideal observer recovers 65% of the hidden object at high turbidity with the 7.1 leak, none with v2"
+    },
+    "T2_ideal_observer": {
+     "verdict": "turbidity_costs_information",
+     "evidence": "negligible: +0.0001 [+0.00001, +0.00026] plain Brier, carried by 34 of 720 scenes"
+    }
+   },
+   "notes": "v2 renderer: the strip is an opaque occluder composited before attenuation, blur, noise and clipping; the six 7.2 networks retrained on v2 images (identical recipe and seeds); frozen 7.2 networks overstate the v2 cost about 30x"
+  },
+  "7.4/7.6-v2": {
+   "protocol": {
+    "path": "research/stage_7_4_7_6_v2/protocol.json",
+    "exists": true,
+    "sha256": "58ed57dfc1720eda30dfeb6865cbeb7f6fc9c351c1776b36388ec325a77d1413"
+   },
+   "training_protocol": {
+    "path": "research/stage_7_4_7_6_v2/training_protocol.json",
+    "exists": true,
+    "sha256": "acf2336f4c71222c2ba5a407e029d65f203b5ddd3874a78158044dd5cc1a37b8"
+   },
+   "run_folder": "results/stage_7_4_7_6_v2/20261129_retest_v1",
+   "run_exists": true,
+   "artifact_count": 28,
+   "readme": {
+    "path": "research/stage_7_4_7_6_v2/README.md",
+    "exists": true,
+    "sha256": "be5a4de4a3193ffa6d86a3c0233977b189a3152ce8bd7342d7a0e9bc8ec71b5d"
+   },
+   "verification_log": {
+    "path": "research/stage_7_4_7_6_v2/verify.log",
+    "exists": true,
+    "sha256": "676b527e22f36de10e0742054c9c9669ff2275dae8ee6fa5c02cdcf76930a13c"
+   },
+   "verification_text": "{\n \"training_artifacts_verified\": 13,\n \"data_regenerated\": true,\n \"training_code_unchanged\": true,\n \"validation_replay_difference\": {\n  \"frame_only_forecaster_s74011\": 0.0,\n  \"frame_only_forecaster_s74012\": 0.0,\n  \"frame_only_forecaster_s74013\": 0.0,\n  \"temporal_forecaster_s74021\": 0.0,\n  \"temporal_forecaster_s74022\": 0.0,\n  \"temporal_forecaster_s74023\": 0.0,\n  \"trajectory_cvae_s74031\": 0.0,\n  \"trajectory_cvae_s74032\": 0.0,\n  \"trajectory_cvae_s74033\": 0.0\n },\n \"replay_tolerance\": {\n  \"frame_only_forecaster\": 1e-05,\n  \"temporal_forecaster\": 1e-05,\n  \"trajectory_cvae\": 0.0001\n }\n}\n{\n \"artifacts_verified\": 28,\n \"summary_reconstructed\": true,\n \"test_data_regenerated\": true,\n \"runtime_checks_rerun_on_all_test_scenes\": true,\n \"replay_scenes_per_part\": 2,\n \"replay_max_difference\": {\n  \"forecasting\": 0.0,\n  \"discovery\": 0.0\n },\n \"replay_note\": \"forecasting NLL compared relative to max(1, |value|)\",\n \"training\": {\n  \"training_artifacts_verified\": 13,\n  \"data_regenerated\": true,\n  \"training_code_unchanged\": true,\n  \"validation_replay_difference\": {\n   \"frame_only_forecaster_s74011\": 0.0,\n   \"frame_only_forecaster_s74012\": 0.0,\n   \"frame_only_forecaster_s74013\": 0.0,\n   \"temporal_forecaster_s74021\": 0.0,\n   \"temporal_forecaster_s74022\": 0.0,\n   \"temporal_forecaster_s74023\": 0.0,\n   \"trajectory_cvae_s74031\": 0.0,\n   \"trajectory_cvae_s74032\": 0.0,\n   \"trajectory_cvae_s74033\": 0.0\n  },\n  \"replay_tolerance\": {\n   \"frame_only_forecaster\": 1e-05,\n   \"temporal_forecaster\": 1e-05,\n   \"trajectory_cvae\": 0.0001\n  }\n },\n \"verdicts\": {\n  \"R_F1_turbidity_degrades_forecasts_in_v2\": \"supported\",\n  \"R_FA_stage_7_4_result_was_leakage\": \"supported\",\n  \"stage_7_4_claim\": \"overturned (turbidity degrades forecasts once leakage is removed)\",\n  \"R_D1_turbidity_hurts_unfamiliar_reconstruction_in_v2\": \"null\",\n  \"R_DA_stage_7_6_benefit_was_leakage\": \"supported\",\n  \"stage_7_6_claim\": \"not upheld (no detectable benefit, or cost, without leakage)\",\n  \"ideal_observer_forecasting\": \"turbidity_costs_information\",\n  \"ideal_observer_discovery\": \"turbidity_costs_information\",\n  \"v2_interval_excludes_original_estimate\": {\n   \"F1_forecaster_brier\": true,\n   \"F1_cvae_energy\": true,\n   \"D1_polygons_unseen\": true,\n   \"D1_polygons_deep\": true\n  }\n },\n \"protected\": {\n  \"verified_files\": 1318,\n  \"changed_files\": []\n }\n}\nexit=0\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "R_F1_turbidity_degrades_forecasts_in_v2": {
+     "verdict": "supported",
+     "evidence": "high - clean: temporal forecaster future Brier +0.00024 [+0.00002, +0.00041]; trajectory CVAE energy +0.0021 [+0.0015, +0.0028] (each about +4%); log score null"
+    },
+    "R_FA_stage_7_4_result_was_leakage": {
+     "verdict": "supported",
+     "evidence": "7.1 replication -0.00062 [-0.00120, -0.00014]; reference interaction +0.00105 [+0.00040, +0.00187]"
+    },
+    "R_D1_turbidity_hurts_unfamiliar_reconstruction_in_v2": {
+     "verdict": "null",
+     "evidence": "frozen polygons unseen +0.0020 [-0.00001, +0.0043]; deep -0.0001 [-0.0042, +0.0044]; both intervals exclude the 7.6 benefit (-0.0172, -0.0315)"
+    },
+    "R_DA_stage_7_6_benefit_was_leakage": {
+     "verdict": "supported",
+     "evidence": "7.1 replication -0.0120 [-0.0190, -0.0059]; family-oracle interaction +0.0171 [+0.0099, +0.0260]"
+    },
+    "ideal_observer_forecasting": {
+     "verdict": "turbidity_costs_information",
+     "evidence": "negligible: +0.000012 future Brier"
+    },
+    "ideal_observer_discovery": {
+     "verdict": "turbidity_costs_information",
+     "evidence": "+0.00018 [+0.00008, +0.00029] plain Brier, a small genuine information cost"
+    }
+   },
+   "stage_7_4_claim": "overturned (turbidity degrades forecasts once leakage is removed)",
+   "stage_7_6_claim": "not upheld (no detectable benefit, or cost, without leakage)",
+   "notes": "nine 7.4 models retrained on v2 images (identical recipe and seeds); secondary evidence points to a small cost (pooled unfamiliar +0.0023 [+0.0014, +0.0031]); leaky-trained models overstate the v2 cost 4-7x"
+  },
+  "7.7A": {
+   "protocol": {
+    "path": "research/stage_7_7a/protocol.json",
+    "exists": true,
+    "sha256": "389e7154d56ad1a853775e7ebe8b33e092d1c0b81fd11b3a8f5d92c332d432be"
+   },
+   "run_folder": "results/stage_7_7a/20261129_memory_v1",
+   "run_exists": true,
+   "artifact_count": 12,
+   "readme": {
+    "path": "research/stage_7_7a/README.md",
+    "exists": true,
+    "sha256": "09ef23a0001ac49fe57f4ded08ee7f0a8122fa481bd1203e591c161ff1a7d25c"
+   },
+   "verification_log": {
+    "path": "research/stage_7_7a/verify.log",
+    "exists": true,
+    "sha256": "67406b660e7dc1c39ae1906857c6ac65d4b6fc5891949161084919cedc30b3ea"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 12,\n \"summary_reconstructed\": true,\n \"test_data_regenerated\": true,\n \"runtime_checks_rerun_on_all_test_scenes\": true,\n \"calibration_rederived\": true,\n \"replay_scenes\": 2,\n \"replay_max_relative_difference\": 0.0,\n \"verdicts\": {\n  \"R1_memory_beats_network_on_seen_parts\": \"supported\",\n  \"R2_alignment_costs_accuracy\": \"supported\",\n  \"R3_how_much_memory_solves\": \"less_than_half\"\n },\n \"protected\": {\n  \"verified_files\": 1447,\n  \"changed_files\": []\n }\n}\nexit=0\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "R1_memory_beats_network_on_seen_parts": {
+     "verdict": "supported",
+     "evidence": "seen-earlier hidden parts of unfamiliar objects: memory - v2 temporal network -0.200 [-0.214, -0.186] balanced Brier; clean water 0.021 vs 0.278"
+    },
+    "R2_alignment_costs_accuracy": {
+     "verdict": "supported",
+     "evidence": "estimated - true motion +0.031 [+0.026, +0.038]; +0.052 [+0.041, +0.062] at high turbidity"
+    },
+    "R3_how_much_memory_solves": {
+     "verdict": "less_than_half",
+     "evidence": "the hybrid removes 0.36 [0.32, 0.41] of the network's hidden-region excess over the family oracle; attainable ceiling 0.449 (seen-earlier share); memory removes 0.80 [0.77, 0.83] of its own category"
+    }
+   },
+   "notes": "excess splits 45% seen earlier, 24% first seen later, 31% never seen; on familiar shapes the learned prior beats memory, especially in turbid water; no model trained"
+  },
+  "7.7B": {
+   "protocol": {
+    "path": "research/stage_7_7b/protocol.json",
+    "exists": true,
+    "sha256": "fcc7e8387f5c46e8522313d8915ea1d17dcb4967597ae36cea3de3e016e4789f"
+   },
+   "run_folder": "results/stage_7_7b/20261129_completion_v1",
+   "run_exists": true,
+   "artifact_count": 12,
+   "readme": {
+    "path": "research/stage_7_7b/README.md",
+    "exists": true,
+    "sha256": "7d9944631b45768eb85f05245d7c01a9ab34a1c0f87f7b461a3683f65062ca28"
+   },
+   "verification_log": {
+    "path": "research/stage_7_7b/verify.log",
+    "exists": true,
+    "sha256": "7b98ebffc38504b60e1b5a4228b9fe07f799ed71dcc0162556963242626c13f8"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 12,\n \"summary_reconstructed\": true,\n \"test_data_regenerated\": true,\n \"runtime_no_leak_checks_rerun_on_all_test_scenes\": true,\n \"calibration_rederived\": true,\n \"replay_scenes\": 2,\n \"completion_consistency_checked_on_replayed_scenes\": true,\n \"replay_max_relative_difference\": 0.0,\n \"verdicts\": {\n  \"R1_smooth_beats_network\": \"supported\",\n  \"R2_convex_beats_network\": \"supported\",\n  \"R3_smoothness_beyond_proximity\": \"supported\",\n  \"R3m_smoothness_beyond_proximity_completion\": \"supported\",\n  \"R4_closure_beyond_proximity\": \"supported\",\n  \"R4m_closure_beyond_proximity_completion\": \"supported\",\n  \"R5_how_much_memory_and_smooth_solve\": \"unresolved\",\n  \"R5_how_much_memory_and_convex_solve\": \"unresolved\"\n },\n \"protected\": {\n  \"verified_files\": 1511,\n  \"changed_files\": []\n }\n}\nexit=0\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "R1_smooth_beats_network": {
+     "verdict": "supported",
+     "evidence": "smooth - hybrid strip Brier -0.0074 [-0.0089, -0.0059]; categories 3+4: 0.315 -> 0.166 (oracle 0.041)"
+    },
+    "R2_convex_beats_network": {
+     "verdict": "supported",
+     "evidence": "convex - hybrid -0.0056 [-0.0070, -0.0042]"
+    },
+    "R3_smoothness_beyond_proximity": {
+     "verdict": "supported",
+     "evidence": "smooth - near -0.0026 [-0.0031, -0.0021]"
+    },
+    "R3m_smoothness_beyond_proximity_completion": {
+     "verdict": "supported",
+     "evidence": "categories 3+4: -0.060 [-0.070, -0.051]"
+    },
+    "R4_closure_beyond_proximity": {
+     "verdict": "supported",
+     "evidence": "convex - near -0.0008 [-0.0010, -0.0006] (small)"
+    },
+    "R4m_closure_beyond_proximity_completion": {
+     "verdict": "supported",
+     "evidence": "categories 3+4: -0.008 [-0.011, -0.006]"
+    },
+    "R5_how_much_memory_and_smooth_solve": {
+     "verdict": "unresolved",
+     "evidence": "0.545 [0.487, 0.601] of the network's strip excess (memory alone 0.292)"
+    },
+    "R5_how_much_memory_and_convex_solve": {
+     "verdict": "unresolved",
+     "evidence": "0.478 [0.413, 0.539]"
+    }
+   },
+   "notes": "shape-unfamiliar families: memory + smooth removes 76% (post hoc); with perfect evidence smooth removes 47% of the not-yet-seen excess; on familiar shapes the network wins; no model trained"
+  },
+  "7.7C training": {
+   "protocol": {
+    "path": "research/stage_7_7c/training_protocol.json",
+    "exists": true,
+    "sha256": "741523f043e186d7f0d8a6f33ac2e5138e480d6587f7101ff5f7900aa0fb936d"
+   },
+   "run_folder": "results/stage_7_7c/20261129_broad_v1",
+   "run_exists": true,
+   "artifact_count": 7,
+   "readme": {
+    "path": "research/stage_7_7c/README.md",
+    "exists": true,
+    "sha256": "45316c3a7fe7c201b40ae36937dec9b0f32f28cb82e63729262ec8d8d688fcaa"
+   },
+   "verification_log": {
+    "path": "research/stage_7_7c/train_verify.log",
+    "exists": true,
+    "sha256": "949c49e40c2da90b2fa710567e274152dbc46cec8e99e785816af9e373aac28b"
+   },
+   "verification_text": "{\n \"training_artifacts_verified\": 7,\n \"data_regenerated\": true,\n \"training_code_unchanged\": true,\n \"validation_replay_max_difference\": 0.0\n}\n",
+   "status": "complete (verified)",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "notes": "three broad perception networks (7.2 architecture, own recipe) trained once on 4,096 part-grammar shapes under a frozen training protocol; training --verify passes"
+  },
+  "7.7C": {
+   "protocol": {
+    "path": "research/stage_7_7c/protocol.json",
+    "exists": true,
+    "sha256": "8afda7bb3899f9dcd2290f3a5effef5fc1b9f0422725a2213b4220e00a2274ce"
+   },
+   "run_folder": "results/stage_7_7c/20261130_compositional_v1",
+   "run_exists": true,
+   "artifact_count": 13,
+   "readme": {
+    "path": "research/stage_7_7c/README.md",
+    "exists": true,
+    "sha256": "45316c3a7fe7c201b40ae36937dec9b0f32f28cb82e63729262ec8d8d688fcaa"
+   },
+   "verification_log": {
+    "path": "research/stage_7_7c/verify.log",
+    "exists": true,
+    "sha256": "16fd2ef626bf29aabb8833feca579c606e282616268e91f406095e05b7455661"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 13,\n \"summary_reconstructed\": true,\n \"test_data_regenerated\": true,\n \"runtime_no_leak_checks_rerun_on_all_test_scenes\": true,\n \"calibration_rederived\": true,\n \"expressibility_rederived\": true,\n \"replay_scenes\": 2,\n \"completion_consistency_checked_on_replayed_scenes\": true,\n \"replay_max_relative_difference\": 0.0,\n \"verdicts\": {\n  \"R1_library_beats_broad_network\": \"supported\",\n  \"R2_library_beats_smoothness\": \"supported\",\n  \"R3a_held_out_compositions_vs_broad_network\": \"null\",\n  \"R3b_held_out_compositions_vs_smoothness\": \"supported\",\n  \"R4_how_much_memory_and_library_solve\": \"most\"\n },\n \"protected\": {\n  \"verified_files\": 1589,\n  \"changed_files\": []\n }\n}\nexit=0\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "R1_library_beats_broad_network": {
+     "verdict": "supported",
+     "evidence": "library - hybrid_broad strip Brier, unfamiliar -0.00060 [-0.00086, -0.00033] (small)"
+    },
+    "R2_library_beats_smoothness": {
+     "verdict": "supported",
+     "evidence": "library - smooth -0.00100 [-0.00134, -0.00070]"
+    },
+    "R3a_held_out_compositions_vs_broad_network": {
+     "verdict": "null",
+     "evidence": "-0.00005 [-0.00049, +0.00037]"
+    },
+    "R3b_held_out_compositions_vs_smoothness": {
+     "verdict": "supported",
+     "evidence": "-0.00137 [-0.00193, -0.00089]"
+    },
+    "R4_how_much_memory_and_library_solve": {
+     "verdict": "most",
+     "evidence": "0.703 [0.664, 0.742] of the familiar network's strip excess; memory + broad network 0.673; memory + familiar network 0.366"
+    }
+   },
+   "notes": "breadth of experience does most of the work; the library adds 0.030 [0.020, 0.040] and wins only where it holds near-exact copies (post hoc expressibility analysis)"
+  },
+  "7.7D": {
+   "protocol": {
+    "path": "research/stage_7_7d/protocol.json",
+    "exists": true,
+    "sha256": "e655041cd7bb1dee09fb9ab498929ea894b91efeab4b6e399ba25fb83f582a24"
+   },
+   "run_folder": "results/stage_7_7d/20261130_verification_v1",
+   "run_exists": true,
+   "artifact_count": 9,
+   "readme": {
+    "path": "research/stage_7_7d/README.md",
+    "exists": true,
+    "sha256": "b629ab1bf15f7ee97d26bd8e0f6fb31c8179de38737ed2735743bc6ed83429b6"
+   },
+   "verification_log": {
+    "path": "research/stage_7_7d/verify.log",
+    "exists": true,
+    "sha256": "0dec0a1ce97ce3673af68a7d61d6cd589bd2727db1900a4b6edbe785dcd281ac"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 9,\n \"summary_reconstructed\": true,\n \"test_data_regenerated\": true,\n \"runtime_no_leak_checks_rerun_on_all_test_scenes\": true,\n \"calibration_and_eta_rederived\": true,\n \"replay_scenes\": 2,\n \"replay_max_relative_difference\": 0.0,\n \"verdicts\": {\n  \"R1_mixture_beats_library\": \"null\",\n  \"R2_verification_beats_averaging\": \"supported\",\n  \"R3_mixture_beats_every_source\": \"not_supported\",\n  \"R4_separate_arbitration_study\": \"needed\",\n  \"R5_how_much\": \"most\"\n },\n \"protected\": {\n  \"verified_files\": 1674,\n  \"changed_files\": []\n }\n}\nexit=0\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "R1_mixture_beats_library": {
+     "verdict": "null",
+     "evidence": "-0.00010 [-0.00026, +0.00006] strip Brier"
+    },
+    "R2_verification_beats_averaging": {
+     "verdict": "supported",
+     "evidence": "mixture - uniform -0.00011 [-0.00019, -0.00004] (small)"
+    },
+    "R3_mixture_beats_every_source": {
+     "verdict": "not_supported",
+     "evidence": "beats hybrid, hybrid_broad and smooth; ties library"
+    },
+    "R4_separate_arbitration_study": {
+     "verdict": "needed",
+     "evidence": "closes 0.04 [-0.01, 0.08] of the gap between averaging and the privileged per-family best source"
+    },
+    "R5_how_much": {
+     "verdict": "most",
+     "evidence": "removes 0.684 [0.645, 0.732] of the familiar network's strip excess"
+    }
+   },
+   "notes": "trust moves to the right source; error falls in the not-yet-seen parts of verified frames (mechanism); only 11-32% of frames are verified; eta = 3 chosen on validation"
+  },
+  "7.7E": {
+   "protocol": {
+    "path": "research/stage_7_7e/protocol.json",
+    "exists": true,
+    "sha256": "4d407752648d317970107ff650e1f2f4b4eb6ba9287becc407695f1a82a1e569"
+   },
+   "run_folder": "results/stage_7_7e/20261130_arbitration_v1",
+   "run_exists": true,
+   "artifact_count": 9,
+   "readme": {
+    "path": "research/stage_7_7e/README.md",
+    "exists": true,
+    "sha256": "21776713b9861a98854c13f46e4a22c92894185052f2391ba104f73023d14b49"
+   },
+   "verification_log": {
+    "path": "research/stage_7_7e/verify.log",
+    "exists": true,
+    "sha256": "8fdb2b07b88076a3ff7596fdefd78b1b60a40283f8f794e20d04953bd8714ae7"
+   },
+   "verification_text": "{\n \"artifacts_verified\": 9,\n \"summary_reconstructed\": true,\n \"test_data_regenerated\": true,\n \"runtime_no_leak_checks_rerun_on_all_test_scenes\": true,\n \"calibration_and_gate_rederived\": true,\n \"replay_scenes\": 2,\n \"replay_max_relative_difference\": 0.0,\n \"verdicts\": {\n  \"R1_novelty_rule_beats_no_novelty_rule\": \"supported\",\n  \"R2_arbiter_beats_verification_alone\": \"supported\",\n  \"R3_arbiter_beats_best_single_source\": \"supported\",\n  \"R4_arbitration_gap\": \"less_than_half_closed\",\n  \"R5_how_much\": \"most\"\n },\n \"protected\": {\n  \"verified_files\": 1723,\n  \"changed_files\": []\n }\n}\n",
+   "status": "complete",
+   "implemented": true,
+   "tested": true,
+   "executed": true,
+   "blocked": false,
+   "hypotheses": {
+    "R1_novelty_rule_beats_no_novelty_rule": {
+     "verdict": "supported",
+     "evidence": "arbiter - fixed_prior -0.00064 [-0.00081, -0.00047] strip Brier"
+    },
+    "R2_arbiter_beats_verification_alone": {
+     "verdict": "supported",
+     "evidence": "arbiter - mixture -0.00060 [-0.00076, -0.00045]"
+    },
+    "R3_arbiter_beats_best_single_source": {
+     "verdict": "supported",
+     "evidence": "arbiter - library -0.00073 [-0.00090, -0.00056]"
+    },
+    "R4_arbitration_gap": {
+     "verdict": "less_than_half_closed",
+     "evidence": "closure 0.373 [0.280, 0.463]; verification alone -0.004 [-0.048, 0.035]"
+    },
+    "R5_how_much": {
+     "verdict": "most",
+     "evidence": "removes 0.716 [0.683, 0.750] of the familiar network's strip excess (library alone 0.693)"
+    }
+   },
+   "exploratory": {
+    "perfect_split_bound": "post hoc: a perfect familiar/unfamiliar split closes exactly 0.78 (library alone on the broad side) and at least 0.54 (even broad split); geometry and combined hold 38% of the gap, where the arbiter closes none"
+   },
+   "notes": "validation chose verification off (the arbiter is the novelty gate); verification on top hurts (+0.00019 [+0.00013, +0.00025]) except on shape-unfamiliar families; at high turbidity familiar shapes look novel (trust 0.69 vs 0.92)"
+  }
+ }
+}

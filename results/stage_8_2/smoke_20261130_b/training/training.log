@@ -1,0 +1,6 @@
+[16:45:18] Stage 8.2 training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_2/smoke_20261130_b/training (smoke=True, device=mps)
+[16:45:29] generated 64 training and 16 validation sonar episodes (11 s)
+[16:45:32] baselines: carving threshold 0.6 values {'lit': 0.00042685307283006456, 'first': 0.007780284758422159, 'near': 0.8063679079879374, 'behind': 0.205793400689304, 'uncovered': 0.205793400689304}; region constants {'outside': 0.22669115508925797, 'observed': 1.0, 'lit': 0.0, 'mixed': 0.0, 'shadow': 0.22669115508925797}
+[16:45:34] frame_only seed 820611 epoch 1: train 0.40253 val shadow Brier 0.183526 val BCE 0.27727
+[16:45:34] temporal seed 820611 epoch 1: train 0.39881 val shadow Brier 0.182298 val BCE 0.27632
+[16:45:34] training done (16 s)

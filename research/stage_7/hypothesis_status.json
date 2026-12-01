@@ -1,0 +1,410 @@
+{
+ "7.1": {
+  "status": "complete (verified, frozen)",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "environment_validation": {
+    "verdict": "supported",
+    "evidence": "32 tests pass; 1,088 arrays replay exactly; 192 metric rows reconstruct; 525 pre-existing files unchanged (re-verified 2026-11-28)"
+   }
+  }
+ },
+ "7.2": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "H1_temporal_beats_frame_only": {
+    "verdict": "supported",
+    "evidence": "unseen balanced Brier -0.0081 [-0.0123, -0.0043]; deep -0.0183 [-0.0260, -0.0112]; every temporal seed beats every frame-only seed"
+   },
+   "H2_not_background_dominance": {
+    "verdict": "supported",
+    "evidence": "vs coordinate prior -0.42 balanced Brier; unseen recall 0.92-0.95, precision ~0.98"
+   },
+   "H3_occlusion_hurts": {
+    "verdict": "supported",
+    "evidence": "26-px minus 6-px occluder +0.0365 [+0.0216, +0.0539] (different scenes)"
+   },
+   "H3_turbidity_hurts": {
+    "verdict": "unsupported (contradicted)",
+    "evidence": "high minus clean -0.0101 [-0.0153, -0.0055]; exploratory E1 attributes it to blur-before-mask leakage in the simulator",
+    "superseded_by": "Stage 7.1-v2: the reversal was leakage (Q2 supported); without leakage turbidity costs a little (Q1 supported, +0.0013 [+0.0009, +0.0018] unseen balanced Brier)"
+   },
+   "H4_familiar_dependent_completion": {
+    "verdict": "supported",
+    "evidence": "held-out minus familiar +0.1086 [+0.1014, +0.1164]; completion agreement minus truth agreement +0.49 [+0.46, +0.52]"
+   },
+   "H5_gap_to_reference": {
+    "verdict": "descriptive",
+    "evidence": "temporal minus simulator-informed reference +0.0039 [+0.0020, +0.0059] balanced Brier"
+   }
+  },
+  "exploratory": {
+   "E1_leakage": "fully hidden frames, memoryless predictors improve 0.34 -> 0.14 at high turbidity",
+   "E2_visible_forcing": "held-out, clean water: visible IoU 0.52-0.61 (networks) vs 1.00 (intensity threshold)",
+   "E3_narrow_strip": "temporal slightly worse than frame-only with a 6-px occluder (+0.0023 [+0.0013, +0.0039])"
+  }
+ },
+ "7.3": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "H1_cvae_beats_factorized": {
+    "verdict": "unsupported (mixed)",
+    "evidence": "validity +0.238 and nearest error -0.0015 as predicted; coverage null (-0.0009 [-0.0041, +0.0025]); energy score opposite (+0.0106 [+0.0073, +0.0142])"
+   },
+   "H2_joint_structure_matters_cvae": {
+    "verdict": "unsupported (untestable: CVAE collapsed, samples identical)",
+    "evidence": "shuffle changes coverage by -0.0003, energy by 0.0000"
+   },
+   "H2_joint_structure_matters_structured": {
+    "verdict": "supported",
+    "evidence": "coverage -0.0272 [-0.0380, -0.0173]; validity 1.0 -> 0.85 after shuffling"
+   },
+   "H3_diversity_useful": {
+    "verdict": "unsupported",
+    "evidence": "CVAE vs single reconstruction energy -0.0001 [-0.0008, +0.0006]; CVAE diversity 0.0001"
+   },
+   "H4_structured_vs_cvae": {
+    "verdict": "supported (familiar)",
+    "evidence": "coverage +0.050 [+0.036, +0.066]; energy -0.017 [-0.021, -0.014]; held-out: no generator covers the truth"
+   },
+   "H5_gap_to_reference": {
+    "verdict": "descriptive",
+    "evidence": "CVAE energy +0.025, coverage -0.072 vs privileged reference"
+   }
+  },
+  "notes": "CVAE posterior collapse (validation KL ~0.0007 nats/frame) reported, not fixed post hoc. Structured model: log p(exact true mask) -0.48 nats vs ~-29 for pixel models."
+ },
+ "7.5": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "H1_regeneration_recovers_vs_persistent_resample": {
+    "verdict": "supported",
+    "evidence": "+0.932 [+0.907, +0.950] and +0.915 [+0.888, +0.933] final P(true identity), strongly incorrect prior"
+   },
+   "H1_regeneration_recovers_vs_fresh": {
+    "verdict": "unsupported (null)",
+    "evidence": "-0.004 [-0.018, +0.003]"
+   },
+   "H2_regeneration_brier_vs_fresh": {
+    "verdict": "unsupported (null)",
+    "evidence": "+0.000 [-0.000, +0.000]; regenerative vs exact +0.000 [+0.000, +0.001]"
+   },
+   "H3_blackout_retention": {
+    "verdict": "supported (dominated by resample's failure to generate)",
+    "evidence": "+0.411 [+0.384, +0.438]; descriptive: end-of-blackout 0.966 regenerative vs 0.897 fresh"
+   },
+   "H4_conflict_resistance": {
+    "verdict": "supported for final belief; dip smaller than exact Bayes reflects impoverishment",
+    "evidence": "final +0.417 [+0.389, +0.444]; dip vs exact +0.069 [+0.044, +0.096]; fresh minimum 0.020"
+   },
+   "H5_learned_vs_reference": {
+    "verdict": "approximately equal",
+    "evidence": "-0.009 [-0.037, +0.000]; worse only in 26-px scenes"
+   }
+  },
+  "mechanism": "failures of persistent/resample inference are almost entirely 'cannot generate'; regeneration fails only where exact inference also fails",
+  "notes": "beta = 0.03 for all agents (validation rule); prior manipulation weak relative to evidence"
+ },
+ "7.4": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "H1_temporal_evidence_improves_forecasting": {
+    "verdict": "supported",
+    "evidence": "temporal - frame-only future Brier -0.0193 [-0.0202, -0.0182]; vs persistence -0.0301"
+   },
+   "H2_joint_beats_independent": {
+    "verdict": "mostly supported (energy score opposite)",
+    "evidence": "coverage +0.432 [+0.402, +0.463]; consistency +0.090; time-shuffle -0.104 coverage; energy +0.0047 [+0.0035, +0.0060]"
+   },
+   "H3_learned_vs_supplied_dynamics": {
+    "verdict": "supplied dynamics far better (familiar)",
+    "evidence": "coverage -0.424 [-0.466, -0.381] for learned; on held-out shapes (exploratory) learned forecaster beats catalog rollout 0.083 vs 0.159 balanced Brier"
+   },
+   "H4_degradation_hurts": {
+    "verdict": "unsupported (predicted in advance from 7.2 leakage)",
+    "evidence": "forecaster high - clean -0.0007 [-0.0012, -0.0002]; CVAE -0.0015 [-0.0035, +0.0000]",
+    "superseded_by": "Stage 7.4/7.6-v2: overturned; without leakage turbidity degrades forecasts by about 4% (R_F1 supported)"
+   },
+   "H5_sensory_forecasts_beat_persistence": {
+    "verdict": "supported",
+    "evidence": "object-region RGB MSE -0.091 [-0.098, -0.084]"
+   }
+  },
+  "notes": "trajectory CVAE did not collapse (time-shuffle matters) but only 39% valid / 9% rigid imagined futures"
+ },
+ "7.6": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "C1_reconstruction_worse_on_frozen_polygons": {
+    "verdict": "supported",
+    "evidence": "+0.0734 [+0.0606, +0.0892] temporal unseen balanced Brier"
+   },
+   "C2_cvae_samples_forced_into_familiar_shapes": {
+    "verdict": "unsupported (null)",
+    "evidence": "familiar-like 0.027 vs truth-match 0.019: +0.0070 [-0.0059, +0.0213]; samples are mostly hybrids"
+   },
+   "C3_trajectory_misfit_detects_novelty": {
+    "verdict": "supported",
+    "evidence": "AUROC 0.996 [0.991, 1.000]"
+   },
+   "open_world_reconstruction": {
+    "verdict": "unsupported",
+    "evidence": "CVAE coverage 0 for crescent/chevron/polygons and <= 3% for size shifts; partial success only for pure size change (19-32% truth-matching samples); a family-aware privileged oracle shows the evidence suffices"
+   }
+  },
+  "exploratory": {
+   "motion_generalization": "static reconstruction unaffected by diagonal motion (+0.003 [-0.011, +0.015]); forecasting degrades (0.033 -> 0.125)",
+   "size_imposed": "20-px objects under-completed (recall 0.31), 10-px over-completed (IoU 0.38)",
+   "own_uncertainty_weak": "entropy/diversity novelty AUROC 0.51-0.80",
+   "abstention": "misfit-based abstention reliably rejects unfamiliar objects (rejection, not better handling)",
+   "intensity_misfit_check": "announced prediction (frozen novelty score understates novelty) not borne out"
+  },
+  "notes": "turbidity statement ('turbidity again slightly helps') not upheld by Stage 7.4/7.6-v2: the benefit was leakage (R_D1 null, R_DA supported)"
+ },
+ "7.1-v2": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "Q1_turbidity_hurts_in_v2": {
+    "verdict": "supported",
+    "evidence": "v2-retrained temporal network, high - clean unseen balanced Brier +0.0013 [+0.0009, +0.0018] (+6%); deep +0.0021 [+0.0014, +0.0029]; all three seeds agree; conditional on the occluder's halo in turbid water"
+   },
+   "Q2_reversal_was_leakage": {
+    "verdict": "supported",
+    "evidence": "7.1 renderer on the same fresh scenes replicates the reversal (-0.0109 [-0.0148, -0.0075]); reference interaction +0.0108 [+0.0072, +0.0149]; fully hidden frames: the ideal observer recovers 65% of the hidden object at high turbidity with the 7.1 leak, none with v2"
+   },
+   "T2_ideal_observer": {
+    "verdict": "turbidity_costs_information",
+    "evidence": "negligible: +0.0001 [+0.00001, +0.00026] plain Brier, carried by 34 of 720 scenes"
+   }
+  },
+  "notes": "v2 renderer: the strip is an opaque occluder composited before attenuation, blur, noise and clipping; the six 7.2 networks retrained on v2 images (identical recipe and seeds); frozen 7.2 networks overstate the v2 cost about 30x"
+ },
+ "7.4/7.6-v2": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "R_F1_turbidity_degrades_forecasts_in_v2": {
+    "verdict": "supported",
+    "evidence": "high - clean: temporal forecaster future Brier +0.00024 [+0.00002, +0.00041]; trajectory CVAE energy +0.0021 [+0.0015, +0.0028] (each about +4%); log score null"
+   },
+   "R_FA_stage_7_4_result_was_leakage": {
+    "verdict": "supported",
+    "evidence": "7.1 replication -0.00062 [-0.00120, -0.00014]; reference interaction +0.00105 [+0.00040, +0.00187]"
+   },
+   "R_D1_turbidity_hurts_unfamiliar_reconstruction_in_v2": {
+    "verdict": "null",
+    "evidence": "frozen polygons unseen +0.0020 [-0.00001, +0.0043]; deep -0.0001 [-0.0042, +0.0044]; both intervals exclude the 7.6 benefit (-0.0172, -0.0315)"
+   },
+   "R_DA_stage_7_6_benefit_was_leakage": {
+    "verdict": "supported",
+    "evidence": "7.1 replication -0.0120 [-0.0190, -0.0059]; family-oracle interaction +0.0171 [+0.0099, +0.0260]"
+   },
+   "ideal_observer_forecasting": {
+    "verdict": "turbidity_costs_information",
+    "evidence": "negligible: +0.000012 future Brier"
+   },
+   "ideal_observer_discovery": {
+    "verdict": "turbidity_costs_information",
+    "evidence": "+0.00018 [+0.00008, +0.00029] plain Brier, a small genuine information cost"
+   }
+  },
+  "stage_7_4_claim": "overturned (turbidity degrades forecasts once leakage is removed)",
+  "stage_7_6_claim": "not upheld (no detectable benefit, or cost, without leakage)",
+  "notes": "nine 7.4 models retrained on v2 images (identical recipe and seeds); secondary evidence points to a small cost (pooled unfamiliar +0.0023 [+0.0014, +0.0031]); leaky-trained models overstate the v2 cost 4-7x"
+ },
+ "7.7A": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "R1_memory_beats_network_on_seen_parts": {
+    "verdict": "supported",
+    "evidence": "seen-earlier hidden parts of unfamiliar objects: memory - v2 temporal network -0.200 [-0.214, -0.186] balanced Brier; clean water 0.021 vs 0.278"
+   },
+   "R2_alignment_costs_accuracy": {
+    "verdict": "supported",
+    "evidence": "estimated - true motion +0.031 [+0.026, +0.038]; +0.052 [+0.041, +0.062] at high turbidity"
+   },
+   "R3_how_much_memory_solves": {
+    "verdict": "less_than_half",
+    "evidence": "the hybrid removes 0.36 [0.32, 0.41] of the network's hidden-region excess over the family oracle; attainable ceiling 0.449 (seen-earlier share); memory removes 0.80 [0.77, 0.83] of its own category"
+   }
+  },
+  "notes": "excess splits 45% seen earlier, 24% first seen later, 31% never seen; on familiar shapes the learned prior beats memory, especially in turbid water; no model trained"
+ },
+ "7.7B": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "R1_smooth_beats_network": {
+    "verdict": "supported",
+    "evidence": "smooth - hybrid strip Brier -0.0074 [-0.0089, -0.0059]; categories 3+4: 0.315 -> 0.166 (oracle 0.041)"
+   },
+   "R2_convex_beats_network": {
+    "verdict": "supported",
+    "evidence": "convex - hybrid -0.0056 [-0.0070, -0.0042]"
+   },
+   "R3_smoothness_beyond_proximity": {
+    "verdict": "supported",
+    "evidence": "smooth - near -0.0026 [-0.0031, -0.0021]"
+   },
+   "R3m_smoothness_beyond_proximity_completion": {
+    "verdict": "supported",
+    "evidence": "categories 3+4: -0.060 [-0.070, -0.051]"
+   },
+   "R4_closure_beyond_proximity": {
+    "verdict": "supported",
+    "evidence": "convex - near -0.0008 [-0.0010, -0.0006] (small)"
+   },
+   "R4m_closure_beyond_proximity_completion": {
+    "verdict": "supported",
+    "evidence": "categories 3+4: -0.008 [-0.011, -0.006]"
+   },
+   "R5_how_much_memory_and_smooth_solve": {
+    "verdict": "unresolved",
+    "evidence": "0.545 [0.487, 0.601] of the network's strip excess (memory alone 0.292)"
+   },
+   "R5_how_much_memory_and_convex_solve": {
+    "verdict": "unresolved",
+    "evidence": "0.478 [0.413, 0.539]"
+   }
+  },
+  "notes": "shape-unfamiliar families: memory + smooth removes 76% (post hoc); with perfect evidence smooth removes 47% of the not-yet-seen excess; on familiar shapes the network wins; no model trained"
+ },
+ "7.7C training": {
+  "status": "complete (verified)",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "notes": "three broad perception networks (7.2 architecture, own recipe) trained once on 4,096 part-grammar shapes under a frozen training protocol; training --verify passes"
+ },
+ "7.7C": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "R1_library_beats_broad_network": {
+    "verdict": "supported",
+    "evidence": "library - hybrid_broad strip Brier, unfamiliar -0.00060 [-0.00086, -0.00033] (small)"
+   },
+   "R2_library_beats_smoothness": {
+    "verdict": "supported",
+    "evidence": "library - smooth -0.00100 [-0.00134, -0.00070]"
+   },
+   "R3a_held_out_compositions_vs_broad_network": {
+    "verdict": "null",
+    "evidence": "-0.00005 [-0.00049, +0.00037]"
+   },
+   "R3b_held_out_compositions_vs_smoothness": {
+    "verdict": "supported",
+    "evidence": "-0.00137 [-0.00193, -0.00089]"
+   },
+   "R4_how_much_memory_and_library_solve": {
+    "verdict": "most",
+    "evidence": "0.703 [0.664, 0.742] of the familiar network's strip excess; memory + broad network 0.673; memory + familiar network 0.366"
+   }
+  },
+  "notes": "breadth of experience does most of the work; the library adds 0.030 [0.020, 0.040] and wins only where it holds near-exact copies (post hoc expressibility analysis)"
+ },
+ "7.7D": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "R1_mixture_beats_library": {
+    "verdict": "null",
+    "evidence": "-0.00010 [-0.00026, +0.00006] strip Brier"
+   },
+   "R2_verification_beats_averaging": {
+    "verdict": "supported",
+    "evidence": "mixture - uniform -0.00011 [-0.00019, -0.00004] (small)"
+   },
+   "R3_mixture_beats_every_source": {
+    "verdict": "not_supported",
+    "evidence": "beats hybrid, hybrid_broad and smooth; ties library"
+   },
+   "R4_separate_arbitration_study": {
+    "verdict": "needed",
+    "evidence": "closes 0.04 [-0.01, 0.08] of the gap between averaging and the privileged per-family best source"
+   },
+   "R5_how_much": {
+    "verdict": "most",
+    "evidence": "removes 0.684 [0.645, 0.732] of the familiar network's strip excess"
+   }
+  },
+  "notes": "trust moves to the right source; error falls in the not-yet-seen parts of verified frames (mechanism); only 11-32% of frames are verified; eta = 3 chosen on validation"
+ },
+ "7.7E": {
+  "status": "complete",
+  "implemented": true,
+  "tested": true,
+  "executed": true,
+  "blocked": false,
+  "hypotheses": {
+   "R1_novelty_rule_beats_no_novelty_rule": {
+    "verdict": "supported",
+    "evidence": "arbiter - fixed_prior -0.00064 [-0.00081, -0.00047] strip Brier"
+   },
+   "R2_arbiter_beats_verification_alone": {
+    "verdict": "supported",
+    "evidence": "arbiter - mixture -0.00060 [-0.00076, -0.00045]"
+   },
+   "R3_arbiter_beats_best_single_source": {
+    "verdict": "supported",
+    "evidence": "arbiter - library -0.00073 [-0.00090, -0.00056]"
+   },
+   "R4_arbitration_gap": {
+    "verdict": "less_than_half_closed",
+    "evidence": "closure 0.373 [0.280, 0.463]; verification alone -0.004 [-0.048, 0.035]"
+   },
+   "R5_how_much": {
+    "verdict": "most",
+    "evidence": "removes 0.716 [0.683, 0.750] of the familiar network's strip excess (library alone 0.693)"
+   }
+  },
+  "exploratory": {
+   "perfect_split_bound": "post hoc: a perfect familiar/unfamiliar split closes exactly 0.78 (library alone on the broad side) and at least 0.54 (even broad split); geometry and combined hold 38% of the gap, where the arbiter closes none"
+  },
+  "notes": "validation chose verification off (the arbiter is the novelty gate); verification on top hurts (+0.00019 [+0.00013, +0.00025]) except on shape-unfamiliar families; at high turbidity familiar shapes look novel (trust 0.69 vs 0.92)"
+ }
+}

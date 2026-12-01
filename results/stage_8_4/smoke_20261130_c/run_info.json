@@ -1,0 +1,14 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 0,
+  "changed_files": []
+ },
+ "verdicts": {
+  "R1": "supported",
+  "R2": "supported",
+  "R3": "contradicted",
+  "R4": "supported",
+  "R5": "supported"
+ }
+}

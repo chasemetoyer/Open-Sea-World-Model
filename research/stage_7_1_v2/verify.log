@@ -1,0 +1,30 @@
+{
+ "training_artifacts_verified": 10,
+ "data_regenerated": true,
+ "training_code_unchanged": true,
+ "validation_replay_max_difference": 0.0
+}
+{
+ "artifacts_verified": 25,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_checks_rerun_on_all_test_scenes": true,
+ "replay_scenes": 2,
+ "replay_max_metric_difference": 0.0,
+ "training": {
+  "training_artifacts_verified": 10,
+  "data_regenerated": true,
+  "training_code_unchanged": true,
+  "validation_replay_max_difference": 0.0
+ },
+ "verdicts": {
+  "Q1_turbidity_hurts_in_v2": "supported",
+  "T2_ideal_observer": "turbidity_costs_information",
+  "Q2_reversal_was_leakage": "supported"
+ },
+ "protected": {
+  "verified_files": 1173,
+  "changed_files": []
+ }
+}
+verify exit=0

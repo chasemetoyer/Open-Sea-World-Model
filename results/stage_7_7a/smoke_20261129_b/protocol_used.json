@@ -1,0 +1,576 @@
+{
+ "stage": "7.7A",
+ "part": "object-centric memory for unfamiliar objects",
+ "version": 1,
+ "smoke": true,
+ "pilot": false,
+ "question": "How much of hidden-region reconstruction of unfamiliar objects is solved by object-centric memory alone (aligning a rigid object across frames and remembering what was seen), with no shape prior? How much of memory's error is alignment? What remains for constructive imagination?",
+ "authorization": "research/stage_7_7/PROPOSAL.md, decision of 2026-11-29: Stage 7.7A only",
+ "environment": {
+  "version": "7.1-v2",
+  "module": "src/underwater_environment_v2.py",
+  "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+  "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+  "occluder": {
+   "albedo_rgb": [
+    0.035,
+    0.045,
+    0.055
+   ],
+   "depth": 1.0
+  },
+  "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+  "differences_from_7_1": [
+   "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+   "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+  ],
+  "unchanged": [
+   "latent episodes and scene sampling",
+   "SensorPacket interface",
+   "validity masks",
+   "optical conditions and coefficients",
+   "depth-independent blur",
+   "noise stream",
+   "clipping",
+   "zero fill of strip pixels"
+  ],
+  "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+ },
+ "renderer": "Stage 7.1-v2 render_sensor_v2 only (the corrected simulator)",
+ "test_seed": 799791,
+ "test_scenes": 2,
+ "seeds": {
+  "test": 777300,
+  "bootstrap": 777900,
+  "smoke_pilot_unit_design": {
+   "test": 799791,
+   "pilot": 799792,
+   "unit_tests": 799793,
+   "design_checks": 799794
+  },
+  "check": "occur in no earlier file (tests/test_stage_7_7a.py)"
+ },
+ "design": "Stage 7.6 shifted-family scenes (src/underwater_retest_v2.py shifted_scene_both_renderers, v2 packets used): one nuisance draw per scene rendered for the seven families (familiar, frozen polygons cycled by scene index, scale 10, scale 20, geometry, diagonal motion, combined); occluder width 0.10/0.25/0.40 by scene index modulo 3; three conditions; runtime no-leak checks on every scene",
+ "families": [
+  "familiar",
+  "polygons",
+  "scale_10",
+  "scale_20",
+  "geometry",
+  "motion",
+  "combined"
+ ],
+ "conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "perception": {
+  "model": "Stage 7.2 optical-intensity logistic p = sigmoid(w*contrast + c), contrast = max over channels |pixel - median valid colour| (experiments/stage_7_2.py frame_contrast); shape-agnostic",
+  "fit": "two parameters refit on v2 renders of the first shared familiar training episodes (seed 720100), every 7th visible pixel (experiments/stage_7_2.py fit_intensity_baseline, unchanged)",
+  "why_refit": "the frozen 7.2 weights were fit on leaky 7.1 images; a design check on a dedicated smoke seed found the refit nearly identical (contrast threshold 0.179 vs 0.181), perfect visible segmentation in clean and low water and recall 0.88-0.91 at high turbidity with no excess false positives next to the strip (0.16% vs 0.20% elsewhere)"
+ },
+ "memory": {
+  "assumption": "one rigid object that translates; no shape, size, motion family or speed is assumed",
+  "evidence": "every visible pixel adds p to 'object' and 1 - p to 'not object' at its object-relative location",
+  "motion_estimate": "causal, on thresholded perception (object if p >= 0.5): anchored at the first frame with >= 1 detected object pixel; each later displacement maximizes agreement with the detected observations of earlier frames over |d| <= 4 per axis (background over background scores exactly 0); ties prefer the previous displacement (penalty 0.001 per pixel of change)",
+  "evidence_counts": "observations are counted exactly (integer counts), so float rounding of p cannot drop a location; soft evidence (sum of p) is used only in the predictions",
+  "prediction": "visible pixels: current perception; hidden pixels observed >= min_count times: (object evidence + alpha) / (count + 2 alpha); otherwise the fallback",
+  "min_count": 1.0,
+  "pure_memory_fallback": 0.5,
+  "alpha": {
+   "grid": [
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0
+   ],
+   "selection": "lowest plain Brier on remembered hidden pixels of the first v2 familiar validation episodes (seed 720200), memory with estimated motion; selected before any test scene and re-derived by --verify"
+  },
+  "calibration_data": {
+   "train_episodes": 64,
+   "validation_episodes": 16
+  }
+ },
+ "predictors": {
+  "mem_est": "memory, intensity perception, estimated motion (non-privileged; primary)",
+  "mem_oracle_motion": "memory, intensity perception, true positions (control: separates alignment from the rest)",
+  "mem_perfect": "memory, true visible occupancy, true positions (PRIVILEGED: pure observability)",
+  "hybrid": "mem_est on hidden pixels it remembers, the v2 temporal network everywhere else (one per network seed)",
+  "v2_temporal, v2_frame_only": "Stage 7.1-v2 retrained Stage 7.2 networks from results/stage_7_1_v2/20261129_turbidity_v1/training",
+  "family_oracle": "PRIVILEGED v2 trajectory reference that knows the family's two templates, size and motion (Stage 7.6 family oracle; src/underwater_retest_v2.py)"
+ },
+ "network_checkpoint_sha256": {
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72012.pt": "68e0243a5fd98a484d60808f49a50c73892c164249c9b93ea7ec8aad3138769b",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72013.pt": "97363a143bd8e2abebecc1ec62fe228db0f7e703b9ce4fce55e0395cf95bb78d",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/frame_only_seed72011.pt": "2ea0dab7cf77ced25121b78c20892df8261ad1f38a1ca5d8c164df650f5c0d32",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/frame_only_seed72012.pt": "db3d3694b74094aa401c10aab96949b897c2090296db79dff1eae2f1b7361acb",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/frame_only_seed72013.pt": "920d5811578cfcd6fe263f16e0cde486331a6647a29a0137545fadddc21ca9f7"
+ },
+ "categories": {
+  "perception": "1: visible now",
+  "memory": "2: hidden now; object-relative point visible earlier",
+  "predictive": "3: hidden now and before; visible later",
+  "never_seen": "4: never visible",
+  "region": "pixels in the object's box dilated by 2 px (evaluator-only, true positions)",
+  "strip": "every hidden pixel of the image (the Stage 7.6 unseen region)"
+ },
+ "metrics": {
+  "balanced_brier": "0.5 (mean squared error on object pixels + mean on background pixels)",
+  "brier": "mean squared error over all pixels (proper)",
+  "object_recall": "object pixels with p >= 0.5",
+  "object_brier": "mean squared error on object pixels",
+  "pooling": "squared errors and counts summed over the 12 frames of a sequence, then the metric; shapes averaged per scene; network seeds averaged; conditions averaged ('all'); unfamiliar_pooled = mean over the six unfamiliar families"
+ },
+ "not_reported": [
+  "mem_est:never_seen",
+  "mem_est:predictive",
+  "mem_est:strip",
+  "mem_oracle_motion:never_seen",
+  "mem_oracle_motion:predictive",
+  "mem_oracle_motion:strip",
+  "mem_perfect:never_seen",
+  "mem_perfect:predictive",
+  "mem_perfect:strip"
+ ],
+ "contrasts": [
+  {
+   "id": "P1_memory_vs_network",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "primary (mechanism): negative = memory better"
+  },
+  {
+   "id": "P2_alignment_cost",
+   "first": "mem_est",
+   "second": "mem_oracle_motion",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "primary: positive = estimated motion costs accuracy"
+  },
+  {
+   "id": "P1_plain",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "co-reported (proper score)"
+  },
+  {
+   "id": "P2_plain",
+   "first": "mem_est",
+   "second": "mem_oracle_motion",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "co-reported (proper score)"
+  },
+  {
+   "id": "P1_familiar",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "familiar",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_polygons",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "polygons",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_scale_10",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "scale_10",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_scale_20",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "scale_20",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_geometry",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "geometry",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_motion",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "motion",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_combined",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "combined",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "P1_clean",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "clean",
+   "role": "secondary (clean water)"
+  },
+  {
+   "id": "P1_high",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "high",
+   "role": "secondary (high turbidity)"
+  },
+  {
+   "id": "P2_high",
+   "first": "mem_est",
+   "second": "mem_oracle_motion",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "high",
+   "role": "secondary (high turbidity)"
+  },
+  {
+   "id": "S1_perception_memory_vs_perfect",
+   "first": "mem_est",
+   "second": "mem_perfect",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary: cost of perception + alignment"
+  },
+  {
+   "id": "S2_hybrid_strip",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary: whole hidden strip (Stage 7.6 region)"
+  },
+  {
+   "id": "S2_hybrid_strip_plain",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "co-reported (proper score)"
+  },
+  {
+   "id": "S2_hybrid_strip_familiar",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary: does memory hurt where the prior is right?"
+  },
+  {
+   "id": "S2_hybrid_strip_polygons",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "polygons",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "S2_hybrid_strip_scale_10",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "scale_10",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "S2_hybrid_strip_scale_20",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "scale_20",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "S2_hybrid_strip_geometry",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "geometry",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "S2_hybrid_strip_motion",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "motion",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "S2_hybrid_strip_combined",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "combined",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)"
+  },
+  {
+   "id": "S3_visible_perception",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "perception",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (mechanism): shape-agnostic intensity perception vs the network on visible pixels"
+  }
+ ],
+ "ratios": {
+  "share_memory": {
+   "numerator": [
+    "excess",
+    "memory"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "meaning": "share of the network's hidden-region excess squared error over the family oracle that lies in the memory category (2)"
+  },
+  "share_predictive": {
+   "numerator": [
+    "excess",
+    "predictive"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "meaning": "share in the predictive-imagination category (3)"
+  },
+  "share_never_seen": {
+   "numerator": [
+    "excess",
+    "never_seen"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "meaning": "share in the never-seen category (4)"
+  },
+  "removed_memory_mem_est": {
+   "numerator": [
+    "gain",
+    "memory",
+    "mem_est"
+   ],
+   "denominator": [
+    "excess",
+    "memory"
+   ],
+   "meaning": "fraction of the network's memory-category excess removed by mem_est"
+  },
+  "removed_memory_mem_oracle_motion": {
+   "numerator": [
+    "gain",
+    "memory",
+    "mem_oracle_motion"
+   ],
+   "denominator": [
+    "excess",
+    "memory"
+   ],
+   "meaning": "same for mem_oracle_motion"
+  },
+  "removed_memory_mem_perfect": {
+   "numerator": [
+    "gain",
+    "memory",
+    "mem_perfect"
+   ],
+   "denominator": [
+    "excess",
+    "memory"
+   ],
+   "meaning": "same for mem_perfect"
+  },
+  "removed_hidden_hybrid": {
+   "numerator": [
+    "gain",
+    "hidden",
+    "hybrid"
+   ],
+   "denominator": [
+    "excess",
+    "hidden"
+   ],
+   "meaning": "HEADLINE: fraction of the network's whole hidden-region excess (categories 2-4) over the family oracle removed by the hybrid (memory where it has evidence)"
+  }
+ },
+ "decision_rules": {
+  "interval": "scene-paired percentile bootstrap 95% interval (2,000 resamples); 'above 0' means lower end > 0, 'below 0' means upper end < 0",
+  "R1_memory_beats_network_on_seen_parts": {
+   "uses": "P1_memory_vs_network",
+   "supported": "below 0",
+   "contradicted": "above 0",
+   "null": "includes 0",
+   "meaning": "on hidden pixels of unfamiliar objects whose object-relative point was visible in an earlier frame, the non-privileged memory is more accurate than the learned temporal network"
+  },
+  "R2_alignment_costs_accuracy": {
+   "uses": "P2_alignment_cost",
+   "supported": "above 0",
+   "contradicted": "below 0",
+   "null": "includes 0"
+  },
+  "R3_how_much_memory_solves": {
+   "uses": "removed_hidden_hybrid",
+   "most": "interval lower end >= 0.5",
+   "less_than_half": "interval upper end < 0.5",
+   "unresolved": "otherwise",
+   "not_estimable": "the bootstrap interval of the denominator (the network's hidden-region excess over the oracle) includes 0"
+  },
+  "remaining_target": "descriptive: share_predictive + share_never_seen (with intervals) is the part of the network's excess that memory cannot address by construction: the target for Stages 7.7B-D",
+  "ratio_definition": "ratio of sums over scenes (not a mean of per-scene ratios); numerator and denominator are resampled jointly by scene; excess = network minus oracle squared error, gain = network minus predictor squared error, both summed over the evaluation region of the named category, the six unfamiliar families, both shapes and the three conditions",
+  "restart_policy": "an evaluation may be restarted after a crash only if no metrics file (raw_metrics.npz, summary.json) was written; every attempt is logged in execution.log and any restart is disclosed"
+ },
+ "bootstrap": {
+  "replicates": 50,
+  "seed": 777900
+ },
+ "analysis_code_sha256": {
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da",
+  "experiments/stage_7_7a_pilot.py": "e6870f94ef24fefada82dc2230e659ba4dc8741cc362dd39214a6bca8cdf9095"
+ },
+ "power_pilot": null,
+ "visualization": {
+  "scene": 0,
+  "family": "geometry",
+  "shape_index": 0,
+  "conditions": [
+   "clean",
+   "high"
+  ],
+  "frames": [
+   0,
+   3,
+   6,
+   9,
+   11
+  ],
+  "network_seed": 72011,
+  "note": "the frozen polygons are never drawn"
+ },
+ "known_caveats": [
+  "one simplified 2-D unitless toy; the memory's rigidity assumption is exactly true in this simulator",
+  "the validity mask is supplied; the categories use the true positions (evaluator-only)",
+  "the family oracle is privileged (it is given the true templates), so it bounds what the evidence allows only for an observer with that knowledge",
+  "three network seeds; intervals are conditional on those networks",
+  "no multiplicity correction; the primary contrasts are P1 and P2 and the headline estimand is removed_hidden_hybrid"
+ ]
+}

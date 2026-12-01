@@ -1,0 +1,17 @@
+[21:10:07] Stage 8.3 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_3/20261130_acoustic_memory_v1 (mode=test, device=mps)
+[21:10:23] models, reader and perfect-geometry catalogs ready (16 s)
+[21:10:29] evaluated scene 1/48 (6 s)
+[21:10:51] evaluated scene 5/48 (28 s)
+[21:11:13] evaluated scene 9/48 (50 s)
+[21:11:35] evaluated scene 13/48 (72 s)
+[21:11:57] evaluated scene 17/48 (94 s)
+[21:12:19] evaluated scene 21/48 (116 s)
+[21:12:41] evaluated scene 25/48 (138 s)
+[21:13:03] evaluated scene 29/48 (160 s)
+[21:13:26] evaluated scene 33/48 (183 s)
+[21:13:48] evaluated scene 37/48 (205 s)
+[21:14:11] evaluated scene 41/48 (228 s)
+[21:14:33] evaluated scene 45/48 (250 s)
+[21:14:50] evaluated scene 48/48 (267 s)
+[21:14:50] evaluation finished in 267 s
+[21:14:52] done: {'M1': 'supported', 'M2': 'supported', 'F1': 'supported', 'F2': 'descriptive (gap reported)'}

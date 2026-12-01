@@ -1,0 +1,17 @@
+{
+ "REPORT.md": "8f44157d156c19054363af3d5d4221e3a6a150551f6e14d6454535fa10592f01",
+ "checkpoints/frame_only_forecaster_seed74011.pt": "9ab95cf35bed94f99b2b2319c407972c35ffb1301d0d98c2671ca996ddd620c9",
+ "checkpoints/temporal_forecaster_seed74021.pt": "e595a1e96df210126339d69bd0f42442e6c7725f1c3a3b4fb8d064bcd9be08a8",
+ "checkpoints/trajectory_cvae_seed74031.pt": "39459ca943e725708635c2881e47a6c40e5380957dd843c8c3dff936c713a4bb",
+ "dataset_sha256.json": "2d62ad24073a7280a0d45c3fc608bdb7ff5a73988b7a43fba9a5a5993844719d",
+ "environment.json": "4d8fe6903572ff05a78a73eb067f0a54a12abe92c977607ba81466aa7e65eb72",
+ "example_trajectories.png": "f223d05b1237ae8125ba44379a65b9fb499951d2816bc660b6834fd819d0ba5a",
+ "examples.npz": "bc4b0a4a82c2bdda9d2b489572363deba44c2d036deb2572eeaca3856c5928c9",
+ "horizon_curves.png": "6b48f2378c646595ad1aa7a77ec0b9fadb7ccee6313ae4142dff6d9894950af5",
+ "protocol_used.json": "9e6b366fab0e9a470df3c54cb0590c6ee8d150c161a8878a3b2e46a7fe547bbb",
+ "raw_metrics.npz": "1f4e49398acd1f0b19340da64363025f422248ebb397bd652221a5c2df1aee46",
+ "run_info.json": "3df1ae0e7cc5978b1828931bf5e770c035843e88ed842f86a2901edeb28828a4",
+ "summary.json": "77e440d1e1e138187ed94f3cd6d64d0d9b0e1bfd9e6585154c8987dcf2dcaae7",
+ "training_history.json": "2709cd16c0e46af4d958033f58372cbb8096ef577ff1f46d1debc9d4da41c2bc",
+ "trajectory_comparison.png": "5f70c74169e029fd21a0933baf350e8ce0931b58e9e946d45648c9218597f33e"
+}

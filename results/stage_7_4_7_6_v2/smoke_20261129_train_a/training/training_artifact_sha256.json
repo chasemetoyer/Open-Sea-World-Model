@@ -1,0 +1,9 @@
+{
+ "checkpoints/frame_only_forecaster_seed74011.pt": "9ee5b1c463b4f5a682d322c7749a3c529de6d24f66d84725e9a797dfca44e252",
+ "checkpoints/temporal_forecaster_seed74021.pt": "32caf979ef6fcb7fc8632ecc3f00e24d78316bc1843c1f9d474ab24a502eab86",
+ "checkpoints/trajectory_cvae_seed74031.pt": "fef5223688ef2df5c96c388a4bb95f4450b2f0f56ee2492c8a02c65ed1dd9e94",
+ "dataset_sha256.json": "d17c364a1784ed57ab47a8e69a20360b6001f085c2b0f957b97041e841c08b57",
+ "training_environment.json": "cfb94ae7e6f8e81ad76fb2081fb378170d7724616cdd666f259f88804535166d",
+ "training_history.json": "33cbefa528af0660802d7d83f381587ca4eb0e2690ce1064b80baf31a9db4e2e",
+ "training_protocol_used.json": "802b3883ba1ae708a400fef0b5fb2afb31dd1d3a3f9075356584a66a9f3d6442"
+}

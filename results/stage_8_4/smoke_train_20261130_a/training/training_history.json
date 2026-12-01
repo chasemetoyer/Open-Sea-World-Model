@@ -1,0 +1,15 @@
+{
+ "broad_s840611": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_bce": 0.4362277686595917,
+    "shadow_brier": 0.11465388545538162,
+    "bce": 0.2656062841415405,
+    "seconds": 0.9057691097259521
+   }
+  ],
+  "selected_validation_shadow_brier": 0.11465388545538162
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "artifacts_verified": 13,
+ "summary_reconstructed": true,
+ "all_checks_regenerated_bit_for_bit": true,
+ "examples_regenerated_bit_for_bit": true,
+ "sonar_sequences_regenerated": 6048,
+ "optical_sequences_regenerated": 2016,
+ "verdict": "environment validated",
+ "protected": {
+  "verified_files": 1819,
+  "changed_files": []
+ }
+}

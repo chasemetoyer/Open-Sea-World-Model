@@ -1,0 +1,579 @@
+{
+ "stage": "8.2",
+ "version": 1,
+ "mode": "smoke",
+ "smoke": true,
+ "question": "From sonar pings alone, how well is the footprint reconstructed on the camera grid; where does the acoustic evidence suffice, and where does a learned model fall back on familiar priors?",
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "test_seed": 829903,
+ "test_scenes": 2,
+ "scenes": "Stage 8.1 multimodal_scene(seed, index, frozen polygons, no optical conditions): the seven Stage 7.6 families x 2 shapes x 12 frames, paired by one nuisance draw per scene; the strip width cycles 0.10/0.25/0.40 by scene index (it only defines the camera-strip region here)",
+ "families": {
+  "familiar": {
+   "shapes": [
+    "square",
+    "triangle"
+   ],
+   "size": 15,
+   "motion": "cardinal"
+  },
+  "polygons": {
+   "shapes": "the scene's pair of the eight frozen Stage 7.6 polygons, cycled by scene index",
+   "size": 15,
+   "motion": "cardinal"
+  },
+  "scale_10": {
+   "shapes": [
+    "square",
+    "triangle"
+   ],
+   "size": 10,
+   "motion": "cardinal"
+  },
+  "scale_20": {
+   "shapes": [
+    "square",
+    "triangle"
+   ],
+   "size": 20,
+   "motion": "cardinal"
+  },
+  "geometry": {
+   "shapes": [
+    "crescent",
+    "chevron"
+   ],
+   "size": 15,
+   "motion": "cardinal"
+  },
+  "motion": {
+   "shapes": [
+    "square",
+    "triangle"
+   ],
+   "size": 15,
+   "motion": "diagonal"
+  },
+  "combined": {
+   "shapes": [
+    "crescent",
+    "chevron"
+   ],
+   "size": 15,
+   "motion": "diagonal"
+  }
+ },
+ "family_groups": {
+  "familiar": [
+   "familiar"
+  ],
+  "shape_unfamiliar": [
+   "polygons",
+   "geometry",
+   "combined"
+  ],
+  "size_or_motion": [
+   "scale_10",
+   "scale_20",
+   "motion"
+  ],
+  "unfamiliar_pooled": [
+   "polygons",
+   "scale_10",
+   "scale_20",
+   "geometry",
+   "motion",
+   "combined"
+  ]
+ },
+ "poses": {
+  "south": {
+   "x": 3.2,
+   "y": 8.8,
+   "heading_deg": -90.0
+  },
+  "west": {
+   "x": -2.4,
+   "y": 3.2,
+   "heading_deg": 0.0
+  }
+ },
+ "pose_conditions": [
+  "south_clean",
+  "south_standard",
+  "south_degraded",
+  "west_standard"
+ ],
+ "primary_pose_condition": "south_standard",
+ "acoustic_conditions": {
+  "clean": {
+   "speckle": false,
+   "snr_db": null,
+   "false_returns_per_ping": 0.0,
+   "extra_attenuation_db_per_m": 0.0
+  },
+  "standard": {
+   "speckle": true,
+   "snr_db": 10.0,
+   "false_returns_per_ping": 1.0,
+   "extra_attenuation_db_per_m": 0.0
+  },
+  "degraded": {
+   "speckle": true,
+   "snr_db": 0.0,
+   "false_returns_per_ping": 3.0,
+   "extra_attenuation_db_per_m": 0.5
+  }
+ },
+ "training_run": "results/stage_8_2/smoke_20261130_b",
+ "training_artifacts_sha256": {
+  "results/stage_8_2/smoke_20261130_b/training/baselines.json": "045d386d490d92b2a5f82a8a2c6fef3f799c89c3a363006c3ccd510eaeaa7cf7",
+  "results/stage_8_2/smoke_20261130_b/training/checkpoints/frame_only_seed820611.pt": "1cb784ed2cae604a2777dc8a66bc8e632e6bf10ad305b97758cacbc0fbb09c52",
+  "results/stage_8_2/smoke_20261130_b/training/checkpoints/temporal_seed820611.pt": "5a95bd3e34d9cbb9c4da193d240c0fa05fab907c1d9c2c75ac09215945eb3b59",
+  "results/stage_8_2/smoke_20261130_b/training/coordinate_prior.npy": "f0a98706d994ebb78ddd0e5d6b4d7e14c5bb4f654b5017e5b1e424f44d3d5f29",
+  "results/stage_8_2/smoke_20261130_b/training/training_protocol_used.json": "1df3cecdead377e9524d88c2f8755faebfb2910e60d9e2a8dae8abf16a194d2f"
+ },
+ "network_seeds": [
+  820611
+ ],
+ "predictors": {
+  "coordinate_prior": "per-pixel mean training occupancy (no sonar input)",
+  "carving": "non-learned beam carving on the maximum channel (classes ['lit', 'first', 'near', 'behind', 'uncovered'], near band 0.15 m), threshold and constants fitted on training episodes",
+  "frame_only": "PerceptionNet with memory reset every frame (3 seeds, averaged per scene)",
+  "temporal": "PerceptionNet with ConvGRU memory over pings 0..t (3 seeds, averaged per scene)",
+  "carving_perfect": "PRIVILEGED: training object rate of each true acoustic region (evidence only, flat prior)",
+  "reference_frame": "PRIVILEGED perfect-geometry reference: Bayes over the familiar catalog (square, triangle, size 15) and positions given ping t's first-hit outcomes, exact prior marginal of the position at t under cardinal motion",
+  "reference_temporal": "PRIVILEGED perfect-geometry reference: Bayes over familiar-catalog paths (template, start, 12 cardinal velocities) given pings 0..t, uniform prior",
+  "family_oracle": "PRIVILEGED perfect-geometry oracle: as reference_temporal but told the family's two templates, size and motion set"
+ },
+ "privileged": [
+  "carving_perfect",
+  "reference_frame",
+  "reference_temporal",
+  "family_oracle"
+ ],
+ "reference_observation_model": {
+  "sigma_bins": 1.0,
+  "epsilon": 0.01,
+  "outcome": "per fine ray: first-hit range bin inside the window, NONE, or NEAR (blocked before min range)",
+  "likelihood": "independent rays; P(observed | hypothesised) from outcome_log_table (fixed, not fitted)",
+  "diagnostic": "posterior mass on hypotheses whose outcomes differ from the observed ones on some ray (familiar reference on the familiar family; family oracle on every family)"
+ },
+ "inputs": {
+  "features": "mean/max/min over 4 x 4 sub-points of the scan-converted display",
+  "mask": "coverage map",
+  "same_as_training": true
+ },
+ "regions": {
+  "observed": "object pixels carrying an imaged first hit",
+  "lit": "wholly ensonified",
+  "mixed": "partly ensonified, no first hit",
+  "shadow": "wholly behind the first hits (primary)",
+  "strip": "the camera's strip (latent validity mask false) inside the window",
+  "tile": "every pixel inside the window",
+  "source": "evaluator-only AcousticTruth"
+ },
+ "quantities": [
+  "n",
+  "n_object",
+  "sse",
+  "sse_object",
+  "tp",
+  "fp",
+  "fn"
+ ],
+ "metrics": [
+  "brier",
+  "balanced_brier",
+  "iou",
+  "recall",
+  "precision"
+ ],
+ "threshold": 0.5,
+ "metric_conventions": {
+  "iou": "tp / (tp + fp + fn) with prediction >= 0.5; undefined only when that sum is 0 (unlike Stage 7.2, a region with no object pixels but false positives scores 0)",
+  "balanced_brier": "mean of the object-pixel and free-pixel Brier; used for the cross-population contrasts (S4, S5, S11, S12), whose shadow base rates differ"
+ },
+ "aggregation": "per scene, family and predictor: sums over the family's two shapes and 12 frames, then ratios (Brier = sum of squared errors / pixels); network seeds averaged per scene; groups = mean of their families per scene; scenes are the bootstrap unit",
+ "forcing": {
+  "completion": "src/underwater_metrics.py familiar_completion with the acoustic evidence (+1 observed object, -1 lit floor) and the familiar templates (size 15)",
+  "diagnostic_frames": "frames with at least one observed object pixel and one object pixel in shadow",
+  "statistic": "per scene IoU(prediction >= 0.5, completion) - IoU(prediction >= 0.5, truth) inside the shadow region, ratios of sums over diagnostic frames"
+ },
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 820900,
+  "interval": "95% percentile, scene-paired"
+ },
+ "contrasts": [
+  {
+   "id": "P1_frame_only_vs_carving",
+   "type": "predictor",
+   "role": "primary",
+   "first": "frame_only",
+   "second": "carving",
+   "group": "familiar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "P2_temporal_vs_reference",
+   "type": "predictor",
+   "role": "primary",
+   "first": "temporal",
+   "second": "reference_temporal",
+   "group": "familiar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "P3_forcing_temporal",
+   "type": "forcing",
+   "role": "primary",
+   "label": "temporal",
+   "group": "shape_unfamiliar",
+   "pc": "south_standard"
+  },
+  {
+   "id": "S1_temporal_vs_frame_only",
+   "type": "predictor",
+   "role": "secondary",
+   "first": "temporal",
+   "second": "frame_only",
+   "group": "familiar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "S2_temporal_vs_carving",
+   "type": "predictor",
+   "role": "secondary",
+   "first": "temporal",
+   "second": "carving",
+   "group": "familiar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "S3_frame_only_vs_reference_frame",
+   "type": "predictor",
+   "role": "secondary",
+   "first": "frame_only",
+   "second": "reference_frame",
+   "group": "familiar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "S4_gap_shape_unfamiliar",
+   "type": "group",
+   "role": "secondary",
+   "label": "temporal",
+   "first": "shape_unfamiliar",
+   "second": "familiar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "balanced_brier"
+  },
+  {
+   "id": "S5_gap_size_or_motion",
+   "type": "group",
+   "role": "secondary",
+   "label": "temporal",
+   "first": "size_or_motion",
+   "second": "familiar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "balanced_brier"
+  },
+  {
+   "id": "S6_temporal_vs_carving_unfamiliar",
+   "type": "predictor",
+   "role": "secondary",
+   "first": "temporal",
+   "second": "carving",
+   "group": "shape_unfamiliar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "S7_forcing_frame_only",
+   "type": "forcing",
+   "role": "secondary",
+   "label": "frame_only",
+   "group": "shape_unfamiliar",
+   "pc": "south_standard"
+  },
+  {
+   "id": "S8_temporal_vs_oracle_unfamiliar",
+   "type": "predictor",
+   "role": "secondary",
+   "first": "temporal",
+   "second": "family_oracle",
+   "group": "shape_unfamiliar",
+   "pc": "south_standard",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "S9_degraded_vs_standard",
+   "type": "pc",
+   "role": "secondary",
+   "label": "temporal",
+   "first": "south_degraded",
+   "second": "south_standard",
+   "group": "familiar",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "S10_clean_vs_standard",
+   "type": "pc",
+   "role": "secondary",
+   "label": "temporal",
+   "first": "south_clean",
+   "second": "south_standard",
+   "group": "familiar",
+   "region": "shadow",
+   "metric": "brier"
+  },
+  {
+   "id": "S11_west_vs_south",
+   "type": "pc",
+   "role": "secondary",
+   "label": "temporal",
+   "first": "west_standard",
+   "second": "south_standard",
+   "group": "familiar",
+   "region": "shadow",
+   "metric": "balanced_brier"
+  },
+  {
+   "id": "S12_reference_west_vs_south",
+   "type": "pc",
+   "role": "secondary",
+   "label": "reference_temporal",
+   "first": "west_standard",
+   "second": "south_standard",
+   "group": "familiar",
+   "region": "shadow",
+   "metric": "balanced_brier"
+  },
+  {
+   "id": "S13_temporal_vs_carving_observed",
+   "type": "predictor",
+   "role": "secondary",
+   "first": "temporal",
+   "second": "carving",
+   "group": "familiar",
+   "pc": "south_standard",
+   "region": "observed",
+   "metric": "brier"
+  },
+  {
+   "id": "S14_temporal_vs_carving_tile",
+   "type": "predictor",
+   "role": "secondary",
+   "first": "temporal",
+   "second": "carving",
+   "group": "familiar",
+   "pc": "south_standard",
+   "region": "tile",
+   "metric": "brier"
+  }
+ ],
+ "verdict_rules": {
+  "P1": {
+   "contrast": "P1_frame_only_vs_carving",
+   "question": "Does a learned single-ping network infer hidden structure beyond evidence-only carving (familiar shapes, shadow region, plain Brier)?",
+   "supported": "95% interval entirely below 0",
+   "contradicted": "95% interval entirely above 0",
+   "otherwise": "inconclusive"
+  },
+  "P2": {
+   "contrast": "P2_temporal_vs_reference",
+   "descriptive": true,
+   "question": "How far is the temporal network from the PRIVILEGED perfect-geometry evidence limit (familiar shapes, shadow region)? Also reported: the share of the carving-to-reference gap it closes.",
+   "flag": "95% interval entirely below 0: the reference is not a bound here"
+  },
+  "P3": {
+   "contrast": "P3_forcing_temporal",
+   "question": "On shape-unfamiliar objects, does the temporal network complete the shadow region as a familiar shape (IoU with the familiar completion minus IoU with the truth, diagnostic frames)?",
+   "supported": "95% interval entirely above 0",
+   "contradicted": "95% interval entirely below 0",
+   "otherwise": "inconclusive"
+  }
+ },
+ "pilot_rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "P1_frame_only_vs_carving",
+   "P2_temporal_vs_reference",
+   "P3_forcing_temporal"
+  ],
+  "precision": "1.96 x SD / sqrt(N) <= max(0.25 x |mean|, 0.002), with the pilot's per-scene paired differences",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule for all three contrasts whose projected evaluation time is within the cap; otherwise the largest candidate within the cap"
+ },
+ "evaluation_device": "mps (networks); numpy CPU for everything else",
+ "replay": {
+  "scenes": 3,
+  "relative_tolerance": 1e-06
+ },
+ "visualization": {
+  "scenes": [
+   0,
+   1
+  ],
+  "families": [
+   "familiar",
+   "geometry"
+  ],
+  "frames": [
+   0,
+   6,
+   11
+  ],
+  "labels": [
+   "carving",
+   "frame_only",
+   "temporal",
+   "carving_perfect",
+   "reference_temporal",
+   "family_oracle"
+  ],
+  "seed": 820611
+ },
+ "analysis_code_sha256": {
+  "src/underwater_sonar_perception.py": "f3e2d95b985cc9f1d8aebbe809e392fcb4caa435ddd1ed13f62872b6056b5aec",
+  "src/underwater_sonar_reference.py": "b25d4c5d0036067fd6f506d8ffe8c236cf0733ad9b6e72915947a13b20414f5e",
+  "experiments/stage_8_2_train.py": "4a89e2a20268342b849c9929da04824071305a1325843ed8080343f3b61f4529",
+  "experiments/stage_8_2.py": "e3ac96ae12d74c3f1a6c62065ac5527be733a92267ac8f151a6902c822473d93"
+ },
+ "training_protocol_sha256": null
+}

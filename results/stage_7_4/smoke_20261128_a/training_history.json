@@ -1,0 +1,28 @@
+{
+ "frame_only_forecaster_s74011": [
+  {
+   "epoch": 1,
+   "train_loss": 0.79780712723732,
+   "selection": 0.16193291544914246,
+   "val_rgb_mse": 0.1570330113172531,
+   "seconds": 1.7372016906738281
+  }
+ ],
+ "temporal_forecaster_s74021": [
+  {
+   "epoch": 1,
+   "train_loss": 0.647870346903801,
+   "selection": 0.11496591567993164,
+   "val_rgb_mse": 0.14065924286842346,
+   "seconds": 1.1251370906829834
+  }
+ ],
+ "trajectory_cvae_s74031": [
+  {
+   "epoch": 1,
+   "train_loss": 2.327343136072159,
+   "selection": 1.9673320055007935,
+   "seconds": 1.1996920108795166
+  }
+ ]
+}

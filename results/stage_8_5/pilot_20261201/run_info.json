@@ -1,0 +1,13 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 2343,
+  "changed_files": []
+ },
+ "verdicts": {
+  "P1_new_information": "acoustic better",
+  "P2_sensing_vs_camera_memory": "inconclusive",
+  "P3_camera_advantage": "optical better",
+  "P4_prior_only": "inconclusive"
+ }
+}

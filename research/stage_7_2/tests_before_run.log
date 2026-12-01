@@ -1,0 +1,51 @@
+test_all_transitions_valid (test_dynamic_environment.TestDynamicEnvironment.test_all_transitions_valid) ... ok
+test_boundary_reflection (test_dynamic_environment.TestDynamicEnvironment.test_boundary_reflection) ... ok
+test_noise_free_sensor (test_dynamic_environment.TestDynamicEnvironment.test_noise_free_sensor) ... ok
+test_normal_movement (test_dynamic_environment.TestDynamicEnvironment.test_normal_movement) ... ok
+test_observation_budget (test_dynamic_environment.TestDynamicEnvironment.test_observation_budget) ... ok
+test_rendering (test_dynamic_environment.TestDynamicEnvironment.test_rendering) ... ok
+test_reproducibility (test_dynamic_environment.TestDynamicEnvironment.test_reproducibility) ... ok
+test_sensor_noise (test_dynamic_environment.TestDynamicEnvironment.test_sensor_noise) ... ok
+test_sequence_consistency (test_dynamic_environment.TestDynamicEnvironment.test_sequence_consistency) ... ok
+test_sequence_dimensions (test_dynamic_environment.TestDynamicEnvironment.test_sequence_dimensions) ... ok
+test_state_space (test_dynamic_environment.TestDynamicEnvironment.test_state_space) ... ok
+test_catalog_prior_and_structured_normalization (test_stage_6_extension.StageExtensionTests.test_catalog_prior_and_structured_normalization) ... ok
+test_compute_matching_and_regeneration_convergence (test_stage_6_extension.StageExtensionTests.test_compute_matching_and_regeneration_convergence) ... ok
+test_exact_pixel_probability_and_mass_identity (test_stage_6_extension.StageExtensionTests.test_exact_pixel_probability_and_mass_identity) ... ok
+test_float32_proposal_normalization (test_stage_6_extension.StageExtensionTests.test_float32_proposal_normalization) ... ok
+test_frozen_baseline_grid_flat_adapter (test_stage_6_extension.StageExtensionTests.test_frozen_baseline_grid_flat_adapter) ... ok
+test_held_out_shift_support_is_disjoint (test_stage_6_extension.StageExtensionTests.test_held_out_shift_support_is_disjoint) ... ok
+test_information_gain_matches_enumerated_entropy_drop (test_stage_6_extension.StageExtensionTests.test_information_gain_matches_enumerated_entropy_drop) ... ok
+test_mh_detailed_balance_and_stationarity (test_stage_6_extension.StageExtensionTests.test_mh_detailed_balance_and_stationarity) ... ok
+test_smc_once_only_evidence_and_large_particle_convergence (test_stage_6_extension.StageExtensionTests.test_smc_once_only_evidence_and_large_particle_convergence) ... ok
+test_build_episode_reproduces_stage_7_1_bit_for_bit (test_stage_7_2.Stage72Tests.test_build_episode_reproduces_stage_7_1_bit_for_bit) ... ok
+test_closed_form_radiance_integral_matches_numerical_integration (test_stage_7_2.Stage72Tests.test_closed_form_radiance_integral_matches_numerical_integration) ... ok
+test_deep_region_receives_no_leaked_light (test_stage_7_2.Stage72Tests.test_deep_region_receives_no_leaked_light) ... ok
+test_familiar_completion_of_a_visible_square_is_the_square (test_stage_7_2.Stage72Tests.test_familiar_completion_of_a_visible_square_is_the_square) ... ok
+test_familiar_data_contain_only_familiar_shapes (test_stage_7_2.Stage72Tests.test_familiar_data_contain_only_familiar_shapes) ... ok
+test_metrics_are_undefined_not_zero (test_stage_7_2.Stage72Tests.test_metrics_are_undefined_not_zero) ... ok
+test_network_causality_and_matched_capacity (test_stage_7_2.Stage72Tests.test_network_causality_and_matched_capacity) ... ok
+test_nuisance_draws_are_shared_by_all_shapes (test_stage_7_2.Stage72Tests.test_nuisance_draws_are_shared_by_all_shapes) ... ok
+test_reference_recovers_truth_in_a_clean_unoccluded_scene (test_stage_7_2.Stage72Tests.test_reference_recovers_truth_in_a_clean_unoccluded_scene) ... ok
+test_reference_trajectories_follow_the_simulator (test_stage_7_2.Stage72Tests.test_reference_trajectories_follow_the_simulator) ... ok
+test_rendering_is_linear_in_object_radiance (test_stage_7_2.Stage72Tests.test_rendering_is_linear_in_object_radiance)
+The identity the reference relies on: frame = b + (a - b) * blur(occupancy) before noise. ... ok
+test_reserved_shift_axes_stay_out_of_the_familiar_distribution (test_stage_7_2.Stage72Tests.test_reserved_shift_axes_stay_out_of_the_familiar_distribution) ... ok
+test_seeds_are_new_and_distinct (test_stage_7_2.Stage72Tests.test_seeds_are_new_and_distinct) ... ok
+test_attenuation_formula_depth_and_turbidity (test_underwater_environment.UnderwaterTests.test_attenuation_formula_depth_and_turbidity) ... ok
+test_clean_identity_and_paired_masks (test_underwater_environment.UnderwaterTests.test_clean_identity_and_paired_masks) ... ok
+test_exact_reproducibility_and_random_access (test_underwater_environment.UnderwaterTests.test_exact_reproducibility_and_random_access) ... ok
+test_exhaustive_boundary_and_shape_conservation (test_underwater_environment.UnderwaterTests.test_exhaustive_boundary_and_shape_conservation) ... ok
+test_invalid_configuration (test_underwater_environment.UnderwaterTests.test_invalid_configuration) ... ok
+test_masked_error_ignores_hidden_values_and_empty_is_undefined (test_underwater_environment.UnderwaterTests.test_masked_error_ignores_hidden_values_and_empty_is_undefined) ... ok
+test_occlusion_independent_of_water_and_trajectory (test_underwater_environment.UnderwaterTests.test_occlusion_independent_of_water_and_trajectory) ... ok
+test_packet_boundary_and_causal_prefix (test_underwater_environment.UnderwaterTests.test_packet_boundary_and_causal_prefix) ... ok
+test_runner_replay_overwrite_guard_and_tamper_detection (test_underwater_environment.UnderwaterTests.test_runner_replay_overwrite_guard_and_tamper_detection) ... ok
+test_scattering_reduces_spatial_edge_energy_without_channel_mixing (test_underwater_environment.UnderwaterTests.test_scattering_reduces_spatial_edge_energy_without_channel_mixing) ... ok
+test_sensor_noise_statistics_and_common_draws (test_underwater_environment.UnderwaterTests.test_sensor_noise_statistics_and_common_draws) ... ok
+test_split_isolation_and_new_shape_support (test_underwater_environment.UnderwaterTests.test_split_isolation_and_new_shape_support) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 2.402s
+
+OK

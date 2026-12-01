@@ -1,0 +1,19 @@
+{
+ "artifacts_verified": 12,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_checks_rerun_on_all_test_scenes": true,
+ "calibration_rederived": true,
+ "replay_scenes": 2,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_memory_beats_network_on_seen_parts": "supported",
+  "R2_alignment_costs_accuracy": "supported",
+  "R3_how_much_memory_solves": "less_than_half"
+ },
+ "protected": {
+  "verified_files": 1447,
+  "changed_files": []
+ }
+}
+exit=0

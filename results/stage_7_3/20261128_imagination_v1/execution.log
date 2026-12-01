@@ -1,0 +1,123 @@
+[21:21:32] Stage 7.3 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_3/20261128_imagination_v1 (smoke=False, train_only=True, device=mps)
+[21:21:55] generated familiar training/validation data and catalog labels
+[21:23:07] cvae seed 73011 epoch 1: train 0.05716 selection 0.01619 val_reconstruction 0.01618 val_kl_nats 0.03504
+[21:24:12] cvae seed 73011 epoch 2: train 0.01281 selection 0.01103 val_reconstruction 0.01102 val_kl_nats 0.02954
+[21:25:16] cvae seed 73011 epoch 3: train 0.00917 selection 0.00793 val_reconstruction 0.00792 val_kl_nats 0.00915
+[21:26:21] cvae seed 73011 epoch 4: train 0.00767 selection 0.00626 val_reconstruction 0.00626 val_kl_nats 0.00462
+[21:27:24] cvae seed 73011 epoch 5: train 0.00654 selection 0.00549 val_reconstruction 0.00549 val_kl_nats 0.00843
+[21:28:27] cvae seed 73011 epoch 6: train 0.00575 selection 0.00580 val_reconstruction 0.00580 val_kl_nats 0.01615
+[21:29:28] cvae seed 73011 epoch 7: train 0.00501 selection 0.00445 val_reconstruction 0.00445 val_kl_nats 0.00521
+[21:30:29] cvae seed 73011 epoch 8: train 0.00458 selection 0.00435 val_reconstruction 0.00435 val_kl_nats 0.00497
+[21:31:30] cvae seed 73011 epoch 9: train 0.00414 selection 0.00405 val_reconstruction 0.00405 val_kl_nats 0.00459
+[21:32:32] cvae seed 73011 epoch 10: train 0.00386 selection 0.00411 val_reconstruction 0.00411 val_kl_nats 0.00176
+[21:33:32] cvae seed 73011 epoch 11: train 0.00351 selection 0.00394 val_reconstruction 0.00394 val_kl_nats 0.00156
+[21:34:33] cvae seed 73011 epoch 12: train 0.00324 selection 0.00375 val_reconstruction 0.00375 val_kl_nats 0.00130
+[21:35:34] cvae seed 73011 epoch 13: train 0.00303 selection 0.00383 val_reconstruction 0.00383 val_kl_nats 0.00076
+[21:36:36] cvae seed 73011 epoch 14: train 0.00285 selection 0.00397 val_reconstruction 0.00397 val_kl_nats 0.00076
+[21:37:24] cvae seed 73011 epoch 15: train 0.00277 selection 0.00403 val_reconstruction 0.00403 val_kl_nats 0.00073
+[21:38:34] cvae seed 73012 epoch 1: train 0.04432 selection 0.01415 val_reconstruction 0.01414 val_kl_nats 0.01874
+[21:39:41] cvae seed 73012 epoch 2: train 0.01134 selection 0.00854 val_reconstruction 0.00853 val_kl_nats 0.01219
+[21:40:49] cvae seed 73012 epoch 3: train 0.00858 selection 0.00774 val_reconstruction 0.00774 val_kl_nats 0.01212
+[21:41:57] cvae seed 73012 epoch 4: train 0.00705 selection 0.00645 val_reconstruction 0.00645 val_kl_nats 0.00745
+[21:43:07] cvae seed 73012 epoch 5: train 0.00599 selection 0.00593 val_reconstruction 0.00593 val_kl_nats 0.00478
+[21:44:16] cvae seed 73012 epoch 6: train 0.00531 selection 0.00521 val_reconstruction 0.00521 val_kl_nats 0.00438
+[21:45:26] cvae seed 73012 epoch 7: train 0.00480 selection 0.00447 val_reconstruction 0.00447 val_kl_nats 0.00304
+[21:46:35] cvae seed 73012 epoch 8: train 0.00427 selection 0.00431 val_reconstruction 0.00431 val_kl_nats 0.00310
+[21:47:45] cvae seed 73012 epoch 9: train 0.00397 selection 0.00418 val_reconstruction 0.00418 val_kl_nats 0.00142
+[21:48:55] cvae seed 73012 epoch 10: train 0.00357 selection 0.00427 val_reconstruction 0.00427 val_kl_nats 0.00131
+[21:50:04] cvae seed 73012 epoch 11: train 0.00324 selection 0.00409 val_reconstruction 0.00409 val_kl_nats 0.00090
+[21:51:08] cvae seed 73012 epoch 12: train 0.00287 selection 0.00444 val_reconstruction 0.00444 val_kl_nats 0.00081
+[21:52:14] cvae seed 73012 epoch 13: train 0.00263 selection 0.00439 val_reconstruction 0.00439 val_kl_nats 0.00068
+[21:53:18] cvae seed 73012 epoch 14: train 0.00244 selection 0.00465 val_reconstruction 0.00465 val_kl_nats 0.00067
+[21:54:22] cvae seed 73012 epoch 15: train 0.00235 selection 0.00466 val_reconstruction 0.00466 val_kl_nats 0.00066
+[21:55:26] cvae seed 73013 epoch 1: train 0.04559 selection 0.01394 val_reconstruction 0.01393 val_kl_nats 0.04181
+[21:56:31] cvae seed 73013 epoch 2: train 0.01146 selection 0.00987 val_reconstruction 0.00986 val_kl_nats 0.01172
+[21:57:36] cvae seed 73013 epoch 3: train 0.00870 selection 0.00791 val_reconstruction 0.00791 val_kl_nats 0.01959
+[21:58:38] cvae seed 73013 epoch 4: train 0.00744 selection 0.00681 val_reconstruction 0.00681 val_kl_nats 0.01612
+[21:59:40] cvae seed 73013 epoch 5: train 0.00603 selection 0.00510 val_reconstruction 0.00510 val_kl_nats 0.00449
+[22:00:43] cvae seed 73013 epoch 6: train 0.00526 selection 0.00536 val_reconstruction 0.00536 val_kl_nats 0.00890
+[22:01:45] cvae seed 73013 epoch 7: train 0.00477 selection 0.00443 val_reconstruction 0.00443 val_kl_nats 0.01072
+[22:02:48] cvae seed 73013 epoch 8: train 0.00423 selection 0.00399 val_reconstruction 0.00399 val_kl_nats 0.00127
+[22:03:50] cvae seed 73013 epoch 9: train 0.00377 selection 0.00390 val_reconstruction 0.00390 val_kl_nats 0.00100
+[22:04:53] cvae seed 73013 epoch 10: train 0.00344 selection 0.00404 val_reconstruction 0.00404 val_kl_nats 0.00133
+[22:05:55] cvae seed 73013 epoch 11: train 0.00310 selection 0.00398 val_reconstruction 0.00398 val_kl_nats 0.00070
+[22:06:58] cvae seed 73013 epoch 12: train 0.00283 selection 0.00405 val_reconstruction 0.00405 val_kl_nats 0.00125
+[22:08:01] cvae seed 73013 epoch 13: train 0.00257 selection 0.00431 val_reconstruction 0.00431 val_kl_nats 0.00068
+[22:09:03] cvae seed 73013 epoch 14: train 0.00239 selection 0.00442 val_reconstruction 0.00442 val_kl_nats 0.00060
+[22:10:06] cvae seed 73013 epoch 15: train 0.00230 selection 0.00451 val_reconstruction 0.00451 val_kl_nats 0.00058
+[22:11:07] structured seed 73021 epoch 1: train 4.85679 selection 3.31571
+[22:12:08] structured seed 73021 epoch 2: train 2.17537 selection 1.41387
+[22:13:09] structured seed 73021 epoch 3: train 1.16263 selection 0.90569
+[22:14:10] structured seed 73021 epoch 4: train 0.83574 selection 0.71957
+[22:15:12] structured seed 73021 epoch 5: train 0.69352 selection 0.65332
+[22:16:13] structured seed 73021 epoch 6: train 0.60870 selection 0.60819
+[22:17:15] structured seed 73021 epoch 7: train 0.55583 selection 0.59353
+[22:18:17] structured seed 73021 epoch 8: train 0.50181 selection 0.55013
+[22:19:18] structured seed 73021 epoch 9: train 0.45560 selection 0.55493
+[22:20:19] structured seed 73021 epoch 10: train 0.41357 selection 0.55178
+[22:21:20] structured seed 73021 epoch 11: train 0.37769 selection 0.54903
+[22:22:22] structured seed 73021 epoch 12: train 0.34304 selection 0.56152
+[22:23:23] structured seed 73021 epoch 13: train 0.31653 selection 0.58091
+[22:24:24] structured seed 73021 epoch 14: train 0.29822 selection 0.59651
+[22:25:25] structured seed 73021 epoch 15: train 0.29049 selection 0.59697
+[22:26:26] structured seed 73022 epoch 1: train 4.62374 selection 2.53407
+[22:27:28] structured seed 73022 epoch 2: train 1.90608 selection 1.21374
+[22:28:30] structured seed 73022 epoch 3: train 1.12589 selection 0.81174
+[22:29:31] structured seed 73022 epoch 4: train 0.79630 selection 0.73831
+[22:30:30] structured seed 73022 epoch 5: train 0.68169 selection 0.61848
+[22:31:30] structured seed 73022 epoch 6: train 0.60402 selection 0.57207
+[22:32:26] structured seed 73022 epoch 7: train 0.54996 selection 0.54023
+[22:33:22] structured seed 73022 epoch 8: train 0.50363 selection 0.54012
+[22:34:18] structured seed 73022 epoch 9: train 0.46138 selection 0.53507
+[22:35:15] structured seed 73022 epoch 10: train 0.42342 selection 0.51846
+[22:36:11] structured seed 73022 epoch 11: train 0.38594 selection 0.55683
+[22:37:07] structured seed 73022 epoch 12: train 0.35207 selection 0.56863
+[22:38:03] structured seed 73022 epoch 13: train 0.32657 selection 0.58439
+[22:38:59] structured seed 73022 epoch 14: train 0.30992 selection 0.59141
+[22:39:55] structured seed 73022 epoch 15: train 0.30201 selection 0.59142
+[22:40:51] structured seed 73023 epoch 1: train 4.82844 selection 2.91345
+[22:41:47] structured seed 73023 epoch 2: train 1.96168 selection 1.27975
+[22:42:47] structured seed 73023 epoch 3: train 1.11437 selection 0.81709
+[22:43:47] structured seed 73023 epoch 4: train 0.80412 selection 0.77593
+[22:44:47] structured seed 73023 epoch 5: train 0.66492 selection 0.65202
+[22:45:48] structured seed 73023 epoch 6: train 0.59072 selection 0.63155
+[22:46:48] structured seed 73023 epoch 7: train 0.53724 selection 0.57540
+[22:47:48] structured seed 73023 epoch 8: train 0.49063 selection 0.56001
+[22:48:48] structured seed 73023 epoch 9: train 0.44585 selection 0.54872
+[22:49:49] structured seed 73023 epoch 10: train 0.40386 selection 0.57429
+[22:50:49] structured seed 73023 epoch 11: train 0.36775 selection 0.56690
+[22:51:52] structured seed 73023 epoch 12: train 0.33564 selection 0.59115
+[22:52:55] structured seed 73023 epoch 13: train 0.31091 selection 0.60201
+[22:53:58] structured seed 73023 epoch 14: train 0.29629 selection 0.60709
+[22:55:01] structured seed 73023 epoch 15: train 0.28864 selection 0.60938
+[22:55:01] training finished; test evaluation runs later with --resume
+[22:55:15] Stage 7.3 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_3/20261128_imagination_v1 (smoke=False, train_only=False, device=mps)
+[22:55:37] generated familiar training/validation data and catalog labels
+[22:55:37] loaded cvae_seed73011.pt (selected epoch 12)
+[22:55:37] loaded cvae_seed73012.pt (selected epoch 11)
+[22:55:37] loaded cvae_seed73013.pt (selected epoch 9)
+[22:55:37] loaded structured_seed73021.pt (selected epoch 11)
+[22:55:37] loaded structured_seed73022.pt (selected epoch 10)
+[22:55:37] loaded structured_seed73023.pt (selected epoch 9)
+[22:55:37] evaluating the test scenes once
+[22:55:37] building privileged references
+[22:56:10] evaluated scene 1/180 (30 s)
+[23:01:15] evaluated scene 11/180 (335 s)
+[23:06:07] evaluated scene 21/180 (628 s)
+[23:10:22] evaluated scene 31/180 (883 s)
+[23:12:49] evaluated scene 41/180 (1030 s)
+[23:15:09] evaluated scene 51/180 (1169 s)
+[23:17:30] evaluated scene 61/180 (1311 s)
+[23:19:50] evaluated scene 71/180 (1451 s)
+[23:22:14] evaluated scene 81/180 (1594 s)
+[23:24:35] evaluated scene 91/180 (1736 s)
+[23:26:56] evaluated scene 101/180 (1876 s)
+[23:29:15] evaluated scene 111/180 (2015 s)
+[23:31:36] evaluated scene 121/180 (2157 s)
+[23:33:55] evaluated scene 131/180 (2295 s)
+[23:36:13] evaluated scene 141/180 (2433 s)
+[23:38:40] evaluated scene 151/180 (2581 s)
+[23:41:05] evaluated scene 161/180 (2726 s)
+[23:43:39] evaluated scene 171/180 (2880 s)
+[23:45:49] evaluated scene 180/180 (3010 s)
+[23:45:53] done

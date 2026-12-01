@@ -1,0 +1,12 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 0,
+  "changed_files": []
+ },
+ "verdicts": {
+  "P1": "contradicted",
+  "P2": "descriptive (gap reported)",
+  "P3": "inconclusive"
+ }
+}

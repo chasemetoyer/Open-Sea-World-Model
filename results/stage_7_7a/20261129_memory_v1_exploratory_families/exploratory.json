@@ -1,0 +1,575 @@
+{
+ "label": "POST HOC exploratory analysis 2 (not prespecified): ratio estimands per family and family group",
+ "results": {
+  "polygons": {
+   "share_memory": {
+    "estimate": 0.44062301302356843,
+    "low": 0.3834024025512043,
+    "high": 0.5037136191008941,
+    "denominator_interval": [
+     451142.8803222647,
+     585111.7254997016
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.24920985563806797,
+    "low": 0.20183930283835702,
+    "high": 0.3010478768862103,
+    "denominator_interval": [
+     451142.8803222647,
+     585111.7254997016
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.31016713133836354,
+    "low": 0.2489163926290233,
+    "high": 0.3738057645906805,
+    "denominator_interval": [
+     451142.8803222647,
+     585111.7254997016
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.836767381741554,
+    "low": 0.8072928195299401,
+    "high": 0.8647252467300394,
+    "denominator_interval": [
+     192079.9594721478,
+     265833.5162176432
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.38401273200487834,
+    "low": 0.33005676718044863,
+    "high": 0.4452450817299286,
+    "denominator_interval": [
+     451142.8803222647,
+     585111.7254997016
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "geometry": {
+   "share_memory": {
+    "estimate": 0.4720602656347375,
+    "low": 0.414682272277526,
+    "high": 0.5357415372573262,
+    "denominator_interval": [
+     607813.4207855383,
+     776340.8035235986
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.2614429566587334,
+    "low": 0.21387233805428607,
+    "high": 0.3107774787789271,
+    "denominator_interval": [
+     607813.4207855383,
+     776340.8035235986
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.26649677770652896,
+    "low": 0.21461648873726027,
+    "high": 0.32473459259623433,
+    "denominator_interval": [
+     607813.4207855383,
+     776340.8035235986
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.8570258637785825,
+    "low": 0.8335769877306872,
+    "high": 0.8795818876507345,
+    "denominator_interval": [
+     274712.52474030457,
+     382392.669143887
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.42755547721026266,
+    "low": 0.3732961105935431,
+    "high": 0.485811281377436,
+    "denominator_interval": [
+     607813.4207855383,
+     776340.8035235986
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "combined": {
+   "share_memory": {
+    "estimate": 0.5105285455978735,
+    "low": 0.44575052045285024,
+    "high": 0.5713929908647345,
+    "denominator_interval": [
+     659232.1431170051,
+     823411.9230933436
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.2030292423759449,
+    "low": 0.16208883700753093,
+    "high": 0.24664067424157413,
+    "denominator_interval": [
+     659232.1431170051,
+     823411.9230933436
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.2864422120261816,
+    "low": 0.2206788339365006,
+    "high": 0.35494289323475375,
+    "denominator_interval": [
+     659232.1431170051,
+     823411.9230933436
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.861681511705552,
+    "low": 0.8372930747479437,
+    "high": 0.8837593098822542,
+    "denominator_interval": [
+     318168.4125940747,
+     437402.50716767955
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.44742639534789264,
+    "low": 0.38938771953096457,
+    "high": 0.503690824098269,
+    "denominator_interval": [
+     659232.1431170051,
+     823411.9230933436
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "scale_10": {
+   "share_memory": {
+    "estimate": 0.5150367285355678,
+    "low": 0.44882813517121634,
+    "high": 0.5918774396089672,
+    "denominator_interval": [
+     190413.93929532843,
+     257618.8945513191
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.23532671888802045,
+    "low": 0.17974736986880704,
+    "high": 0.295322089363883,
+    "denominator_interval": [
+     190413.93929532843,
+     257618.8945513191
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.24963655257641174,
+    "low": 0.1695944355027462,
+    "high": 0.32300999925658147,
+    "denominator_interval": [
+     190413.93929532843,
+     257618.8945513191
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.7292836060669744,
+    "low": 0.6759551925989813,
+    "high": 0.7792898481898716,
+    "denominator_interval": [
+     95719.51595919172,
+     135565.6025657141
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.37277639004495733,
+    "low": 0.3088235857484145,
+    "high": 0.44740848145856427,
+    "denominator_interval": [
+     190413.93929532843,
+     257618.8945513191
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "scale_20": {
+   "share_memory": {
+    "estimate": 0.36341799238686306,
+    "low": 0.3145518891047089,
+    "high": 0.4175253306206253,
+    "denominator_interval": [
+     742976.9960396169,
+     931064.5571733237
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.2491386615934731,
+    "low": 0.2039065341699785,
+    "high": 0.29798868886484536,
+    "denominator_interval": [
+     742976.9960396169,
+     931064.5571733237
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.3874433460196639,
+    "low": 0.32343026159547233,
+    "high": 0.44972873290200854,
+    "denominator_interval": [
+     742976.9960396169,
+     931064.5571733237
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.8061143290738082,
+    "low": 0.7598904749021795,
+    "high": 0.8474165368124894,
+    "denominator_interval": [
+     259252.00159728192,
+     350347.42044533574
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.27767670918918724,
+    "low": 0.22650497966235214,
+    "high": 0.33664449261421475,
+    "denominator_interval": [
+     742976.9960396169,
+     931064.5571733237
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "motion": {
+   "share_memory": {
+    "estimate": 0.4588573418678497,
+    "low": 0.33400917292674664,
+    "high": 0.6130411994699742,
+    "denominator_interval": [
+     47206.3134067771,
+     118200.26355897689
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.11406468327992142,
+    "low": 0.055219938907747255,
+    "high": 0.19538711479591328,
+    "denominator_interval": [
+     47206.3134067771,
+     118200.26355897689
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.4270779748522289,
+    "low": 0.24172872546913757,
+    "high": 0.5765708524673445,
+    "denominator_interval": [
+     47206.3134067771,
+     118200.26355897689
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": -0.401103107947878,
+    "low": -0.9742342111022091,
+    "high": -0.042072783445980276,
+    "denominator_interval": [
+     22149.094975130873,
+     53311.251734074525
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": -0.30642086614567887,
+    "low": -0.675079651204464,
+    "high": -0.08845266679569269,
+    "denominator_interval": [
+     47206.3134067771,
+     118200.26355897689
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "familiar (not unfamiliar; for reference)": {
+   "share_memory": {
+    "estimate": 0.38661134638811173,
+    "low": 0.32151915903613487,
+    "high": 0.46774927379626435,
+    "denominator_interval": [
+     27101.409608399186,
+     66628.14496236572
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.07576877857706665,
+    "low": 0.033478084035504965,
+    "high": 0.1439319707357176,
+    "denominator_interval": [
+     27101.409608399186,
+     66628.14496236572
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.5376198750348219,
+    "low": 0.4097888376203442,
+    "high": 0.6266736064772649,
+    "denominator_interval": [
+     27101.409608399186,
+     66628.14496236572
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": -1.8471755672397339,
+    "low": -2.877780374430323,
+    "high": -1.2781046080471123,
+    "denominator_interval": [
+     11371.373254328939,
+     24714.985223694883
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": -0.976502725390977,
+    "low": -1.524501720615607,
+    "high": -0.6870294352467533,
+    "denominator_interval": [
+     27101.409608399186,
+     66628.14496236572
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "shape-unfamiliar (polygons, geometry, combined)": {
+   "share_memory": {
+    "estimate": 0.47833083146795735,
+    "low": 0.4250349426976639,
+    "high": 0.5343030796910314,
+    "denominator_interval": [
+     1746872.6353759628,
+     2166417.391600943
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.23602576480819187,
+    "low": 0.19886063111682345,
+    "high": 0.2738002933021783,
+    "denominator_interval": [
+     1746872.6353759628,
+     2166417.391600943
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.28564340372385066,
+    "low": 0.23543308356778325,
+    "high": 0.3348555193044247,
+    "denominator_interval": [
+     1746872.6353759628,
+     2166417.391600943
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.8539658778100341,
+    "low": 0.8336165333763834,
+    "high": 0.8740182490419405,
+    "denominator_interval": [
+     809114.1390381188,
+     1065196.1118572592
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.42355757914933784,
+    "low": 0.3743000535161939,
+    "high": 0.47631904088463134,
+    "denominator_interval": [
+     1746872.6353759628,
+     2166417.391600943
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "size or motion only (scale_10, scale_20, motion)": {
+   "share_memory": {
+    "estimate": 0.3996718886782975,
+    "low": 0.3502353117612375,
+    "high": 0.4566725528988179,
+    "denominator_interval": [
+     1004289.839265158,
+     1278168.8452016702
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.237001891934021,
+    "low": 0.19855868731240614,
+    "high": 0.280389551526427,
+    "denominator_interval": [
+     1004289.839265158,
+     1278168.8452016702
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.36332621938768156,
+    "low": 0.30422021479532324,
+    "high": 0.4223645204212352,
+    "denominator_interval": [
+     1004289.839265158,
+     1278168.8452016702
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.6899138099592069,
+    "low": 0.636326748186473,
+    "high": 0.7400411595769782,
+    "denominator_interval": [
+     388594.3182002619,
+     524336.0984288758
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.25540229785889146,
+    "low": 0.205924367380852,
+    "high": 0.3129343402052321,
+    "denominator_interval": [
+     1004289.839265158,
+     1278168.8452016702
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "all six unfamiliar (= the frozen headline)": {
+   "share_memory": {
+    "estimate": 0.4493135420444075,
+    "low": 0.3990344571184285,
+    "high": 0.5037070641078228,
+    "denominator_interval": [
+     2762226.4979334977,
+     3422848.3929922003
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.23638585817227517,
+    "low": 0.20013863027863155,
+    "high": 0.27401268748673924,
+    "denominator_interval": [
+     2762226.4979334977,
+     3422848.3929922003
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.3143005997833175,
+    "low": 0.2636974549768888,
+    "high": 0.36360142583449767,
+    "denominator_interval": [
+     2762226.4979334977,
+     3422848.3929922003
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.8001333789253462,
+    "low": 0.76901898054481,
+    "high": 0.8287275010481605,
+    "denominator_interval": [
+     1208053.4092223574,
+     1579225.821541972
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.3615250842764884,
+    "low": 0.3152480746170892,
+    "high": 0.4139795322449964,
+    "denominator_interval": [
+     2762226.4979334977,
+     3422848.3929922003
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  }
+ }
+}

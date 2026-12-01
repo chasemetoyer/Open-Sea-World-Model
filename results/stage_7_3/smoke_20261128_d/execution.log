@@ -1,0 +1,14 @@
+[21:20:41] Stage 7.3 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_3/smoke_20261128_d (smoke=True, train_only=True, device=mps)
+[21:20:41] generated familiar training/validation data and catalog labels
+[21:20:43] cvae seed 73011 epoch 1: train 0.44110 selection 0.32665 val_reconstruction 0.32592 val_kl_nats 2.98352
+[21:20:44] structured seed 73021 epoch 1: train 11.07721 selection 10.69587
+[21:20:44] training finished; test evaluation runs later with --resume
+[21:20:45] Stage 7.3 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_3/smoke_20261128_d (smoke=True, train_only=False, device=mps)
+[21:20:46] generated familiar training/validation data and catalog labels
+[21:20:46] loaded cvae_seed73011.pt (selected epoch 1)
+[21:20:46] loaded structured_seed73021.pt (selected epoch 1)
+[21:20:46] evaluating the test scenes once
+[21:20:46] building privileged references
+[21:20:53] evaluated scene 1/3 (5 s)
+[21:21:02] evaluated scene 3/3 (14 s)
+[21:21:04] done

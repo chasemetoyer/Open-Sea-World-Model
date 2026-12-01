@@ -1,0 +1,235 @@
+{
+ "stage": "8.2",
+ "version": 1,
+ "smoke": true,
+ "part": "training: sonar-only perception networks and non-learned baselines (training data only)",
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "pose": {
+  "name": "south",
+  "x": 3.2,
+  "y": 8.8,
+  "heading_deg": -90.0
+ },
+ "train_seed": 829901,
+ "validation_seed": 829902,
+ "train_episodes": 64,
+ "validation_episodes": 16,
+ "episodes": {
+  "shapes": "square/triangle alternating by index, size 15 (src/underwater_sonar_perception.py familiar_episode)",
+  "scene_draw": "Stage 7.2 draw_scene(seed, index): uniform start position, cardinal velocity (speeds 1-3), depth U[2, 6); the optical strip is drawn but never ensonified",
+  "premise_check": "check_tall_objects on every latent (object height 8 - depth > sonar altitude)",
+  "sonar": "Stage 8.1 render_sonar at the south pose with the episode's acoustic condition (all 12 pings)"
+ },
+ "training_conditions": {
+  "stream": "SeedSequence([seed, index, 8])",
+  "clean_probability": 0.125,
+  "speckled": {
+   "snr_db": [
+    -5.0,
+    15.0
+   ],
+   "false_returns_per_ping": [
+    0.0,
+    4.0
+   ],
+   "extra_attenuation_db_per_m": [
+    0.0,
+    0.75
+   ],
+   "distribution": "each uniform, independent"
+  },
+  "note": "the test conditions clean, standard (10 dB, 1, 0) and degraded (0 dB, 3, 0.5) lie inside this support, so condition contrasts carry no train/test mismatch"
+ },
+ "inputs": {
+  "data_channels": "mean, maximum, minimum of the bilinearly scan-converted display over the 4 x 4 sub-points of each pixel inside the window (0 if none)",
+  "mask_channel": "coverage map: fraction of the pixel's sub-points inside the fan and window (config-only; 1 everywhere at the south and west poses)",
+  "never_inputs": "AcousticTruth, regions, the optical frames, occupancy"
+ },
+ "network": {
+  "architecture": "PerceptionNet: encoder 64->8 px, ConvGRU memory at 8x8, decoder with skips (src/underwater_models.py PerceptionNet, imported unchanged)",
+  "width": 32,
+  "inputs": "3 sonar data channels + coverage mask (the 3 RGB + validity-mask slots of Stage 7.2)",
+  "frame_only": "memory reset before every frame (same parameters)"
+ },
+ "network_kinds": [
+  "frame_only",
+  "temporal"
+ ],
+ "training": {
+  "epochs": 1,
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0 over all steps",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "loss": "mean per-pixel binary cross-entropy on every frame, no class weights",
+  "seeds": [
+   820611
+  ],
+  "selection": "epoch with lowest validation shadow-region Brier (pixel-weighted; regions from the evaluator-only AcousticTruth of the validation episodes)",
+  "device": "mps"
+ },
+ "recipe_copied_from": {
+  "path": "research/stage_7_2/protocol.json",
+  "sha256": "76d74ceda2823683b534a5ef082769b56020c75659253661c08f6d5b56297247",
+  "keys": [
+   "epochs",
+   "batch_size",
+   "learning_rate",
+   "schedule",
+   "weight_decay",
+   "gradient_clip",
+   "loss"
+  ]
+ },
+ "baselines": {
+  "coordinate_prior": "per-pixel mean occupancy over all training frames",
+  "carving": {
+   "rule": "beam carving on the maximum channel (src/underwater_sonar_perception.py carving_classes): detection = max >= threshold; along the line of sight from the sonar (sampled every 1 cm) pixels before the first detection are lit, the first detection is a surface, everything behind is unknown",
+   "classes": [
+    "lit",
+    "first",
+    "near",
+    "behind",
+    "uncovered"
+   ],
+   "fit_episodes": "the first 512 training episodes, all frames and pixels",
+   "thresholds": [
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9
+   ],
+   "selection": "lowest Brier; ties to the lowest threshold; class values = class means (an empty class takes the unknown class's value)"
+  },
+  "carving_perfect": {
+   "privileged": true,
+   "rule": "the training object rate of each true acoustic region ['outside', 'observed', 'lit', 'mixed', 'shadow'] (outside takes shadow's)",
+   "fit_episodes": "the first 512 training episodes"
+  }
+ },
+ "checkpoints": "<run>/training/checkpoints/{kind}_seed{seed}.pt",
+ "test_data": "none generated by this script"
+}

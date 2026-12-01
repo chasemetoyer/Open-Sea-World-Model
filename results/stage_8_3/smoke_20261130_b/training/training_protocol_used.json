@@ -1,0 +1,210 @@
+{
+ "stage": "8.3",
+ "version": 1,
+ "smoke": true,
+ "part": "training: acoustic evidence reader, memory smoothing and sonar forecasters (training data only)",
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "pose": {
+  "name": "south",
+  "x": 3.2,
+  "y": 8.8,
+  "heading_deg": -90.0
+ },
+ "data": {
+  "source": "fresh smoke episodes: sonar_dataset with SMOKE_SEEDS_8_3 smoke_train / smoke_validation",
+  "train_episodes": 64,
+  "validation_episodes": 16,
+  "seeds": [
+   839905,
+   839906
+  ]
+ },
+ "stage_8_2_artifacts_sha256": {
+  "results/stage_8_2/20261130_sonar_perception_v1/training/baselines.json": "cabccfeb4af8f1dc0dbcea6eadf150974b5399c6231ac79127c1a47702768998",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/dataset_sha256.json": "80cd1fd193afde286471f47ac330a5e86aaae6463fa94c0679478cd11f2af335"
+ },
+ "evidence_reader": {
+  "module": "src/underwater_sonar_memory.py",
+  "classes": [
+   "lit",
+   "first",
+   "near",
+   "echo",
+   "behind",
+   "uncovered"
+  ],
+  "evidence": [
+   "lit",
+   "first",
+   "near",
+   "echo"
+  ],
+  "threshold": "the frozen Stage 8.2 carving threshold (baselines.json)",
+  "threshold_value": 0.55,
+  "near_band_m": 0.15,
+  "fit_episodes": "the first 512 training episodes, all frames",
+  "values": "training class means"
+ },
+ "memory": {
+  "module": "src/underwater_memory.py (Stage 7.7A, imported unchanged)",
+  "max_shift": 4,
+  "detect": 0.5,
+  "tie_break": 0.001,
+  "min_anchor_pixels": 1,
+  "fallback": 0.5,
+  "min_count": 1.0,
+  "category_dilation": 2,
+  "alpha_grid": [
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "alpha_selection": "lowest plain Brier on remembered hidden pixels (hidden = outside the reader's evidence mask) of the validation episodes, with estimated motion"
+ },
+ "forecaster": {
+  "network": "PerceptionNet(temporal=True, outputs=4) (src/underwater_models.py, imported unchanged)",
+  "inputs": "as Stage 8.2: 3 sonar data channels + coverage mask",
+  "targets": "occupancy at t+1..t+4 (src/underwater_forecast.py future_targets); pairs past the last frame are unavailable and never trained on",
+  "loss": "binary cross-entropy averaged over available (t, h) pairs and all pixels",
+  "epochs": 1,
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0 over all steps",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "seeds": [
+   830611
+  ],
+  "selection": "epoch with the lowest validation future Brier (pixel-weighted over available pairs)",
+  "device": "mps"
+ },
+ "recipe_copied_from": {
+  "path": "research/stage_7_2/protocol.json",
+  "sha256": "76d74ceda2823683b534a5ef082769b56020c75659253661c08f6d5b56297247",
+  "keys": [
+   "epochs",
+   "batch_size",
+   "learning_rate",
+   "schedule",
+   "weight_decay",
+   "gradient_clip"
+  ]
+ },
+ "checkpoints": "<run>/training/checkpoints/forecaster_seed{seed}.pt",
+ "test_data": "none generated by this script"
+}

@@ -1,0 +1,6 @@
+[22:28:52] Stage 7.7B evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_7b/smoke_20261129_c (smoke=True, device=mps)
+[22:28:54] calibration (training/validation data only): near Brier 0.0405 (51 bins), smooth Brier 0.0260 (513 bins), convex Brier 0.0362 (410 bins), near_perfect Brier 0.0456 (49 bins), smooth_perfect Brier 0.0223 (354 bins), convex_perfect Brier 0.0396 (376 bins)
+[22:28:54] evaluating the test scenes once
+[22:29:01] evaluated scene 1/2 (7 s)
+[22:29:06] evaluated scene 2/2 (12 s)
+[22:29:07] done: {'R1_smooth_beats_network': 'supported', 'R2_convex_beats_network': 'null', 'R3_smoothness_beyond_proximity': 'null', 'R3m_smoothness_beyond_proximity_completion': 'supported', 'R4_closure_beyond_proximity': 'null', 'R4m_closure_beyond_proximity_completion': 'null', 'R5_how_much_memory_and_smooth_solve': 'less_than_half', 'R5_how_much_memory_and_convex_solve': 'less_than_half'}

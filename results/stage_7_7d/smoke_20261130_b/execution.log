@@ -1,0 +1,6 @@
+[01:40:56] Stage 7.7D evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_7d/smoke_20261130_b (smoke=True, device=mps)
+[01:41:11] eta 0.3 (interior True); validation Brier by eta [0.016263, 0.016165, 0.016004, 0.016045, 0.016313, 0.016398, 0.016366, 0.016293]
+[01:41:11] evaluating the test scenes once
+[01:41:26] evaluated scene 1/2 (13 s)
+[01:41:39] evaluated scene 2/2 (27 s)
+[01:41:39] done: {'R1_mixture_beats_library': 'contradicted', 'R2_verification_beats_averaging': 'null', 'R3_mixture_beats_every_source': 'not_supported', 'R4_separate_arbitration_study': 'needed', 'R5_how_much': 'most'}

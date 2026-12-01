@@ -1,0 +1,25 @@
+{
+ "python": "3.12.12",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": null,
+ "source_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_reference.py": "d65897264560934c0c9b4d0dbdf91ec389accb2d6890daa69ce8f8707444b182",
+  "src/underwater_metrics.py": "68ccd7bd29b7f1a4ef33ba832004d44adaab3bde680f465e2cd659a56547bd1c",
+  "src/underwater_generative.py": "3cc6c0982dbdc8b003caaf7b0e316eba2bd4c3f130042fc45488b4978c6056e1",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_3.py": "ca9c9da1e6bf1987ae29aee515ed620cd969fe766b2a0b19051c09acf4d0fcb0",
+  "tests/test_stage_7_3.py": "67cfc697ecbc82646424b9b209c1a04dedf8b95dc09a2a1f94191a9d696b9ea3"
+ },
+ "stage_7_2_checkpoint_sha256": {
+  "results/stage_7_2/20261128_perception_v1/checkpoints/temporal_seed72011.pt": "3c66d3449d0074d46e3044fed7ecc9c8688842120d775fac54cf3c13ed618aec"
+ }
+}

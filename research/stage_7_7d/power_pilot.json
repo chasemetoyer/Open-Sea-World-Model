@@ -1,0 +1,55 @@
+{
+ "label": "POWER PILOT on the dedicated pilot seed; not test data and not evidence",
+ "seed": 799822,
+ "scenes": 36,
+ "rule": "N = the smallest multiple of 12 such that the projected 95% half-width is <= 0.0003 plain Brier for P1 and P2 (all eight families, strip; 1.96 * SD / sqrt(N * f)), <= 0.05 for removed_strip_mixture and <= 0.15 for arbitration_closure (pilot bootstrap half-width * sqrt(36 / N)); a ratio that is not estimable at the pilot, or a contrast defined in fewer than two pilot scenes, forces the upper bound; bounded to [96, 288]",
+ "targets": {
+  "P1_mixture_vs_library": 0.0003,
+  "P2_mixture_vs_uniform": 0.0003,
+  "removed_strip_mixture": 0.05,
+  "arbitration_closure": 0.15
+ },
+ "bounds": [
+  96,
+  288
+ ],
+ "scene_level_sd_and_defined_fraction": {
+  "P1_mixture_vs_library": {
+   "sd": 0.0014381622148238909,
+   "defined_fraction": 1.0
+  },
+  "P2_mixture_vs_uniform": {
+   "sd": 0.0010012472727772346,
+   "defined_fraction": 1.0
+  }
+ },
+ "ratio_bootstrap_half_width_at_pilot": {
+  "removed_strip_mixture": 0.08702864385133452,
+  "arbitration_closure": 0.0792176048171752
+ },
+ "chosen_test_scenes": 120,
+ "projected_95_half_width_at_chosen_n": {
+  "P1_mixture_vs_library": 0.00025731986956080763,
+  "P2_mixture_vs_uniform": 0.00017914586753393574,
+  "removed_strip_mixture": 0.04766755138645919,
+  "arbitration_closure": 0.043389269109896766
+ },
+ "seconds_per_scene": 10.559550861517588,
+ "calibration_seconds": 184.95446801185608,
+ "estimated_evaluation_minutes": 21.119101723035175,
+ "eta_selected_at_pilot": 3.0,
+ "sha256_at_pilot": {
+  "src/underwater_verification.py": "8af5ac6fadbc16bc9faa6de30b8190f8bcfa7a42fa63b7daec54e715f9142038",
+  "experiments/stage_7_7d.py": "bc79cbd8ba9a11a85a865917c62e70299c62a36dc4638e0abe5b053593cbb891",
+  "experiments/stage_7_7d_pilot.py": "6e72c68dbb8fb737b9454e82c7aac3c6d895b124a64e2ec7ec4699d00cac6461",
+  "experiments/stage_7_7c.py": "66a3168842a8f96961beda75f93584310c4fe880809924dbb735d4e46270b597",
+  "experiments/stage_7_7c_train.py": "1cafd76a1b7ffc2da5e25b785c75326b5989d5cce0d81f0f3757e939a31dfcd8",
+  "src/underwater_compositional.py": "afff8cc9bff9c361e37ea90db67d36ffff9b2fbc03fe72f64f86850a8073fa78",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "src/underwater_completion.py": "4106ec9e35c02917029422b82e10f87defbd6761d0590c5a5295f01577eff3d5",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da",
+  "experiments/stage_7_7b.py": "6554adb46e47752087f15febc7095be2f9cdbcfcef112627c557c8193afdbb5c"
+ },
+ "note": "means and ratio estimates are deliberately not recorded"
+}

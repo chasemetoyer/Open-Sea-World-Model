@@ -1,0 +1,11 @@
+{
+ "chosen_test_scenes": 168,
+ "projected": {
+  "P1_library_vs_broad_network": 0.0002953833624701806,
+  "P2_library_vs_smoothness": 0.00024643549072615316,
+  "P1c_held_out_compositions": 0.0003549496109817513,
+  "P2c_held_out_compositions": 0.0005296141048120725,
+  "removed_strip_library": 0.04864508608179516
+ },
+ "seconds_per_scene": 10.02445880572001
+}

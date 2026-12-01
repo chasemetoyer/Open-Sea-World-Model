@@ -1,0 +1,23 @@
+{
+ "REPORT.md": "127630dea382d0b167cf385ff86a4397298480af3581fe87f8630f86c8fc1442",
+ "dataset_sha256.json": "528bc63f2e8b71d6475205deb33ccc99678ae2f84f12c367801a4ddb65ef1c7c",
+ "environment.json": "9168e580dfc3fd6c7a93c2bf14a8689fb800ccde28e58cfcc24f58064e5a5549",
+ "examples.npz": "17073c0b12a9498f96e44318c490e95f5e42320ddd2f6877870c762ec829483e",
+ "examples_forecast.png": "3a709b587ffa636240052745a28dddc4a1869a36e96089837ef59b207b75d2df",
+ "examples_memory.png": "ad8f1e552b6b21d8f271bed1eef9eda53a48b0ff51e8b06b4d634252aa2c915a",
+ "horizons.png": "08fbf26063551d958cc7e5362121934e5900390d2160f2bc9f699003f51c0b04",
+ "observed_share.png": "c51befc26cca5e01bfbc8ecec1cc55523b13ed6cd8e60a52167fe0b5333642e1",
+ "protocol_used.json": "0a157dad54a3f76080725ebf5680ae334b2ee8462c472726e14fde0db0989d08",
+ "raw_metrics.npz": "21232c36a80c89d8da8a2d6191e7ccffc534696fc1798c9406f4073f6cca1461",
+ "run_info.json": "640248a8827dabfff38ea8a582d034199f312c57340d1efab8986076b12123b6",
+ "summary.json": "1816ab3368c6e3cfd97aea1850aa1fd262a3d5015c667f74016b9d502d1e83eb",
+ "timing.json": "f14572227082ca9b1777ba8e4b32d583bd206ad65d04b91c051c448d62719c3e",
+ "training/checkpoints/forecaster_seed830611.pt": "9dc6419c3e5f8e51611118b2858d846aee80c59618b737bf0807de828d59eea2",
+ "training/dataset_sha256.json": "a9d24276b4015ef19897cdaae77750c14336db4e3605cd48ee8c848616aff260",
+ "training/memory_fit.json": "78c4d519ad6783eaa8405b007e5945cef7a69fc1a901df193adfebb0471cef36",
+ "training/training.log": "b0c5d49e3c6a05f490ce103099a4e4b7e0e9fc60297e11d96db7946c194c9371",
+ "training/training_artifact_sha256.json": "f7816ff7d64d1c756197c79a0e913782aaae97ecb7252e737c04483198d0dc8c",
+ "training/training_environment.json": "5fe8f344f506210141639cedbdc445ef50f0eaeb083e42b741b2df02032e1933",
+ "training/training_history.json": "24b7f6b6db2a0e8bbc160d69064994e4cdd6ee7a7d56304a59b7d5e9e8d0fe75",
+ "training/training_protocol_used.json": "663a2f67330c7d4b6eaca0c9bd50f614c95cd0e0beadad4fa60c3d413a3f5a6e"
+}

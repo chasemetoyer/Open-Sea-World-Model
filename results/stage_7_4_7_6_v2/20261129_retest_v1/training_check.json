@@ -1,0 +1,21 @@
+{
+ "training_artifacts_verified": 13,
+ "data_regenerated": true,
+ "training_code_unchanged": true,
+ "validation_replay_difference": {
+  "frame_only_forecaster_s74011": 0.0,
+  "frame_only_forecaster_s74012": 0.0,
+  "frame_only_forecaster_s74013": 0.0,
+  "temporal_forecaster_s74021": 0.0,
+  "temporal_forecaster_s74022": 0.0,
+  "temporal_forecaster_s74023": 0.0,
+  "trajectory_cvae_s74031": 0.0,
+  "trajectory_cvae_s74032": 0.0,
+  "trajectory_cvae_s74033": 0.0
+ },
+ "replay_tolerance": {
+  "frame_only_forecaster": 1e-05,
+  "temporal_forecaster": 1e-05,
+  "trajectory_cvae": 0.0001
+ }
+}

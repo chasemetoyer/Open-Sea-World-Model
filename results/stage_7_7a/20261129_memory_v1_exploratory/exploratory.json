@@ -1,0 +1,242 @@
+{
+ "label": "POST HOC exploratory analysis (not prespecified): ratio estimands by water condition",
+ "results": {
+  "clean": {
+   "share_memory": {
+    "estimate": 0.44704488693058997,
+    "low": 0.3970943006622388,
+    "high": 0.5017373065005968,
+    "denominator_interval": [
+     921139.3437430983,
+     1143851.6108204962
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.23624709981405015,
+    "low": 0.19998455165035944,
+    "high": 0.27368513674442274,
+    "denominator_interval": [
+     921139.3437430983,
+     1143851.6108204962
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.31670801325535985,
+    "low": 0.26600778639302447,
+    "high": 0.36603545961970746,
+    "denominator_interval": [
+     921139.3437430983,
+     1143851.6108204962
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.9454297721261384,
+    "low": 0.9237869656358639,
+    "high": 0.9647263489265088,
+    "denominator_interval": [
+     400944.52973215416,
+     524097.316026898
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_oracle_motion": {
+    "estimate": 1.0014131482264654,
+    "low": 1.000623263396989,
+    "high": 1.002468469168544,
+    "denominator_interval": [
+     400944.52973215416,
+     524097.316026898
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_perfect": {
+    "estimate": 1.0014137341836784,
+    "low": 1.0006238000476333,
+    "high": 1.002469103738051,
+    "denominator_interval": [
+     400944.52973215416,
+     524097.316026898
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.4246523800471185,
+    "low": 0.37476689635599914,
+    "high": 0.47960438356353124,
+    "denominator_interval": [
+     921139.3437430983,
+     1143851.6108204962
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "low": {
+   "share_memory": {
+    "estimate": 0.4473147366626014,
+    "low": 0.39749594965616186,
+    "high": 0.501667934803296,
+    "denominator_interval": [
+     925097.3817353144,
+     1147962.6161557022
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.23647692779451987,
+    "low": 0.20030989763019355,
+    "high": 0.2740064003880286,
+    "denominator_interval": [
+     925097.3817353144,
+     1147962.6161557022
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.3162083355428786,
+    "low": 0.26558808657909866,
+    "high": 0.3653369018246519,
+    "denominator_interval": [
+     925097.3817353144,
+     1147962.6161557022
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.9457015979757216,
+    "low": 0.9241813081301701,
+    "high": 0.9649023394862943,
+    "denominator_interval": [
+     402736.6517577788,
+     526470.1211710913
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_oracle_motion": {
+    "estimate": 1.0013857557294126,
+    "low": 1.0005999221092776,
+    "high": 1.0024410094437548,
+    "denominator_interval": [
+     402736.6517577788,
+     526470.1211710913
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_perfect": {
+    "estimate": 1.001407100040319,
+    "low": 1.0006212709833346,
+    "high": 1.002457357003723,
+    "denominator_interval": [
+     402736.6517577788,
+     526470.1211710913
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.42501679206613957,
+    "low": 0.37501431261680535,
+    "high": 0.4798197226415405,
+    "denominator_interval": [
+     925097.3817353144,
+     1147962.6161557022
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  },
+  "high": {
+   "share_memory": {
+    "estimate": 0.45362129519456723,
+    "low": 0.4026953854054225,
+    "high": 0.507390438948267,
+    "denominator_interval": [
+     915551.995632177,
+     1133152.7804826463
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_predictive": {
+    "estimate": 0.23643352773636372,
+    "low": 0.20020111306492594,
+    "high": 0.27395210339092685,
+    "denominator_interval": [
+     915551.995632177,
+     1133152.7804826463
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "share_never_seen": {
+    "estimate": 0.309945177069069,
+    "low": 0.2598442103585658,
+    "high": 0.35913242908937404,
+    "denominator_interval": [
+     915551.995632177,
+     1133152.7804826463
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_est": {
+    "estimate": 0.5106534430804578,
+    "low": 0.44445252716140715,
+    "high": 0.5731600235361958,
+    "denominator_interval": [
+     404088.0494963665,
+     528455.886813537
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_oracle_motion": {
+    "estimate": 0.7846453134647287,
+    "low": 0.7418268711480657,
+    "high": 0.8198906061596967,
+    "denominator_interval": [
+     404088.0494963665,
+     528455.886813537
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_memory_mem_perfect": {
+    "estimate": 1.0016663381523467,
+    "low": 1.0008066766224513,
+    "high": 1.0027993606086198,
+    "denominator_interval": [
+     404088.0494963665,
+     528455.886813537
+    ],
+    "estimable": true,
+    "scenes": 288
+   },
+   "removed_hidden_hybrid": {
+    "estimate": 0.2336932391963957,
+    "low": 0.18757539487585073,
+    "high": 0.2857272538885377,
+    "denominator_interval": [
+     915551.995632177,
+     1133152.7804826463
+    ],
+    "estimable": true,
+    "scenes": 288
+   }
+  }
+ }
+}

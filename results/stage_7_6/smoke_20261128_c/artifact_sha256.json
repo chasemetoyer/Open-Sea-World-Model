@@ -1,0 +1,11 @@
+{
+ "REPORT.md": "d355ee2f5d10e4c194bbe70f10dc7f75bdd18ab7cd208ed11314b0ccabe0ac64",
+ "dataset_sha256.json": "703e9c216a3a17e85152204e534fa821f6bfee2f86b9b6b8b62e0f8857c5d111",
+ "environment.json": "f8d48f60f903914ca76eb5cbbb6e93fe4b8c89be56d0557d1597c46afce203a1",
+ "families.png": "c4fdbc270ceab51e7c4a1960e2eb7efb51d5c323ca2a2a4e006867b7bf06976e",
+ "protocol_used.json": "abf6647d7a4ae8bc405a00dc1fc4fcf1c9006f782ad16460a2353d4694611a9b",
+ "raw_confirmatory.npz": "957412bc588d273f3e41ceb6e6478c50cc064c3a69e5b31c63bcf016fb0f18fd",
+ "raw_exploratory.npz": "b15a9179c27697ee8be75222f5eda8bf53b2a71b0806f6a7d82d647d5a03afc1",
+ "run_info.json": "caadd5f7044a4423112927f04b66aed5ac68b2bdeb307c69f564d825c976d558",
+ "summary.json": "5d7eab66af3c4f070ba68d6f72442ed1088d21d46deaeb32cddce335412f2fc8"
+}

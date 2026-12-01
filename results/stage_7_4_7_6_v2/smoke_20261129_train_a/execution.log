@@ -1,0 +1,8 @@
+[08:23:15] RESTART: an earlier evaluation attempt ended before writing any metrics file
+[08:23:17] Stage 7.4/7.6-v2 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_4_7_6_v2/smoke_20261129_train_a (smoke=True, device=mps)
+[08:23:17] forecasting part: evaluating the test scenes once
+[08:23:26] forecasting: evaluated scene 1/2 (8 s)
+[08:23:34] forecasting: evaluated scene 2/2 (16 s)
+[08:23:34] discovery part: evaluating the test scenes once
+[08:23:50] discovery: evaluated scene 1/1 (16 s)
+[08:23:51] done: {'R_F1_turbidity_degrades_forecasts_in_v2': 'contradicted', 'R_FA_stage_7_4_result_was_leakage': 'not_supported', 'stage_7_4_claim': 'upheld (turbidity still improves forecasts without leakage)', 'R_D1_turbidity_hurts_unfamiliar_reconstruction_in_v2': 'null', 'R_DA_stage_7_6_benefit_was_leakage': 'not_supported', 'stage_7_6_claim': 'not upheld (no detectable benefit, or cost, without leakage)', 'ideal_observer_forecasting': 'no_detectable_cost', 'ideal_observer_discovery': 'no_detectable_cost', 'v2_interval_excludes_original_estimate': {'F1_forecaster_brier': True, 'F1_cvae_energy': False, 'D1_polygons_unseen': None, 'D1_polygons_deep': None}}

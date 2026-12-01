@@ -1,0 +1,19 @@
+{
+ "REPORT.md": "65b2262a83620ae29b7dd615047e6c19e240a82796db045d8b8f24469dd9aeaa",
+ "checkpoints/cvae_seed73011.pt": "c55a253b24104b3406f2b89f12f2f865ffa7425af89d2c2927f533f745232081",
+ "checkpoints/structured_seed73021.pt": "664c4ea865fd4cd33e65c3a80a17097171c394e01d492b54697cbd2b4287ee26",
+ "dataset_sha256.json": "b33611b102e43eb37613aa88574491af2edbb6ff62289f6c9651172d4cb722ed",
+ "environment.json": "ceeaf97c41cfc23c199595d464eb97918d84027f6dbdf510c3574326f5830121",
+ "environment_training.json": "da97167b14e5a59217e8c371ff361df1c48d78be1757cd569bec1b0a8c0aad3f",
+ "examples.npz": "8ced1a082e3e4070e41b7d8d093d76f864be446894f7c44aed92e5be5a8e9baf",
+ "generator_comparison.png": "0748eda994910f44926528c223aee54b71f085660f0033ce81b01c324e1c3fea",
+ "protocol_used.json": "d7c5ef58aebd62ddbc4bfe90dfc0b55fc514cfbb67a09e2362b178e4abf2dc95",
+ "raw_metrics.npz": "d6a3d9433989b9582b7a14a10b5a31aa7951b52f35e0b5952bfb3c9a9a6bd4f8",
+ "run_info.json": "7c8b26f9680835b00c3f71dae1c3fadd0dd07cebe5eee360f28540c6031fde27",
+ "samples_scene0_crescent.png": "0f495cc793e54028f3b3cac44b6f2201846babcac1af6bbc78216c6e8d765b50",
+ "samples_scene0_square.png": "4e3faba2cdc88c93915218ed64d0fc768a63474cd376894e1eb789c727e7a819",
+ "samples_scene1_crescent.png": "59e611b508f1747bd5cf79fe745cb4929acc1f505a07a2d523f7d13e28e507dc",
+ "samples_scene1_square.png": "e61b3456dde91cb01b66c9cabbee9faddb88205c99edb0f22fdfd821275e9b3b",
+ "summary.json": "1b4b751d619acc2df1da0c7cd749af42557b661ecd4717d1fc751d35a8faaf6a",
+ "training_history.json": "ea8d3f9a687301bac2ad32b4cc876f386e7d8359b899c264efda029a40fb3d2c"
+}

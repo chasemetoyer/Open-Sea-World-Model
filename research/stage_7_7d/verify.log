@@ -1,0 +1,21 @@
+{
+ "artifacts_verified": 9,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_no_leak_checks_rerun_on_all_test_scenes": true,
+ "calibration_and_eta_rederived": true,
+ "replay_scenes": 2,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_mixture_beats_library": "null",
+  "R2_verification_beats_averaging": "supported",
+  "R3_mixture_beats_every_source": "not_supported",
+  "R4_separate_arbitration_study": "needed",
+  "R5_how_much": "most"
+ },
+ "protected": {
+  "verified_files": 1674,
+  "changed_files": []
+ }
+}
+exit=0

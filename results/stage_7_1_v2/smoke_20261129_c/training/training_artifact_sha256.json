@@ -1,0 +1,8 @@
+{
+ "checkpoints/frame_only_seed72011.pt": "416026f906a848bf7e921a2e68673f229ad93a1dd5fe8193b5b216fccc71b9b6",
+ "checkpoints/temporal_seed72011.pt": "7d7bcc3beffd088e3c68bfaac4afafb6468892846311b7d8075af3c6a7ddf7b9",
+ "dataset_sha256.json": "e3ad7b6e289a2235081533175a5598be6164c7994aa4a3b0fbf0e42495775b75",
+ "training_environment.json": "1f2f40e27021b32f34c0fa3875355866fd4edc71ddfd791848617482bcdb1212",
+ "training_history.json": "146ed83d1adc6e27adeb69d1e31fee9e9756c4702868e58d3a64df36b75a416c",
+ "training_protocol_used.json": "4825a2e610ee4e55361a567fb9f3880bc0dfb53ec963acb5622257556e417ca5"
+}

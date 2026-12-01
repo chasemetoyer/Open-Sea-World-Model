@@ -1,0 +1,9 @@
+{
+ "checkpoints/temporal_seed779611.pt": "9ef8eb1f128601f5785460bc7f011c62a0fd3259c392de454c6c0b8e0dfb922a",
+ "checkpoints/temporal_seed779612.pt": "3e7092eef0a2379864028c48127a35d577fa8a5162e3e6cbb42631b0ab1a55b1",
+ "checkpoints/temporal_seed779613.pt": "c6d62227f70b15bf5b18786a1150cbda31ce15b2c1614f81eec1a2da1a1448bf",
+ "dataset_sha256.json": "5633f0ae6bde7cee48ab1815d5aaa6a4101caba7d8f4708ab59560c5f95c3a25",
+ "training_environment.json": "7a59ecb180ad354014c1c46d2b57563857b51a11f213eb222e417c675e7a785f",
+ "training_history.json": "193c3daa3eeb3dd4ef692c69e5a517b6ea55b510e5545de5bc3e6a8a59dd646e",
+ "training_protocol_used.json": "741523f043e186d7f0d8a6f33ac2e5138e480d6587f7101ff5f7900aa0fb936d"
+}

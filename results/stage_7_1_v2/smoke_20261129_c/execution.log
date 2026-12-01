@@ -1,0 +1,6 @@
+[04:15:02] Stage 7.1-v2 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_1_v2/smoke_20261129_c (smoke=True, device=mps)
+[04:15:02] building privileged references (7.1 and v2, three conditions)
+[04:15:03] evaluating the test scenes once
+[04:15:05] evaluated scene 1/3 (1 s)
+[04:15:07] evaluated scene 3/3 (4 s)
+[04:15:08] done: {'Q1_turbidity_hurts_in_v2': 'supported', 'T2_ideal_observer': 'no_detectable_cost', 'Q2_reversal_was_leakage': 'partially_supported'}

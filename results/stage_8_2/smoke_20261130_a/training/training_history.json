@@ -1,0 +1,28 @@
+{
+ "frame_only_s820611": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_bce": 0.40252605825662613,
+    "shadow_brier": 0.18352598488538385,
+    "bce": 0.27727460861206055,
+    "seconds": 1.0059897899627686
+   }
+  ],
+  "selected_validation_shadow_brier": 0.18352598488538385
+ },
+ "temporal_s820611": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_bce": 0.39881476759910583,
+    "shadow_brier": 0.18229760387304483,
+    "bce": 0.2763183116912842,
+    "seconds": 0.4994981288909912
+   }
+  ],
+  "selected_validation_shadow_brier": 0.18229760387304483
+ }
+}

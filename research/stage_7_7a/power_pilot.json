@@ -1,0 +1,42 @@
+{
+ "label": "POWER PILOT on the dedicated pilot seed; not test data and not evidence",
+ "seed": 799792,
+ "scenes": 36,
+ "rule": "N = the smallest multiple of 12 (3 occluder widths x 4 polygon pairs) such that the projected 95% half-width is <= 0.01 balanced Brier for P1_memory_vs_network and P2_alignment_cost (1.96 * SD / sqrt(N * f), SD the scene-level SD on the pilot scenes, f the fraction of scenes where the contrast is defined) and <= 0.05 for the headline ratio removed_hidden_hybrid (pilot bootstrap half-width * sqrt(36 / N)); bounded to [96, 288]",
+ "targets": {
+  "P1_memory_vs_network": 0.01,
+  "P2_alignment_cost": 0.01,
+  "removed_hidden_hybrid": 0.05
+ },
+ "bounds": [
+  96,
+  288
+ ],
+ "scene_level_sd_and_defined_fraction": {
+  "P1_memory_vs_network": {
+   "sd": 0.09385580903414639,
+   "defined_fraction": 0.7777777777777778
+  },
+  "P2_alignment_cost": {
+   "sd": 0.05141833496057203,
+   "defined_fraction": 0.7777777777777778
+  }
+ },
+ "headline_bootstrap_half_width_at_pilot": 0.14965981113182772,
+ "headline_estimable_at_pilot": true,
+ "chosen_test_scenes": 288,
+ "projected_95_half_width_at_chosen_n": {
+  "P1_memory_vs_network": 0.01229116984074904,
+  "P2_alignment_cost": 0.006733642748729439,
+  "removed_hidden_hybrid": 0.05291273366120667
+ },
+ "seconds_per_scene": 3.6514464683002896,
+ "calibration_seconds": 9.760588884353638,
+ "estimated_evaluation_minutes": 17.52694304784139,
+ "sha256_at_pilot": {
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da",
+  "experiments/stage_7_7a_pilot.py": "e6870f94ef24fefada82dc2230e659ba4dc8741cc362dd39214a6bca8cdf9095",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71"
+ },
+ "note": "means and ratio estimates are deliberately not recorded"
+}

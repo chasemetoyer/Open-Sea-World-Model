@@ -1,0 +1,1112 @@
+{
+ "stage": "7.4/7.6-v2",
+ "part": "evaluation: turbidity re-test of Stage 7.4 forecasting and Stage 7.6 discovery under the Stage 7.1-v2 renderer",
+ "version": 1,
+ "smoke": true,
+ "pilot": false,
+ "questions": {
+  "forecasting": "Once hidden-object light can no longer leak into visible pixels, does turbidity degrade forecasts of future occupancy (Stage 7.4 H4)? Was the Stage 7.4 'no degradation' a leakage artifact?",
+  "discovery": "Once leakage is removed, does turbidity still help hidden-region reconstruction of unfamiliar objects (Stage 7.6)? Was the Stage 7.6 benefit a leakage artifact?"
+ },
+ "environment": {
+  "version": "7.1-v2",
+  "module": "src/underwater_environment_v2.py",
+  "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+  "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+  "occluder": {
+   "albedo_rgb": [
+    0.035,
+    0.045,
+    0.055
+   ],
+   "depth": 1.0
+  },
+  "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+  "differences_from_7_1": [
+   "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+   "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+  ],
+  "unchanged": [
+   "latent episodes and scene sampling",
+   "SensorPacket interface",
+   "validity masks",
+   "optical conditions and coefficients",
+   "depth-independent blur",
+   "noise stream",
+   "clipping",
+   "zero fill of strip pixels"
+  ],
+  "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+ },
+ "training_protocol": {
+  "path": "research/stage_7_4_7_6_v2/training_protocol.json",
+  "sha256": null,
+  "settings": {
+   "stage": "7.4/7.6-v2",
+   "part": "training: Stage 7.4 forecasters and trajectory CVAE retrained on v2-rendered data",
+   "version": 1,
+   "smoke": true,
+   "environment": {
+    "version": "7.1-v2",
+    "module": "src/underwater_environment_v2.py",
+    "frozen_base": "src/underwater_environment.py (Stage 7.1, unmodified)",
+    "image_formation": "composite occluder into scene radiance and depth -> attenuation T = exp(-depth*turbidity*attenuation) and water veil -> Gaussian blur (sigma = scattering_scale*turbidity, edge padding) -> noise (same stream as 7.1) -> clip to [0,1] -> strip pixels zero-filled; validity mask supplied",
+    "occluder": {
+     "albedo_rgb": [
+      0.035,
+      0.045,
+      0.055
+     ],
+     "depth": 1.0
+    },
+    "occluder_rationale": "matte body with the Stage 7.1 background albedo (no new colour constant) at depth 1.0, in front of every object (depth U[2,6)); footprint = the Stage 7.1 strip",
+    "differences_from_7_1": [
+     "the strip is an opaque occluder composited into scene radiance and depth before attenuation, blur, noise and clipping (7.1: validity mask applied after all optics)",
+     "new scene element: occluder albedo (0.035, 0.045, 0.055), depth 1.0; at turbidity > 0 its blurred silhouette darkens visible pixels within the blur radius of the strip (independent of the hidden object)"
+    ],
+    "unchanged": [
+     "latent episodes and scene sampling",
+     "SensorPacket interface",
+     "validity masks",
+     "optical conditions and coefficients",
+     "depth-independent blur",
+     "noise stream",
+     "clipping",
+     "zero fill of strip pixels"
+    ],
+    "idealization": "scattering of hidden-object light behind the occluder is neglected (occluder treated as just in front of the object); blur is depth-independent as in 7.1"
+   },
+   "data": "Stage 7.2 familiar training/validation scene draws and random optics (src/underwater_benchmark.py: draw_scene, build_episode, training_optics), rendered with render_sensor_v2 (src/underwater_benchmark_v2.py: familiar_dataset_v2); occupancy and masks identical to Stage 7.4's",
+   "copied_from_stage_7_4_protocol": {
+    "path": "research/stage_7_4/protocol.json",
+    "sha256": "d54d8a13d58bfbe912ed04dbb4d0a423c58291f7460aac4fd0065f7572fdcbb1",
+    "blocks": [
+     "train_seed",
+     "validation_seed",
+     "train_episodes",
+     "validation_episodes",
+     "frame_only_forecaster",
+     "temporal_forecaster",
+     "forecaster_outputs",
+     "forecaster_loss",
+     "forecaster_selection",
+     "trajectory_cvae",
+     "training"
+    ]
+   },
+   "train_seed": 799783,
+   "validation_seed": 799784,
+   "train_episodes": 64,
+   "validation_episodes": 16,
+   "frame_only_forecaster": {
+    "seeds": [
+     74011
+    ],
+    "network": "PerceptionNet(temporal=False, outputs=16)"
+   },
+   "temporal_forecaster": {
+    "seeds": [
+     74021
+    ],
+    "network": "PerceptionNet(temporal=True, outputs=16)"
+   },
+   "forecaster_outputs": "channels 0-3: occupancy logits for t+1..t+4; 4-15: RGB (sigmoid) for t+1..t+4",
+   "forecaster_loss": "mean BCE on available future occupancy + mean squared error of RGB on future pixels that will be valid",
+   "forecaster_selection": "lowest validation future-occupancy Brier",
+   "trajectory_cvae": {
+    "seeds": [
+     74031
+    ],
+    "latent": 16,
+    "outputs": "current + 4 future masks from one z",
+    "loss": "per-pixel negative ELBO over available frames; beta 0->1 over 2 epochs",
+    "selection": "lowest validation per-pixel negative ELBO (beta = 1)"
+   },
+   "training": {
+    "epochs": 1,
+    "batch_size": 16,
+    "learning_rate": 0.002,
+    "schedule": "cosine decay to 0",
+    "weight_decay": 0.0001,
+    "gradient_clip": 1.0
+   },
+   "model_kinds": [
+    "frame_only_forecaster",
+    "temporal_forecaster",
+    "trajectory_cvae"
+   ],
+   "training_function": "experiments/stage_7_4.py: train_model (imported unchanged; AdamW + cosine loop of experiments/stage_7_3.py train_loop)",
+   "checkpoints": "<run>/training/checkpoints/{kind}_seed{seed}.pt",
+   "not_retrained": {
+    "stage_7_2_perception": "reused from Stage 7.1-v2 (already retrained on v2 images)",
+    "stage_7_3_generators": "not part of this re-test (see the evaluation protocol)"
+   },
+   "test_data": "none generated by this script"
+  }
+ },
+ "reused_runs": {
+  "stage_7_2_perception (frozen)": "results/stage_7_2/20261128_perception_v1",
+  "stage_7_4_models (frozen)": "results/stage_7_4/20261128_prediction_v1",
+  "stage_7_1_v2_perception (v2-retrained Stage 7.2 networks)": {
+   "run": "results/stage_7_1_v2/20261129_turbidity_v1",
+   "training_protocol": "research/stage_7_1_v2/training_protocol.json",
+   "training_protocol_sha256": "69ecf52848e27b74a3f4255b71f295b8e8b2df6e9fd0d9d7525e1df00503f3dc"
+  }
+ },
+ "reused_checkpoint_sha256": {
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/frame_only_forecaster_seed74011.pt": "005b4c5f896f54024db36b7ee948f44b2acd062662077c4fadbc5d6062b189e7",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/temporal_forecaster_seed74021.pt": "89b6216016d3f6825f1bf7c2b00659191a8423465f68ea760036a2a7a7c242c4",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/trajectory_cvae_seed74031.pt": "d5b494987195fb58908ca0c44cba7a57bb312624a73f20f5a0671ee634e158cc",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/frame_only_seed72011.pt": "4eb751278638217f6428ac6dc86c16c289ca47fe3242d2b76ef0a7f7525347f1",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/frame_only_seed72011.pt": "2ea0dab7cf77ced25121b78c20892df8261ad1f38a1ca5d8c164df650f5c0d32",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/temporal_seed72011.pt": "3c66d3449d0074d46e3044fed7ecc9c8688842120d775fac54cf3c13ed618aec",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0"
+ },
+ "test_seeds": {
+  "forecasting": 799781,
+  "discovery": 799782
+ },
+ "test_scenes": {
+  "forecasting": 2,
+  "discovery": 1
+ },
+ "sampling_seed": 799788,
+ "analysis_code_sha256": {
+  "src/underwater_retest_v2.py": "cd71d97f34360904144e190fcd0abfd4b48d78162785f430211620647c322b39",
+  "experiments/stage_7_4_7_6_v2_train.py": "64b4efe2f0349ffc87653b10534c3655978ec47838cab4dd035bcab56f9ecdf2",
+  "experiments/stage_7_4_7_6_v2.py": "36823d19eabeaf3c952f48aa0ac2e54297b167e9f0a443015631b902893cc725",
+  "experiments/stage_7_4_7_6_v2_pilot.py": "3d3e63db53388ad6109e0f7a78584487c5b4f538e7a82e1faf1ddc0cf576c0cc"
+ },
+ "seeds": {
+  "test": {
+   "forecasting": 774300,
+   "discovery": 776300
+  },
+  "bootstrap": {
+   "forecasting": 774900,
+   "discovery": 776900
+  },
+  "sampling": 774700,
+  "smoke_and_pilot": {
+   "test_forecasting": 799781,
+   "test_discovery": 799782,
+   "train": 799783,
+   "validation": 799784,
+   "pilot_forecasting": 799785,
+   "pilot_discovery": 799786,
+   "unit_tests": 799787,
+   "sampling": 799788
+  },
+  "models": {
+   "frozen_frame_only_forecaster": [
+    74011
+   ],
+   "frozen_temporal_forecaster": [
+    74021
+   ],
+   "frozen_trajectory_cvae": [
+    74031
+   ],
+   "v2_frame_only_forecaster": [
+    74011
+   ],
+   "v2_temporal_forecaster": [
+    74021
+   ],
+   "v2_trajectory_cvae": [
+    74031
+   ],
+   "frozen_frame_only": [
+    72011
+   ],
+   "frozen_temporal": [
+    72011
+   ],
+   "v2_frame_only": [
+    72011
+   ],
+   "v2_temporal": [
+    72011
+   ]
+  },
+  "check": "test, bootstrap, sampling, smoke and pilot seeds occur in no earlier file (tests/test_stage_7_4_7_6_v2.py)",
+  "smoke_and_pilot_runs": "use only the smoke seeds (scenes, training data and sampling noise)"
+ },
+ "renderers": {
+  "7.1": "frozen src/underwater_environment.py render_sensor (optics, then validity mask)",
+  "v2": "src/underwater_environment_v2.py render_sensor_v2 (occluder, then optics)"
+ },
+ "conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "forecasting": {
+  "design": "Stage 7.4 paired-scene design (src/underwater_benchmark_v2.py paired_scene_both_renderers): one nuisance draw per scene rendered with square and triangle, cardinal motion, occluder width 0.10/0.25/0.40 by scene index modulo 3, three conditions, both renderers from one latent episode",
+  "shapes": [
+   "square",
+   "triangle"
+  ],
+  "occlusion_fractions": [
+   0.1,
+   0.25,
+   0.4
+  ],
+  "prefixes": [
+   2,
+   4,
+   6,
+   8
+  ],
+  "horizons": 4,
+  "samples_per_forecast": 32,
+  "predictors": {
+   "frozen_*": "Stage 7.4 checkpoints from results/stage_7_4/20261128_prediction_v1 (trained on 7.1 images), unchanged",
+   "v2_*": "the same models, recipe and seeds trained on v2 images (part 1)",
+   "reference": "PRIVILEGED exact trajectory posterior (familiar catalog: square/triangle size 15, 12 cardinal velocities, radiance integrated out, noise floor 0.01) matched to the renderer: Stage 7.4 TrajectoryReference for 7.1 images, TrajectoryReferenceV2 for v2 images; rolled forward by the supplied 7.1 transition"
+  },
+  "marginal_metrics": [
+   "future_brier",
+   "future_balanced_brier",
+   "future_iou"
+  ],
+  "joint_metrics": [
+   "energy_score",
+   "nearest_error",
+   "best_mean_iou",
+   "coverage_all_iou90",
+   "consistent_rate",
+   "valid_rate"
+  ],
+  "future_nll": "negative log-likelihood (nats) of the true future masks (4 horizons) under independent Bernoulli pixels, exact from the forecaster logits (Stage 7.4 bernoulli_log_lik)",
+  "common_random_numbers": "one CVAE prior-noise draw per (scene, shape, sample k, frame) and one uniform per (scene, shape, prefix, sample k) for the reference's inverse-CDF posterior samples, shared by the two renderers and three conditions, and by every CVAE (all seeds, frozen and v2); changes only the variance of paired contrasts. Generators: torch seed from SeedSequence([sampling seed, 0, scene]), numpy default_rng([sampling seed, 1, scene]); the sampling seed is the smoke sampling seed in smoke and pilot runs",
+  "aggregation": "prefixes and horizons averaged per sequence -> mean over square and triangle per scene -> model seeds averaged per scene; scenes are the bootstrap unit (as Stage 7.4)"
+ },
+ "discovery": {
+  "design": "Stage 7.6 shifted-family design (src/underwater_retest_v2.py shifted_scene_both_renderers = Stage 7.6 shifted_scene with both renderers): one nuisance draw per scene rendered for every family; polygons = the Stage 7.6 confirmatory pair (2i, 2i+1) mod 8 of the frozen polygons; occluder width by scene index modulo 3; three conditions; both renderers",
+  "families": {
+   "familiar": [
+    "square",
+    "triangle",
+    15,
+    "cardinal"
+   ],
+   "scale_10": [
+    "square",
+    "triangle",
+    10,
+    "cardinal"
+   ],
+   "scale_20": [
+    "square",
+    "triangle",
+    20,
+    "cardinal"
+   ],
+   "geometry": [
+    "crescent",
+    "chevron",
+    15,
+    "cardinal"
+   ],
+   "motion": [
+    "square",
+    "triangle",
+    15,
+    "diagonal"
+   ],
+   "combined": [
+    "crescent",
+    "chevron",
+    15,
+    "diagonal"
+   ],
+   "polygons": [
+    "frozen polygon pair cycled by scene index",
+    15,
+    "cardinal"
+   ]
+  },
+  "frozen_polygon_sha256": {
+   "polygon_0": "634abb9defd7568ffbec9921e2841e385b62c37de9c0a414198004e495c91792",
+   "polygon_1": "2de02c0a724e15d74fd6da617a46ce68dd7a9e411150a74c29f36a648d5d45cb",
+   "polygon_2": "cb8bacd8c45921f10cedc88a6e560123d433caff053ed6fdc2a59e9907626ed7",
+   "polygon_3": "c5a4df9114ec3a9d263f6bed7690fccb8b45520a25272ec731b6e0759addda77",
+   "polygon_4": "48d3bce6095c842e41794750614c5cb87d1d4d02555fea33a00a41c91ac63992",
+   "polygon_5": "ca0454270f4149aa4ed6c66facb8a72f7030a96a53a18b68e30b3f5728e78600",
+   "polygon_6": "c67c1cf067b5e3975ee59b92551960a412a76179c0f38de0f51621fbc1068112",
+   "polygon_7": "16dce4f8c5e2eb74ce82f6685052e4a52e73a67d9ba8962e0c442bea992b5882"
+  },
+  "forecast_prefixes": [
+   4,
+   8
+  ],
+  "horizons": 4,
+  "predictors": {
+   "frozen_frame_only, frozen_temporal": "Stage 7.2 checkpoints from results/stage_7_2/20261128_perception_v1 (the models of Stage 7.6)",
+   "v2_frame_only, v2_temporal": "Stage 7.1-v2 retrained checkpoints from results/stage_7_1_v2/20261129_turbidity_v1/training",
+   "frozen_temporal_forecaster": "Stage 7.4 checkpoints from results/stage_7_4/20261128_prediction_v1 (the forecaster of Stage 7.6)",
+   "v2_temporal_forecaster": "part 1 of this study",
+   "family_oracle": "PRIVILEGED trajectory reference that knows the true family's two templates, size and motion (Stage 7.6 family oracle), matched to the renderer"
+  },
+  "regions": {
+   "unseen": "pixels under the strip (validity mask false)",
+   "deep": "unseen pixels more than 5 columns from every valid column (Stage 7.2 definition)",
+   "visible": "pixels where the validity mask is true"
+  },
+  "reconstruction_metrics": [
+   "unseen_brier",
+   "unseen_balanced_brier",
+   "unseen_iou",
+   "unseen_recall",
+   "deep_brier",
+   "deep_balanced_brier",
+   "visible_balanced_brier"
+  ],
+  "threshold": 0.5,
+  "forecast_metrics": "full-image future Brier, balanced Brier and IoU of the forecast made after 4 and 8 frames for the next 4 frames (Stage 7.6)",
+  "aggregation": "frames (or prefixes x horizons) -> sequence mean over defined values -> mean over the family's two shapes per scene -> model seeds averaged per scene; 'shifted_pooled' = mean over the six unfamiliar families per scene; scenes are the bootstrap unit"
+ },
+ "not_re_tested": {
+  "stage_7_3_generators": "Stage 7.6 CVAE discovery/forcing rates and the structured catalog use Stage 7.3 models, which would need their own v2 retraining; the core of the 7.6 claim is hidden-region reconstruction (the C1 metric), which is re-tested here",
+  "novelty_scores": "misfit/entropy/diversity AUROCs are detection measures, not part of the 'turbidity helps' claim",
+  "stage_7_4_other_hypotheses": "H1-H3 and H5 are not turbidity claims"
+ },
+ "bootstrap": {
+  "replicates": 50,
+  "seeds": {
+   "forecasting": 774900,
+   "discovery": 776900
+  }
+ },
+ "original_estimates": {
+  "F1_forecaster_brier": {
+   "value": -0.000660308258455997,
+   "source": "Stage 7.4 H4_forecaster_turbidity (summary.json)"
+  },
+  "F1_cvae_energy": {
+   "value": -0.0014584875906196722,
+   "source": "Stage 7.4 H4_cvae_turbidity (summary.json)"
+  },
+  "D1_polygons_unseen": {
+   "value": -0.01718204505639022,
+   "source": "Stage 7.6 confirmatory raw values: frozen 7.2 temporal network, polygons, mean over scenes of shape-averaged high - clean temporal_unseen_balanced_brier (63 scenes)"
+  },
+  "D1_polygons_deep": {
+   "value": -0.0314815345923776,
+   "source": "as above, temporal_deep_balanced_brier (36 scenes)"
+  }
+ },
+ "contrasts": [
+  {
+   "id": "F1_forecaster_brier",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_temporal_forecaster",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "primary",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_cvae_energy",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_trajectory_cvae",
+   "metric": "energy_score",
+   "first": "high",
+   "second": "clean",
+   "role": "primary",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_forecaster_nll",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_temporal_forecaster",
+   "metric": "future_nll",
+   "first": "high",
+   "second": "clean",
+   "role": "co-reported (strictly proper score)",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_forecaster_balanced",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_temporal_forecaster",
+   "metric": "future_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_forecaster_iou",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_temporal_forecaster",
+   "metric": "future_iou",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (higher is better)",
+   "lower_is_better": false,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_cvae_coverage",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_trajectory_cvae",
+   "metric": "coverage_all_iou90",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (higher is better)",
+   "lower_is_better": false,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_cvae_brier",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_trajectory_cvae",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (marginal = mean decoder probability over the K samples, as Stage 7.4)",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_frame_brier",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_frame_only_forecaster",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_forecaster_high_minus_low",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_temporal_forecaster",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "low",
+   "role": "secondary (noise SD held at 0.025)",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F1_cvae_high_minus_low",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "v2_trajectory_cvae",
+   "metric": "energy_score",
+   "first": "high",
+   "second": "low",
+   "role": "secondary (noise SD held at 0.025)",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F2_reference_brier",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "reference",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "ideal-observer check (proper score)",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F2_reference_energy",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "reference",
+   "metric": "energy_score",
+   "first": "high",
+   "second": "clean",
+   "role": "descriptive",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F3_frozen_forecaster_brier",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "frozen_temporal_forecaster",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (confounded: trained on 7.1 images)",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "F3_frozen_cvae_energy",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "frozen_trajectory_cvae",
+   "metric": "energy_score",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (confounded: trained on 7.1 images)",
+   "lower_is_better": true,
+   "renderer": "v2"
+  },
+  {
+   "id": "FA_replication_forecaster_brier",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "frozen_temporal_forecaster",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "artifact rule",
+   "lower_is_better": true,
+   "renderer": "7.1"
+  },
+  {
+   "id": "FA_replication_cvae_energy",
+   "part": "forecasting",
+   "type": "condition",
+   "label": "frozen_trajectory_cvae",
+   "metric": "energy_score",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "7.1"
+  },
+  {
+   "id": "FA_interaction_reference_brier",
+   "part": "forecasting",
+   "type": "interaction",
+   "label": "reference",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "artifact rule",
+   "lower_is_better": true
+  },
+  {
+   "id": "FA_interaction_reference_energy",
+   "part": "forecasting",
+   "type": "interaction",
+   "label": "reference",
+   "metric": "energy_score",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true
+  },
+  {
+   "id": "FA_interaction_frozen_forecaster_brier",
+   "part": "forecasting",
+   "type": "interaction",
+   "label": "frozen_temporal_forecaster",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (confounded by the occluder halo)",
+   "lower_is_better": true
+  },
+  {
+   "id": "FA_world_forecaster_brier",
+   "part": "forecasting",
+   "type": "world",
+   "label": "v2_temporal_forecaster",
+   "metric": "future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (each model in its own world)",
+   "lower_is_better": true,
+   "label_7_1": "frozen_temporal_forecaster"
+  },
+  {
+   "id": "FA_world_cvae_energy",
+   "part": "forecasting",
+   "type": "world",
+   "label": "v2_trajectory_cvae",
+   "metric": "energy_score",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (each model in its own world)",
+   "lower_is_better": true,
+   "label_7_1": "frozen_trajectory_cvae"
+  },
+  {
+   "id": "D1_polygons_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "primary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D1_polygons_deep",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "deep_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "primary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D1_polygons_unseen_plain",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "co-reported (proper score)",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D1_familiar_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "familiar"
+  },
+  {
+   "id": "D1_scale_10_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "scale_10"
+  },
+  {
+   "id": "D1_scale_20_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "scale_20"
+  },
+  {
+   "id": "D1_geometry_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "geometry"
+  },
+  {
+   "id": "D1_motion_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "motion"
+  },
+  {
+   "id": "D1_combined_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "combined"
+  },
+  {
+   "id": "D1_shifted_pooled_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (mean over the six unfamiliar families)",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "shifted_pooled"
+  },
+  {
+   "id": "D1_frame_polygons_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_frame_only",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D1_forecaster_polygons",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal_forecaster",
+   "metric": "forecast_future_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (Stage 7.6 forecasting metric)",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D1_forecaster_motion",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal_forecaster",
+   "metric": "forecast_future_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (unfamiliar motion)",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "motion"
+  },
+  {
+   "id": "D1_forecaster_polygons_plain",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal_forecaster",
+   "metric": "forecast_future_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "co-reported (proper score)",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D1_polygons_visible",
+   "part": "discovery",
+   "type": "condition",
+   "label": "v2_temporal",
+   "metric": "visible_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "descriptive (mechanism: visible evidence)",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D2_oracle_polygons_unseen_plain",
+   "part": "discovery",
+   "type": "condition",
+   "label": "family_oracle",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "ideal-observer check (proper score)",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D2_oracle_polygons_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "family_oracle",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "descriptive",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "D3_frozen_polygons_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "frozen_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (confounded: trained on 7.1 images)",
+   "lower_is_better": true,
+   "renderer": "v2",
+   "family": "polygons"
+  },
+  {
+   "id": "DA_replication_frozen_polygons_unseen",
+   "part": "discovery",
+   "type": "condition",
+   "label": "frozen_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "artifact rule",
+   "lower_is_better": true,
+   "renderer": "7.1",
+   "family": "polygons"
+  },
+  {
+   "id": "DA_replication_frozen_shifted_pooled",
+   "part": "discovery",
+   "type": "condition",
+   "label": "frozen_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary",
+   "lower_is_better": true,
+   "renderer": "7.1",
+   "family": "shifted_pooled"
+  },
+  {
+   "id": "DA_interaction_oracle_polygons_unseen",
+   "part": "discovery",
+   "type": "interaction",
+   "label": "family_oracle",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "artifact rule",
+   "lower_is_better": true,
+   "family": "polygons"
+  },
+  {
+   "id": "DA_interaction_oracle_polygons_unseen_plain",
+   "part": "discovery",
+   "type": "interaction",
+   "label": "family_oracle",
+   "metric": "unseen_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "co-reported (proper score)",
+   "lower_is_better": true,
+   "family": "polygons"
+  },
+  {
+   "id": "DA_interaction_frozen_polygons_unseen",
+   "part": "discovery",
+   "type": "interaction",
+   "label": "frozen_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (confounded by the occluder halo)",
+   "lower_is_better": true,
+   "family": "polygons"
+  },
+  {
+   "id": "DA_world_polygons_unseen",
+   "part": "discovery",
+   "type": "world",
+   "label": "v2_temporal",
+   "metric": "unseen_balanced_brier",
+   "first": "high",
+   "second": "clean",
+   "role": "secondary (each network in its own world)",
+   "lower_is_better": true,
+   "family": "polygons",
+   "label_7_1": "frozen_temporal"
+  }
+ ],
+ "decision_rules": {
+  "interval": "scene-paired percentile bootstrap 95% interval; 'above 0' means its lower end > 0, 'below 0' means its upper end < 0. Every primary and artifact-rule metric is an error (lower is better), so above 0 = high turbidity is worse; for the secondary IoU and coverage contrasts (lower_is_better false) positive = better",
+  "R_F1_turbidity_degrades_forecasts_in_v2": {
+   "uses": [
+    "F1_forecaster_brier",
+    "F1_cvae_energy"
+   ],
+   "supported": "both intervals above 0",
+   "partially_supported": "exactly one interval above 0 and neither below 0",
+   "mixed": "one interval above 0 and the other below 0",
+   "contradicted": "at least one interval below 0 and none above 0",
+   "null": "both intervals include 0"
+  },
+  "R_FA_stage_7_4_result_was_leakage": {
+   "uses": [
+    "FA_replication_forecaster_brier",
+    "FA_interaction_reference_brier",
+    "F1_forecaster_brier"
+   ],
+   "supported": "FA_replication_forecaster_brier below 0 (the 7.4 improvement replicates under 7.1 on fresh scenes), FA_interaction_reference_brier above 0 (for the observer matched to each renderer, removing the leak makes high turbidity worse relative to clean) and F1_forecaster_brier not below 0",
+   "not_supported": "FA_interaction_reference_brier not above 0",
+   "partially_supported": "otherwise"
+  },
+  "stage_7_4_claim": {
+   "claim": "Stage 7.4 README: 'Turbidity again does not degrade forecasts (-0.0007 Brier, high vs clean)'; H4 unsupported",
+   "mapping_from_R_F1": {
+    "supported": "overturned (turbidity degrades forecasts once leakage is removed)",
+    "partially_supported": "partially overturned",
+    "null": "upheld only as 'no detectable degradation at this sample size'",
+    "contradicted": "upheld (turbidity still improves forecasts without leakage)",
+    "mixed": "mixed"
+   }
+  },
+  "R_D1_turbidity_hurts_unfamiliar_reconstruction_in_v2": {
+   "uses": [
+    "D1_polygons_unseen",
+    "D1_polygons_deep"
+   ],
+   "supported": "both intervals above 0",
+   "partially_supported": "exactly one interval above 0 and neither below 0",
+   "mixed": "one interval above 0 and the other below 0",
+   "contradicted": "at least one interval below 0 and none above 0",
+   "null": "both intervals include 0"
+  },
+  "R_DA_stage_7_6_benefit_was_leakage": {
+   "uses": [
+    "DA_replication_frozen_polygons_unseen",
+    "DA_interaction_oracle_polygons_unseen",
+    "D1_polygons_unseen"
+   ],
+   "supported": "DA_replication_frozen_polygons_unseen below 0 (the 7.6 benefit replicates under 7.1 on fresh scenes), DA_interaction_oracle_polygons_unseen above 0 and D1_polygons_unseen not below 0",
+   "not_supported": "DA_interaction_oracle_polygons_unseen not above 0",
+   "partially_supported": "otherwise"
+  },
+  "stage_7_6_claim": {
+   "claim": "Stage 7.6 README limitations: 'Turbidity again slightly helps (leakage)'",
+   "mapping_from_R_D1": {
+    "contradicted": "upheld (turbidity still helps unfamiliar-object reconstruction without leakage)",
+    "null": "not upheld (no detectable benefit, or cost, without leakage)",
+    "supported": "reversed (turbidity hurts once leakage is removed)",
+    "partially_supported": "partially reversed",
+    "mixed": "mixed"
+   }
+  },
+  "ideal_observer_checks": {
+   "uses": [
+    "F2_reference_brier",
+    "D2_oracle_polygons_unseen_plain"
+   ],
+   "turbidity_costs_information": "interval above 0",
+   "no_detectable_cost": "interval includes 0",
+   "better_when_turbid": "interval below 0: a leakage signature or a reference/renderer bug; to be investigated",
+   "note": "in v2 the high-turbidity observation is a garbling of the clean one, so exact Bayes cannot do better in expected plain Brier; the references are approximate (noise floor 0.01, clipping ignored)"
+  },
+  "excludes_original_estimate": "descriptive, for each primary contrast: whether the v2 interval excludes the original Stage 7.4 / 7.6 point estimate (ORIGINAL_ESTIMATES), so a null verdict can be read as 'the original improvement is gone' (excluded) or 'not resolved' (not excluded)",
+  "frozen_models": "F3/D3 contrasts carry a stated confound: the frozen models learned from 7.1 images, bit-identical to v2 in clean water and different (leaked light, no occluder halo) only when turbid. A positive F3/D3 is therefore not evidence that turbidity hurts; a negative one would mean the improvement survives",
+  "restart_policy": "an evaluation may be restarted after a crash only if no metrics file (raw_forecasting.npz, raw_discovery.npz, summary.json) was written; every attempt is appended to execution.log and any restart is disclosed in the README"
+ },
+ "runtime_checks": [
+  "every test scene, shape and family: v2 clean packet bit-identical to the 7.1 clean packet",
+  "every test scene, shape, family and condition: v2 frames bit-identical to the v2 frames of the same episode with all hidden object pixels removed (no leakage)",
+  "validity masks identical across shapes, families, renderers and conditions within a scene",
+  "v2 training data regenerate to the hashes recorded by part 1; part-1 code unchanged; validation selection replays",
+  "protected earlier files unchanged before and after the evaluation"
+ ],
+ "power_pilot": null,
+ "visualization": {
+  "part": "discovery",
+  "scene": 0,
+  "family": "geometry",
+  "shape_index": 0,
+  "condition": "high",
+  "frames": [
+   0,
+   3,
+   6,
+   9,
+   11
+  ],
+  "model_seed": 72011,
+  "note": "the frozen polygons are never drawn"
+ },
+ "known_caveats": [
+  "one simplified 2-D unitless optical toy; v2 neglects scattering of hidden light behind the occluder",
+  "the occluder halo (dark blurred silhouette at turbidity > 0) is new relative to 7.1",
+  "the validity mask is supplied",
+  "three model seeds; intervals are scene-bootstrap intervals conditional on those models",
+  "balanced Brier, IoU and recall in the unseen/deep regions exist only where the object passes under the strip (deep: wide strips only); plain unseen Brier is defined on every scene, so plain-Brier contrasts also include scenes whose object never enters the strip",
+  "no multiplicity correction; the primary contrasts are F1_forecaster_brier, F1_cvae_energy, D1_polygons_unseen and D1_polygons_deep"
+ ]
+}

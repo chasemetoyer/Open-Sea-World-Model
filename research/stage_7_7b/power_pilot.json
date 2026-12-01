@@ -1,0 +1,64 @@
+{
+ "label": "POWER PILOT on the dedicated pilot seed; not test data and not evidence",
+ "seed": 799802,
+ "scenes": 36,
+ "rule": "N = the smallest multiple of 12 (3 occluder widths x 4 polygon pairs) such that the projected 95% half-width is <= 0.0015 plain Brier for each primary contrast P1-P4 on the strip (1.96 * SD / sqrt(N * f), SD the scene-level SD on the pilot scenes, f the fraction of scenes where the contrast is defined) and <= 0.05 for the co-headline ratios removed_strip_smooth and removed_strip_convex (pilot bootstrap half-width * sqrt(36 / N)); a ratio that is not estimable, or a contrast defined in fewer than two pilot scenes, forces the upper bound; bounded to [96, 288]",
+ "targets": {
+  "P1_smooth_vs_network": 0.0015,
+  "P2_convex_vs_network": 0.0015,
+  "P3_smooth_vs_near": 0.0015,
+  "P4_convex_vs_near": 0.0015,
+  "removed_strip_smooth": 0.05,
+  "removed_strip_convex": 0.05
+ },
+ "bounds": [
+  96,
+  288
+ ],
+ "scene_level_sd_and_defined_fraction": {
+  "P1_smooth_vs_network": {
+   "sd": 0.010598710019034613,
+   "defined_fraction": 1.0
+  },
+  "P2_convex_vs_network": {
+   "sd": 0.009216649625977433,
+   "defined_fraction": 1.0
+  },
+  "P3_smooth_vs_near": {
+   "sd": 0.004026399010001467,
+   "defined_fraction": 1.0
+  },
+  "P4_convex_vs_near": {
+   "sd": 0.00178038557194086,
+   "defined_fraction": 1.0
+  }
+ },
+ "ratio_bootstrap_half_width_at_pilot": {
+  "removed_strip_smooth": 0.08583229579603563,
+  "removed_strip_convex": 0.08468514507969838
+ },
+ "ratio_estimable_at_pilot": {
+  "removed_strip_smooth": true,
+  "removed_strip_convex": true
+ },
+ "chosen_test_scenes": 192,
+ "projected_95_half_width_at_chosen_n": {
+  "P1_smooth_vs_network": 0.0014991961802253422,
+  "P2_convex_vs_network": 0.0013037026099332113,
+  "P3_smooth_vs_near": 0.0005695374253108515,
+  "P4_convex_vs_near": 0.0002518369918592384,
+  "removed_strip_smooth": 0.03716647431225356,
+  "removed_strip_convex": 0.03666974348109477
+ },
+ "seconds_per_scene": 5.188102609581417,
+ "calibration_seconds": 27.009972095489502,
+ "estimated_evaluation_minutes": 16.601928350660536,
+ "sha256_at_pilot": {
+  "src/underwater_completion.py": "4106ec9e35c02917029422b82e10f87defbd6761d0590c5a5295f01577eff3d5",
+  "experiments/stage_7_7b.py": "6554adb46e47752087f15febc7095be2f9cdbcfcef112627c557c8193afdbb5c",
+  "experiments/stage_7_7b_pilot.py": "8d08ef7e7955b493498cae2a4d5d3ec93ba9d24bf63715356f300e560ab7af22",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da"
+ },
+ "note": "means and ratio estimates are deliberately not recorded"
+}

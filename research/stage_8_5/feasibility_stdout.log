@@ -1,0 +1,58 @@
+scene 1/4: optical 12.7 s, acoustic 31.8 s
+scene 2/4: optical 10.8 s, acoustic 40.1 s
+scene 3/4: optical 11.9 s, acoustic 31.3 s
+scene 4/4: optical 10.7 s, acoustic 40.5 s
+{
+ "latents_identical": true,
+ "seconds_per_scene": {
+  "optical": 11.526777029037476,
+  "acoustic": 35.91398847103119
+ },
+ "cell_shares": {
+  "both_object": {
+   "share_of_class": 0.09891300454854769
+  },
+  "both_free": {
+   "share_of_class": 0.5904014575925728
+  },
+  "optical_only_object": {
+   "share_of_class": 0.8438451344865872
+  },
+  "optical_only_free": {
+   "share_of_class": 0.19300346336440738
+  },
+  "acoustic_only_object": {
+   "share_of_class": 0.008228573475162064,
+   "camera_split": {
+    "remembered": 0.7932535364526659,
+    "unseen": 0.20674646354733406,
+    "outside_box": 0.0
+   }
+  },
+  "acoustic_only_free": {
+   "share_of_class": 0.1998032988315265,
+   "camera_split": {
+    "remembered": 0.012614398923148997,
+    "unseen": 0.0017370160933798738,
+    "outside_box": 0.9856485849834711
+   }
+  },
+  "neither_object": {
+   "share_of_class": 0.04901328748970309,
+   "camera_split": {
+    "remembered": 0.6899890390938984,
+    "unseen": 0.3100109609061016,
+    "outside_box": 0.0
+   }
+  },
+  "neither_free": {
+   "share_of_class": 0.016791780211493308,
+   "camera_split": {
+    "remembered": 0.06035684142344005,
+    "unseen": 0.01754764755530257,
+    "outside_box": 0.9220955110212574
+   }
+  }
+ }
+}
+exit=0

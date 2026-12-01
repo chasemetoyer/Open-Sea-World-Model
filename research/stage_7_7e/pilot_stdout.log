@@ -1,0 +1,11 @@
+{
+ "chosen_test_scenes": 288,
+ "projected": {
+  "A1_arbiter_vs_fixed_prior": 0.00015801250000483419,
+  "A2_arbiter_vs_verification": 0.0001508611353766804,
+  "A3_arbiter_vs_library": 0.00020611522829728894,
+  "removed_strip_arbiter": 0.03247805866301693,
+  "closure_arbiter": 0.3252294241257893
+ },
+ "seconds_per_scene": 14.293795254495409
+}

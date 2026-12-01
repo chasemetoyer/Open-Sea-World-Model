@@ -1,0 +1,10 @@
+{
+ "train": {
+  "arrays": "e110a64ab7ddc8106eb4cbabe1ad0b6ca99395719983ddc5e05b494f2bad5a79",
+  "conditions": "1d0832b4a41e8f4944a8fcd755f266146d57a27b9d4399b31f86a421aa35f16b"
+ },
+ "validation": {
+  "arrays": "fcdfdcca044e826fc366a595701212a47f29192e558a642fc898c72cfce93add",
+  "conditions": "ce318907563c546c286415821136f2ee43d9bc93045906a4a310c829e6d22080"
+ }
+}

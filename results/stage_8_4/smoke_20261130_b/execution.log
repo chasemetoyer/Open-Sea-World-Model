@@ -1,0 +1,6 @@
+[23:07:35] Stage 8.4 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_4/smoke_20261130_b (mode=smoke, device=mps)
+[23:07:51] models, libraries, held-out shapes and perfect-geometry catalogs ready (16 s)
+[23:08:16] evaluated scene 1/2 (24 s)
+[23:08:39] evaluated scene 2/2 (47 s)
+[23:08:39] evaluation finished in 47 s
+[23:08:40] done: {'R1': 'supported', 'R2': 'supported', 'R3': 'contradicted', 'R4': 'supported', 'R5': 'supported'}

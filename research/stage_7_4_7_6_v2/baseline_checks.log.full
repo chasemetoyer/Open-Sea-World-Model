@@ -1,0 +1,98 @@
+.................................................................................................
+----------------------------------------------------------------------
+Ran 97 tests in 9.626s
+
+OK
+{
+  "replayed_arrays_exact": 1088,
+  "reconstructed_metric_rows": 192,
+  "artifact_checksums_verified": 265,
+  "preservation": {
+    "verified_files": 525,
+    "changed_files": []
+  }
+}
+{
+ "artifacts_verified": 25,
+ "summary_reconstructed": true,
+ "data_regenerated": true,
+ "replay_max_brier_difference": 0.0,
+ "protected": {
+  "verified_files": 792,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 21,
+ "summary_reconstructed": true,
+ "data_regenerated": true,
+ "scene_0_replay_max_difference": 0.0,
+ "protected": {
+  "verified_files": 883,
+  "changed_files": []
+ }
+}
+[08:52:46] loaded frame_only_forecaster_seed74011.pt
+[08:52:46] loaded frame_only_forecaster_seed74012.pt
+[08:52:46] loaded frame_only_forecaster_seed74013.pt
+[08:52:46] loaded temporal_forecaster_seed74021.pt
+[08:52:46] loaded temporal_forecaster_seed74022.pt
+[08:52:46] loaded temporal_forecaster_seed74023.pt
+[08:52:46] loaded trajectory_cvae_seed74031.pt
+[08:52:46] loaded trajectory_cvae_seed74032.pt
+[08:52:46] loaded trajectory_cvae_seed74033.pt
+{
+ "artifacts_verified": 22,
+ "summary_reconstructed": true,
+ "data_regenerated": true,
+ "scene_0_replay_max_difference": 0.0,
+ "protected": {
+  "verified_files": 966,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 8,
+ "summary_reconstructed": true,
+ "protected": {
+  "verified_files": 970,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 9,
+ "summary_reconstructed": true,
+ "protected": {
+  "verified_files": 1104,
+  "changed_files": []
+ }
+}
+{
+ "training_artifacts_verified": 10,
+ "data_regenerated": true,
+ "training_code_unchanged": true,
+ "validation_replay_max_difference": 0.0
+}
+{
+ "artifacts_verified": 25,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_checks_rerun_on_all_test_scenes": true,
+ "replay_scenes": 2,
+ "replay_max_metric_difference": 0.0,
+ "training": {
+  "training_artifacts_verified": 10,
+  "data_regenerated": true,
+  "training_code_unchanged": true,
+  "validation_replay_max_difference": 0.0
+ },
+ "verdicts": {
+  "Q1_turbidity_hurts_in_v2": "supported",
+  "T2_ideal_observer": "turbidity_costs_information",
+  "Q2_reversal_was_leakage": "supported"
+ },
+ "protected": {
+  "verified_files": 1173,
+  "changed_files": []
+ }
+}

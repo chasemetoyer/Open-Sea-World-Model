@@ -1,0 +1,215 @@
+{
+ "label": "POWER PILOT on a dedicated smoke seed; not test data and not evidence",
+ "seed": 799774,
+ "scenes": 45,
+ "network_seeds": [
+  72011,
+  72012,
+  72013
+ ],
+ "rule": "N = smallest multiple of 3 with 1.96 * SD / sqrt(N * f) <= 0.0025, where SD is the scene-level SD of the high - clean difference in unseen balanced Brier (v2 renderer) and f the fraction of scenes where it is defined; the larger N of the frozen temporal network (proxy for the v2 temporal network) and the temporal reference; bounded to [240, 720]",
+ "scenes_needed": {
+  "frozen_temporal": 720,
+  "reference_temporal": 240
+ },
+ "chosen_test_scenes": 720,
+ "projected_95_half_width_at_chosen_n": {
+  "frozen_temporal": {
+   "7.1": {
+    "unseen_balanced_brier": 0.0012897641013469676,
+    "deep_balanced_brier": 0.002915424102365711,
+    "unseen_brier": 0.00025353639745886097
+   },
+   "v2": {
+    "unseen_balanced_brier": 0.003610014519885223,
+    "deep_balanced_brier": 0.001851052159823652,
+    "unseen_brier": 0.00018395948158727636
+   }
+  },
+  "frozen_frame_only": {
+   "7.1": {
+    "unseen_balanced_brier": 0.0016943745072297064,
+    "deep_balanced_brier": 0.003912195600453445,
+    "unseen_brier": 0.00042417841066735086
+   },
+   "v2": {
+    "unseen_balanced_brier": 0.004658254247347938,
+    "deep_balanced_brier": 0.0013991117434150916,
+    "unseen_brier": 0.0001809848568400793
+   }
+  },
+  "reference_temporal": {
+   "7.1": {
+    "unseen_balanced_brier": 0.0013696836814887058,
+    "deep_balanced_brier": 0.003215893163803741,
+    "unseen_brier": 0.0002610238870522216
+   },
+   "v2": {
+    "unseen_balanced_brier": 5.077668220277641e-08,
+    "deep_balanced_brier": 1.445248701827215e-07,
+    "unseen_brier": 3.610720859137563e-09
+   }
+  },
+  "reference_frame": {
+   "7.1": {
+    "unseen_balanced_brier": 0.001668964669675723,
+    "deep_balanced_brier": 0.0037225822917052094,
+    "unseen_brier": 0.00042932924540297935
+   },
+   "v2": {
+    "unseen_balanced_brier": 1.1379364303948757e-06,
+    "deep_balanced_brier": 2.6191734812278524e-06,
+    "unseen_brier": 4.455633868762023e-07
+   }
+  }
+ },
+ "high_minus_clean": {
+  "frozen_temporal": {
+   "7.1": {
+    "unseen_balanced_brier": {
+     "mean": -0.003711726749315858,
+     "sd": 0.0151206748560071,
+     "defined_fraction": 0.7333333333333333
+    },
+    "deep_balanced_brier": {
+     "mean": -0.006819448433816433,
+     "sd": 0.021452471613883972,
+     "defined_fraction": 0.28888888888888886
+    },
+    "unseen_brier": {
+     "mean": -0.0006973880808800459,
+     "sd": 0.0034709670580923557,
+     "defined_fraction": 1.0
+    }
+   },
+   "v2": {
+    "unseen_balanced_brier": {
+     "mean": 0.045203566551208496,
+     "sd": 0.04232235625386238,
+     "defined_fraction": 0.7333333333333333
+    },
+    "deep_balanced_brier": {
+     "mean": 0.018092619255185127,
+     "sd": 0.013620537705719471,
+     "defined_fraction": 0.28888888888888886
+    },
+    "unseen_brier": {
+     "mean": 0.0016532198060303926,
+     "sd": 0.0025184443220496178,
+     "defined_fraction": 1.0
+    }
+   }
+  },
+  "frozen_frame_only": {
+   "7.1": {
+    "unseen_balanced_brier": {
+     "mean": -0.006000598892569542,
+     "sd": 0.019864164292812347,
+     "defined_fraction": 0.7333333333333333
+    },
+    "deep_balanced_brier": {
+     "mean": -0.015034099109470844,
+     "sd": 0.028786983340978622,
+     "defined_fraction": 0.28888888888888886
+    },
+    "unseen_brier": {
+     "mean": -0.001546039362438023,
+     "sd": 0.005807092413306236,
+     "defined_fraction": 1.0
+    }
+   },
+   "v2": {
+    "unseen_balanced_brier": {
+     "mean": 0.03240572288632393,
+     "sd": 0.05461149662733078,
+     "defined_fraction": 0.7333333333333333
+    },
+    "deep_balanced_brier": {
+     "mean": 0.007164333947002888,
+     "sd": 0.010295039042830467,
+     "defined_fraction": 0.28888888888888886
+    },
+    "unseen_brier": {
+     "mean": 0.0011543282307684422,
+     "sd": 0.0024777210783213377,
+     "defined_fraction": 1.0
+    }
+   }
+  },
+  "reference_temporal": {
+   "7.1": {
+    "unseen_balanced_brier": {
+     "mean": -0.0037976927123963833,
+     "sd": 0.01605761982500553,
+     "defined_fraction": 0.7333333333333333
+    },
+    "deep_balanced_brier": {
+     "mean": -0.00924273207783699,
+     "sd": 0.02366340346634388,
+     "defined_fraction": 0.28888888888888886
+    },
+    "unseen_brier": {
+     "mean": -0.0007061538635753095,
+     "sd": 0.0035734723787754774,
+     "defined_fraction": 1.0
+    }
+   },
+   "v2": {
+    "unseen_balanced_brier": {
+     "mean": 1.472097324040078e-07,
+     "sd": 5.952853712187789e-07,
+     "defined_fraction": 0.7333333333333333
+    },
+    "deep_balanced_brier": {
+     "mean": 4.298518661016715e-07,
+     "sd": 1.0634527143338346e-06,
+     "defined_fraction": 0.28888888888888886
+    },
+    "unseen_brier": {
+     "mean": 1.0431927321974399e-08,
+     "sd": 4.943153442127368e-08,
+     "defined_fraction": 1.0
+    }
+   }
+  },
+  "reference_frame": {
+   "7.1": {
+    "unseen_balanced_brier": {
+     "mean": -0.007008789572864771,
+     "sd": 0.01956626959145069,
+     "defined_fraction": 0.7333333333333333
+    },
+    "deep_balanced_brier": {
+     "mean": -0.01727854460477829,
+     "sd": 0.02739175781607628,
+     "defined_fraction": 0.28888888888888886
+    },
+    "unseen_brier": {
+     "mean": -0.0017471065511927009,
+     "sd": 0.005877608433365822,
+     "defined_fraction": 1.0
+    }
+   },
+   "v2": {
+    "unseen_balanced_brier": {
+     "mean": 2.55950021710305e-06,
+     "sd": 1.334070839220658e-05,
+     "defined_fraction": 0.7333333333333333
+    },
+    "deep_balanced_brier": {
+     "mean": 6.045286681910511e-06,
+     "sd": 1.9272580175311305e-05,
+     "defined_fraction": 0.28888888888888886
+    },
+    "unseen_brier": {
+     "mean": 9.357515295960184e-07,
+     "sd": 6.0998572735115886e-06,
+     "defined_fraction": 1.0
+    }
+   }
+  }
+ },
+ "seconds_per_scene_with_6_networks": 1.4344105508592393,
+ "runner_sha256_at_pilot": "5e1916cafce28e7f8ebac52a86608291d34d6f6489c0a123f2b140c970d818e8",
+ "note": "the v2-retrained networks did not exist yet; the frozen temporal network is their proxy"
+}

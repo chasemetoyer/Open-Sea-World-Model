@@ -1,0 +1,194 @@
+{
+ "stage": "7.6",
+ "version": 1,
+ "smoke": true,
+ "runs": {
+  "7.2": "results/stage_7_2/20261128_perception_v1",
+  "7.3": "results/stage_7_3/smoke_20261128_c",
+  "7.4": "results/stage_7_4/smoke_20261128_a"
+ },
+ "seeds": {
+  "temporal": [
+   72011
+  ],
+  "frame_only": [
+   72011
+  ],
+  "cvae": [
+   73011
+  ],
+  "structured": [
+   73021
+  ],
+  "temporal_forecaster": [
+   74021
+  ],
+  "trajectory_cvae": [
+   74031
+  ]
+ },
+ "exploratory_seed": 799760,
+ "confirmatory_seed": 799761,
+ "exploratory_scenes": 1,
+ "confirmatory_scenes": 1,
+ "exploratory_families": {
+  "familiar": [
+   [
+    "square",
+    "triangle"
+   ],
+   15,
+   "cardinal"
+  ],
+  "scale_10": [
+   [
+    "square",
+    "triangle"
+   ],
+   10,
+   "cardinal"
+  ],
+  "scale_20": [
+   [
+    "square",
+    "triangle"
+   ],
+   20,
+   "cardinal"
+  ],
+  "geometry": [
+   [
+    "crescent",
+    "chevron"
+   ],
+   15,
+   "cardinal"
+  ],
+  "motion": [
+   [
+    "square",
+    "triangle"
+   ],
+   15,
+   "diagonal"
+  ],
+  "combined": [
+   [
+    "crescent",
+    "chevron"
+   ],
+   15,
+   "diagonal"
+  ]
+ },
+ "confirmatory_families": "familiar pair + frozen polygons (2*i, 2*i+1) mod 8 per scene i; size 15; cardinal",
+ "frozen_polygon_sha256": {
+  "polygon_0": "634abb9defd7568ffbec9921e2841e385b62c37de9c0a414198004e495c91792",
+  "polygon_1": "2de02c0a724e15d74fd6da617a46ce68dd7a9e411150a74c29f36a648d5d45cb",
+  "polygon_2": "cb8bacd8c45921f10cedc88a6e560123d433caff053ed6fdc2a59e9907626ed7",
+  "polygon_3": "c5a4df9114ec3a9d263f6bed7690fccb8b45520a25272ec731b6e0759addda77",
+  "polygon_4": "48d3bce6095c842e41794750614c5cb87d1d4d02555fea33a00a41c91ac63992",
+  "polygon_5": "ca0454270f4149aa4ed6c66facb8a72f7030a96a53a18b68e30b3f5728e78600",
+  "polygon_6": "c67c1cf067b5e3975ee59b92551960a412a76179c0f38de0f51621fbc1068112",
+  "polygon_7": "16dce4f8c5e2eb74ce82f6685052e4a52e73a67d9ba8962e0c442bea992b5882"
+ },
+ "conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "cvae_samples": 4,
+ "forecast_prefixes": [
+  4,
+  8
+ ],
+ "horizons": 4,
+ "familiar_like": "a mask whose best IoU with any placed square/triangle (size 15) is >= 0.9",
+ "truth_match": "a CVAE sample with full-image IoU >= 0.9 against the true occupancy",
+ "novelty_scores": {
+  "static_misfit": "per frame, best single square/triangle placement under the frame-only evidence vs the thresholded visible perception (non-privileged)",
+  "trajectory_misfit": "same, but with the best whole familiar trajectory (Stage 7.5 catalog, cardinal motion) under the learned likelihood",
+  "cvae_unseen_diversity": "mean pairwise Hamming distance of CVAE samples in the strip (first seed)",
+  "temporal_unseen_entropy": "mean Bernoulli entropy of the temporal model in the strip (first seed)"
+ },
+ "references": {
+  "familiar": "PRIVILEGED simulator reference with square/triangle size 15, cardinal motion (misspecified on shifts)",
+  "family_oracle": "PRIVILEGED simulator reference that knows the true family's templates, size and motion"
+ },
+ "metrics": [
+  "temporal_unseen_balanced_brier",
+  "temporal_deep_balanced_brier",
+  "temporal_unseen_iou",
+  "temporal_unseen_recall",
+  "temporal_completion_agreement",
+  "temporal_truth_agreement",
+  "frame_unseen_balanced_brier",
+  "cvae_best_unseen_iou",
+  "cvae_coverage90",
+  "cvae_familiar_like_rate",
+  "cvae_truth_match_rate",
+  "cvae_valid_rate",
+  "cvae_unseen_diversity",
+  "structured_unseen_balanced_brier",
+  "reference_familiar_unseen_balanced_brier",
+  "family_oracle_unseen_balanced_brier",
+  "forecaster_future_balanced_brier",
+  "trajectory_cvae_coverage",
+  "structured_rollout_future_balanced_brier",
+  "family_oracle_future_balanced_brier",
+  "static_misfit",
+  "trajectory_misfit",
+  "temporal_unseen_entropy"
+ ],
+ "bootstrap": {
+  "replicates": 50,
+  "seed": 760900
+ },
+ "confirmatory_hypotheses": {
+  "C1": "temporal unseen balanced Brier worse on polygons than familiar (paired difference interval > 0)",
+  "C2": "on polygons, CVAE familiar-like rate exceeds truth-match rate (paired difference interval > 0)",
+  "C3": "trajectory-misfit AUROC (polygons vs familiar) > 0.5 with bootstrap interval excluding 0.5"
+ }
+}

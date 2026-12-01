@@ -1,0 +1,92 @@
+{
+ "label": "EXPLORATORY, post hoc; not prespecified",
+ "results": {
+  "contrast_quantiles_all_scenes": {
+   "0.0": 0.12376160178892961,
+   "0.1": 0.22694475378747064,
+   "0.5": 0.3831080344967393,
+   "0.9": 0.5188154829016665,
+   "1.0": 0.6563608528413826
+  },
+  "reference_temporal_unseen_brier": {
+   "scenes": 720,
+   "scenes_with_cost_above_1e-6": 34,
+   "median_contrast_costly_scenes": 0.29125457431669444,
+   "median_contrast_other_scenes": 0.38603602191274555,
+   "share_of_total_cost_in_lowest_contrast_decile": 0.07951003313064575,
+   "mean_cost_lowest_contrast_decile": 7.798927981639281e-05,
+   "mean_cost_other_scenes": 0.00010032046702690423,
+   "spearman_cost_vs_contrast": -0.060003909472561984
+  },
+  "reference_temporal_unseen_balanced_brier": {
+   "scenes": 503,
+   "scenes_with_cost_above_1e-6": 44,
+   "median_contrast_costly_scenes": 0.3070537373844916,
+   "median_contrast_other_scenes": 0.3944466571185076,
+   "share_of_total_cost_in_lowest_contrast_decile": 0.0763658955693245,
+   "mean_cost_lowest_contrast_decile": 0.00040355458622798324,
+   "mean_cost_other_scenes": 0.0005387342534959316,
+   "spearman_cost_vs_contrast": -0.06103824784172974
+  },
+  "reference_frame_unseen_brier": {
+   "scenes": 720,
+   "scenes_with_cost_above_1e-6": 62,
+   "median_contrast_costly_scenes": 0.2959420565176042,
+   "median_contrast_other_scenes": 0.38947877674995157,
+   "share_of_total_cost_in_lowest_contrast_decile": 0.4138926565647125,
+   "mean_cost_lowest_contrast_decile": 6.468709034379572e-05,
+   "mean_cost_other_scenes": 1.017804788716603e-05,
+   "spearman_cost_vs_contrast": -0.13566319893878395
+  },
+  "reference_frame_unseen_balanced_brier": {
+   "scenes": 503,
+   "scenes_with_cost_above_1e-6": 83,
+   "median_contrast_costly_scenes": 0.3137588969735636,
+   "median_contrast_other_scenes": 0.39658192460720637,
+   "share_of_total_cost_in_lowest_contrast_decile": 0.3406282067298889,
+   "mean_cost_lowest_contrast_decile": 0.0001558925287099555,
+   "mean_cost_other_scenes": 3.330787149025127e-05,
+   "spearman_cost_vs_contrast": -0.14112385071094963
+  },
+  "v2_temporal_unseen_brier": {
+   "scenes": 720,
+   "scenes_with_cost_above_1e-6": 306,
+   "median_contrast_costly_scenes": 0.3631127659443743,
+   "median_contrast_other_scenes": 0.3977872971051357,
+   "share_of_total_cost_in_lowest_contrast_decile": 0.24815571308135986,
+   "mean_cost_lowest_contrast_decile": 0.0005256475415080786,
+   "mean_cost_other_scenes": 0.00017695208953227848,
+   "spearman_cost_vs_contrast": -0.1830005780618147
+  },
+  "v2_temporal_unseen_balanced_brier": {
+   "scenes": 503,
+   "scenes_with_cost_above_1e-6": 316,
+   "median_contrast_costly_scenes": 0.3703922314991654,
+   "median_contrast_other_scenes": 0.40252849977500293,
+   "share_of_total_cost_in_lowest_contrast_decile": 0.22979778051376343,
+   "mean_cost_lowest_contrast_decile": 0.003016670234501362,
+   "mean_cost_other_scenes": 0.001115985563956201,
+   "spearman_cost_vs_contrast": -0.1407113192595518
+  },
+  "v2_frame_only_unseen_brier": {
+   "scenes": 720,
+   "scenes_with_cost_above_1e-6": 244,
+   "median_contrast_costly_scenes": 0.36160004798031953,
+   "median_contrast_other_scenes": 0.3942675760849178,
+   "share_of_total_cost_in_lowest_contrast_decile": 0.32796812057495117,
+   "mean_cost_lowest_contrast_decile": 0.0002518336405046284,
+   "mean_cost_other_scenes": 5.733627767767757e-05,
+   "spearman_cost_vs_contrast": -0.1985742642250467
+  },
+  "v2_frame_only_unseen_balanced_brier": {
+   "scenes": 503,
+   "scenes_with_cost_above_1e-6": 292,
+   "median_contrast_costly_scenes": 0.3758916436518545,
+   "median_contrast_other_scenes": 0.40252849977500293,
+   "share_of_total_cost_in_lowest_contrast_decile": 0.21798314154148102,
+   "mean_cost_lowest_contrast_decile": 0.0012907299678772688,
+   "mean_cost_other_scenes": 0.0005110935890115798,
+   "spearman_cost_vs_contrast": -0.11368225856396434
+  }
+ }
+}

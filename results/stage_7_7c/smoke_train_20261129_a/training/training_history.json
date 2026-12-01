@@ -1,0 +1,15 @@
+{
+ "temporal_s799815": {
+  "selected_epoch": 1,
+  "history": [
+   {
+    "epoch": 1,
+    "train_bce": 0.38294193148612976,
+    "unseen_brier": 0.07232746107753737,
+    "bce": 0.24691031376520792,
+    "seconds": 1.1505436897277832
+   }
+  ],
+  "selected_validation_unseen_brier": 0.07232746107753737
+ }
+}

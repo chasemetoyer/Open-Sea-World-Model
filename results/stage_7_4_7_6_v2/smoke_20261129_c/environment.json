@@ -1,0 +1,44 @@
+{
+ "python": "3.12.12",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": null,
+ "source_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_benchmark_v2.py": "a3a16c5ec4fbd64ff1fde51186e8774f2cea561b14eded9bffc620c8ca5fb059",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_reference.py": "d65897264560934c0c9b4d0dbdf91ec389accb2d6890daa69ce8f8707444b182",
+  "src/underwater_reference_v2.py": "ac64d5d7c5e8aacbb4a25a2a692fbe7bfd177d3279b971bdcf4cf6b7aa89888f",
+  "src/underwater_metrics.py": "68ccd7bd29b7f1a4ef33ba832004d44adaab3bde680f465e2cd659a56547bd1c",
+  "src/underwater_generative.py": "3cc6c0982dbdc8b003caaf7b0e316eba2bd4c3f130042fc45488b4978c6056e1",
+  "src/underwater_forecast.py": "3701725b9d81ead0da09c3d039a0717037f17794e888707732c7ef490e17ce6b",
+  "src/underwater_discovery.py": "32e9a80f9f5651bb2b0838f4ff05b7b092e20a2a3ec077b9b7c98a5d5673d430",
+  "src/underwater_retest_v2.py": "cd71d97f34360904144e190fcd0abfd4b48d78162785f430211620647c322b39",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_3.py": "5b310f39a2888160e695fb013ba3a77fba9dffb7259498ca8b61a351b3888222",
+  "experiments/stage_7_4.py": "cefae179306982ddbade215e11c29f90f623da6cdf61a5b1e428e35770160f6e",
+  "experiments/stage_7_4_7_6_v2_train.py": "64b4efe2f0349ffc87653b10534c3655978ec47838cab4dd035bcab56f9ecdf2",
+  "experiments/stage_7_4_7_6_v2.py": "36823d19eabeaf3c952f48aa0ac2e54297b167e9f0a443015631b902893cc725",
+  "experiments/stage_7_4_7_6_v2_pilot.py": "3d3e63db53388ad6109e0f7a78584487c5b4f538e7a82e1faf1ddc0cf576c0cc",
+  "tests/test_stage_7_4_7_6_v2.py": "a51dbc2a920b936fd14aca84445c3296a7d088948cadcdaeca9c1d71e63c9d90"
+ },
+ "checkpoint_sha256": {
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/frame_only_forecaster_seed74011.pt": "005b4c5f896f54024db36b7ee948f44b2acd062662077c4fadbc5d6062b189e7",
+  "results/stage_7_4_7_6_v2/smoke_20261129_c/training/checkpoints/frame_only_forecaster_seed74011.pt": "e3452ac57da5e366b9e93e1f612b32a0325039937b419012d812bf1b7260f4de",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/temporal_forecaster_seed74021.pt": "89b6216016d3f6825f1bf7c2b00659191a8423465f68ea760036a2a7a7c242c4",
+  "results/stage_7_4_7_6_v2/smoke_20261129_c/training/checkpoints/temporal_forecaster_seed74021.pt": "356b9ea5764661af2f11b90abeee4c18eee17d21628da5e8e2964bc3e9815366",
+  "results/stage_7_4/20261128_prediction_v1/checkpoints/trajectory_cvae_seed74031.pt": "d5b494987195fb58908ca0c44cba7a57bb312624a73f20f5a0671ee634e158cc",
+  "results/stage_7_4_7_6_v2/smoke_20261129_c/training/checkpoints/trajectory_cvae_seed74031.pt": "b73ee15f16d6caead0cd1c4e3f301aecce08dee50b06fe1959605afe8431999c",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/frame_only_seed72011.pt": "4eb751278638217f6428ac6dc86c16c289ca47fe3242d2b76ef0a7f7525347f1",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/frame_only_seed72011.pt": "2ea0dab7cf77ced25121b78c20892df8261ad1f38a1ca5d8c164df650f5c0d32",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/temporal_seed72011.pt": "3c66d3449d0074d46e3044fed7ecc9c8688842120d775fac54cf3c13ed618aec",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0"
+ }
+}

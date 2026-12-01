@@ -1,0 +1,11 @@
+{
+ "baselines.json": "045d386d490d92b2a5f82a8a2c6fef3f799c89c3a363006c3ccd510eaeaa7cf7",
+ "checkpoints/frame_only_seed820611.pt": "1cb784ed2cae604a2777dc8a66bc8e632e6bf10ad305b97758cacbc0fbb09c52",
+ "checkpoints/temporal_seed820611.pt": "5a95bd3e34d9cbb9c4da193d240c0fa05fab907c1d9c2c75ac09215945eb3b59",
+ "coordinate_prior.npy": "f0a98706d994ebb78ddd0e5d6b4d7e14c5bb4f654b5017e5b1e424f44d3d5f29",
+ "dataset_conditions.json": "e7fe4b592b53202214954df88eaf530422be365fbd4f2a5ed869073bfba44012",
+ "dataset_sha256.json": "aea7f795ab3948c8580e2b15004ca9b4d1cd7c0246bec7c5dddaea92bf786414",
+ "training_environment.json": "bebf787ae37086e230e5caa46fc2b1dfc7adadc37a72f838a44483d8ce7e0946",
+ "training_history.json": "848681a367abce97d9f7db1e8df358092dbf0a670f54100cbe7330cf9eae49cf",
+ "training_protocol_used.json": "1df3cecdead377e9524d88c2f8755faebfb2910e60d9e2a8dae8abf16a194d2f"
+}

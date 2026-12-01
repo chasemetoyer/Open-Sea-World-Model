@@ -1,0 +1,12 @@
+{
+ "checkpoints/frame_only_seed72011.pt": "2ea0dab7cf77ced25121b78c20892df8261ad1f38a1ca5d8c164df650f5c0d32",
+ "checkpoints/frame_only_seed72012.pt": "db3d3694b74094aa401c10aab96949b897c2090296db79dff1eae2f1b7361acb",
+ "checkpoints/frame_only_seed72013.pt": "920d5811578cfcd6fe263f16e0cde486331a6647a29a0137545fadddc21ca9f7",
+ "checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0",
+ "checkpoints/temporal_seed72012.pt": "68e0243a5fd98a484d60808f49a50c73892c164249c9b93ea7ec8aad3138769b",
+ "checkpoints/temporal_seed72013.pt": "97363a143bd8e2abebecc1ec62fe228db0f7e703b9ce4fce55e0395cf95bb78d",
+ "dataset_sha256.json": "bb00326f7dea75a480c31a8041663a1cd01dbee4708e342b0d3de5b46360f9a9",
+ "training_environment.json": "d33561aae18f599018de595d091e2476b177bcc32cf3805127efbe8e97b24cc6",
+ "training_history.json": "2ae15288316490f6c60e9f0b8354427c7b9dcb26fa0f58279696353fefdbbb21",
+ "training_protocol_used.json": "69ecf52848e27b74a3f4255b71f295b8e8b2df6e9fd0d9d7525e1df00503f3dc"
+}

@@ -1,0 +1,215 @@
+scene 1/6 (30.4 s)
+scene 2/6 (31.8 s)
+scene 3/6 (35.0 s)
+scene 4/6 (32.1 s)
+scene 5/6 (31.3 s)
+scene 6/6 (29.8 s)
+{
+ "standard": {
+  "shadow_brier": {
+   "familiar": {
+    "network": 0.004827936447544566,
+    "hybrid": 0.005857732520821099,
+    "smooth": 0.058620632786544766,
+    "library": 0.03612016409627713,
+    "library_familiar": 0.04860614631024553,
+    "library_perfect": 0.03297972710434144,
+    "family_oracle": 0.004252554500656946
+   },
+   "polygons": {
+    "network": 0.15015925269744412,
+    "hybrid": 0.1493255500568744,
+    "smooth": 0.028443600528978298,
+    "library": 0.03821055155153933,
+    "library_familiar": 0.04026327400960468,
+    "library_perfect": 0.030438432316990376,
+    "family_oracle": 1.16357232401716e-133
+   },
+   "scale_10": {
+    "network": 0.10890472747177454,
+    "hybrid": 0.10785433461144103,
+    "smooth": 0.04081305737843439,
+    "library": 0.03112298418106303,
+    "library_familiar": 0.044314747093723864,
+    "library_perfect": 0.022603603402330336,
+    "family_oracle": 0.00323744646410144
+   },
+   "scale_20": {
+    "network": 0.10613412534077869,
+    "hybrid": 0.10476210583825787,
+    "smooth": 0.09286500389073885,
+    "library": 0.06705713311686799,
+    "library_familiar": 0.24546816039241257,
+    "library_perfect": 0.03523572197770425,
+    "family_oracle": 0.00540282875528578
+   },
+   "geometry": {
+    "network": 0.17305390277081897,
+    "hybrid": 0.17114061723669868,
+    "smooth": 0.06916379307615762,
+    "library": 0.07801187051366147,
+    "library_familiar": 0.08388237341135536,
+    "library_perfect": 0.07214869963810365,
+    "family_oracle": 8.04309795281401e-127
+   },
+   "motion": {
+    "network": 0.0029574753078751323,
+    "hybrid": 0.00394001138063836,
+    "smooth": 0.05499661106187384,
+    "library": 0.03658463564888271,
+    "library_familiar": 0.04554793837548625,
+    "library_perfect": 0.027077725933103584,
+    "family_oracle": 0.0022748975032647733
+   },
+   "combined": {
+    "network": 0.15966669142104972,
+    "hybrid": 0.1585513570791212,
+    "smooth": 0.06800327819093238,
+    "library": 0.07413637714243392,
+    "library_familiar": 0.07893103073130808,
+    "library_perfect": 0.06477668913084805,
+    "family_oracle": 7.38769086637016e-127
+   },
+   "compositions": {
+    "network": 0.10709601144335994,
+    "hybrid": 0.10671419562778289,
+    "smooth": 0.039213294586889075,
+    "library": 0.0431466307005424,
+    "library_familiar": 0.04599933043547083,
+    "library_perfect": 0.040933222597237695,
+    "family_oracle": 1.0385064683642689e-113
+   },
+   "unfamiliar_pooled": {
+    "network": 0.1046071530878352,
+    "hybrid": 0.10380588154064978,
+    "smooth": 0.06508881072751056,
+    "library": 0.055226980076319425,
+    "library_familiar": 0.11407378415310271,
+    "library_perfect": 0.03976591433296737,
+    "family_oracle": 0.0024977937834128497
+   },
+   "shape_unfamiliar": {
+    "network": 0.16107591859734224,
+    "hybrid": 0.15978703684273812,
+    "smooth": 0.055957099035686526,
+    "library": 0.0641232370234677,
+    "library_familiar": 0.06840981310436471,
+    "library_perfect": 0.05641039966309112,
+    "family_oracle": 5.282139408476819e-127
+   },
+   "size_or_motion": {
+    "network": 0.07190235903891509,
+    "hybrid": 0.07138349478832787,
+    "smooth": 0.07037758847040176,
+    "library": 0.05007456973694738,
+    "library_familiar": 0.14052080765591676,
+    "library_perfect": 0.030125992867350734,
+    "family_oracle": 0.003944431239112798
+   }
+  }
+ },
+ "degraded": {
+  "shadow_brier": {
+   "familiar": {
+    "network": 0.0045357912701726785,
+    "hybrid": 0.005626618334850395,
+    "smooth": 0.08377643447626583,
+    "library": 0.07598046349634303,
+    "library_familiar": 0.05856176722462301,
+    "library_perfect": 0.03297972710434144,
+    "family_oracle": 0.004252554500656946
+   },
+   "polygons": {
+    "network": 0.1450969086629328,
+    "hybrid": 0.1435389030727347,
+    "smooth": 0.027542420452411072,
+    "library": 0.03513909202494194,
+    "library_familiar": 0.03965019538764153,
+    "library_perfect": 0.030438432316990376,
+    "family_oracle": 1.16357232401716e-133
+   },
+   "scale_10": {
+    "network": 0.10815777264051768,
+    "hybrid": 0.10509754153129815,
+    "smooth": 0.05827787938431005,
+    "library": 0.04133441256308316,
+    "library_familiar": 0.049787762355571814,
+    "library_perfect": 0.022603603402330336,
+    "family_oracle": 0.00323744646410144
+   },
+   "scale_20": {
+    "network": 0.11027710152738832,
+    "hybrid": 0.11015138667442488,
+    "smooth": 0.11171680385423083,
+    "library": 0.08653807064877005,
+    "library_familiar": 0.2485109183266559,
+    "library_perfect": 0.03523572197770425,
+    "family_oracle": 0.00540282875528578
+   },
+   "geometry": {
+    "network": 0.16880701780024537,
+    "hybrid": 0.16534399884538098,
+    "smooth": 0.06307812245757101,
+    "library": 0.07148771561319106,
+    "library_familiar": 0.08091221368860634,
+    "library_perfect": 0.07214869963810365,
+    "family_oracle": 8.04309795281401e-127
+   },
+   "motion": {
+    "network": 0.0028847478788255167,
+    "hybrid": 0.005627175266193722,
+    "smooth": 0.08310162402737283,
+    "library": 0.07895694916645045,
+    "library_familiar": 0.05585186592911381,
+    "library_perfect": 0.027077725933103584,
+    "family_oracle": 0.0022748975032647733
+   },
+   "combined": {
+    "network": 0.1557862852531163,
+    "hybrid": 0.15307367400015207,
+    "smooth": 0.06008422692643181,
+    "library": 0.06783723977960436,
+    "library_familiar": 0.07707392435695985,
+    "library_perfect": 0.06477668913084805,
+    "family_oracle": 7.38769086637016e-127
+   },
+   "compositions": {
+    "network": 0.10355988362652054,
+    "hybrid": 0.10334022007057342,
+    "smooth": 0.039711372109807616,
+    "library": 0.04429337680846537,
+    "library_familiar": 0.04582425885771509,
+    "library_perfect": 0.040838209074317317,
+    "family_oracle": 1.0385064683642689e-113
+   },
+   "unfamiliar_pooled": {
+    "network": 0.10414906908956645,
+    "hybrid": 0.10338147668682575,
+    "smooth": 0.07696087940094544,
+    "library": 0.06938230432032634,
+    "library_familiar": 0.11716519054278726,
+    "library_perfect": 0.03976591433296737,
+    "family_oracle": 0.0024977937834128497
+   },
+   "shape_unfamiliar": {
+    "network": 0.1567038805348976,
+    "hybrid": 0.15410756894337072,
+    "smooth": 0.05084465474284555,
+    "library": 0.058764152448459527,
+    "library_familiar": 0.06657801735594189,
+    "library_perfect": 0.05641039966309112,
+    "family_oracle": 5.282139408476819e-127
+   },
+   "size_or_motion": {
+    "network": 0.07371110450700424,
+    "hybrid": 0.07400264424400355,
+    "smooth": 0.09208651108550364,
+    "library": 0.07553197780824943,
+    "library_familiar": 0.14646356577137787,
+    "library_perfect": 0.030125992867350734,
+    "family_oracle": 0.003944431239112798
+   }
+  }
+ }
+}
+exit=0

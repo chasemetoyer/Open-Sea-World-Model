@@ -1,0 +1,15 @@
+{
+ "baselines.json": "cabccfeb4af8f1dc0dbcea6eadf150974b5399c6231ac79127c1a47702768998",
+ "checkpoints/frame_only_seed820611.pt": "66033bd038ab1e7d775348b06e239d7a5822394971ae55d06b170d486aa1919a",
+ "checkpoints/frame_only_seed820612.pt": "b4986628251c14695c98842a37b5cbfaf1784b3974411148f32e88271c8c86cc",
+ "checkpoints/frame_only_seed820613.pt": "94f60757acd9cf03f59d13f7633ac901f649f0419e00ae8d45a56850ea419bbd",
+ "checkpoints/temporal_seed820611.pt": "5fca412101cdacaa84566cc899be1556668e8e7eb632a0ec4a6ca2e7373114ca",
+ "checkpoints/temporal_seed820612.pt": "e860510a1e47ce31b5b24c97b098aa6df764c11ce233363b0dd9007f22e844a8",
+ "checkpoints/temporal_seed820613.pt": "36c738640e43724e9a670254f0034032dc4482a6a5611d6d7db16a83cdb4c141",
+ "coordinate_prior.npy": "8dbf3877c0f230eb22a0878ae95973cbe76be92b798098000a255b017fdb65f4",
+ "dataset_conditions.json": "565fbc11b02f4f11863f707703014570c41b4ccf3cf366f5059a3952332d5172",
+ "dataset_sha256.json": "80cd1fd193afde286471f47ac330a5e86aaae6463fa94c0679478cd11f2af335",
+ "training_environment.json": "e2c624c35f36e63bc09d6e95790a3a4f14fed4f8f709fd4306fbd1891fec73fa",
+ "training_history.json": "ab98e17477ca81f105d6a470bbb56e6ea780b8f76b7438dc85ecd4a2e9e7cdea",
+ "training_protocol_used.json": "93a88cc79420cc4658e6ecc7c662036ebe59a14a5b0f71c7912556ff77a0f65c"
+}

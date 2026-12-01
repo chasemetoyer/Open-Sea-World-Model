@@ -1,0 +1,201 @@
+{
+ "stage": "7.5",
+ "version": 1,
+ "smoke": true,
+ "test_seed": 799750,
+ "test_scenes": 2,
+ "shapes": [
+  "square",
+  "triangle"
+ ],
+ "conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "occlusion_fractions": [
+  0.1,
+  0.25,
+  0.4
+ ],
+ "agents": [
+  {
+   "frame_only": "results/stage_7_2/20261128_perception_v1/checkpoints/frame_only_seed72011.pt",
+   "structured": "results/stage_7_3/smoke_20261128_c/checkpoints/structured_seed73021.pt"
+  }
+ ],
+ "scenarios": {
+  "standard": "unmodified sensor packets",
+  "blackout": "frames 3, 4, 5 fully invalid (temporary loss of visibility; reappears at frame 6)",
+  "conflict": "frames 4, 5 replaced by the same scene rendered with the other familiar shape (conflicting evidence)"
+ },
+ "priors": {
+  "correct": 0.95,
+  "neutral": 0.5,
+  "incorrect": 0.25,
+  "strongly_incorrect": 0.05
+ },
+ "prior_form": "P(true template) as given, uniform over positions and velocities within each template",
+ "particles": 32,
+ "proposal_uniform_mixture": 0.1,
+ "ess_threshold": 0.5,
+ "methods": {
+  "fresh": "importance sampling from the amortized proposal each frame, full-history target",
+  "persistent": "sampled from the prior at frame 0, reweighted only",
+  "resample": "persistent + multinomial resampling when ESS < N/2",
+  "regenerative": "resample + one independent Metropolis-Hastings move per particle per frame",
+  "exact": "enumeration of all 60,000 hypotheses under the same learned likelihood and prior",
+  "reference": "PRIVILEGED enumeration under the simulator likelihood (known renderer), same prior"
+ },
+ "budget": "every particle method: N proposals and 2N full-history target evaluations per frame (discarded by persistent/resample)",
+ "likelihood": "tempered learned evidence: beta * sum over visible pixels in the mask of [logit q - logit base], q = Stage 7.2 frame-only output, base = 0.05",
+ "beta_calibration": {
+  "grid": [
+   0.0001,
+   0.0003,
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "data": "first 16 validation episodes",
+  "rule": "smallest beta whose mean exact log p(true trajectory at the last frame) is within 0.05 nats of the grid maximum"
+ },
+ "near_true": "same template, same velocity, position within 1 pixel (Chebyshev) at that frame",
+ "failure_modes": "for a final P(true template) <= 0.5: exact also fails -> evidence/model; near-true never generated -> cannot generate; proposed but never accepted (regenerative) -> cannot accept; present earlier but not at the end -> cannot retain; else insufficient probability",
+ "frame_metrics": [
+  "p_true_template",
+  "p_true_trajectory",
+  "near_true_present",
+  "true_present",
+  "ever_generated",
+  "ever_proposed",
+  "ess",
+  "unique",
+  "occupancy_brier",
+  "placement_tv"
+ ],
+ "bootstrap": {
+  "replicates": 50,
+  "seed": 750900
+ },
+ "contrasts": [
+  {
+   "id": "H1_regenerative_vs_persistent_recovery",
+   "first": "regenerative",
+   "second": "persistent",
+   "prior": "strongly_incorrect",
+   "scenario": "standard",
+   "metric": "final_p_true_template"
+  },
+  {
+   "id": "H1_regenerative_vs_resample_recovery",
+   "first": "regenerative",
+   "second": "resample",
+   "prior": "strongly_incorrect",
+   "scenario": "standard",
+   "metric": "final_p_true_template"
+  },
+  {
+   "id": "H1_regenerative_vs_fresh_recovery",
+   "first": "regenerative",
+   "second": "fresh",
+   "prior": "strongly_incorrect",
+   "scenario": "standard",
+   "metric": "final_p_true_template"
+  },
+  {
+   "id": "H2_regenerative_vs_fresh_brier",
+   "first": "regenerative",
+   "second": "fresh",
+   "prior": "neutral",
+   "scenario": "standard",
+   "metric": "mean_occupancy_brier"
+  },
+  {
+   "id": "H2_regenerative_vs_exact_brier",
+   "first": "regenerative",
+   "second": "exact",
+   "prior": "neutral",
+   "scenario": "standard",
+   "metric": "mean_occupancy_brier"
+  },
+  {
+   "id": "H3_blackout_retention",
+   "first": "regenerative",
+   "second": "resample",
+   "prior": "neutral",
+   "scenario": "blackout",
+   "metric": "final_p_true_template"
+  },
+  {
+   "id": "H4_conflict_resistance",
+   "first": "regenerative",
+   "second": "resample",
+   "prior": "neutral",
+   "scenario": "conflict",
+   "metric": "final_p_true_template"
+  },
+  {
+   "id": "H4_conflict_dip",
+   "first": "regenerative",
+   "second": "exact",
+   "prior": "neutral",
+   "scenario": "conflict",
+   "metric": "conflict_min_p_true_template"
+  },
+  {
+   "id": "H5_learned_vs_reference",
+   "first": "exact",
+   "second": "reference",
+   "prior": "strongly_incorrect",
+   "scenario": "standard",
+   "metric": "final_p_true_template"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[04:34:22] Stage 8.5 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_5/smoke_20261201_a (mode=smoke, device=mps, attempt 1)
+[04:34:38] optical and acoustic systems, calibrations and references ready (16 s)
+[04:35:20] evaluated scene 1/2 (42 s)
+[04:36:03] evaluated scene 2/2 (84 s)
+[04:36:03] evaluation finished in 84 s
+[04:36:03] done: {'P1_new_information': 'acoustic better', 'P2_sensing_vs_camera_memory': 'optical better', 'P3_camera_advantage': 'optical better', 'P4_prior_only': 'acoustic better'}

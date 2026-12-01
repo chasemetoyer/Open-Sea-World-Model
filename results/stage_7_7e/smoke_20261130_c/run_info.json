@@ -1,0 +1,14 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 0,
+  "changed_files": []
+ },
+ "verdicts": {
+  "R1_novelty_adds_to_a_fixed_prior": "contradicted",
+  "R2_arbiter_beats_verification_alone": "contradicted",
+  "R3_arbiter_beats_best_single_source": "contradicted",
+  "R4_arbitration_gap": "less_than_half_closed",
+  "R5_how_much": "less_than_half"
+ }
+}

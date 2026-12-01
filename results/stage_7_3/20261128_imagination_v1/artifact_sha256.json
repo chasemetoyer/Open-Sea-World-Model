@@ -1,0 +1,23 @@
+{
+ "REPORT.md": "40c468469bb185479e99fe4a122fdaefde9908aa5b62a3e8424d7336f0b12395",
+ "checkpoints/cvae_seed73011.pt": "210887c70b4fd53010c9b083952aa4c6df18acedd52e3c3995280f96f8f955d4",
+ "checkpoints/cvae_seed73012.pt": "87b699f9b723a72fbebb9cda9f8e37a5635dd6e5eaa5a5bc8ebf7fea09aad6a4",
+ "checkpoints/cvae_seed73013.pt": "59e957a26549606bb9cce479fe1f96de6b9d2a5aaee0f13c75e9b64e986d2b97",
+ "checkpoints/structured_seed73021.pt": "b2529e152dd1f59ed8b48a835606729198bcebf31f7e7989de2f43ac656e18b1",
+ "checkpoints/structured_seed73022.pt": "89ef2859ed040958b0f0bdf96b9c3e9e788e38551a399ecfdd6cdb53cb8f1943",
+ "checkpoints/structured_seed73023.pt": "ad1651ca63f39f0c1a2764e87c1e79dfeea46daf0d523393cb01dd7aa8e90079",
+ "dataset_sha256.json": "bae15dd1e46f3894f8b069a47dc56dcf37984ca5e8fe359947ff9d88fa73209b",
+ "environment.json": "1dcb8b3915911c97507c82470aa59d27734beae8075522f283926339f5edb041",
+ "environment_training.json": "e18eac29d73fa234d6b15d6ddafda3f195ec93b626c75de898f153729ce1eb58",
+ "examples.npz": "ba1a52f517cc7e405e849e89a7f7236d953b51eb4f277ee9120a5e54c456e12e",
+ "generator_comparison.png": "89704511fcc1de7b7e0356c64fbe1d0a5ad2956595a645f3ad1f6a29be1618b7",
+ "protocol_used.json": "4be46b9f3e86fe90bf24364687fd92d35cc4afe3b2ccd88b32b56781131354f1",
+ "raw_metrics.npz": "293ccf329befc2d00cf4ec27efd6ff1ff89a25c9ce231e7b9afd5808a402b079",
+ "run_info.json": "3fe2d93538714c576eb4cd67503b1c88bad4dbf838932b76dea67c840ec06a95",
+ "samples_scene0_crescent.png": "fdacacf89f87da3170e855ce4486a392c8cb6e4a5ae719cf57c5771c39cdc360",
+ "samples_scene0_square.png": "46e5b27ece69db6fbc466435faf7778f9c5d9532abbaf9f35b2cb847a69acaf6",
+ "samples_scene1_crescent.png": "da11ce4e6cbb8c5f10fe1c6de2bc29b8ce11fc2be9309664ed9d47aee696e288",
+ "samples_scene1_square.png": "ba1708a339296e5bde8ebb5e6f8ea8cc87aa134cd615af4e7fad80570dbfb863",
+ "summary.json": "6abfeb1a8f887b317c0ed34eac75e61fc3a62c8191601d62bbb142b46862b743",
+ "training_history.json": "e7a0d2616a51dcdd3a392d755e4629a5f1c936215dfc1afec7ad017b088c3efc"
+}

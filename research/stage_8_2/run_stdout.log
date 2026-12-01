@@ -1,0 +1,18 @@
+[18:08:20] Stage 8.2 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_2/20261130_sonar_perception_v1 (mode=test, device=mps)
+[18:08:49] models and perfect-geometry catalogs ready (29 s)
+[18:09:01] evaluated scene 1/48 (12 s)
+[18:09:46] evaluated scene 5/48 (57 s)
+[18:10:32] evaluated scene 9/48 (103 s)
+[18:11:18] evaluated scene 13/48 (150 s)
+[18:12:03] evaluated scene 17/48 (195 s)
+[18:12:51] evaluated scene 21/48 (242 s)
+[18:13:38] evaluated scene 25/48 (290 s)
+[18:14:25] evaluated scene 29/48 (336 s)
+[18:15:11] evaluated scene 33/48 (382 s)
+[18:15:57] evaluated scene 37/48 (428 s)
+[18:16:44] evaluated scene 41/48 (475 s)
+[18:17:32] evaluated scene 45/48 (523 s)
+[18:18:08] evaluated scene 48/48 (559 s)
+[18:18:09] evaluation finished in 559 s
+[18:18:11] done: {'P1': 'supported', 'P2': 'descriptive (gap reported)', 'P3': 'supported'}
+exit=0

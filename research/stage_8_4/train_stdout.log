@@ -1,0 +1,51 @@
+[23:53:53] Stage 8.4 training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_4/20261130_imagination_v1/training (smoke=False, device=mps)
+[23:58:45] generated 4096 training and 512 validation grammar episodes; regenerated 512 familiar validation episodes (293 s)
+[23:59:17] temporal seed 840611 epoch 1: train 0.05715 val shadow Brier 0.044996 val BCE 0.02445
+[23:59:48] temporal seed 840611 epoch 2: train 0.02164 val shadow Brier 0.043714 val BCE 0.02154
+[00:00:20] temporal seed 840611 epoch 3: train 0.01963 val shadow Brier 0.042466 val BCE 0.02042
+[00:00:51] temporal seed 840611 epoch 4: train 0.01829 val shadow Brier 0.041947 val BCE 0.02009
+[00:01:22] temporal seed 840611 epoch 5: train 0.01757 val shadow Brier 0.039828 val BCE 0.01878
+[00:01:52] temporal seed 840611 epoch 6: train 0.01683 val shadow Brier 0.039721 val BCE 0.01890
+[00:02:23] temporal seed 840611 epoch 7: train 0.01611 val shadow Brier 0.039661 val BCE 0.01874
+[00:02:54] temporal seed 840611 epoch 8: train 0.01549 val shadow Brier 0.038398 val BCE 0.01814
+[00:03:24] temporal seed 840611 epoch 9: train 0.01479 val shadow Brier 0.038379 val BCE 0.01809
+[00:03:54] temporal seed 840611 epoch 10: train 0.01391 val shadow Brier 0.038417 val BCE 0.01819
+[00:04:25] temporal seed 840611 epoch 11: train 0.01313 val shadow Brier 0.040088 val BCE 0.01949
+[00:04:55] temporal seed 840611 epoch 12: train 0.01243 val shadow Brier 0.039946 val BCE 0.01955
+[00:05:26] temporal seed 840611 epoch 13: train 0.01185 val shadow Brier 0.040089 val BCE 0.01995
+[00:05:56] temporal seed 840611 epoch 14: train 0.01153 val shadow Brier 0.040248 val BCE 0.02012
+[00:06:27] temporal seed 840611 epoch 15: train 0.01137 val shadow Brier 0.040398 val BCE 0.02027
+[00:06:58] temporal seed 840612 epoch 1: train 0.06409 val shadow Brier 0.045845 val BCE 0.02449
+[00:07:28] temporal seed 840612 epoch 2: train 0.02142 val shadow Brier 0.044306 val BCE 0.02155
+[00:07:58] temporal seed 840612 epoch 3: train 0.01943 val shadow Brier 0.042400 val BCE 0.02035
+[00:08:28] temporal seed 840612 epoch 4: train 0.01835 val shadow Brier 0.041707 val BCE 0.02001
+[00:08:59] temporal seed 840612 epoch 5: train 0.01741 val shadow Brier 0.039940 val BCE 0.01888
+[00:09:29] temporal seed 840612 epoch 6: train 0.01681 val shadow Brier 0.039599 val BCE 0.01893
+[00:09:59] temporal seed 840612 epoch 7: train 0.01608 val shadow Brier 0.039144 val BCE 0.01848
+[00:10:29] temporal seed 840612 epoch 8: train 0.01543 val shadow Brier 0.040225 val BCE 0.01909
+[00:11:00] temporal seed 840612 epoch 9: train 0.01473 val shadow Brier 0.038053 val BCE 0.01805
+[00:11:30] temporal seed 840612 epoch 10: train 0.01403 val shadow Brier 0.038946 val BCE 0.01869
+[00:12:00] temporal seed 840612 epoch 11: train 0.01331 val shadow Brier 0.038403 val BCE 0.01850
+[00:12:30] temporal seed 840612 epoch 12: train 0.01257 val shadow Brier 0.039489 val BCE 0.01933
+[00:13:01] temporal seed 840612 epoch 13: train 0.01203 val shadow Brier 0.039566 val BCE 0.01949
+[00:13:31] temporal seed 840612 epoch 14: train 0.01170 val shadow Brier 0.039902 val BCE 0.01985
+[00:14:01] temporal seed 840612 epoch 15: train 0.01155 val shadow Brier 0.039976 val BCE 0.01993
+[00:14:31] temporal seed 840613 epoch 1: train 0.04899 val shadow Brier 0.043918 val BCE 0.02346
+[00:15:01] temporal seed 840613 epoch 2: train 0.02091 val shadow Brier 0.042826 val BCE 0.02141
+[00:15:32] temporal seed 840613 epoch 3: train 0.01918 val shadow Brier 0.042135 val BCE 0.02012
+[00:16:02] temporal seed 840613 epoch 4: train 0.01820 val shadow Brier 0.041466 val BCE 0.01971
+[00:16:32] temporal seed 840613 epoch 5: train 0.01745 val shadow Brier 0.040119 val BCE 0.01898
+[00:17:02] temporal seed 840613 epoch 6: train 0.01666 val shadow Brier 0.038580 val BCE 0.01822
+[00:17:33] temporal seed 840613 epoch 7: train 0.01601 val shadow Brier 0.038561 val BCE 0.01822
+[00:18:03] temporal seed 840613 epoch 8: train 0.01527 val shadow Brier 0.038071 val BCE 0.01789
+[00:18:33] temporal seed 840613 epoch 9: train 0.01454 val shadow Brier 0.038548 val BCE 0.01826
+[00:19:03] temporal seed 840613 epoch 10: train 0.01375 val shadow Brier 0.038941 val BCE 0.01884
+[00:19:33] temporal seed 840613 epoch 11: train 0.01285 val shadow Brier 0.039494 val BCE 0.01934
+[00:20:04] temporal seed 840613 epoch 12: train 0.01213 val shadow Brier 0.038715 val BCE 0.01899
+[00:20:34] temporal seed 840613 epoch 13: train 0.01155 val shadow Brier 0.039572 val BCE 0.01977
+[00:21:04] temporal seed 840613 epoch 14: train 0.01120 val shadow Brier 0.039974 val BCE 0.02016
+[00:21:34] temporal seed 840613 epoch 15: train 0.01104 val shadow Brier 0.040149 val BCE 0.02033
+[00:34:28] priors calibrated (774 s): library tau 1.0, library_familiar tau 512.0, library_perfect tau 2.0
+[00:36:22] eta 0.03 (interior False); gate a 0.0 b 1.0 epsilon 0.3333 verification False; fixed prior a -1.0986 epsilon 0.3333 verification False (887 s)
+[00:36:22] training done (2549 s)
+exit=0

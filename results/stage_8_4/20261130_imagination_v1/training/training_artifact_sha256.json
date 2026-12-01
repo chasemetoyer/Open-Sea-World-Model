@@ -1,0 +1,10 @@
+{
+ "calibration.json": "2b2440d0e27f370f4eb840a650488c4d47ad17f02e5414eb2479bfc1944d1408",
+ "checkpoints/broad_seed840611.pt": "d96cf0aa5280ea527444f993dd14b081788c17b7e06693bd43fb8db37663607a",
+ "checkpoints/broad_seed840612.pt": "ca0d0e0621221bc86b30b0e0cdab249d551c665cb640635d5ce4b7f5cb70eb1d",
+ "checkpoints/broad_seed840613.pt": "46896d3d6684ea877ce6286aaf84e4a044353dacd5cb2598b502110e1ef08060",
+ "dataset_sha256.json": "5cc5ce4fce9f961e818d70ba24ef0ecd439d788b3c7b34e0f2fd4729ce8f0ec4",
+ "training_environment.json": "a8edee8e07ea5cd90d9a54a6b030e0f99d5410925d55460e7122dff0fb0a552d",
+ "training_history.json": "051f85e78452f4094dbae45306a3d4a3007c4fd104ccc047d31091b8bb53a6f6",
+ "training_protocol_used.json": "d3279d1314406f544233f917524e40a0a66734ca95bba02e5506371005ef5ef0"
+}

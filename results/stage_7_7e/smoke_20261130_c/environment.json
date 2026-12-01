@@ -1,0 +1,52 @@
+{
+ "python": "3.12.12",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": null,
+ "source_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_benchmark_v2.py": "a3a16c5ec4fbd64ff1fde51186e8774f2cea561b14eded9bffc620c8ca5fb059",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_reference.py": "d65897264560934c0c9b4d0dbdf91ec389accb2d6890daa69ce8f8707444b182",
+  "src/underwater_reference_v2.py": "ac64d5d7c5e8aacbb4a25a2a692fbe7bfd177d3279b971bdcf4cf6b7aa89888f",
+  "src/underwater_metrics.py": "68ccd7bd29b7f1a4ef33ba832004d44adaab3bde680f465e2cd659a56547bd1c",
+  "src/underwater_generative.py": "3cc6c0982dbdc8b003caaf7b0e316eba2bd4c3f130042fc45488b4978c6056e1",
+  "src/underwater_forecast.py": "3701725b9d81ead0da09c3d039a0717037f17794e888707732c7ef490e17ce6b",
+  "src/underwater_discovery.py": "32e9a80f9f5651bb2b0838f4ff05b7b092e20a2a3ec077b9b7c98a5d5673d430",
+  "src/underwater_retest_v2.py": "cd71d97f34360904144e190fcd0abfd4b48d78162785f430211620647c322b39",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "src/underwater_completion.py": "4106ec9e35c02917029422b82e10f87defbd6761d0590c5a5295f01577eff3d5",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "src/underwater_compositional.py": "afff8cc9bff9c361e37ea90db67d36ffff9b2fbc03fe72f64f86850a8073fa78",
+  "src/underwater_verification.py": "8af5ac6fadbc16bc9faa6de30b8190f8bcfa7a42fa63b7daec54e715f9142038",
+  "src/underwater_arbitration.py": "990318c10faaeabcb745878a601b06ae87b1057d5ab045fc4601cb792b0acf86",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_3.py": "5b310f39a2888160e695fb013ba3a77fba9dffb7259498ca8b61a351b3888222",
+  "experiments/stage_7_4.py": "cefae179306982ddbade215e11c29f90f623da6cdf61a5b1e428e35770160f6e",
+  "experiments/stage_7_4_7_6_v2.py": "36823d19eabeaf3c952f48aa0ac2e54297b167e9f0a443015631b902893cc725",
+  "experiments/stage_7_4_7_6_v2_train.py": "64b4efe2f0349ffc87653b10534c3655978ec47838cab4dd035bcab56f9ecdf2",
+  "experiments/stage_7_7a.py": "d7f7680d64ed174445b202f2135f07aebdd28797e9b40197eff763416df3d7da",
+  "experiments/stage_7_7b.py": "6554adb46e47752087f15febc7095be2f9cdbcfcef112627c557c8193afdbb5c",
+  "experiments/stage_7_7c_train.py": "1cafd76a1b7ffc2da5e25b785c75326b5989d5cce0d81f0f3757e939a31dfcd8",
+  "experiments/stage_7_7c.py": "66a3168842a8f96961beda75f93584310c4fe880809924dbb735d4e46270b597",
+  "experiments/stage_7_7d.py": "bc79cbd8ba9a11a85a865917c62e70299c62a36dc4638e0abe5b053593cbb891",
+  "experiments/stage_7_7e.py": "3cf9521e0f287d6d09832bb919fad7f1403211025fc179194d425a8e78cd85d4",
+  "experiments/stage_7_7e_pilot.py": "15841cf41b1af817c69f3d831915b22fe0e5b74466fbd084b20ac78c12b525be",
+  "tests/test_stage_7_7e.py": "01fc15449d2789f88aa691bc31302c21fbc5b7cf219370236e5f6759d9640ed5"
+ },
+ "checkpoint_sha256": {
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72012.pt": "68e0243a5fd98a484d60808f49a50c73892c164249c9b93ea7ec8aad3138769b",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72013.pt": "97363a143bd8e2abebecc1ec62fe228db0f7e703b9ce4fce55e0395cf95bb78d",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779611.pt": "9ef8eb1f128601f5785460bc7f011c62a0fd3259c392de454c6c0b8e0dfb922a",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779612.pt": "3e7092eef0a2379864028c48127a35d577fa8a5162e3e6cbb42631b0ab1a55b1",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779613.pt": "c6d62227f70b15bf5b18786a1150cbda31ce15b2c1614f81eec1a2da1a1448bf"
+ }
+}

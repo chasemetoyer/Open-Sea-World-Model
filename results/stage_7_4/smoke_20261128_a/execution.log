@@ -1,0 +1,8 @@
+[21:15:50] Stage 7.4 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_4/smoke_20261128_a (smoke=True, device=mps)
+[21:15:53] frame_only_forecaster seed 74011 epoch 1: train 0.79781 selection 0.16193 val_rgb_mse 0.15703
+[21:15:54] temporal_forecaster seed 74021 epoch 1: train 0.64787 selection 0.11497 val_rgb_mse 0.14066
+[21:15:55] trajectory_cvae seed 74031 epoch 1: train 2.32734 selection 1.96733
+[21:15:55] evaluating the test scenes once
+[21:16:06] evaluated scene 1/2 (9 s)
+[21:16:15] evaluated scene 2/2 (18 s)
+[21:16:17] done

@@ -1,0 +1,6132 @@
+{
+ "means": {
+  "familiar": {
+   "clean": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 1.1445404220762107e-05,
+      "brier": 1.1470353954608208e-05,
+      "object_recall": 0.9999908678701298,
+      "object_brier": 8.798968908497172e-06
+     },
+     "memory": {
+      "balanced_brier": 0.019205818090557658,
+      "brier": 0.016114784893428893,
+      "object_recall": 0.9671239768484511,
+      "object_brier": 0.0256024509607436
+     },
+     "predictive": {
+      "balanced_brier": 0.0383683915679397,
+      "brier": 0.02658590887678818,
+      "object_recall": 0.8959938664501144,
+      "object_brier": 0.06961308044259888
+     },
+     "never_seen": {
+      "balanced_brier": 0.06973031719219384,
+      "brier": 0.06527592471430568,
+      "object_recall": 0.8418193071607875,
+      "object_brier": 0.1068959982834679
+     },
+     "strip": {
+      "balanced_brier": 0.022163979047311846,
+      "brier": 0.00410085159014716,
+      "object_recall": 0.9373404223642788,
+      "object_brier": 0.042344455901664455
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 1.6739227099921742e-06,
+      "brier": 1.5316307889501268e-06,
+      "object_recall": 0.9999988613331511,
+      "object_brier": 1.336542820247792e-06
+     },
+     "memory": {
+      "balanced_brier": 0.05548844051830318,
+      "brier": 0.054560566759889656,
+      "object_recall": 0.8439414305490154,
+      "object_brier": 0.10666986153515769
+     },
+     "predictive": {
+      "balanced_brier": 0.048548449299255725,
+      "brier": 0.035383189402391026,
+      "object_recall": 0.8625374594625647,
+      "object_brier": 0.09338665208620618
+     },
+     "never_seen": {
+      "balanced_brier": 0.09813385548581707,
+      "brier": 0.10141943680044484,
+      "object_recall": 0.7088980791409778,
+      "object_brier": 0.18553076421295722
+     },
+     "strip": {
+      "balanced_brier": 0.04677599343806716,
+      "brier": 0.007344716922631631,
+      "object_recall": 0.8587544335977313,
+      "object_brier": 0.09128088541267759
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 1.1445404220762107e-05,
+      "brier": 1.1470353954608208e-05,
+      "object_recall": 0.9999908678701298,
+      "object_brier": 8.798968908497172e-06
+     },
+     "memory": {
+      "balanced_brier": 0.01261280436926494,
+      "brier": 0.01037486759391633,
+      "object_recall": 0.9773656600368971,
+      "object_brier": 0.0223811822348081
+     },
+     "predictive": {
+      "balanced_brier": 0.038391092638326976,
+      "brier": 0.02661382446410059,
+      "object_recall": 0.8959938664501144,
+      "object_brier": 0.0696131412475006
+     },
+     "never_seen": {
+      "balanced_brier": 0.06939024733913109,
+      "brier": 0.06494693662420772,
+      "object_recall": 0.8435195454107335,
+      "object_brier": 0.10558889652357298
+     },
+     "strip": {
+      "balanced_brier": 0.02117460390333218,
+      "brier": 0.004018654413341662,
+      "object_recall": 0.940924332618876,
+      "object_brier": 0.040434966031770936
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 8.880390150131846e-10,
+      "brier": 8.257061036694081e-10,
+      "object_recall": 1.0,
+      "object_brier": 6.947139727598138e-12
+     },
+     "memory": {
+      "balanced_brier": 0.01262057467419458,
+      "brier": 0.0197935921975307,
+      "object_recall": 0.9773656600368971,
+      "object_brier": 0.0223811822348081
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 8.880390150131846e-10,
+      "brier": 8.257061036694081e-10,
+      "object_recall": 1.0,
+      "object_brier": 6.947139727598138e-12
+     },
+     "memory": {
+      "balanced_brier": 1.847773230262069e-05,
+      "brier": 2.152571177206121e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.9798288702203863e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.8348109149655895e-05,
+      "brier": 2.1368617597262756e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.979624305133066e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.3429372335269698e-28,
+      "brier": 2.212418202108847e-28,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.00019047695346989036,
+      "brier": 0.00021554751594682909,
+      "object_recall": 0.999534917520529,
+      "object_brier": 0.0003326384368889506
+     },
+     "predictive": {
+      "balanced_brier": 0.032082265716860014,
+      "brier": 0.021678752924834076,
+      "object_recall": 0.9091772088948712,
+      "object_brier": 0.06099776778971738
+     },
+     "never_seen": {
+      "balanced_brier": 0.040010466560119105,
+      "brier": 0.04021724507607168,
+      "object_recall": 0.8807640242581762,
+      "object_brier": 0.07544998929588294
+     },
+     "strip": {
+      "balanced_brier": 0.015047092161102133,
+      "brier": 0.00250685335286881,
+      "object_recall": 0.953810338189054,
+      "object_brier": 0.02931358329661075
+     }
+    }
+   },
+   "low": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 2.440892446513634e-05,
+      "brier": 2.360386818377007e-05,
+      "object_recall": 0.9999763233950565,
+      "object_brier": 1.877036774411596e-05
+     },
+     "memory": {
+      "balanced_brier": 0.018858399372360085,
+      "brier": 0.015792796998113097,
+      "object_recall": 0.9683158852907287,
+      "object_brier": 0.02456517098556384
+     },
+     "predictive": {
+      "balanced_brier": 0.03857279797894098,
+      "brier": 0.02673326772909631,
+      "object_recall": 0.8964919115210709,
+      "object_brier": 0.0702871355898264
+     },
+     "never_seen": {
+      "balanced_brier": 0.0699569823245377,
+      "brier": 0.06566655122827711,
+      "object_recall": 0.8423149954473672,
+      "object_brier": 0.1071445090552344
+     },
+     "strip": {
+      "balanced_brier": 0.022044349380152106,
+      "brier": 0.004073659004933303,
+      "object_recall": 0.9378146802238765,
+      "object_brier": 0.0421546973218503
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 3.8368115671424315e-06,
+      "brier": 3.617418104993403e-06,
+      "object_recall": 0.9999905523945897,
+      "object_brier": 5.235447309028532e-06
+     },
+     "memory": {
+      "balanced_brier": 0.05570564823409606,
+      "brier": 0.05480672772381249,
+      "object_recall": 0.8439716240374397,
+      "object_brier": 0.10738264231638928
+     },
+     "predictive": {
+      "balanced_brier": 0.04905846295917202,
+      "brier": 0.03568149581869995,
+      "object_recall": 0.8625434523365542,
+      "object_brier": 0.0946860620914266
+     },
+     "never_seen": {
+      "balanced_brier": 0.09851528860221676,
+      "brier": 0.10170831800247067,
+      "object_recall": 0.7089377424907828,
+      "object_brier": 0.1866931633356893
+     },
+     "strip": {
+      "balanced_brier": 0.04710511273316255,
+      "brier": 0.007328803076169347,
+      "object_recall": 0.8587805755484953,
+      "object_brier": 0.0920348487311536
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 2.440892446513634e-05,
+      "brier": 2.360386818377007e-05,
+      "object_recall": 0.9999763233950565,
+      "object_brier": 1.877036774411596e-05
+     },
+     "memory": {
+      "balanced_brier": 0.012607892581718854,
+      "brier": 0.010379587631093026,
+      "object_recall": 0.9773656600368971,
+      "object_brier": 0.022366753191327436
+     },
+     "predictive": {
+      "balanced_brier": 0.038595481574056505,
+      "brier": 0.026761161631748628,
+      "object_recall": 0.8964919115210709,
+      "object_brier": 0.07028719668711504
+     },
+     "never_seen": {
+      "balanced_brier": 0.06964639671532086,
+      "brier": 0.06535899288653897,
+      "object_recall": 0.8439421342821083,
+      "object_brier": 0.10587571406162725
+     },
+     "strip": {
+      "balanced_brier": 0.021217890463871406,
+      "brier": 0.004001802671447016,
+      "object_recall": 0.9410040231512694,
+      "object_brier": 0.04057994285802124
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 2.3608632200165897e-06,
+      "brier": 2.3667454951484206e-06,
+      "object_recall": 1.0,
+      "object_brier": 1.678257390642154e-06
+     },
+     "memory": {
+      "balanced_brier": 0.012615644959085041,
+      "brier": 0.019789725750873715,
+      "object_recall": 0.9773656600368971,
+      "object_brier": 0.022366753191327436
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 2.3608632200165897e-06,
+      "brier": 2.3667454951484206e-06,
+      "object_recall": 1.0,
+      "object_brier": 1.678257390642154e-06
+     },
+     "memory": {
+      "balanced_brier": 2.1766433000289437e-05,
+      "brier": 2.4977951689619334e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.1710940020473046e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.8348109149655895e-05,
+      "brier": 2.1368617597262756e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.979624305133066e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 2.458214957197714e-16,
+      "brier": 4.395335213167787e-16,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.00019047695346989036,
+      "brier": 0.00021554753433645653,
+      "object_recall": 0.999534917520529,
+      "object_brier": 0.0003326384368889506
+     },
+     "predictive": {
+      "balanced_brier": 0.03208226700346196,
+      "brier": 0.021678753295095575,
+      "object_recall": 0.9091772088948712,
+      "object_brier": 0.06099777070756762
+     },
+     "never_seen": {
+      "balanced_brier": 0.04001047017974147,
+      "brier": 0.040217249463681125,
+      "object_recall": 0.8807640242581762,
+      "object_brier": 0.07544999803214668
+     },
+     "strip": {
+      "balanced_brier": 0.015047093289908347,
+      "brier": 0.0025068534485198747,
+      "object_recall": 0.953810338189054,
+      "object_brier": 0.02931358572312388
+     }
+    }
+   },
+   "high": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.0012372078110816222,
+      "brier": 0.0011414888072263606,
+      "object_recall": 0.9981844108625705,
+      "object_brier": 0.0013632180874229545
+     },
+     "memory": {
+      "balanced_brier": 0.021407503207377783,
+      "brier": 0.017773974957302485,
+      "object_recall": 0.9667615935418892,
+      "object_brier": 0.026000790254966523
+     },
+     "predictive": {
+      "balanced_brier": 0.04192971993688615,
+      "brier": 0.02939827214951628,
+      "object_recall": 0.8917299734056546,
+      "object_brier": 0.0764095618871139
+     },
+     "never_seen": {
+      "balanced_brier": 0.07622857365915907,
+      "brier": 0.07180444413019314,
+      "object_recall": 0.834127923677315,
+      "object_brier": 0.11737435225005376
+     },
+     "strip": {
+      "balanced_brier": 0.023899728772011252,
+      "brier": 0.004422367030347161,
+      "object_recall": 0.9348323025364876,
+      "object_brier": 0.04569671983000634
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.000640180678595349,
+      "brier": 0.0005882976481127664,
+      "object_recall": 0.9990782620693683,
+      "object_brier": 0.0007142329313406928
+     },
+     "memory": {
+      "balanced_brier": 0.05677640121264213,
+      "brier": 0.055710692367946915,
+      "object_recall": 0.8432638194146597,
+      "object_brier": 0.10853651742185527
+     },
+     "predictive": {
+      "balanced_brier": 0.05016681187665334,
+      "brier": 0.036545966255107976,
+      "object_recall": 0.8611984876156109,
+      "object_brier": 0.09627116877163538
+     },
+     "never_seen": {
+      "balanced_brier": 0.10083637888138382,
+      "brier": 0.10378660917687665,
+      "object_recall": 0.7072767455367057,
+      "object_brier": 0.18839274312013152
+     },
+     "strip": {
+      "balanced_brier": 0.04776451954841602,
+      "brier": 0.007433430651752972,
+      "object_recall": 0.8577343591197151,
+      "object_brier": 0.09328548448749911
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.0012372078110816222,
+      "brier": 0.0011414888072263606,
+      "object_recall": 0.9981844108625705,
+      "object_brier": 0.0013632180874229545
+     },
+     "memory": {
+      "balanced_brier": 0.15082609962128668,
+      "brier": 0.13202331064591413,
+      "object_recall": 0.6908525977820477,
+      "object_brier": 0.27046357894355566
+     },
+     "predictive": {
+      "balanced_brier": 0.04784907671375181,
+      "brier": 0.038933863862889946,
+      "object_recall": 0.8813867048337409,
+      "object_brier": 0.08595621391589833
+     },
+     "never_seen": {
+      "balanced_brier": 0.12574305237409997,
+      "brier": 0.12337999506594795,
+      "object_recall": 0.7323430661552756,
+      "object_brier": 0.21782009875295869
+     },
+     "strip": {
+      "balanced_brier": 0.08359623464173183,
+      "brier": 0.011110254331317992,
+      "object_recall": 0.7973127754455387,
+      "object_brier": 0.1644723023343439
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.07640774952683115,
+      "brier": 0.0667965503846219,
+      "object_recall": 0.865531067553363,
+      "object_brier": 0.10767169584152207
+     },
+     "memory": {
+      "balanced_brier": 0.1556187015968494,
+      "brier": 0.14792056522790756,
+      "object_recall": 0.6931471670003457,
+      "object_brier": 0.27464468568666056
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.07640774952683115,
+      "brier": 0.0667965503846219,
+      "object_recall": 0.865531067553363,
+      "object_brier": 0.10767169584152207
+     },
+     "memory": {
+      "balanced_brier": 0.09391280433338772,
+      "brier": 0.07678864084956756,
+      "object_recall": 0.7928574877915501,
+      "object_brier": 0.16141867706890253
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.8348109149655895e-05,
+      "brier": 2.1368617597262756e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.979624305133066e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 2.3207958888020045e-05,
+      "brier": 6.6804603296120815e-06,
+      "object_recall": 0.99999896852559,
+      "object_brier": 4.2569828659561575e-05
+     },
+     "memory": {
+      "balanced_brier": 0.00019048083181130067,
+      "brier": 0.00021752257909737628,
+      "object_recall": 0.9994767822105952,
+      "object_brier": 0.00033264517636977323
+     },
+     "predictive": {
+      "balanced_brier": 0.032400351677046496,
+      "brier": 0.021852282542177786,
+      "object_recall": 0.9088751557635045,
+      "object_brier": 0.061538235254687566
+     },
+     "never_seen": {
+      "balanced_brier": 0.04054485762614915,
+      "brier": 0.040835667799012085,
+      "object_recall": 0.8806476066709985,
+      "object_brier": 0.07663183204245252
+     },
+     "strip": {
+      "balanced_brier": 0.015228115399448804,
+      "brier": 0.002521925849672146,
+      "object_recall": 0.9536718703008747,
+      "object_brier": 0.0296969512854092
+     }
+    }
+   },
+   "all": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.00042435404658917365,
+      "brier": 0.000392187676454913,
+      "object_recall": 0.999383867375919,
+      "object_brier": 0.0004635958080251892
+     },
+     "memory": {
+      "balanced_brier": 0.019823906890098508,
+      "brier": 0.016560518949614824,
+      "object_recall": 0.967400485227023,
+      "object_brier": 0.025389470733757993
+     },
+     "predictive": {
+      "balanced_brier": 0.03962363649458894,
+      "brier": 0.02757248291846692,
+      "object_recall": 0.89473858379228,
+      "object_brier": 0.07210325930651305
+     },
+     "never_seen": {
+      "balanced_brier": 0.07197195772529687,
+      "brier": 0.06758230669092531,
+      "object_recall": 0.8394207420951566,
+      "object_brier": 0.1104716198629187
+     },
+     "strip": {
+      "balanced_brier": 0.022702685733158406,
+      "brier": 0.004198959208475875,
+      "object_recall": 0.9366624683748811,
+      "object_brier": 0.043398624351173705
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.00021523047095749456,
+      "brier": 0.00019781556566890327,
+      "object_recall": 0.9996892252657029,
+      "object_brier": 0.00024026830715665636
+     },
+     "memory": {
+      "balanced_brier": 0.05599016332168045,
+      "brier": 0.05502599561721635,
+      "object_recall": 0.8437256246670383,
+      "object_brier": 0.10752967375780074
+     },
+     "predictive": {
+      "balanced_brier": 0.04925790804502703,
+      "brier": 0.03587021715873298,
+      "object_recall": 0.8620931331382433,
+      "object_brier": 0.09478129431642272
+     },
+     "never_seen": {
+      "balanced_brier": 0.09916184098980589,
+      "brier": 0.10230478799326405,
+      "object_recall": 0.7083708557228221,
+      "object_brier": 0.18687222355625932
+     },
+     "strip": {
+      "balanced_brier": 0.04721520857321525,
+      "brier": 0.0073689835501846495,
+      "object_recall": 0.8584231227553138,
+      "object_brier": 0.09220040621044343
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.00042435404658917365,
+      "brier": 0.000392187676454913,
+      "object_recall": 0.999383867375919,
+      "object_brier": 0.0004635958080251892
+     },
+     "memory": {
+      "balanced_brier": 0.05868226552409017,
+      "brier": 0.0509259219569745,
+      "object_recall": 0.8818613059519472,
+      "object_brier": 0.10507050478989707
+     },
+     "predictive": {
+      "balanced_brier": 0.0416118836420451,
+      "brier": 0.03076961665291305,
+      "object_recall": 0.891290827601642,
+      "object_brier": 0.07528551728350466
+     },
+     "never_seen": {
+      "balanced_brier": 0.08825989880951732,
+      "brier": 0.08456197485889823,
+      "object_recall": 0.8066015819493725,
+      "object_brier": 0.14309490311271963
+     },
+     "strip": {
+      "balanced_brier": 0.04199624300297846,
+      "brier": 0.006376903805368889,
+      "object_recall": 0.8930803770718947,
+      "object_brier": 0.08182907040804535
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.02547003709269672,
+      "brier": 0.022266305985274383,
+      "object_recall": 0.9551770225177876,
+      "object_brier": 0.035891124701953284
+     },
+     "memory": {
+      "balanced_brier": 0.06028497374337635,
+      "brier": 0.06250129439210399,
+      "object_recall": 0.8826261623580467,
+      "object_brier": 0.10646420703759871
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.02547003709269672,
+      "brier": 0.022266305985274383,
+      "object_recall": 0.9551770225177876,
+      "object_brier": 0.035891124701953284
+     },
+     "memory": {
+      "balanced_brier": 0.031317682832896876,
+      "brier": 0.025611714837676415,
+      "object_recall": 0.9309524959305168,
+      "object_brier": 0.05382006209920839
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.8348109149655895e-05,
+      "brier": 2.1368617597262756e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.979624305133066e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 7.735986296088622e-06,
+      "brier": 2.2268201100172053e-06,
+      "object_recall": 0.9999996561751965,
+      "object_brier": 1.4189942886520527e-05
+     },
+     "memory": {
+      "balanced_brier": 0.00019047824625036046,
+      "brier": 0.00021620587646022064,
+      "object_recall": 0.9995155390838844,
+      "object_brier": 0.00033264068338255816
+     },
+     "predictive": {
+      "balanced_brier": 0.03218829479912282,
+      "brier": 0.02173659625403581,
+      "object_recall": 0.9090765245177489,
+      "object_brier": 0.061177924583990864
+     },
+     "never_seen": {
+      "balanced_brier": 0.04018859812200324,
+      "brier": 0.04042338744625496,
+      "object_recall": 0.8807252183957837,
+      "object_brier": 0.07584393979016073
+     },
+     "strip": {
+      "balanced_brier": 0.01510743361681976,
+      "brier": 0.0025118775503536104,
+      "object_recall": 0.9537641822263275,
+      "object_brier": 0.029441373435047942
+     }
+    }
+   }
+  },
+  "polygons": {
+   "clean": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.04289702693570863,
+      "brier": 0.05001924023400529,
+      "object_recall": 0.9684152884672553,
+      "object_brier": 0.02810376357170198
+     },
+     "memory": {
+      "balanced_brier": 0.25168517382998395,
+      "brier": 0.32054124815819046,
+      "object_recall": 0.863962237319494,
+      "object_brier": 0.12137755890633592
+     },
+     "predictive": {
+      "balanced_brier": 0.26198963928355895,
+      "brier": 0.35039948012520783,
+      "object_recall": 0.8355313958145122,
+      "object_brier": 0.11930913503933321
+     },
+     "never_seen": {
+      "balanced_brier": 0.29355850637554554,
+      "brier": 0.3662349099151862,
+      "object_recall": 0.654159999887462,
+      "object_brier": 0.2467287801703005
+     },
+     "strip": {
+      "balanced_brier": 0.09036270303916125,
+      "brier": 0.03192584423058834,
+      "object_recall": 0.8241021217051564,
+      "object_brier": 0.1345483439444039
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.05094146208719674,
+      "brier": 0.06550937796738243,
+      "object_recall": 0.9726780245568215,
+      "object_brier": 0.022861767539364624
+     },
+     "memory": {
+      "balanced_brier": 0.2860823944527899,
+      "brier": 0.32004121055575235,
+      "object_recall": 0.677852268782448,
+      "object_brier": 0.22319168353929814
+     },
+     "predictive": {
+      "balanced_brier": 0.27053148843454355,
+      "brier": 0.33528040007858445,
+      "object_recall": 0.7749538617537733,
+      "object_brier": 0.15202578641873787
+     },
+     "never_seen": {
+      "balanced_brier": 0.2991037208040904,
+      "brier": 0.3424565026837844,
+      "object_recall": 0.4732575108522566,
+      "object_brier": 0.3362308870237361
+     },
+     "strip": {
+      "balanced_brier": 0.12088218126717129,
+      "brier": 0.031631240588050336,
+      "object_recall": 0.7061397977090459,
+      "object_brier": 0.19802854926716937
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.04289702693570863,
+      "brier": 0.05001924023400529,
+      "object_recall": 0.9684152884672553,
+      "object_brier": 0.02810376357170198
+     },
+     "memory": {
+      "balanced_brier": 0.027834251412702512,
+      "brier": 0.012818601364417558,
+      "object_recall": 0.9465251988254483,
+      "object_brier": 0.05250985229799023
+     },
+     "predictive": {
+      "balanced_brier": 0.2629997800672177,
+      "brier": 0.34924125951572665,
+      "object_recall": 0.8317373578741327,
+      "object_brier": 0.12315968860513363
+     },
+     "never_seen": {
+      "balanced_brier": 0.29367491840249205,
+      "brier": 0.36730974095003505,
+      "object_recall": 0.6568050775363646,
+      "object_brier": 0.24697006272236857
+     },
+     "strip": {
+      "balanced_brier": 0.06349992550877781,
+      "brier": 0.017336479677201377,
+      "object_recall": 0.859643620371621,
+      "object_brier": 0.10297045038041955
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 8.881006031313369e-10,
+      "brier": 1.4394716503316867e-09,
+      "object_recall": 1.0,
+      "object_brier": 7.070315963903069e-12
+     },
+     "memory": {
+      "balanced_brier": 0.027707872137398407,
+      "brier": 0.020103964898663444,
+      "object_recall": 0.9477844555174157,
+      "object_brier": 0.05264854299015891
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 8.881006031313369e-10,
+      "brier": 1.4394716503316867e-09,
+      "object_recall": 1.0,
+      "object_brier": 7.070315963903069e-12
+     },
+     "memory": {
+      "balanced_brier": 2.090901646281542e-05,
+      "brier": 2.1609729668857368e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.3926822210485654e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.0775507880565928e-05,
+      "brier": 2.1368581387081343e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.3924697434281012e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 2.41196139015685e-28,
+      "brier": 9.69923146395948e-28,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.006738259829310333,
+      "brier": 0.00028029792348435755,
+      "object_recall": 0.9799552906110284,
+      "object_brier": 0.013407295075957148
+     },
+     "predictive": {
+      "balanced_brier": 0.0409400963740128,
+      "brier": 0.014223680887900257,
+      "object_recall": 0.9016050455350706,
+      "object_brier": 0.08114790641860152
+     },
+     "never_seen": {
+      "balanced_brier": 0.08338474457512113,
+      "brier": 0.03044025302195447,
+      "object_recall": 0.7943255876068376,
+      "object_brier": 0.16448888157228078
+     },
+     "strip": {
+      "balanced_brier": 0.0350958671826892,
+      "brier": 0.0017221482228620749,
+      "object_recall": 0.9139703651157476,
+      "object_brier": 0.0698920993763793
+     }
+    }
+   },
+   "low": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.046770432727373225,
+      "brier": 0.05412485246715077,
+      "object_recall": 0.9653573609927116,
+      "object_brier": 0.03138990759558715
+     },
+     "memory": {
+      "balanced_brier": 0.25288154627091636,
+      "brier": 0.3234308622055047,
+      "object_recall": 0.8655237950724454,
+      "object_brier": 0.11989538361091849
+     },
+     "predictive": {
+      "balanced_brier": 0.2637922582221532,
+      "brier": 0.3526273686491835,
+      "object_recall": 0.8354755608140116,
+      "object_brier": 0.12054308579253983
+     },
+     "never_seen": {
+      "balanced_brier": 0.29387201085423253,
+      "brier": 0.3671772954382307,
+      "object_recall": 0.6556575897784817,
+      "object_brier": 0.24620359515563398
+     },
+     "strip": {
+      "balanced_brier": 0.09058029705690088,
+      "brier": 0.032116984646262496,
+      "object_recall": 0.8244409507709812,
+      "object_brier": 0.13467597456076635
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.055850470803704894,
+      "brier": 0.07040811846882515,
+      "object_recall": 0.9682782186987735,
+      "object_brier": 0.027531552716708887
+     },
+     "memory": {
+      "balanced_brier": 0.2863031395010629,
+      "brier": 0.31958325844390734,
+      "object_recall": 0.6784210538170777,
+      "object_brier": 0.22285553098429622
+     },
+     "predictive": {
+      "balanced_brier": 0.27142394613766185,
+      "brier": 0.3352311512138687,
+      "object_recall": 0.7742058515115539,
+      "object_brier": 0.1528763421214245
+     },
+     "never_seen": {
+      "balanced_brier": 0.2984960744911337,
+      "brier": 0.3423828682595679,
+      "object_recall": 0.4755599734934064,
+      "object_brier": 0.33410316431045395
+     },
+     "strip": {
+      "balanced_brier": 0.12062220822721147,
+      "brier": 0.03162847277213391,
+      "object_recall": 0.7069866083822648,
+      "object_brier": 0.19745801692523707
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.046770432727373225,
+      "brier": 0.05412485246715077,
+      "object_recall": 0.9653573609927116,
+      "object_brier": 0.03138990759558715
+     },
+     "memory": {
+      "balanced_brier": 0.027827250293770773,
+      "brier": 0.013006590682390433,
+      "object_recall": 0.9464755217265909,
+      "object_brier": 0.05248701412615053
+     },
+     "predictive": {
+      "balanced_brier": 0.2648177350673527,
+      "brier": 0.35146363717494516,
+      "object_recall": 0.831647647534879,
+      "object_brier": 0.12443569299958576
+     },
+     "never_seen": {
+      "balanced_brier": 0.2939811400666629,
+      "brier": 0.3682330457018588,
+      "object_recall": 0.6583615952297713,
+      "object_brier": 0.24643771452108773
+     },
+     "strip": {
+      "balanced_brier": 0.06363799456797803,
+      "brier": 0.017365846647643703,
+      "object_recall": 0.8599183363276974,
+      "object_brier": 0.10320950099059086
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 4.330831526343588e-06,
+      "brier": 5.013254473663728e-06,
+      "object_recall": 1.0,
+      "object_brier": 3.0151142216790447e-06
+     },
+     "memory": {
+      "balanced_brier": 0.027686164474921348,
+      "brier": 0.020102148277318207,
+      "object_recall": 0.9477844555174157,
+      "object_brier": 0.05259986736893578
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 4.330831526343588e-06,
+      "brier": 5.013254473663728e-06,
+      "object_recall": 1.0,
+      "object_brier": 3.0151142216790447e-06
+     },
+     "memory": {
+      "balanced_brier": 2.4916245596182033e-05,
+      "brier": 2.6201486420747047e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.650310126385621e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.0775507880565928e-05,
+      "brier": 2.1368581387081343e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.3924697434281012e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 2.5594709413066174e-19,
+      "brier": 1.9983455669444606e-16,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.006738259829310333,
+      "brier": 0.0002802978805356063,
+      "object_recall": 0.9799552906110284,
+      "object_brier": 0.013407295075957148
+     },
+     "predictive": {
+      "balanced_brier": 0.040940097584715666,
+      "brier": 0.01422368136735038,
+      "object_recall": 0.9016050455350706,
+      "object_brier": 0.08114790929308514
+     },
+     "never_seen": {
+      "balanced_brier": 0.08338475021906024,
+      "brier": 0.030440254715105534,
+      "object_recall": 0.7943255876068376,
+      "object_brier": 0.1644888934419689
+     },
+     "strip": {
+      "balanced_brier": 0.035095869043556896,
+      "brier": 0.001722148314609234,
+      "object_recall": 0.9139703651157476,
+      "object_brier": 0.06989210311850959
+     }
+    }
+   },
+   "high": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.0759207886669764,
+      "brier": 0.08018557464264259,
+      "object_recall": 0.9322629893223418,
+      "object_brier": 0.06090997661584269
+     },
+     "memory": {
+      "balanced_brier": 0.25833756235478617,
+      "brier": 0.33712935992480536,
+      "object_recall": 0.8598935866685106,
+      "object_brier": 0.12065095880701959
+     },
+     "predictive": {
+      "balanced_brier": 0.2709468931431035,
+      "brier": 0.36443273593232955,
+      "object_recall": 0.8294316809274572,
+      "object_brier": 0.1237519985605185
+     },
+     "never_seen": {
+      "balanced_brier": 0.2965124622355186,
+      "brier": 0.3665181110245117,
+      "object_recall": 0.6365251682290732,
+      "object_brier": 0.25718457821751195
+     },
+     "strip": {
+      "balanced_brier": 0.09175331847112157,
+      "brier": 0.0326363283774663,
+      "object_recall": 0.8198227730691868,
+      "object_brier": 0.13632372421467823
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.0882451114398988,
+      "brier": 0.09563664075585576,
+      "object_recall": 0.925821084474572,
+      "object_brier": 0.06735028576942911
+     },
+     "memory": {
+      "balanced_brier": 0.29421355021986123,
+      "brier": 0.3290118385553467,
+      "object_recall": 0.6575408159969448,
+      "object_brier": 0.23622258819396494
+     },
+     "predictive": {
+      "balanced_brier": 0.2772734711239231,
+      "brier": 0.3417417641064856,
+      "object_recall": 0.7602927139688058,
+      "object_brier": 0.16011983284716583
+     },
+     "never_seen": {
+      "balanced_brier": 0.30246073628785414,
+      "brier": 0.337620006919822,
+      "object_recall": 0.4388935392903282,
+      "object_brier": 0.35496029599108025
+     },
+     "strip": {
+      "balanced_brier": 0.1261945912755749,
+      "brier": 0.03201742532652807,
+      "object_recall": 0.6887513212693284,
+      "object_brier": 0.20837262683782368
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.0759207886669764,
+      "brier": 0.08018557464264259,
+      "object_recall": 0.9322629893223418,
+      "object_brier": 0.06090997661584269
+     },
+     "memory": {
+      "balanced_brier": 0.2296439349369517,
+      "brier": 0.08599838373175842,
+      "object_recall": 0.5090776885694995,
+      "object_brier": 0.43190992302975345
+     },
+     "predictive": {
+      "balanced_brier": 0.2796088706423189,
+      "brier": 0.35444966919350823,
+      "object_recall": 0.7872948838175416,
+      "object_brier": 0.16155792512354233
+     },
+     "never_seen": {
+      "balanced_brier": 0.3324426890531144,
+      "brier": 0.33978515621220595,
+      "object_recall": 0.48859134560232736,
+      "object_brier": 0.4075206593346738
+     },
+     "strip": {
+      "balanced_brier": 0.16546685143616174,
+      "brier": 0.02036431117007213,
+      "object_recall": 0.6242507889062271,
+      "object_brier": 0.30817985056502734
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.09184464125886255,
+      "brier": 0.03542547018277351,
+      "object_recall": 0.790466168836402,
+      "object_brier": 0.17062520933061434
+     },
+     "memory": {
+      "balanced_brier": 0.22570049057897856,
+      "brier": 0.09640462437876537,
+      "object_recall": 0.5493093850012641,
+      "object_brier": 0.4176763564637139
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.09184464125886255,
+      "brier": 0.03542547018277351,
+      "object_recall": 0.790466168836402,
+      "object_brier": 0.17062520933061434
+     },
+     "memory": {
+      "balanced_brier": 0.15791724623541942,
+      "brier": 0.03861963398864301,
+      "object_recall": 0.6150072568793482,
+      "object_brier": 0.3085951965509461
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.0775507880565928e-05,
+      "brier": 2.1368581387081343e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.3924697434281012e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 0.00297283501927931,
+      "brier": 3.6853804366925606e-05,
+      "object_recall": 0.9925154117760141,
+      "object_brier": 0.005935604581942456
+     },
+     "memory": {
+      "balanced_brier": 0.010505992259597521,
+      "brier": 0.0004261171855820615,
+      "object_recall": 0.973756520119225,
+      "object_brier": 0.0208671692891778
+     },
+     "predictive": {
+      "balanced_brier": 0.04356450528688004,
+      "brier": 0.015841547392403406,
+      "object_recall": 0.8931079544013919,
+      "object_brier": 0.08544603791817822
+     },
+     "never_seen": {
+      "balanced_brier": 0.09248711402626603,
+      "brier": 0.033215599946861483,
+      "object_recall": 0.7720486182298215,
+      "object_brier": 0.1820449550824982
+     },
+     "strip": {
+      "balanced_brier": 0.03752108070040445,
+      "brier": 0.0018823053914332724,
+      "object_recall": 0.9072655451218843,
+      "object_brier": 0.0746892890919432
+     }
+    }
+   },
+   "all": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.05519608277668608,
+      "brier": 0.06144322244793287,
+      "object_recall": 0.9553452129274361,
+      "object_brier": 0.040134549261043935
+     },
+     "memory": {
+      "balanced_brier": 0.2543014274852288,
+      "brier": 0.32703382342950016,
+      "object_recall": 0.8631265396868166,
+      "object_brier": 0.12064130044142468
+     },
+     "predictive": {
+      "balanced_brier": 0.26557626354960523,
+      "brier": 0.355819861568907,
+      "object_recall": 0.8334795458519937,
+      "object_brier": 0.1212014064641305
+     },
+     "never_seen": {
+      "balanced_brier": 0.29464765982176555,
+      "brier": 0.36664343879264283,
+      "object_recall": 0.648780919298339,
+      "object_brier": 0.25003898451448214
+     },
+     "strip": {
+      "balanced_brier": 0.09089877285572791,
+      "brier": 0.03222638575143904,
+      "object_recall": 0.8227886151817749,
+      "object_brier": 0.13518268090661617
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.06501234811026681,
+      "brier": 0.07718471239735443,
+      "object_recall": 0.9555924425767224,
+      "object_brier": 0.03924786867516754
+     },
+     "memory": {
+      "balanced_brier": 0.288866361391238,
+      "brier": 0.32287876918500213,
+      "object_recall": 0.6712713795321568,
+      "object_brier": 0.2274232675725198
+     },
+     "predictive": {
+      "balanced_brier": 0.2730763018987095,
+      "brier": 0.33741777179964616,
+      "object_recall": 0.769817475744711,
+      "object_brier": 0.15500732046244275
+     },
+     "never_seen": {
+      "balanced_brier": 0.30002017719435936,
+      "brier": 0.3408197926210581,
+      "object_recall": 0.4625703412119971,
+      "object_brier": 0.34176478244175673
+     },
+     "strip": {
+      "balanced_brier": 0.12256632692331922,
+      "brier": 0.0317590462289041,
+      "object_recall": 0.7006259091202129,
+      "object_brier": 0.20128639767674333
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.05519608277668608,
+      "brier": 0.06144322244793287,
+      "object_recall": 0.9553452129274361,
+      "object_brier": 0.040134549261043935
+     },
+     "memory": {
+      "balanced_brier": 0.095101812214475,
+      "brier": 0.037274525259522136,
+      "object_recall": 0.8006928030405128,
+      "object_brier": 0.17896892981796475
+     },
+     "predictive": {
+      "balanced_brier": 0.26914212859229647,
+      "brier": 0.35171818862806,
+      "object_recall": 0.816893296408851,
+      "object_brier": 0.13638443557608726
+     },
+     "never_seen": {
+      "balanced_brier": 0.3066995825074232,
+      "brier": 0.35844264762136663,
+      "object_recall": 0.6012526727894877,
+      "object_brier": 0.30030947885937664
+     },
+     "strip": {
+      "balanced_brier": 0.09753492383763919,
+      "brier": 0.01835554583163907,
+      "object_recall": 0.7812709152018485,
+      "object_brier": 0.17145326731201257
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.030616324326163163,
+      "brier": 0.01181016162557294,
+      "object_recall": 0.9301553896121341,
+      "object_brier": 0.05687607481730211
+     },
+     "memory": {
+      "balanced_brier": 0.09369817573043276,
+      "brier": 0.045536912518249005,
+      "object_recall": 0.8149594320120318,
+      "object_brier": 0.17430825560760288
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.030616324326163163,
+      "brier": 0.01181016162557294,
+      "object_recall": 0.9301553896121341,
+      "object_brier": 0.05687607481730211
+     },
+     "memory": {
+      "balanced_brier": 0.05265435716582612,
+      "brier": 0.012889148401577536,
+      "object_recall": 0.8716690856264495,
+      "object_brier": 0.10288187549147347
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.0775507880565928e-05,
+      "brier": 2.1368581387081343e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.3924697434281012e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 0.0009909450064264369,
+      "brier": 1.228460145570848e-05,
+      "object_recall": 0.9975051372586714,
+      "object_brier": 0.0019785348606474852
+     },
+     "memory": {
+      "balanced_brier": 0.007994170639406063,
+      "brier": 0.00032890432986734176,
+      "object_recall": 0.9778890337804274,
+      "object_brier": 0.015893919813697366
+     },
+     "predictive": {
+      "balanced_brier": 0.04181489974853617,
+      "brier": 0.014762969882551347,
+      "object_recall": 0.8987726818238446,
+      "object_brier": 0.08258061787662163
+     },
+     "never_seen": {
+      "balanced_brier": 0.08641886960681582,
+      "brier": 0.03136536922797383,
+      "object_recall": 0.7868999311478323,
+      "object_brier": 0.1703409100322493
+     },
+     "strip": {
+      "balanced_brier": 0.035904272308883524,
+      "brier": 0.0017755339763015274,
+      "object_recall": 0.9117354251177932,
+      "object_brier": 0.07149116386227736
+     }
+    }
+   }
+  },
+  "scale_10": {
+   "clean": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.03498454864919399,
+      "brier": 0.03712532922562381,
+      "object_recall": 0.9998361411660814,
+      "object_brier": 0.00013465296344068717
+     },
+     "memory": {
+      "balanced_brier": 0.30248460863112886,
+      "brier": 0.37353403524334505,
+      "object_recall": 0.9402343456984074,
+      "object_brier": 0.0454803108735293
+     },
+     "predictive": {
+      "balanced_brier": 0.3193653377232805,
+      "brier": 0.42616052978948943,
+      "object_recall": 0.830732683416846,
+      "object_brier": 0.10725522341388692
+     },
+     "never_seen": {
+      "balanced_brier": 0.3383121984313394,
+      "brier": 0.436144443295076,
+      "object_recall": 0.5925947767582332,
+      "object_brier": 0.27374921344365416
+     },
+     "strip": {
+      "balanced_brier": 0.06890081582520947,
+      "brier": 0.025148864336631396,
+      "object_recall": 0.8515719727889063,
+      "object_brier": 0.09870737058462174
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.06145971462438305,
+      "brier": 0.06444293887022842,
+      "object_recall": 0.9996799301751439,
+      "object_brier": 0.000240815004227485
+     },
+     "memory": {
+      "balanced_brier": 0.34807248886523023,
+      "brier": 0.4163889918701261,
+      "object_recall": 0.7205901095403159,
+      "object_brier": 0.18989082535604074
+     },
+     "predictive": {
+      "balanced_brier": 0.3314946959493721,
+      "brier": 0.42349928811530885,
+      "object_recall": 0.7743191315427791,
+      "object_brier": 0.14491604462673915
+     },
+     "never_seen": {
+      "balanced_brier": 0.34558119713913554,
+      "brier": 0.4326755690553726,
+      "object_recall": 0.35902518521419285,
+      "object_brier": 0.41889968794676863
+     },
+     "strip": {
+      "balanced_brier": 0.11549390405884684,
+      "brier": 0.026262744990709005,
+      "object_recall": 0.705249111502329,
+      "object_brier": 0.19375446833981907
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.03498454864919399,
+      "brier": 0.03712532922562381,
+      "object_recall": 0.9998361411660814,
+      "object_brier": 0.00013465296344068717
+     },
+     "memory": {
+      "balanced_brier": 0.021142076709380665,
+      "brier": 0.01767211567649553,
+      "object_recall": 0.961139107163519,
+      "object_brier": 0.03834396661715041
+     },
+     "predictive": {
+      "balanced_brier": 0.3200550787659545,
+      "brier": 0.42220355640047436,
+      "object_recall": 0.8253160167501794,
+      "object_brier": 0.11266604369780737
+     },
+     "never_seen": {
+      "balanced_brier": 0.33816930733296785,
+      "brier": 0.4360551566986198,
+      "object_recall": 0.5924120282202217,
+      "object_brier": 0.2739287811404683
+     },
+     "strip": {
+      "balanced_brier": 0.059694087095596114,
+      "brier": 0.014713053654946915,
+      "object_recall": 0.8552223425651172,
+      "object_brier": 0.09839804208587508
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 8.881514623240382e-10,
+      "brier": 1.004496990278797e-09,
+      "object_recall": 1.0,
+      "object_brier": 7.172034349305707e-12
+     },
+     "memory": {
+      "balanced_brier": 0.021032375938943672,
+      "brier": 0.02318273657487279,
+      "object_recall": 0.961139107163519,
+      "object_brier": 0.038619069083390446
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 8.881514623240382e-10,
+      "brier": 1.004496990278797e-09,
+      "object_recall": 1.0,
+      "object_brier": 7.172034349305707e-12
+     },
+     "memory": {
+      "balanced_brier": 2.035658511940366e-05,
+      "brier": 2.157086188113217e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2677113998474804e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.0221592148160765e-05,
+      "brier": 2.1387467963205977e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2674890169841112e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 8.069988477338816e-29,
+      "brier": 3.6312305484718478e-28,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.005726344243765966,
+      "brier": 0.0021680110417602117,
+      "object_recall": 0.9810606060606061,
+      "object_brier": 0.011306743607468797
+     },
+     "predictive": {
+      "balanced_brier": 0.06783626206871161,
+      "brier": 0.05150484841389658,
+      "object_recall": 0.8319357193467882,
+      "object_brier": 0.13308980919135432
+     },
+     "never_seen": {
+      "balanced_brier": 0.15820294854657185,
+      "brier": 0.11674425078988973,
+      "object_recall": 0.6103672375382901,
+      "object_brier": 0.3104482554204373
+     },
+     "strip": {
+      "balanced_brier": 0.05381073001611086,
+      "brier": 0.003224497277643054,
+      "object_recall": 0.8669388109730228,
+      "object_brier": 0.10696679083741187
+     }
+    }
+   },
+   "low": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.0387069250031584,
+      "brier": 0.04097178757261011,
+      "object_recall": 0.9996107540411499,
+      "object_brier": 0.00028439444720666025
+     },
+     "memory": {
+      "balanced_brier": 0.3027323082128873,
+      "brier": 0.37582929637534335,
+      "object_recall": 0.9434157186304758,
+      "object_brier": 0.04256112500018794
+     },
+     "predictive": {
+      "balanced_brier": 0.3210418406785562,
+      "brier": 0.42703450383395747,
+      "object_recall": 0.8307341853283208,
+      "object_brier": 0.10888806780508799
+     },
+     "never_seen": {
+      "balanced_brier": 0.33809666408610733,
+      "brier": 0.4367311650001076,
+      "object_recall": 0.5949730705449051,
+      "object_brier": 0.27192468434667993
+     },
+     "strip": {
+      "balanced_brier": 0.0686806974622218,
+      "brier": 0.025180608225019926,
+      "object_recall": 0.8528934274583584,
+      "object_brier": 0.09819420585382342
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.06494046849511942,
+      "brier": 0.06810439189240047,
+      "object_recall": 0.9993922465952513,
+      "object_brier": 0.00045904280769782345
+     },
+     "memory": {
+      "balanced_brier": 0.34796831427680547,
+      "brier": 0.41745896416909867,
+      "object_recall": 0.7206173660590593,
+      "object_brier": 0.18911732115692434
+     },
+     "predictive": {
+      "balanced_brier": 0.331810293727538,
+      "brier": 0.42363874640920507,
+      "object_recall": 0.7743187822727416,
+      "object_brier": 0.14476789284313452
+     },
+     "never_seen": {
+      "balanced_brier": 0.34484139554564625,
+      "brier": 0.4320984868958378,
+      "object_recall": 0.3591076577438968,
+      "object_brier": 0.41743979700135503
+     },
+     "strip": {
+      "balanced_brier": 0.11513971892140946,
+      "brier": 0.02616513633885076,
+      "object_recall": 0.7052773823280878,
+      "object_brier": 0.19316497915674516
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.0387069250031584,
+      "brier": 0.04097178757261011,
+      "object_recall": 0.9996107540411499,
+      "object_brier": 0.00028439444720666025
+     },
+     "memory": {
+      "balanced_brier": 0.021129371589563205,
+      "brier": 0.017728324164898952,
+      "object_recall": 0.961139107163519,
+      "object_brier": 0.03831022864496119
+     },
+     "predictive": {
+      "balanced_brier": 0.32163746289279477,
+      "brier": 0.4229688960065669,
+      "object_recall": 0.8253175186616541,
+      "object_brier": 0.11428644958060029
+     },
+     "never_seen": {
+      "balanced_brier": 0.33795761935261776,
+      "brier": 0.43664415319948985,
+      "object_recall": 0.5947903220068934,
+      "object_brier": 0.27210478006240135
+     },
+     "strip": {
+      "balanced_brier": 0.05979235402507704,
+      "brier": 0.014665208379896322,
+      "object_recall": 0.8556176415418381,
+      "object_brier": 0.09869547687835024
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 3.0513076991255375e-06,
+      "brier": 3.2222582330131765e-06,
+      "object_recall": 1.0,
+      "object_brier": 1.916329405378235e-06
+     },
+     "memory": {
+      "balanced_brier": 0.021017908555371206,
+      "brier": 0.023175381995016904,
+      "object_recall": 0.961139107163519,
+      "object_brier": 0.038585209145625174
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 3.0513076991255375e-06,
+      "brier": 3.2222582330131765e-06,
+      "object_recall": 1.0,
+      "object_brier": 1.916329405378235e-06
+     },
+     "memory": {
+      "balanced_brier": 2.4363732767267305e-05,
+      "brier": 2.56037316627043e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.545372944020284e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.0221592148160765e-05,
+      "brier": 2.1387467963205977e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2674890169841112e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.7595453587352115e-21,
+      "brier": 4.406999638304848e-19,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.005726344243765966,
+      "brier": 0.0021680110366468657,
+      "object_recall": 0.9810606060606061,
+      "object_brier": 0.011306743607468797
+     },
+     "predictive": {
+      "balanced_brier": 0.06783626213358558,
+      "brier": 0.05150484837089524,
+      "object_recall": 0.8319357193467882,
+      "object_brier": 0.13308980933756867
+     },
+     "never_seen": {
+      "balanced_brier": 0.15820295173283946,
+      "brier": 0.116744253085575,
+      "object_recall": 0.6103672375382901,
+      "object_brier": 0.3104482621970876
+     },
+     "strip": {
+      "balanced_brier": 0.05381073077797181,
+      "brier": 0.0032244973146896335,
+      "object_recall": 0.8669388109730228,
+      "object_brier": 0.1069667923800427
+     }
+    }
+   },
+   "high": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.0750239706311556,
+      "brier": 0.07842495880479802,
+      "object_recall": 0.9941560527236503,
+      "object_brier": 0.004353871700316936
+     },
+     "memory": {
+      "balanced_brier": 0.31122581982680947,
+      "brier": 0.39106222664199286,
+      "object_recall": 0.9454285550490387,
+      "object_brier": 0.04135124060453145
+     },
+     "predictive": {
+      "balanced_brier": 0.33058637915983347,
+      "brier": 0.4436942291683447,
+      "object_recall": 0.8287649107451988,
+      "object_brier": 0.11085751803775651
+     },
+     "never_seen": {
+      "balanced_brier": 0.34188591635432664,
+      "brier": 0.4399083568586823,
+      "object_recall": 0.5955291698040789,
+      "object_brier": 0.2754557568552739
+     },
+     "strip": {
+      "balanced_brier": 0.06996183152272215,
+      "brier": 0.026031683811393185,
+      "object_recall": 0.8527610301393433,
+      "object_brier": 0.09948922023854463
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.10018890337293546,
+      "brier": 0.10490907908794184,
+      "object_recall": 0.9910871552420876,
+      "object_brier": 0.007139393347940443
+     },
+     "memory": {
+      "balanced_brier": 0.3552142926074248,
+      "brier": 0.42979005038764473,
+      "object_recall": 0.7206229159251549,
+      "object_brier": 0.1898373029573427
+     },
+     "predictive": {
+      "balanced_brier": 0.33994371383160477,
+      "brier": 0.43481576694086194,
+      "object_recall": 0.7734134688163117,
+      "object_brier": 0.14599376144222267
+     },
+     "never_seen": {
+      "balanced_brier": 0.34805688537742957,
+      "brier": 0.43537232309312573,
+      "object_recall": 0.3603191963904034,
+      "object_brier": 0.41706476036717177
+     },
+     "strip": {
+      "balanced_brier": 0.1163610046259463,
+      "brier": 0.02711919042361991,
+      "object_recall": 0.7046562572174164,
+      "object_brier": 0.19411248543911144
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.0750239706311556,
+      "brier": 0.07842495880479802,
+      "object_recall": 0.9941560527236503,
+      "object_brier": 0.004353871700316936
+     },
+     "memory": {
+      "balanced_brier": 0.20548207308566285,
+      "brier": 0.16191535804551835,
+      "object_recall": 0.5916467513096519,
+      "object_brier": 0.3638641843717197
+     },
+     "predictive": {
+      "balanced_brier": 0.33336497357205824,
+      "brier": 0.4362723317382098,
+      "object_recall": 0.7924288146813196,
+      "object_brier": 0.1421432055117816
+     },
+     "never_seen": {
+      "balanced_brier": 0.3646076510851501,
+      "brier": 0.42458513866225744,
+      "object_recall": 0.45953847330008746,
+      "object_brier": 0.40773855072360266
+     },
+     "strip": {
+      "balanced_brier": 0.1434824275627661,
+      "brier": 0.018401983157976323,
+      "object_recall": 0.6651764062597524,
+      "object_brier": 0.2665656062301257
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.08712211184325716,
+      "brier": 0.07160608407029309,
+      "object_recall": 0.8277993035859499,
+      "object_brier": 0.13673004300666006
+     },
+     "memory": {
+      "balanced_brier": 0.2018344289171144,
+      "brier": 0.16383945032008235,
+      "object_recall": 0.6160960929298139,
+      "object_brier": 0.3565602795954462
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.08712211184325716,
+      "brier": 0.07160608407029309,
+      "object_recall": 0.8277993035859499,
+      "object_brier": 0.13673004300666006
+     },
+     "memory": {
+      "balanced_brier": 0.12834954551522193,
+      "brier": 0.08403307938476529,
+      "object_recall": 0.7016395014188734,
+      "object_brier": 0.23555495042430571
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.0221592148160765e-05,
+      "brier": 2.1387467963205977e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2674890169841112e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 5.840306254128283e-06,
+      "brier": 7.530304416391131e-06,
+      "object_recall": 1.0,
+      "object_brier": 3.7931028307816844e-06
+     },
+     "memory": {
+      "balanced_brier": 0.005762299700041498,
+      "brier": 0.0021787661746072457,
+      "object_recall": 0.9807300275482094,
+      "object_brier": 0.011378068600744796
+     },
+     "predictive": {
+      "balanced_brier": 0.06795587363825625,
+      "brier": 0.0515960508250102,
+      "object_recall": 0.8316351995287246,
+      "object_brier": 0.13321224042511245
+     },
+     "never_seen": {
+      "balanced_brier": 0.15834795652081485,
+      "brier": 0.11684595074863545,
+      "object_recall": 0.6093156502367029,
+      "object_brier": 0.31071917496064316
+     },
+     "strip": {
+      "balanced_brier": 0.053865329674321505,
+      "brier": 0.0032284456526915986,
+      "object_recall": 0.8667365314835169,
+      "object_brier": 0.10707380347368589
+     }
+    }
+   },
+   "all": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.04957181476116932,
+      "brier": 0.052174025201010645,
+      "object_recall": 0.9978676493102937,
+      "object_brier": 0.001590973036988095
+     },
+     "memory": {
+      "balanced_brier": 0.3054809122236086,
+      "brier": 0.3801418527535605,
+      "object_recall": 0.9430262064593073,
+      "object_brier": 0.043130892159416234
+     },
+     "predictive": {
+      "balanced_brier": 0.3236645191872234,
+      "brier": 0.43229642093059717,
+      "object_recall": 0.8300772598301219,
+      "object_brier": 0.1090002697522438
+     },
+     "never_seen": {
+      "balanced_brier": 0.3394315929572578,
+      "brier": 0.43759465505128864,
+      "object_recall": 0.5943656723690725,
+      "object_brier": 0.27370988488186937
+     },
+     "strip": {
+      "balanced_brier": 0.0691811149367178,
+      "brier": 0.025453718791014837,
+      "object_recall": 0.8524088101288694,
+      "object_brier": 0.09879693222566327
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.07552969549747932,
+      "brier": 0.0791521366168569,
+      "object_recall": 0.9967197773374941,
+      "object_brier": 0.0026130837199552504
+     },
+     "memory": {
+      "balanced_brier": 0.35041836524982023,
+      "brier": 0.42121266880895647,
+      "object_recall": 0.7206101305081767,
+      "object_brier": 0.18961514982343594
+     },
+     "predictive": {
+      "balanced_brier": 0.3344162345028383,
+      "brier": 0.42731793382179195,
+      "object_recall": 0.7740171275439442,
+      "object_brier": 0.14522589963736543
+     },
+     "never_seen": {
+      "balanced_brier": 0.34615982602073714,
+      "brier": 0.433382126348112,
+      "object_recall": 0.3594840131161644,
+      "object_brier": 0.4178014151050985
+     },
+     "strip": {
+      "balanced_brier": 0.1156648758687342,
+      "brier": 0.026515690584393223,
+      "object_recall": 0.7050609170159444,
+      "object_brier": 0.1936773109785586
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.04957181476116932,
+      "brier": 0.052174025201010645,
+      "object_recall": 0.9978676493102937,
+      "object_brier": 0.001590973036988095
+     },
+     "memory": {
+      "balanced_brier": 0.08258450712820223,
+      "brier": 0.06577193262897094,
+      "object_recall": 0.8379749885455634,
+      "object_brier": 0.14683945987794375
+     },
+     "predictive": {
+      "balanced_brier": 0.3250191717436025,
+      "brier": 0.4271482613817504,
+      "object_recall": 0.8143541166977177,
+      "object_brier": 0.12303189959672976
+     },
+     "never_seen": {
+      "balanced_brier": 0.3469115259235785,
+      "brier": 0.4324281495201224,
+      "object_recall": 0.5489136078424008,
+      "object_brier": 0.317924037308824
+     },
+     "strip": {
+      "balanced_brier": 0.0876562895611464,
+      "brier": 0.015926748397606518,
+      "object_recall": 0.7920054634555691,
+      "object_brier": 0.15455304173145035
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.029041721346369256,
+      "brier": 0.0238697691110077,
+      "object_recall": 0.9425997678619834,
+      "object_brier": 0.04557731978107916
+     },
+     "memory": {
+      "balanced_brier": 0.08129490447047642,
+      "brier": 0.07006585629665735,
+      "object_recall": 0.8461247690856172,
+      "object_brier": 0.14458818594148728
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.029041721346369256,
+      "brier": 0.0238697691110077,
+      "object_recall": 0.9425997678619834,
+      "object_brier": 0.04557731978107916
+     },
+     "memory": {
+      "balanced_brier": 0.04279808861103619,
+      "brier": 0.02802675132610304,
+      "object_recall": 0.9005465004729577,
+      "object_brier": 0.07853436042258147
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.0221592148160765e-05,
+      "brier": 2.1387467963205974e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2674890169841112e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.946768751376095e-06,
+      "brier": 2.5101014721305233e-06,
+      "object_recall": 1.0,
+      "object_brier": 1.2643676102605613e-06
+     },
+     "memory": {
+      "balanced_brier": 0.00573832939585781,
+      "brier": 0.0021715960843381073,
+      "object_recall": 0.9809504132231405,
+      "object_brier": 0.011330518605227463
+     },
+     "predictive": {
+      "balanced_brier": 0.06787613261351783,
+      "brier": 0.05153524920326734,
+      "object_recall": 0.8318355460741004,
+      "object_brier": 0.13313061965134518
+     },
+     "never_seen": {
+      "balanced_brier": 0.1582512856000754,
+      "brier": 0.11677815154136671,
+      "object_recall": 0.610016708437761,
+      "object_brier": 0.31053856419272274
+     },
+     "strip": {
+      "balanced_brier": 0.05382893015613473,
+      "brier": 0.0032258134150080957,
+      "object_recall": 0.866871384476521,
+      "object_brier": 0.10700246223038015
+     }
+    }
+   }
+  },
+  "scale_20": {
+   "clean": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.023485463567480474,
+      "brier": 0.028932231930379207,
+      "object_recall": 0.9457196238578255,
+      "object_brier": 0.04691762323466021
+     },
+     "memory": {
+      "balanced_brier": 0.292975898509257,
+      "brier": 0.25335591021724,
+      "object_recall": 0.40830519000809107,
+      "object_brier": 0.5809348006442356
+     },
+     "predictive": {
+      "balanced_brier": 0.3383927307192866,
+      "brier": 0.2816384349239753,
+      "object_recall": 0.31214461514114855,
+      "object_brier": 0.6757646209637752
+     },
+     "never_seen": {
+      "balanced_brier": 0.3330706841445811,
+      "brier": 0.32706212578178434,
+      "object_recall": 0.32516407376312056,
+      "object_brier": 0.6562482949670719
+     },
+     "strip": {
+      "balanced_brier": 0.3173204648017373,
+      "brier": 0.040048759606934756,
+      "object_recall": 0.35401576856754524,
+      "object_brier": 0.6338815343113877
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.031412570193536514,
+      "brier": 0.03878906892127401,
+      "object_recall": 0.9267481881277776,
+      "object_brier": 0.06277539389879229
+     },
+     "memory": {
+      "balanced_brier": 0.31558628946845585,
+      "brier": 0.27846901951266695,
+      "object_recall": 0.3427389130876126,
+      "object_brier": 0.6293748357862186
+     },
+     "predictive": {
+      "balanced_brier": 0.3391488504572623,
+      "brier": 0.2834449418611971,
+      "object_recall": 0.30273547624651476,
+      "object_brier": 0.6770815570445311
+     },
+     "never_seen": {
+      "balanced_brier": 0.3456350952271718,
+      "brier": 0.34606547710424423,
+      "object_recall": 0.2608922941799735,
+      "object_brier": 0.6869067272589164
+     },
+     "strip": {
+      "balanced_brier": 0.3297140958926147,
+      "brier": 0.04273139008266523,
+      "object_recall": 0.3136056088630875,
+      "object_brier": 0.6584337824470328
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.023485463567480474,
+      "brier": 0.028932231930379207,
+      "object_recall": 0.9457196238578255,
+      "object_brier": 0.04691762323466021
+     },
+     "memory": {
+      "balanced_brier": 0.007948634711482876,
+      "brier": 0.005732092595242988,
+      "object_recall": 0.9854405885238728,
+      "object_brier": 0.014459718809122168
+     },
+     "predictive": {
+      "balanced_brier": 0.3383927307192866,
+      "brier": 0.2816384349239753,
+      "object_recall": 0.31214461514114855,
+      "object_brier": 0.6757646209637752
+     },
+     "never_seen": {
+      "balanced_brier": 0.33345670460349935,
+      "brier": 0.32753003678393194,
+      "object_recall": 0.3260068619738666,
+      "object_brier": 0.6555721970129446
+     },
+     "strip": {
+      "balanced_brier": 0.15773425247147532,
+      "brier": 0.022624819878161048,
+      "object_recall": 0.6773861301954152,
+      "object_brier": 0.3147145646034344
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 8.880390150131846e-10,
+      "brier": 7.127582060288825e-10,
+      "object_recall": 1.0,
+      "object_brier": 6.947139727598138e-12
+     },
+     "memory": {
+      "balanced_brier": 0.006705254764440101,
+      "brier": 0.007300911766527292,
+      "object_recall": 0.9907051656326914,
+      "object_brier": 0.010764519124360047
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 8.880390150131846e-10,
+      "brier": 7.127582060288825e-10,
+      "object_recall": 1.0,
+      "object_brier": 6.947139727598138e-12
+     },
+     "memory": {
+      "balanced_brier": 1.951027988022552e-05,
+      "brier": 1.9806652365941198e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.096221502259801e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.9375720191928033e-05,
+      "brier": 1.9676369669418648e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.0960009301267736e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 6.033820892514983e-29,
+      "brier": 3.0048615676975895e-28,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.0008188972353293786,
+      "brier": 0.0005633198133322232,
+      "object_recall": 0.9983024691358025,
+      "object_brier": 0.001257119973438835
+     },
+     "predictive": {
+      "balanced_brier": 0.00480617362946952,
+      "brier": 0.004798262313244002,
+      "object_recall": 0.9837011009497343,
+      "object_brier": 0.007813773037410272
+     },
+     "never_seen": {
+      "balanced_brier": 0.008761283461543395,
+      "brier": 0.009535723049375125,
+      "object_recall": 0.9695049257292389,
+      "object_brier": 0.01422434804647306
+     },
+     "strip": {
+      "balanced_brier": 0.0030041776331372993,
+      "brier": 0.0011188916197750777,
+      "object_recall": 0.9880393680981726,
+      "object_brier": 0.00542059298159365
+     }
+    }
+   },
+   "low": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.02474590811084555,
+      "brier": 0.030353148438070663,
+      "object_recall": 0.9433589854350409,
+      "object_brier": 0.04932234058133306
+     },
+     "memory": {
+      "balanced_brier": 0.2928193025651665,
+      "brier": 0.2531879711939189,
+      "object_recall": 0.4090620133593842,
+      "object_brier": 0.5803268769828046
+     },
+     "predictive": {
+      "balanced_brier": 0.33880699230870204,
+      "brier": 0.2820468891853951,
+      "object_recall": 0.31164641603786203,
+      "object_brier": 0.6766260914264487
+     },
+     "never_seen": {
+      "balanced_brier": 0.33297692208508395,
+      "brier": 0.3267893163999406,
+      "object_recall": 0.32570667135676945,
+      "object_brier": 0.6557346635336648
+     },
+     "strip": {
+      "balanced_brier": 0.31732651866345724,
+      "brier": 0.04005710465875317,
+      "object_recall": 0.35420999324086205,
+      "object_brier": 0.6338867784975338
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.033274104406835106,
+      "brier": 0.040929944159855326,
+      "object_recall": 0.9235534410726514,
+      "object_brier": 0.06636739581629451
+     },
+     "memory": {
+      "balanced_brier": 0.31631444287524874,
+      "brier": 0.27929987544703627,
+      "object_recall": 0.34164468977687534,
+      "object_brier": 0.6308271428950482
+     },
+     "predictive": {
+      "balanced_brier": 0.3400398789365156,
+      "brier": 0.28434485285963107,
+      "object_recall": 0.3017585684433807,
+      "object_brier": 0.678902683445392
+     },
+     "never_seen": {
+      "balanced_brier": 0.3462773555160731,
+      "brier": 0.3469135098519285,
+      "object_recall": 0.26072031589925854,
+      "object_brier": 0.6883845842485163
+     },
+     "strip": {
+      "balanced_brier": 0.3306253463970115,
+      "brier": 0.04288653388780687,
+      "object_recall": 0.31255101688857406,
+      "object_brier": 0.6603017103850131
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.02474590811084555,
+      "brier": 0.030353148438070663,
+      "object_recall": 0.9433589854350409,
+      "object_brier": 0.04932234058133306
+     },
+     "memory": {
+      "balanced_brier": 0.007953227997885087,
+      "brier": 0.005735804594990361,
+      "object_recall": 0.9854051988301031,
+      "object_brier": 0.014461591445647088
+     },
+     "predictive": {
+      "balanced_brier": 0.33880699230870204,
+      "brier": 0.2820468891853951,
+      "object_recall": 0.31164641603786203,
+      "object_brier": 0.6766260914264487
+     },
+     "never_seen": {
+      "balanced_brier": 0.3333699550009204,
+      "brier": 0.3272633485663624,
+      "object_recall": 0.326573911836686,
+      "object_brier": 0.6550538205314096
+     },
+     "strip": {
+      "balanced_brier": 0.15778979001979038,
+      "brier": 0.0226307359609296,
+      "object_recall": 0.6774103170647519,
+      "object_brier": 0.3148288394569607
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 2.6303086781870896e-06,
+      "brier": 2.5710036817301807e-06,
+      "object_recall": 1.0,
+      "object_brier": 2.219961657281252e-06
+     },
+     "memory": {
+      "balanced_brier": 0.00670680799708898,
+      "brier": 0.00730249738931424,
+      "object_recall": 0.9907051656326914,
+      "object_brier": 0.010763200516019276
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 2.6303086781870896e-06,
+      "brier": 2.5710036817301807e-06,
+      "object_recall": 1.0,
+      "object_brier": 2.219961657281252e-06
+     },
+     "memory": {
+      "balanced_brier": 2.402004788791917e-05,
+      "brier": 2.41019717745704e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.5446449756113893e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.9375720191928033e-05,
+      "brier": 1.9676369669418648e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.0960009301267736e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 6.148071792914878e-21,
+      "brier": 1.8837361326018844e-18,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.0008188972353293786,
+      "brier": 0.0005633198133223932,
+      "object_recall": 0.9983024691358025,
+      "object_brier": 0.001257119973438835
+     },
+     "predictive": {
+      "balanced_brier": 0.004806173629656345,
+      "brier": 0.004798262314018603,
+      "object_recall": 0.9837011009497343,
+      "object_brier": 0.00781377304086651
+     },
+     "never_seen": {
+      "balanced_brier": 0.008761285162240857,
+      "brier": 0.009535725377344201,
+      "object_recall": 0.9695049257292389,
+      "object_brier": 0.014224352678415928
+     },
+     "strip": {
+      "balanced_brier": 0.0030041782333377525,
+      "brier": 0.0011188916798761397,
+      "object_recall": 0.9880393680981726,
+      "object_brier": 0.005420594483064763
+     }
+    }
+   },
+   "high": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.04987036140801904,
+      "brier": 0.05957051486897832,
+      "object_recall": 0.8969104922688944,
+      "object_brier": 0.09519169150627126
+     },
+     "memory": {
+      "balanced_brier": 0.29550545045650134,
+      "brier": 0.2563517446388589,
+      "object_recall": 0.40428615052166256,
+      "object_brier": 0.5848438107699387
+     },
+     "predictive": {
+      "balanced_brier": 0.3416248748832339,
+      "brier": 0.2853455758312941,
+      "object_recall": 0.30589000444256,
+      "object_brier": 0.6823105942089207
+     },
+     "never_seen": {
+      "balanced_brier": 0.3355950095690243,
+      "brier": 0.3305248898642624,
+      "object_recall": 0.3201604740068572,
+      "object_brier": 0.6611257662232018
+     },
+     "strip": {
+      "balanced_brier": 0.3193417799098175,
+      "brier": 0.040703329559755946,
+      "object_recall": 0.3501365753967976,
+      "object_brier": 0.6378719086039425
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.06255174307605041,
+      "brier": 0.07546640089478943,
+      "object_recall": 0.8703720600651192,
+      "object_brier": 0.11976108807434899
+     },
+     "memory": {
+      "balanced_brier": 0.31974338495445187,
+      "brier": 0.2839269752491597,
+      "object_recall": 0.3346035244710972,
+      "object_brier": 0.6373676802101857
+     },
+     "predictive": {
+      "balanced_brier": 0.3428164383757442,
+      "brier": 0.28792290739933457,
+      "object_recall": 0.2961650417118629,
+      "object_brier": 0.6843694713399031
+     },
+     "never_seen": {
+      "balanced_brier": 0.3485283684211899,
+      "brier": 0.3502001254596255,
+      "object_recall": 0.2562668035397697,
+      "object_brier": 0.6927449995565915
+     },
+     "strip": {
+      "balanced_brier": 0.33330860827800207,
+      "brier": 0.04372672689034239,
+      "object_recall": 0.30679742530972703,
+      "object_brier": 0.6656529690875498
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.04987036140801904,
+      "brier": 0.05957051486897832,
+      "object_recall": 0.8969104922688944,
+      "object_brier": 0.09519169150627126
+     },
+     "memory": {
+      "balanced_brier": 0.13155045569352594,
+      "brier": 0.11950370998516856,
+      "object_recall": 0.7277653424468211,
+      "object_brier": 0.23403553675817554
+     },
+     "predictive": {
+      "balanced_brier": 0.3409198650404363,
+      "brier": 0.28602031770412606,
+      "object_recall": 0.30637082107459435,
+      "object_brier": 0.6799080926579639
+     },
+     "never_seen": {
+      "balanced_brier": 0.3499676144784537,
+      "brier": 0.35320060245366064,
+      "object_recall": 0.2913636389359846,
+      "object_brier": 0.688141004250568
+     },
+     "strip": {
+      "balanced_brier": 0.20438287161656907,
+      "brier": 0.031459149981769824,
+      "object_recall": 0.5668057049114797,
+      "object_brier": 0.4069263909412339
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.06312968130538886,
+      "brier": 0.06002869478686547,
+      "object_recall": 0.8977193733101497,
+      "object_brier": 0.07939547438819732
+     },
+     "memory": {
+      "balanced_brier": 0.1296025355399959,
+      "brier": 0.12239645221370488,
+      "object_recall": 0.7490144916633902,
+      "object_brier": 0.222014349095719
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.06312968130538886,
+      "brier": 0.06002869478686547,
+      "object_recall": 0.8977193733101497,
+      "object_brier": 0.07939547438819732
+     },
+     "memory": {
+      "balanced_brier": 0.0960211211665774,
+      "brier": 0.0801113402831259,
+      "object_recall": 0.7887386253993671,
+      "object_brier": 0.16511860833825537
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.9375720191928033e-05,
+      "brier": 1.9676369669418648e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.0960009301267736e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 4.08088129745042e-06,
+      "brier": 3.3036765219665634e-06,
+      "object_recall": 0.9999920810896421,
+      "object_brier": 5.775079788758926e-06
+     },
+     "memory": {
+      "balanced_brier": 0.000863708384425804,
+      "brier": 0.0005863139433197575,
+      "object_recall": 0.9977132435465769,
+      "object_brier": 0.0013419257344851776
+     },
+     "predictive": {
+      "balanced_brier": 0.004906429282091169,
+      "brier": 0.004883136444621527,
+      "object_recall": 0.982878279433133,
+      "object_brier": 0.007966608344968396
+     },
+     "never_seen": {
+      "balanced_brier": 0.009518848826584131,
+      "brier": 0.010407865857575702,
+      "object_recall": 0.9686033825906257,
+      "object_brier": 0.015678186279003116
+     },
+     "strip": {
+      "balanced_brier": 0.0032306620442627055,
+      "brier": 0.0011817208719560159,
+      "object_recall": 0.9877195336568885,
+      "object_brier": 0.0058952569020037145
+     }
+    }
+   },
+   "all": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.03270057769544836,
+      "brier": 0.0396186317458094,
+      "object_recall": 0.9286630338539202,
+      "object_brier": 0.06381055177408816
+     },
+     "memory": {
+      "balanced_brier": 0.29376688384364164,
+      "brier": 0.2542985420166726,
+      "object_recall": 0.4072177846297126,
+      "object_brier": 0.5820351627989929
+     },
+     "predictive": {
+      "balanced_brier": 0.3396081993037408,
+      "brier": 0.2830102999802214,
+      "object_recall": 0.30989367854052347,
+      "object_brier": 0.6782337688663815
+     },
+     "never_seen": {
+      "balanced_brier": 0.33388087193289645,
+      "brier": 0.3281254440153291,
+      "object_recall": 0.3236770730422491,
+      "object_brier": 0.6577029082413128
+     },
+     "strip": {
+      "balanced_brier": 0.3179962544583373,
+      "brier": 0.040269731275147956,
+      "object_recall": 0.35278744573506826,
+      "object_brier": 0.6352134071376214
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.04241280589214067,
+      "brier": 0.05172847132530625,
+      "object_recall": 0.9068912297551828,
+      "object_brier": 0.08296795926314526
+     },
+     "memory": {
+      "balanced_brier": 0.3172147057660521,
+      "brier": 0.280565290069621,
+      "object_recall": 0.33966237577852837,
+      "object_brier": 0.6325232196304841
+     },
+     "predictive": {
+      "balanced_brier": 0.34066838925650733,
+      "brier": 0.2852375673733875,
+      "object_recall": 0.3002196954672528,
+      "object_brier": 0.6801179039432754
+     },
+     "never_seen": {
+      "balanced_brier": 0.3468136063881449,
+      "brier": 0.3477263708052661,
+      "object_recall": 0.2592931378730006,
+      "object_brier": 0.6893454370213413
+     },
+     "strip": {
+      "balanced_brier": 0.3312160168558761,
+      "brier": 0.043114883620271494,
+      "object_recall": 0.31098468368712956,
+      "object_brier": 0.6614628206398652
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.03270057769544836,
+      "brier": 0.0396186317458094,
+      "object_recall": 0.9286630338539202,
+      "object_brier": 0.06381055177408816
+     },
+     "memory": {
+      "balanced_brier": 0.04915077280096463,
+      "brier": 0.04365720239180064,
+      "object_recall": 0.8995370432669324,
+      "object_brier": 0.08765228233764827
+     },
+     "predictive": {
+      "balanced_brier": 0.3393731960228083,
+      "brier": 0.28323521393783213,
+      "object_recall": 0.3100539507512016,
+      "object_brier": 0.6774329350160626
+     },
+     "never_seen": {
+      "balanced_brier": 0.33893142469429116,
+      "brier": 0.3359979959346517,
+      "object_recall": 0.314648137582179,
+      "object_brier": 0.6662556739316408
+     },
+     "strip": {
+      "balanced_brier": 0.17330230470261157,
+      "brier": 0.025571568606953494,
+      "object_recall": 0.6405340507238823,
+      "object_brier": 0.34548993166720965
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.021044104167368686,
+      "brier": 0.020010422167768466,
+      "object_recall": 0.9659064577700497,
+      "object_brier": 0.026465898118933913
+     },
+     "memory": {
+      "balanced_brier": 0.047671532767174986,
+      "brier": 0.045666620456515476,
+      "object_recall": 0.9101416076429241,
+      "object_brier": 0.08118068957869944
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.021044104167368686,
+      "brier": 0.020010422167768466,
+      "object_recall": 0.9659064577700497,
+      "object_brier": 0.026465898118933913
+     },
+     "memory": {
+      "balanced_brier": 0.03202155049811519,
+      "brier": 0.026718416302422134,
+      "object_recall": 0.929579541799789,
+      "object_brier": 0.05505500566767803
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.9375720191928033e-05,
+      "brier": 1.9676369669418648e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.0960009301267736e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.360293765816809e-06,
+      "brier": 1.1012255073228155e-06,
+      "object_recall": 0.9999973603632141,
+      "object_brier": 1.9250265962529754e-06
+     },
+     "memory": {
+      "balanced_brier": 0.0008338342850281869,
+      "brier": 0.0005709845233247915,
+      "object_recall": 0.9981060606060606,
+      "object_brier": 0.0012853885604542825
+     },
+     "predictive": {
+      "balanced_brier": 0.004839592180405678,
+      "brier": 0.004826553690628043,
+      "object_recall": 0.9834268271108672,
+      "object_brier": 0.007864718141081726
+     },
+     "never_seen": {
+      "balanced_brier": 0.009013805816789462,
+      "brier": 0.009826438094765008,
+      "object_recall": 0.9692044113497011,
+      "object_brier": 0.014708962334630702
+     },
+     "strip": {
+      "balanced_brier": 0.003079672636912586,
+      "brier": 0.0011398347238690777,
+      "object_recall": 0.9879327566177447,
+      "object_brier": 0.005578814788887376
+     }
+    }
+   }
+  },
+  "geometry": {
+   "clean": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.07938484911848319,
+      "brier": 0.10609119476315237,
+      "object_recall": 0.9577504412713644,
+      "object_brier": 0.03641669695844289
+     },
+     "memory": {
+      "balanced_brier": 0.3628331852332169,
+      "brier": 0.5020075869303192,
+      "object_recall": 0.8104327695126576,
+      "object_brier": 0.16471519471381327
+     },
+     "predictive": {
+      "balanced_brier": 0.38643602337559607,
+      "brier": 0.5215304112270446,
+      "object_recall": 0.7018280634246373,
+      "object_brier": 0.2175861689500599
+     },
+     "never_seen": {
+      "balanced_brier": 0.3933696228138616,
+      "brier": 0.4580221423161178,
+      "object_recall": 0.5002862017111648,
+      "object_brier": 0.35481152091734164
+     },
+     "strip": {
+      "balanced_brier": 0.13429785038255704,
+      "brier": 0.05405763809133937,
+      "object_recall": 0.7521845499789308,
+      "object_brier": 0.19197121474348505
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.09765335320782645,
+      "brier": 0.13184670025656103,
+      "object_recall": 0.9485147874267766,
+      "object_brier": 0.042546424528870065
+     },
+     "memory": {
+      "balanced_brier": 0.3779232588524744,
+      "brier": 0.46539308909034144,
+      "object_recall": 0.6359824416630623,
+      "object_brier": 0.26122941434632857
+     },
+     "predictive": {
+      "balanced_brier": 0.3860183533979077,
+      "brier": 0.48657369506759235,
+      "object_recall": 0.6537672092471483,
+      "object_brier": 0.24857538116387115
+     },
+     "never_seen": {
+      "balanced_brier": 0.3762359706902827,
+      "brier": 0.40156344796355076,
+      "object_recall": 0.32188221098280556,
+      "object_brier": 0.4462062404622629
+     },
+     "strip": {
+      "balanced_brier": 0.1637438906767874,
+      "brier": 0.04987874034189618,
+      "object_recall": 0.6349318927965929,
+      "object_brier": 0.258371074926063
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.07938484911848319,
+      "brier": 0.10609119476315237,
+      "object_recall": 0.9577504412713644,
+      "object_brier": 0.03641669695844289
+     },
+     "memory": {
+      "balanced_brier": 0.02640062402856836,
+      "brier": 0.013080152240309135,
+      "object_recall": 0.9492684209727401,
+      "object_brier": 0.049715425959307245
+     },
+     "predictive": {
+      "balanced_brier": 0.38789240032795713,
+      "brier": 0.518033263998786,
+      "object_recall": 0.691530791304448,
+      "object_brier": 0.22887626434835187
+     },
+     "never_seen": {
+      "balanced_brier": 0.3944872178130942,
+      "brier": 0.4559597152511572,
+      "object_recall": 0.5018985208199859,
+      "object_brier": 0.35497374322151093
+     },
+     "strip": {
+      "balanced_brier": 0.08519000447891514,
+      "brier": 0.027138981705985207,
+      "object_recall": 0.8181289984628642,
+      "object_brier": 0.13381747634998195
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 8.880511603623585e-10,
+      "brier": 1.4992789085363073e-09,
+      "object_recall": 1.0,
+      "object_brier": 6.971430425946383e-12
+     },
+     "memory": {
+      "balanced_brier": 0.025974928404961843,
+      "brier": 0.021970554226745785,
+      "object_recall": 0.9504334292101168,
+      "object_brier": 0.04990953561773894
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 8.880511603623585e-10,
+      "brier": 1.4992789085363073e-09,
+      "object_recall": 1.0,
+      "object_brier": 6.971430425946383e-12
+     },
+     "memory": {
+      "balanced_brier": 2.052931606000268e-05,
+      "brier": 2.1616719003853185e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.418692955749913e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.040150974771987e-05,
+      "brier": 2.13685779212331e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.418476546145166e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 4.722892627518274e-28,
+      "brier": 1.2580782212533043e-27,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.01048509156386172,
+      "brier": 0.0004530876016504175,
+      "object_recall": 0.968591934381408,
+      "object_brier": 0.020913592667063382
+     },
+     "predictive": {
+      "balanced_brier": 0.07361605749781355,
+      "brier": 0.01714428168262687,
+      "object_recall": 0.8296436744879871,
+      "object_brier": 0.14570755645445843
+     },
+     "never_seen": {
+      "balanced_brier": 0.1278242026669484,
+      "brier": 0.03582244515504028,
+      "object_recall": 0.6952192217705981,
+      "object_brier": 0.2524538020172416
+     },
+     "strip": {
+      "balanced_brier": 0.04594755159333706,
+      "brier": 0.0019640199274624432,
+      "object_recall": 0.8906438069090571,
+      "object_brier": 0.09156958279830014
+     }
+    }
+   },
+   "low": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.0839095266234442,
+      "brier": 0.10796687794518772,
+      "object_recall": 0.9485001745357949,
+      "object_brier": 0.04425317421727907
+     },
+     "memory": {
+      "balanced_brier": 0.3649750828806596,
+      "brier": 0.5062211696177513,
+      "object_recall": 0.8114667040011683,
+      "object_brier": 0.1644429028668984
+     },
+     "predictive": {
+      "balanced_brier": 0.38969224436615946,
+      "brier": 0.5254563611437371,
+      "object_recall": 0.6992225461402058,
+      "object_brier": 0.22206771740747616
+     },
+     "never_seen": {
+      "balanced_brier": 0.39644311735418764,
+      "brier": 0.45971811674139146,
+      "object_recall": 0.4962321286538161,
+      "object_brier": 0.36098375091445484
+     },
+     "strip": {
+      "balanced_brier": 0.1356965518776306,
+      "brier": 0.054299391249581413,
+      "object_recall": 0.7506180472206547,
+      "object_brier": 0.1944882399479762
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.10491665223171569,
+      "brier": 0.13731329637371426,
+      "object_recall": 0.9404366045721445,
+      "object_brier": 0.051710141432018165
+     },
+     "memory": {
+      "balanced_brier": 0.3783985434173544,
+      "brier": 0.4670055737356001,
+      "object_recall": 0.6379379950620437,
+      "object_brier": 0.2601989785790946
+     },
+     "predictive": {
+      "balanced_brier": 0.38696225155531644,
+      "brier": 0.4867023307886873,
+      "object_recall": 0.6548678410229429,
+      "object_brier": 0.2491076844992438
+     },
+     "never_seen": {
+      "balanced_brier": 0.37623007826642857,
+      "brier": 0.40145637651206995,
+      "object_recall": 0.32505620613735203,
+      "object_brier": 0.44444813707625386
+     },
+     "strip": {
+      "balanced_brier": 0.16344480006493714,
+      "brier": 0.04995602830554428,
+      "object_recall": 0.6363975413281372,
+      "object_brier": 0.2576456585690338
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.0839095266234442,
+      "brier": 0.10796687794518772,
+      "object_recall": 0.9485001745357949,
+      "object_brier": 0.04425317421727907
+     },
+     "memory": {
+      "balanced_brier": 0.02645158883429275,
+      "brier": 0.013221199005235667,
+      "object_recall": 0.9490747549896005,
+      "object_brier": 0.04978330426208484
+     },
+     "predictive": {
+      "balanced_brier": 0.3910472931300196,
+      "brier": 0.5219355051807172,
+      "object_recall": 0.6891184349577953,
+      "object_brier": 0.23316548021728786
+     },
+     "never_seen": {
+      "balanced_brier": 0.3974842202778541,
+      "brier": 0.457607149803672,
+      "object_recall": 0.497998069534729,
+      "object_brier": 0.3609527743822321
+     },
+     "strip": {
+      "balanced_brier": 0.08599521376866877,
+      "brier": 0.02716074831577801,
+      "object_recall": 0.8174209592470845,
+      "object_brier": 0.13545832828330973
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 1.1522647736800351e-05,
+      "brier": 1.0507309123640659e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.2259708714964597e-05
+     },
+     "memory": {
+      "balanced_brier": 0.02596562737067647,
+      "brier": 0.021975518161337425,
+      "object_recall": 0.9504334292101168,
+      "object_brier": 0.04988160075838466
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 1.1522647736800351e-05,
+      "brier": 1.0507309123640659e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.2259708714964597e-05
+     },
+     "memory": {
+      "balanced_brier": 3.125147269351031e-05,
+      "brier": 3.084398917681265e-05,
+      "object_recall": 1.0,
+      "object_brier": 3.6019787621235324e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.040150974771987e-05,
+      "brier": 2.13685779212331e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.418476546145166e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 4.269785749182783e-17,
+      "brier": 8.477114590209099e-17,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.01048509156386172,
+      "brier": 0.0004530875640669848,
+      "object_recall": 0.968591934381408,
+      "object_brier": 0.020913592667063382
+     },
+     "predictive": {
+      "balanced_brier": 0.07361606698950625,
+      "brier": 0.01714428372623479,
+      "object_recall": 0.8296436744879871,
+      "object_brier": 0.14570757663969594
+     },
+     "never_seen": {
+      "balanced_brier": 0.12782420724424282,
+      "brier": 0.03582244618151815,
+      "object_recall": 0.6952192217705981,
+      "object_brier": 0.2524538114852454
+     },
+     "strip": {
+      "balanced_brier": 0.04594755700341466,
+      "brier": 0.001964020036749178,
+      "object_recall": 0.8906438069090571,
+      "object_brier": 0.09156959364179285
+     }
+    }
+   },
+   "high": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.11951034303511691,
+      "brier": 0.126734286453499,
+      "object_recall": 0.894273527777912,
+      "object_brier": 0.09757804233020269
+     },
+     "memory": {
+      "balanced_brier": 0.3713100318409694,
+      "brier": 0.50154156770169,
+      "object_recall": 0.7949084123190815,
+      "object_brier": 0.17533319327039826
+     },
+     "predictive": {
+      "balanced_brier": 0.39356143395393633,
+      "brier": 0.5138210145296453,
+      "object_recall": 0.6689621060162803,
+      "object_brier": 0.2408210625554323
+     },
+     "never_seen": {
+      "balanced_brier": 0.39428792320617706,
+      "brier": 0.4339644109872537,
+      "object_recall": 0.452701495292443,
+      "object_brier": 0.3948878590010569
+     },
+     "strip": {
+      "balanced_brier": 0.14081616652306247,
+      "brier": 0.05284126695487103,
+      "object_recall": 0.7324804951842934,
+      "object_brier": 0.20669520799273927
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.1390712760028953,
+      "brier": 0.1538215718824074,
+      "object_recall": 0.8871526258366007,
+      "object_brier": 0.10580516936185543
+     },
+     "memory": {
+      "balanced_brier": 0.38877059004402087,
+      "brier": 0.4578118865974735,
+      "object_recall": 0.6011000270012072,
+      "object_brier": 0.28530476339234795
+     },
+     "predictive": {
+      "balanced_brier": 0.38902480202298273,
+      "brier": 0.4678685078503232,
+      "object_recall": 0.626187623807743,
+      "object_brier": 0.267552193609699
+     },
+     "never_seen": {
+      "balanced_brier": 0.3718223636106495,
+      "brier": 0.3705654896030825,
+      "object_recall": 0.2729508851481744,
+      "object_brier": 0.4735663878065984
+     },
+     "strip": {
+      "balanced_brier": 0.17196548365707087,
+      "brier": 0.04818197354536835,
+      "object_recall": 0.6054829622834171,
+      "object_brier": 0.2772956376070264
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.11951034303511691,
+      "brier": 0.126734286453499,
+      "object_recall": 0.894273527777912,
+      "object_brier": 0.09757804233020269
+     },
+     "memory": {
+      "balanced_brier": 0.28167212927208357,
+      "brier": 0.11433425658538278,
+      "object_recall": 0.4036889409741759,
+      "object_brier": 0.5014964483218809
+     },
+     "predictive": {
+      "balanced_brier": 0.3932272685046086,
+      "brier": 0.48438852110164365,
+      "object_recall": 0.6272707860905267,
+      "object_brier": 0.2801668687855561
+     },
+     "never_seen": {
+      "balanced_brier": 0.4156386011613264,
+      "brier": 0.37135759355060444,
+      "object_recall": 0.28950653297503853,
+      "object_brier": 0.56184258958744
+     },
+     "strip": {
+      "balanced_brier": 0.2214987805040144,
+      "brier": 0.02978333691301886,
+      "object_recall": 0.48615667822099273,
+      "object_brier": 0.4082422266480365
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.15290718781652596,
+      "brier": 0.04989835786983759,
+      "object_recall": 0.6553750084511504,
+      "object_brier": 0.2880919598086538
+     },
+     "memory": {
+      "balanced_brier": 0.26475775359792036,
+      "brier": 0.12137035363727505,
+      "object_recall": 0.4861679663022136,
+      "object_brier": 0.47074570345739014
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.15290718781652596,
+      "brier": 0.04989835786983759,
+      "object_recall": 0.6553750084511504,
+      "object_brier": 0.2880919598086538
+     },
+     "memory": {
+      "balanced_brier": 0.21043351713100755,
+      "brier": 0.04600545806915128,
+      "object_recall": 0.4842470477219817,
+      "object_brier": 0.4095144186929581
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.040150974771987e-05,
+      "brier": 2.13685779212331e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.418476546145166e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 0.010247765479943667,
+      "brier": 0.00013454628075615304,
+      "object_recall": 0.9761702459400243,
+      "object_brier": 0.020456943875644513
+     },
+     "memory": {
+      "balanced_brier": 0.0164208255349076,
+      "brier": 0.0006527566917881039,
+      "object_recall": 0.9602670825415187,
+      "object_brier": 0.03275411866093788
+     },
+     "predictive": {
+      "balanced_brier": 0.07958403721032943,
+      "brier": 0.019636316235536033,
+      "object_recall": 0.8129529933373386,
+      "object_brier": 0.15706186647217305
+     },
+     "never_seen": {
+      "balanced_brier": 0.1448087661981489,
+      "brier": 0.04116297623885957,
+      "object_recall": 0.6563395797170172,
+      "object_brier": 0.28659091530703323
+     },
+     "strip": {
+      "balanced_brier": 0.05166473779826402,
+      "brier": 0.0022189417016992407,
+      "object_recall": 0.8767075404819623,
+      "object_brier": 0.10297539686102837
+     }
+    }
+   },
+   "all": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.09426823959234809,
+      "brier": 0.11359745305394638,
+      "object_recall": 0.9335080478616905,
+      "object_brier": 0.05941597116864155
+     },
+     "memory": {
+      "balanced_brier": 0.3663727666516153,
+      "brier": 0.5032567747499201,
+      "object_recall": 0.8056026286109691,
+      "object_brier": 0.16816376361703667
+     },
+     "predictive": {
+      "balanced_brier": 0.3898965672318973,
+      "brier": 0.5202692623001423,
+      "object_recall": 0.6900042385270412,
+      "object_brier": 0.22682498297098946
+     },
+     "never_seen": {
+      "balanced_brier": 0.39470022112474207,
+      "brier": 0.45056822334825425,
+      "object_recall": 0.48307327521914134,
+      "object_brier": 0.37022771027761775
+     },
+     "strip": {
+      "balanced_brier": 0.13693685626108337,
+      "brier": 0.053732765431930604,
+      "object_recall": 0.7450943641279596,
+      "object_brier": 0.19771822089473354
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.11388042714747915,
+      "brier": 0.14099385617089422,
+      "object_recall": 0.9253680059451738,
+      "object_brier": 0.06668724510758121
+     },
+     "memory": {
+      "balanced_brier": 0.3816974641046166,
+      "brier": 0.46340351647447175,
+      "object_recall": 0.6250068212421044,
+      "object_brier": 0.2689110521059237
+     },
+     "predictive": {
+      "balanced_brier": 0.3873351356587356,
+      "brier": 0.4803815112355343,
+      "object_recall": 0.6449408913592781,
+      "object_brier": 0.25507841975760465
+     },
+     "never_seen": {
+      "balanced_brier": 0.3747628041891202,
+      "brier": 0.39119510469290103,
+      "object_recall": 0.3066297674227773,
+      "object_brier": 0.4547402551150384
+     },
+     "strip": {
+      "balanced_brier": 0.16638472479959845,
+      "brier": 0.04933891406426961,
+      "object_recall": 0.6256041321360492,
+      "object_brier": 0.2644374570340411
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.09426823959234809,
+      "brier": 0.11359745305394638,
+      "object_recall": 0.9335080478616905,
+      "object_brier": 0.05941597116864155
+     },
+     "memory": {
+      "balanced_brier": 0.11150811404498157,
+      "brier": 0.04687853594364252,
+      "object_recall": 0.7673440389788387,
+      "object_brier": 0.200331726181091
+     },
+     "predictive": {
+      "balanced_brier": 0.39072232065419504,
+      "brier": 0.5081190967603822,
+      "object_recall": 0.6693066707842568,
+      "object_brier": 0.24740287111706524
+     },
+     "never_seen": {
+      "balanced_brier": 0.4025366797507582,
+      "brier": 0.42830815286847784,
+      "object_recall": 0.42980104110991774,
+      "object_brier": 0.4259230357303944
+     },
+     "strip": {
+      "balanced_brier": 0.13089466625053278,
+      "brier": 0.02802768897826069,
+      "object_recall": 0.7072355453103137,
+      "object_brier": 0.2258393437604427
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.05097290378410463,
+      "brier": 0.016636288892746716,
+      "object_recall": 0.88512500281705,
+      "object_brier": 0.09603473984144675
+     },
+     "memory": {
+      "balanced_brier": 0.10556610312451957,
+      "brier": 0.055105475341786087,
+      "object_recall": 0.7956782749074824,
+      "object_brier": 0.1901789466111712
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.05097290378410463,
+      "brier": 0.016636288892746716,
+      "object_recall": 0.88512500281705,
+      "object_brier": 0.09603473984144675
+     },
+     "memory": {
+      "balanced_brier": 0.07016176597325369,
+      "brier": 0.015352639592443986,
+      "object_recall": 0.8280823492406606,
+      "object_brier": 0.1365248751367123
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 2.040150974771987e-05,
+      "brier": 2.13685779212331e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.418476546145166e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 0.003415921826647904,
+      "brier": 4.484876025207927e-05,
+      "object_recall": 0.9920567486466748,
+      "object_brier": 0.006818981291881503
+     },
+     "memory": {
+      "balanced_brier": 0.012463669554210346,
+      "brier": 0.0005196439525018355,
+      "object_recall": 0.9658169837681115,
+      "object_brier": 0.02486043466502155
+     },
+     "predictive": {
+      "balanced_brier": 0.07560538723254974,
+      "brier": 0.017974960548132565,
+      "object_recall": 0.8240801141044377,
+      "object_brier": 0.1494923331887758
+     },
+     "never_seen": {
+      "balanced_brier": 0.13348572536978004,
+      "brier": 0.03760262252513934,
+      "object_recall": 0.6822593410860711,
+      "object_brier": 0.2638328429365068
+     },
+     "strip": {
+      "balanced_brier": 0.04785328213167191,
+      "brier": 0.0020489938886369538,
+      "object_recall": 0.885998384766692,
+      "object_brier": 0.09537152443370712
+     }
+    }
+   }
+  },
+  "motion": {
+   "clean": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 2.0527833600260795e-05,
+      "brier": 1.8643504446732437e-05,
+      "object_recall": 0.999980216328208,
+      "object_brier": 2.3088001573645877e-05
+     },
+     "memory": {
+      "balanced_brier": 0.03282096284825351,
+      "brier": 0.02790381327692372,
+      "object_recall": 0.9547263810841251,
+      "object_brier": 0.041361920312593385
+     },
+     "predictive": {
+      "balanced_brier": 0.043934315127449323,
+      "brier": 0.04132910526370124,
+      "object_recall": 0.9005336195241638,
+      "object_brier": 0.07533128508849853
+     },
+     "never_seen": {
+      "balanced_brier": 0.09050324029387202,
+      "brier": 0.08065909757354794,
+      "object_recall": 0.8155063717584996,
+      "object_brier": 0.1440910059235132
+     },
+     "strip": {
+      "balanced_brier": 0.028202616997647176,
+      "brier": 0.0059755736633064,
+      "object_recall": 0.9294062794806826,
+      "object_brier": 0.053217007712149586
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 2.1928139737056167e-06,
+      "brier": 2.013904919342854e-06,
+      "object_recall": 0.9999988493049802,
+      "object_brier": 1.9926613989087837e-06
+     },
+     "memory": {
+      "balanced_brier": 0.038714635565345386,
+      "brier": 0.038947139223396876,
+      "object_recall": 0.8902599625635056,
+      "object_brier": 0.07422424338503969
+     },
+     "predictive": {
+      "balanced_brier": 0.045194642783371486,
+      "brier": 0.04308375209085833,
+      "object_recall": 0.8725422581055741,
+      "object_brier": 0.08633102795186727
+     },
+     "never_seen": {
+      "balanced_brier": 0.08163767692249421,
+      "brier": 0.08050338539826205,
+      "object_recall": 0.7617272708679322,
+      "object_brier": 0.1539510682872954
+     },
+     "strip": {
+      "balanced_brier": 0.03597888522447561,
+      "brier": 0.006410714067422611,
+      "object_recall": 0.8909649807270185,
+      "object_brier": 0.0700554982885531
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 2.0527833600260795e-05,
+      "brier": 1.8643504446732437e-05,
+      "object_recall": 0.999980216328208,
+      "object_brier": 2.3088001573645877e-05
+     },
+     "memory": {
+      "balanced_brier": 0.012923361199898436,
+      "brier": 0.012038969613034623,
+      "object_recall": 0.9791978165466589,
+      "object_brier": 0.02043560223144232
+     },
+     "predictive": {
+      "balanced_brier": 0.04403946214419524,
+      "brier": 0.04142833919301001,
+      "object_recall": 0.9005073316234798,
+      "object_brier": 0.07540609236910176
+     },
+     "never_seen": {
+      "balanced_brier": 0.09382080409920086,
+      "brier": 0.08397365165057342,
+      "object_recall": 0.8134559088318112,
+      "object_brier": 0.1465928006865231
+     },
+     "strip": {
+      "balanced_brier": 0.025838888172343377,
+      "brier": 0.005515398284161663,
+      "object_recall": 0.9352333727721723,
+      "object_brier": 0.04898927341691832
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 8.880757076525908e-10,
+      "brier": 8.299752032345128e-10,
+      "object_recall": 1.0,
+      "object_brier": 7.020525006410794e-12
+     },
+     "memory": {
+      "balanced_brier": 0.013983362406773106,
+      "brier": 0.01655332265742924,
+      "object_recall": 0.979870443196297,
+      "object_brier": 0.021347654186047574
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 8.880757076525908e-10,
+      "brier": 8.299752032345128e-10,
+      "object_recall": 1.0,
+      "object_brier": 7.020525006410794e-12
+     },
+     "memory": {
+      "balanced_brier": 1.781760293756731e-05,
+      "brier": 1.8021213996007755e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.8434869567762848e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.7689023887594603e-05,
+      "brier": 1.788892411155422e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.8434115744887274e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 5.7886348482323424e-30,
+      "brier": 2.5420148212470267e-28,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.0007948117478162823,
+      "brier": 0.0004782630125910864,
+      "object_recall": 1.0,
+      "object_brier": 0.001545977011494253
+     },
+     "predictive": {
+      "balanced_brier": 0.02344289803156158,
+      "brier": 0.023899869113329794,
+      "object_recall": 0.9363401766118143,
+      "object_brier": 0.044545722929718076
+     },
+     "never_seen": {
+      "balanced_brier": 0.04086554407508924,
+      "brier": 0.03908077808286393,
+      "object_recall": 0.8883928571428571,
+      "object_brier": 0.07765843686280476
+     },
+     "strip": {
+      "balanced_brier": 0.014832507613985194,
+      "brier": 0.0027750848192177146,
+      "object_recall": 0.9571273623697039,
+      "object_brier": 0.02877383349741787
+     }
+    }
+   },
+   "low": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 7.550845847985273e-05,
+      "brier": 6.434316237945347e-05,
+      "object_recall": 0.9998405805386352,
+      "object_brier": 0.00012274851594580322
+     },
+     "memory": {
+      "balanced_brier": 0.03274811546168565,
+      "brier": 0.02789946383948478,
+      "object_recall": 0.9558145096735241,
+      "object_brier": 0.04039490244801353
+     },
+     "predictive": {
+      "balanced_brier": 0.04383171779485379,
+      "brier": 0.041489349267681684,
+      "object_recall": 0.9016249890681977,
+      "object_brier": 0.0751121913296581
+     },
+     "never_seen": {
+      "balanced_brier": 0.09087531192499014,
+      "brier": 0.08103529096205762,
+      "object_recall": 0.8165756479286047,
+      "object_brier": 0.14398845583365757
+     },
+     "strip": {
+      "balanced_brier": 0.028089398520353505,
+      "brier": 0.0059927484035552925,
+      "object_recall": 0.9302357102660438,
+      "object_brier": 0.05297999337055719
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 2.2781001668757733e-05,
+      "brier": 1.746166954784879e-05,
+      "object_recall": 0.9999509327371107,
+      "object_brier": 4.2936776133607216e-05
+     },
+     "memory": {
+      "balanced_brier": 0.03901924224390522,
+      "brier": 0.03923860362734414,
+      "object_recall": 0.8903040872721163,
+      "object_brier": 0.07504135182921268
+     },
+     "predictive": {
+      "balanced_brier": 0.04554824774440941,
+      "brier": 0.0434544690376118,
+      "object_recall": 0.8725802766362482,
+      "object_brier": 0.08740673793825159
+     },
+     "never_seen": {
+      "balanced_brier": 0.08229583904247764,
+      "brier": 0.0811696752687345,
+      "object_recall": 0.7617950602275305,
+      "object_brier": 0.15550551257299774
+     },
+     "strip": {
+      "balanced_brier": 0.03635173107909466,
+      "brier": 0.006430281142294368,
+      "object_recall": 0.8909788954394191,
+      "object_brier": 0.07084989996566687
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 7.550845847985273e-05,
+      "brier": 6.434316237945347e-05,
+      "object_recall": 0.9998405805386352,
+      "object_brier": 0.00012274851594580322
+     },
+     "memory": {
+      "balanced_brier": 0.012894443011726875,
+      "brier": 0.012020307700257818,
+      "object_recall": 0.9792880677173699,
+      "object_brier": 0.020341421426902415
+     },
+     "predictive": {
+      "balanced_brier": 0.04394124817748343,
+      "brier": 0.04159195958779366,
+      "object_recall": 0.9015987011675135,
+      "object_brier": 0.07519401192326643
+     },
+     "never_seen": {
+      "balanced_brier": 0.09418506680504903,
+      "brier": 0.08433095525133066,
+      "object_recall": 0.8145399272041586,
+      "object_brier": 0.14653888044054791
+     },
+     "strip": {
+      "balanced_brier": 0.02596158115942148,
+      "brier": 0.005529275311597216,
+      "object_recall": 0.9354592780956438,
+      "object_brier": 0.04924737437315997
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 2.799611527950869e-06,
+      "brier": 2.5301655920780258e-06,
+      "object_recall": 1.0,
+      "object_brier": 2.401799964227582e-06
+     },
+     "memory": {
+      "balanced_brier": 0.013976788029603641,
+      "brier": 0.016546287219176545,
+      "object_recall": 0.979870443196297,
+      "object_brier": 0.02132995224056594
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 2.799611527950869e-06,
+      "brier": 2.5301655920780258e-06,
+      "object_recall": 1.0,
+      "object_brier": 2.401799964227582e-06
+     },
+     "memory": {
+      "balanced_brier": 2.056282906927859e-05,
+      "brier": 2.053825905368677e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.9229745511168446e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.7689023887594603e-05,
+      "brier": 1.788892411155422e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.8434115744887274e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.4577347556553553e-21,
+      "brier": 6.770442744569116e-20,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.0007948117421234213,
+      "brier": 0.0004782629733445791,
+      "object_recall": 1.0,
+      "object_brier": 0.001545977011494253
+     },
+     "predictive": {
+      "balanced_brier": 0.023442898348523127,
+      "brier": 0.023899869519853564,
+      "object_recall": 0.9363401766118143,
+      "object_brier": 0.04454572368468053
+     },
+     "never_seen": {
+      "balanced_brier": 0.04086554648022427,
+      "brier": 0.03908078058857886,
+      "object_recall": 0.8883928571428571,
+      "object_brier": 0.07765844318365767
+     },
+     "strip": {
+      "balanced_brier": 0.014832508385008018,
+      "brier": 0.0027750848425243356,
+      "object_recall": 0.9571273623697039,
+      "object_brier": 0.028773835252913032
+     }
+    }
+   },
+   "high": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.0010681450780265392,
+      "brier": 0.0009642298335397928,
+      "object_recall": 0.9981429974494597,
+      "object_brier": 0.0014344280506569935
+     },
+     "memory": {
+      "balanced_brier": 0.03570200251178723,
+      "brier": 0.030565289832434825,
+      "object_recall": 0.9518059530599015,
+      "object_brier": 0.043530070222228955
+     },
+     "predictive": {
+      "balanced_brier": 0.047266922464894376,
+      "brier": 0.044206470735251635,
+      "object_recall": 0.8941394398495309,
+      "object_brier": 0.08191447188947502
+     },
+     "never_seen": {
+      "balanced_brier": 0.09509081648960067,
+      "brier": 0.0842023247082444,
+      "object_recall": 0.8104547086592283,
+      "object_brier": 0.14987477384133113
+     },
+     "strip": {
+      "balanced_brier": 0.029847947512174042,
+      "brier": 0.006301169541396846,
+      "object_recall": 0.9267182360052244,
+      "object_brier": 0.05636833670594945
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.0004808591454256826,
+      "brier": 0.0004163167541373173,
+      "object_recall": 0.9990485928435202,
+      "object_brier": 0.0007317379392651812
+     },
+     "memory": {
+      "balanced_brier": 0.0400089953281986,
+      "brier": 0.040096088648101706,
+      "object_recall": 0.8895345617338364,
+      "object_brier": 0.07614829046774454
+     },
+     "predictive": {
+      "balanced_brier": 0.04663197323337645,
+      "brier": 0.04449779007966766,
+      "object_recall": 0.8713458419708142,
+      "object_brier": 0.08876274444399983
+     },
+     "never_seen": {
+      "balanced_brier": 0.0840811099133233,
+      "brier": 0.08243353905191775,
+      "object_recall": 0.7605759811230052,
+      "object_brier": 0.15666994383563745
+     },
+     "strip": {
+      "balanced_brier": 0.03692236699147478,
+      "brier": 0.006552732263337318,
+      "object_recall": 0.8900452131523254,
+      "object_brier": 0.07189966093987987
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.0010681450780265392,
+      "brier": 0.0009642298335397928,
+      "object_recall": 0.9981429974494597,
+      "object_brier": 0.0014344280506569935
+     },
+     "memory": {
+      "balanced_brier": 0.13135731891258173,
+      "brier": 0.11943410750366192,
+      "object_recall": 0.7460657399402673,
+      "object_brier": 0.224413112509569
+     },
+     "predictive": {
+      "balanced_brier": 0.05679993161288331,
+      "brier": 0.0588718106018393,
+      "object_recall": 0.8727065729901978,
+      "object_brier": 0.10126712020822065
+     },
+     "never_seen": {
+      "balanced_brier": 0.12601184348568908,
+      "brier": 0.12011062160406612,
+      "object_recall": 0.734881071944128,
+      "object_brier": 0.22004537178090594
+     },
+     "strip": {
+      "balanced_brier": 0.0755799306127692,
+      "brier": 0.01121387079304339,
+      "object_recall": 0.8207700906830598,
+      "object_brier": 0.14792484092617852
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.07082996438304724,
+      "brier": 0.0661370359551371,
+      "object_recall": 0.8787574214341896,
+      "object_brier": 0.0946321137460255
+     },
+     "memory": {
+      "balanced_brier": 0.1322439311477718,
+      "brier": 0.12531641221832784,
+      "object_recall": 0.7543444841357005,
+      "object_brier": 0.22170638603297324
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.07082996438304724,
+      "brier": 0.0661370359551371,
+      "object_recall": 0.8787574214341896,
+      "object_brier": 0.0946321137460255
+     },
+     "memory": {
+      "balanced_brier": 0.07971695651379457,
+      "brier": 0.0676624280666183,
+      "object_recall": 0.8306932686923079,
+      "object_brier": 0.13189172892041814
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.7689023887594603e-05,
+      "brier": 1.788892411155422e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.8434115744887274e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.5543209798674738e-06,
+      "brier": 1.4789465432848882e-06,
+      "object_recall": 0.9999987540245008,
+      "object_brier": 1.7168609979647103e-06
+     },
+     "memory": {
+      "balanced_brier": 0.0007986723575068835,
+      "brier": 0.00047784157579903736,
+      "object_recall": 0.998919540229885,
+      "object_brier": 0.0015534831076042634
+     },
+     "predictive": {
+      "balanced_brier": 0.02355078444496859,
+      "brier": 0.02399993729100343,
+      "object_recall": 0.934635967067229,
+      "object_brier": 0.04467066981975453
+     },
+     "never_seen": {
+      "balanced_brier": 0.04127423391183286,
+      "brier": 0.03952841581171637,
+      "object_recall": 0.8864554154995331,
+      "object_brier": 0.07862895611402546
+     },
+     "strip": {
+      "balanced_brier": 0.014967089525382823,
+      "brier": 0.0027888585334462394,
+      "object_recall": 0.9565479179570139,
+      "object_brier": 0.029068910263981458
+     }
+    }
+   },
+   "all": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.00038806045670221757,
+      "brier": 0.00034907216678865957,
+      "object_recall": 0.999321264772101,
+      "object_brier": 0.0005267548560588142
+     },
+     "memory": {
+      "balanced_brier": 0.03375702694057545,
+      "brier": 0.028789522316281107,
+      "object_recall": 0.9541156146058503,
+      "object_brier": 0.04176229766094529
+     },
+     "predictive": {
+      "balanced_brier": 0.04501098512906583,
+      "brier": 0.04234164175554485,
+      "object_recall": 0.8987660161472976,
+      "object_brier": 0.07745264943587721
+     },
+     "never_seen": {
+      "balanced_brier": 0.09215645623615429,
+      "brier": 0.08196557108128331,
+      "object_recall": 0.8141789094487776,
+      "object_brier": 0.14598474519950064
+     },
+     "strip": {
+      "balanced_brier": 0.028713321010058242,
+      "brier": 0.00608983053608618,
+      "object_recall": 0.928786741917317,
+      "object_brier": 0.05418844592955208
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.00016861098702271535,
+      "brier": 0.0001452641095348363,
+      "object_recall": 0.9996661249618704,
+      "object_brier": 0.00025888912559923245
+     },
+     "memory": {
+      "balanced_brier": 0.03924762437914974,
+      "brier": 0.0394272771662809,
+      "object_recall": 0.8900328705231529,
+      "object_brier": 0.07513796189399898
+     },
+     "predictive": {
+      "balanced_brier": 0.04579162125371912,
+      "brier": 0.04367867040271259,
+      "object_recall": 0.872156125570879,
+      "object_brier": 0.0875001701113729
+     },
+     "never_seen": {
+      "balanced_brier": 0.08267154195943172,
+      "brier": 0.08136886657297143,
+      "object_recall": 0.7613661040728227,
+      "object_brier": 0.1553755082319769
+     },
+     "strip": {
+      "balanced_brier": 0.03641766109834835,
+      "brier": 0.006464575824351432,
+      "object_recall": 0.890663029772921,
+      "object_brier": 0.07093501973136662
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.00038806045670221757,
+      "brier": 0.00034907216678865957,
+      "object_recall": 0.999321264772101,
+      "object_brier": 0.0005267548560588142
+     },
+     "memory": {
+      "balanced_brier": 0.052391707708069016,
+      "brier": 0.04783112827231811,
+      "object_recall": 0.9015172080680985,
+      "object_brier": 0.08839671205597124
+     },
+     "predictive": {
+      "balanced_brier": 0.048260213978187326,
+      "brier": 0.04729736979421432,
+      "object_recall": 0.8916042019270637,
+      "object_brier": 0.08395574150019629
+     },
+     "never_seen": {
+      "balanced_brier": 0.10467257146331299,
+      "brier": 0.09613840950199007,
+      "object_recall": 0.7876256359933659,
+      "object_brier": 0.17105901763599232
+     },
+     "strip": {
+      "balanced_brier": 0.04246013331484469,
+      "brier": 0.007419514796267425,
+      "object_recall": 0.8971542471836252,
+      "object_brier": 0.0820538295720856
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.023610921627550296,
+      "brier": 0.02204652231690147,
+      "object_recall": 0.9595858071447299,
+      "object_brier": 0.031544838517670086
+     },
+     "memory": {
+      "balanced_brier": 0.053401360528049516,
+      "brier": 0.052805340698311214,
+      "object_recall": 0.9046951235094315,
+      "object_brier": 0.08812799748652894
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.023610921627550296,
+      "brier": 0.02204652231690147,
+      "object_recall": 0.9595858071447299,
+      "object_brier": 0.031544838517670086
+     },
+     "memory": {
+      "balanced_brier": 0.026585112315267143,
+      "brier": 0.022566995846556,
+      "object_recall": 0.943564422897436,
+      "object_brier": 0.04397646451183237
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.7689023887594603e-05,
+      "brier": 1.788892411155422e-05,
+      "object_recall": 1.0,
+      "object_brier": 1.8434115744887274e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 5.181069932891584e-07,
+      "brier": 4.929821810949853e-07,
+      "object_recall": 0.9999995846748336,
+      "object_brier": 5.7228699932157e-07
+     },
+     "memory": {
+      "balanced_brier": 0.000796098615815529,
+      "brier": 0.0004781225205782343,
+      "object_recall": 0.9996398467432951,
+      "object_brier": 0.001548479043530923
+     },
+     "predictive": {
+      "balanced_brier": 0.023478860275017766,
+      "brier": 0.02393322530806226,
+      "object_recall": 0.9357721067636191,
+      "object_brier": 0.04458737214471771
+     },
+     "never_seen": {
+      "balanced_brier": 0.04100177482238212,
+      "brier": 0.039229991494386385,
+      "object_recall": 0.8877470432617491,
+      "object_brier": 0.0779819453868293
+     },
+     "strip": {
+      "balanced_brier": 0.014877368508125344,
+      "brier": 0.0027796760650627634,
+      "object_recall": 0.9569342142321405,
+      "object_brier": 0.028872193004770782
+     }
+    }
+   }
+  },
+  "combined": {
+   "clean": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.07883919483700468,
+      "brier": 0.103886217163686,
+      "object_recall": 0.9570647368157581,
+      "object_brier": 0.037198326050437255
+     },
+     "memory": {
+      "balanced_brier": 0.394035897651535,
+      "brier": 0.53539811629131,
+      "object_recall": 0.7860858425894786,
+      "object_brier": 0.19257580033706703
+     },
+     "predictive": {
+      "balanced_brier": 0.39150789783446527,
+      "brier": 0.5225623976239586,
+      "object_recall": 0.698118329088628,
+      "object_brier": 0.23016939183532992
+     },
+     "never_seen": {
+      "balanced_brier": 0.39552443691885875,
+      "brier": 0.45178550776749593,
+      "object_recall": 0.5519421977574853,
+      "object_brier": 0.33649046203483207
+     },
+     "strip": {
+      "balanced_brier": 0.1463870352337592,
+      "brier": 0.059754881362805295,
+      "object_recall": 0.7330837073154874,
+      "object_brier": 0.2142428681474163
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.0955136529815479,
+      "brier": 0.1299441394010863,
+      "object_recall": 0.955364062492994,
+      "object_brier": 0.03941251508742707
+     },
+     "memory": {
+      "balanced_brier": 0.38774225227105846,
+      "brier": 0.49461280068264696,
+      "object_recall": 0.6669478982071387,
+      "object_brier": 0.23844519140083392
+     },
+     "predictive": {
+      "balanced_brier": 0.38731990404214883,
+      "brier": 0.4844230834056576,
+      "object_recall": 0.6395821550321384,
+      "object_brier": 0.2597559948983244
+     },
+     "never_seen": {
+      "balanced_brier": 0.38071781453085013,
+      "brier": 0.41553876163986225,
+      "object_recall": 0.4638775336709801,
+      "object_brier": 0.3607889141751668
+     },
+     "strip": {
+      "balanced_brier": 0.157999703671035,
+      "brier": 0.05478010974328457,
+      "object_recall": 0.656990491699311,
+      "object_brier": 0.24480278225945384
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.07883919483700468,
+      "brier": 0.103886217163686,
+      "object_recall": 0.9570647368157581,
+      "object_brier": 0.037198326050437255
+     },
+     "memory": {
+      "balanced_brier": 0.0332031721073622,
+      "brier": 0.020042857436682774,
+      "object_recall": 0.9434484513381731,
+      "object_brier": 0.0546085115966774
+     },
+     "predictive": {
+      "balanced_brier": 0.3917848340019913,
+      "brier": 0.5227264873365859,
+      "object_recall": 0.6984628949913907,
+      "object_brier": 0.23056867231313014
+     },
+     "never_seen": {
+      "balanced_brier": 0.400167394566359,
+      "brier": 0.44792745752066254,
+      "object_recall": 0.5371506994679396,
+      "object_brier": 0.35538831683798705
+     },
+     "strip": {
+      "balanced_brier": 0.08843366125511523,
+      "brier": 0.029659532730198772,
+      "object_recall": 0.8160742625039491,
+      "object_brier": 0.14052861022223065
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 8.880757076525908e-10,
+      "brier": 1.4993109685567523e-09,
+      "object_recall": 1.0,
+      "object_brier": 7.020525006410794e-12
+     },
+     "memory": {
+      "balanced_brier": 0.030369385366966473,
+      "brier": 0.020775106614901354,
+      "object_recall": 0.9526963689803032,
+      "object_brier": 0.052070265057342434
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 8.880757076525908e-10,
+      "brier": 1.4993109685567523e-09,
+      "object_recall": 1.0,
+      "object_brier": 7.020525006410794e-12
+     },
+     "memory": {
+      "balanced_brier": 1.881029574885014e-05,
+      "brier": 1.8112580280263136e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.1199401051971253e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.868534022570363e-05,
+      "brier": 1.7888886021527928e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.1198664819486408e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 6.964623511667012e-29,
+      "brier": 5.538784651568635e-28,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.0037576209559520434,
+      "brier": 0.00030629814692151406,
+      "object_recall": 0.9978676629777262,
+      "object_brier": 0.007423010939393186
+     },
+     "predictive": {
+      "balanced_brier": 0.06613458010741687,
+      "brier": 0.018903078163286065,
+      "object_recall": 0.8523401418896221,
+      "object_brier": 0.13086317765637398
+     },
+     "never_seen": {
+      "balanced_brier": 0.10524725064170595,
+      "brier": 0.031882765918159715,
+      "object_recall": 0.7659490740740741,
+      "object_brier": 0.20851399204537038
+     },
+     "strip": {
+      "balanced_brier": 0.04239179678334667,
+      "brier": 0.0019928696956854775,
+      "object_recall": 0.9040792079740935,
+      "object_brier": 0.08447318000280574
+     }
+    }
+   },
+   "low": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.0833657700830539,
+      "brier": 0.10604065118457583,
+      "object_recall": 0.9496210156219917,
+      "object_brier": 0.04470994116096015
+     },
+     "memory": {
+      "balanced_brier": 0.3967778135401185,
+      "brier": 0.5392731999547715,
+      "object_recall": 0.7848921893658294,
+      "object_brier": 0.1939439770627017
+     },
+     "predictive": {
+      "balanced_brier": 0.39407317273629255,
+      "brier": 0.5271184287800464,
+      "object_recall": 0.7004382838133365,
+      "object_brier": 0.23149598498697121
+     },
+     "never_seen": {
+      "balanced_brier": 0.3985608953300171,
+      "brier": 0.4542492149498523,
+      "object_recall": 0.5492180318537471,
+      "object_brier": 0.3411931688156958
+     },
+     "strip": {
+      "balanced_brier": 0.1478005956835099,
+      "brier": 0.06008906626048042,
+      "object_recall": 0.7320706718595339,
+      "object_brier": 0.21664725669344662
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.10255908842130841,
+      "brier": 0.13571603024224466,
+      "object_recall": 0.9471622309634187,
+      "object_brier": 0.04772439650596882
+     },
+     "memory": {
+      "balanced_brier": 0.3893982179348498,
+      "brier": 0.4963636539209829,
+      "object_recall": 0.6669772660666824,
+      "object_brier": 0.23926764322507182
+     },
+     "predictive": {
+      "balanced_brier": 0.38775418942989714,
+      "brier": 0.4853689605610695,
+      "object_recall": 0.6421850923593658,
+      "object_brier": 0.25893413419485767
+     },
+     "never_seen": {
+      "balanced_brier": 0.38229421519878176,
+      "brier": 0.41637616916143266,
+      "object_recall": 0.46468847361729176,
+      "object_brier": 0.36222543768086757
+     },
+     "strip": {
+      "balanced_brier": 0.1582178460303095,
+      "brier": 0.05494193752892305,
+      "object_recall": 0.6577128422539614,
+      "object_brier": 0.2449905802860786
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.0833657700830539,
+      "brier": 0.10604065118457583,
+      "object_recall": 0.9496210156219917,
+      "object_brier": 0.04470994116096015
+     },
+     "memory": {
+      "balanced_brier": 0.03323366199608438,
+      "brier": 0.02022897711791957,
+      "object_recall": 0.9435043797498062,
+      "object_brier": 0.05428616660391401
+     },
+     "predictive": {
+      "balanced_brier": 0.3943070406785345,
+      "brier": 0.5272725871709112,
+      "object_recall": 0.7007828497160992,
+      "object_brier": 0.2317710380739314
+     },
+     "never_seen": {
+      "balanced_brier": 0.40306598140073435,
+      "brier": 0.4503154302592852,
+      "object_recall": 0.5340758137408216,
+      "object_brier": 0.35996967454446405
+     },
+     "strip": {
+      "balanced_brier": 0.08905351082486707,
+      "brier": 0.029752248252202945,
+      "object_recall": 0.816340041952159,
+      "object_brier": 0.14168627884363613
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 1.92616278025281e-05,
+      "brier": 9.609766442548717e-06,
+      "object_recall": 1.0,
+      "object_brier": 2.7581467526070598e-05
+     },
+     "memory": {
+      "balanced_brier": 0.030347007801294262,
+      "brier": 0.020771336417090544,
+      "object_recall": 0.9526963689803032,
+      "object_brier": 0.05201806243824935
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 1.92616278025281e-05,
+      "brier": 9.609766442548717e-06,
+      "object_recall": 1.0,
+      "object_brier": 2.7581467526070598e-05
+     },
+     "memory": {
+      "balanced_brier": 2.436300537473548e-05,
+      "brier": 2.4268067106890325e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.4348304453661217e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.868534022570363e-05,
+      "brier": 1.7888886021527928e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.1198664819486408e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.998222635681355e-19,
+      "brier": 2.247437601737254e-17,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.0037576209556627357,
+      "brier": 0.00030629815025339457,
+      "object_recall": 0.9978676629777262,
+      "object_brier": 0.007423010939393186
+     },
+     "predictive": {
+      "balanced_brier": 0.06613458123736961,
+      "brier": 0.018903078632254527,
+      "object_recall": 0.8523401418896221,
+      "object_brier": 0.130863180199735
+     },
+     "never_seen": {
+      "balanced_brier": 0.10524725269974289,
+      "brier": 0.031882766114133994,
+      "object_recall": 0.7659490740740741,
+      "object_brier": 0.20851399641254076
+     },
+     "strip": {
+      "balanced_brier": 0.042391797460345194,
+      "brier": 0.0019928697048792834,
+      "object_recall": 0.9040792079740935,
+      "object_brier": 0.08447318140316791
+     }
+    }
+   },
+   "high": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.11189888766972997,
+      "brier": 0.1259240208346818,
+      "object_recall": 0.9114484176852208,
+      "object_brier": 0.08213180654446624
+     },
+     "memory": {
+      "balanced_brier": 0.4018945150930717,
+      "brier": 0.5342238479490973,
+      "object_recall": 0.7748967150151034,
+      "object_brier": 0.2021491001502671
+     },
+     "predictive": {
+      "balanced_brier": 0.400435460418611,
+      "brier": 0.5132717956398106,
+      "object_recall": 0.6600696102433975,
+      "object_brier": 0.25968453244377027
+     },
+     "never_seen": {
+      "balanced_brier": 0.4009225104786673,
+      "brier": 0.4406156817029053,
+      "object_recall": 0.5268088133274124,
+      "object_brier": 0.3647306640292019
+     },
+     "strip": {
+      "balanced_brier": 0.15299437278087505,
+      "brier": 0.05874026394175688,
+      "object_recall": 0.7176962587461658,
+      "object_brier": 0.22866955346297924
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.13128777565044877,
+      "brier": 0.15382499951340795,
+      "object_recall": 0.9050272809393682,
+      "object_brier": 0.08857330654306451
+     },
+     "memory": {
+      "balanced_brier": 0.3970220173796339,
+      "brier": 0.48596294044348787,
+      "object_recall": 0.6267247709781212,
+      "object_brier": 0.2660911242382656
+     },
+     "predictive": {
+      "balanced_brier": 0.3918521165217234,
+      "brier": 0.4673557667842999,
+      "object_recall": 0.6003560221215519,
+      "object_brier": 0.287973535427689
+     },
+     "never_seen": {
+      "balanced_brier": 0.3828529326062023,
+      "brier": 0.39823469505028614,
+      "object_recall": 0.42856180794182563,
+      "object_brier": 0.3874255754332741
+     },
+     "strip": {
+      "balanced_brier": 0.16979805156875258,
+      "brier": 0.053195488942484506,
+      "object_recall": 0.6199725438972552,
+      "object_brier": 0.270658780584689
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.11189888766972997,
+      "brier": 0.1259240208346818,
+      "object_recall": 0.9114484176852208,
+      "object_brier": 0.08213180654446624
+     },
+     "memory": {
+      "balanced_brier": 0.29821515858983977,
+      "brier": 0.12545187054791077,
+      "object_recall": 0.4118272362057083,
+      "object_brier": 0.5260044945111287
+     },
+     "predictive": {
+      "balanced_brier": 0.40488203208162593,
+      "brier": 0.4958840027081727,
+      "object_recall": 0.6113392127626988,
+      "object_brier": 0.30477285296430556
+     },
+     "never_seen": {
+      "balanced_brier": 0.41909896041891204,
+      "brier": 0.4060132874811494,
+      "object_recall": 0.43801468229445684,
+      "object_brier": 0.4529364237715609
+     },
+     "strip": {
+      "balanced_brier": 0.23150542285246659,
+      "brier": 0.03343733613885229,
+      "object_recall": 0.4939630534643272,
+      "object_brier": 0.4265155215827495
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.14869033079989621,
+      "brier": 0.0508184528809596,
+      "object_recall": 0.6621371776328449,
+      "object_brier": 0.27913534817562763
+     },
+     "memory": {
+      "balanced_brier": 0.28213837514192286,
+      "brier": 0.12230703470023296,
+      "object_recall": 0.4707997107657395,
+      "object_brier": 0.5016594024807254
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.14869033079989621,
+      "brier": 0.0508184528809596,
+      "object_recall": 0.6621371776328449,
+      "object_brier": 0.27913534817562763
+     },
+     "memory": {
+      "balanced_brier": 0.19323541357757784,
+      "brier": 0.044597803753116165,
+      "object_recall": 0.5443364176965964,
+      "object_brier": 0.3736248673320708
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.868534022570363e-05,
+      "brier": 1.7888886021527928e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.1198664819486408e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 0.0038986993262211415,
+      "brier": 7.364387272674792e-05,
+      "object_recall": 0.9916165648942649,
+      "object_brier": 0.007786389502971606
+     },
+     "memory": {
+      "balanced_brier": 0.010166813510827688,
+      "brier": 0.0004371350325358049,
+      "object_recall": 0.9729070245108639,
+      "object_brier": 0.020226986874987495
+     },
+     "predictive": {
+      "balanced_brier": 0.08035738602685492,
+      "brier": 0.023543780075726294,
+      "object_recall": 0.8097991125529445,
+      "object_brier": 0.1591931469844575
+     },
+     "never_seen": {
+      "balanced_brier": 0.11721628283902383,
+      "brier": 0.0357849130245458,
+      "object_recall": 0.7221719692770988,
+      "object_brier": 0.23240715841409723
+     },
+     "strip": {
+      "balanced_brier": 0.04825422766930812,
+      "brier": 0.002248775977780406,
+      "object_recall": 0.8848485573400064,
+      "object_brier": 0.09616909828393137
+     }
+    }
+   },
+   "all": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.09136795086326284,
+      "brier": 0.11195029639431457,
+      "object_recall": 0.9393780567076568,
+      "object_brier": 0.05468002458528788
+     },
+     "memory": {
+      "balanced_brier": 0.3975694087615751,
+      "brier": 0.5362983880650596,
+      "object_recall": 0.7819582489901371,
+      "object_brier": 0.19622295918334526
+     },
+     "predictive": {
+      "balanced_brier": 0.3953388436631229,
+      "brier": 0.5209842073479386,
+      "object_recall": 0.686208741048454,
+      "object_brier": 0.24044996975535712
+     },
+     "never_seen": {
+      "balanced_brier": 0.39833594757584767,
+      "brier": 0.4488834681400845,
+      "object_recall": 0.5426563476462148,
+      "object_brier": 0.34747143162657657
+     },
+     "strip": {
+      "balanced_brier": 0.1490606678993814,
+      "brier": 0.05952807052168087,
+      "object_recall": 0.7276168793070624,
+      "object_brier": 0.21985322610128075
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.10978683901776835,
+      "brier": 0.13982838971891295,
+      "object_recall": 0.9358511914652604,
+      "object_brier": 0.05857007271215346
+     },
+     "memory": {
+      "balanced_brier": 0.39138749586184735,
+      "brier": 0.4923131316823726,
+      "object_recall": 0.6535499784173141,
+      "object_brier": 0.2479346529547238
+     },
+     "predictive": {
+      "balanced_brier": 0.38897540333125646,
+      "brier": 0.4790492702503423,
+      "object_recall": 0.6273744231710188,
+      "object_brier": 0.26888788817362375
+     },
+     "never_seen": {
+      "balanced_brier": 0.3819549874452781,
+      "brier": 0.4100498752838604,
+      "object_recall": 0.45237593841003254,
+      "object_brier": 0.3701466424297695
+     },
+     "strip": {
+      "balanced_brier": 0.16200520042336566,
+      "brier": 0.05430584540489738,
+      "object_recall": 0.6448919592835091,
+      "object_brier": 0.2534840477100738
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.09136795086326284,
+      "brier": 0.11195029639431457,
+      "object_recall": 0.9393780567076568,
+      "object_brier": 0.05468002458528788
+     },
+     "memory": {
+      "balanced_brier": 0.12155066423109544,
+      "brier": 0.055241235034171034,
+      "object_recall": 0.7662600224312291,
+      "object_brier": 0.2116330575705734
+     },
+     "predictive": {
+      "balanced_brier": 0.39699130225405055,
+      "brier": 0.5152943590718898,
+      "object_recall": 0.6701949858233962,
+      "object_brier": 0.255704187783789
+     },
+     "never_seen": {
+      "balanced_brier": 0.4074441121286685,
+      "brier": 0.4347520584203658,
+      "object_recall": 0.5030803985010727,
+      "object_brier": 0.389431471718004
+     },
+     "strip": {
+      "balanced_brier": 0.13633086497748295,
+      "brier": 0.030949705707084676,
+      "object_recall": 0.7087924526401452,
+      "object_brier": 0.23624347021620545
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.04956986443859148,
+      "brier": 0.01694268804890437,
+      "object_recall": 0.8873790592109484,
+      "object_brier": 0.0930543098833914
+     },
+     "memory": {
+      "balanced_brier": 0.11428492277006119,
+      "brier": 0.05461782591074163,
+      "object_recall": 0.7920641495754487,
+      "object_brier": 0.20191590999210574
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.04956986443859148,
+      "brier": 0.01694268804890437,
+      "object_recall": 0.8873790592109484,
+      "object_brier": 0.0930543098833914
+     },
+     "memory": {
+      "balanced_brier": 0.06442619562623379,
+      "brier": 0.014880061466834437,
+      "object_recall": 0.8481121392321989,
+      "object_brier": 0.12455680501252547
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.868534022570363e-05,
+      "brier": 1.7888886021527928e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.1198664819486408e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 0.0012995664420737138,
+      "brier": 2.4547957575590128e-05,
+      "object_recall": 0.9972055216314216,
+      "object_brier": 0.0025954631676572025
+     },
+     "memory": {
+      "balanced_brier": 0.005894018474147489,
+      "brier": 0.00034991044323690447,
+      "object_recall": 0.9895474501554389,
+      "object_brier": 0.011691002917924622
+     },
+     "predictive": {
+      "balanced_brier": 0.07087551579054714,
+      "brier": 0.020449978957088957,
+      "object_recall": 0.8381597987773963,
+      "object_brier": 0.14030650161352215
+     },
+     "never_seen": {
+      "balanced_brier": 0.10923692872682421,
+      "brier": 0.033183481685613164,
+      "object_recall": 0.7513567058084156,
+      "object_brier": 0.21647838229066943
+     },
+     "strip": {
+      "balanced_brier": 0.044345940637666656,
+      "brier": 0.002078171792781722,
+      "object_recall": 0.8976689910960645,
+      "object_brier": 0.08837181989663502
+     }
+    }
+   }
+  },
+  "unfamiliar_pooled": {
+   "clean": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.04301016121232551,
+      "brier": 0.05426480746742084,
+      "object_recall": 0.9712612438225681,
+      "object_brier": 0.024901800829239148
+     },
+     "memory": {
+      "balanced_brier": 0.27807045621685494,
+      "brier": 0.31956006811675053,
+      "object_recall": 0.7296078607977515,
+      "object_brier": 0.25616371074038063
+     },
+     "predictive": {
+      "balanced_brier": 0.31189723790971957,
+      "brier": 0.3223168874318518,
+      "object_recall": 0.6011225703164079,
+      "object_brier": 0.35953688749148094
+     },
+     "never_seen": {
+      "balanced_brier": 0.3183139441837687,
+      "brier": 0.33812496240229095,
+      "object_recall": 0.5239966860380525,
+      "object_brier": 0.40826994557678287
+     },
+     "strip": {
+      "balanced_brier": 0.14342084216293985,
+      "brier": 0.03615192688193426,
+      "object_recall": 0.7195018241983431,
+      "object_brier": 0.25001952197449984
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.055966335566613,
+      "brier": 0.07162675847197653,
+      "object_recall": 0.966174154381632,
+      "object_brier": 0.028535140106897512
+     },
+     "memory": {
+      "balanced_brier": 0.2938524305613982,
+      "brier": 0.3181666675020643,
+      "object_recall": 0.6201687210871973,
+      "object_brier": 0.31736788721757975
+     },
+     "predictive": {
+      "balanced_brier": 0.31326957139073136,
+      "brier": 0.3084253357540236,
+      "object_recall": 0.5624814602084448,
+      "object_brier": 0.37895574088366085
+     },
+     "never_seen": {
+      "balanced_brier": 0.3154896303731478,
+      "brier": 0.3226189792926694,
+      "object_recall": 0.4324813781236443,
+      "object_brier": 0.45051923081335654
+     },
+     "strip": {
+      "balanced_brier": 0.16225988108505235,
+      "brier": 0.035282489969004655,
+      "object_recall": 0.6451770960136866,
+      "object_brier": 0.29062957997247185
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.04301016121232551,
+      "brier": 0.05426480746742084,
+      "object_recall": 0.9712612438225681,
+      "object_brier": 0.024901800829239148
+     },
+     "memory": {
+      "balanced_brier": 0.022455054264052074,
+      "brier": 0.01246585254040284,
+      "object_recall": 0.9591534836670396,
+      "object_brier": 0.0398656142301234
+     },
+     "predictive": {
+      "balanced_brier": 0.312481225575982,
+      "brier": 0.3211495889408873,
+      "object_recall": 0.597957265677124,
+      "object_brier": 0.36298270564321405
+     },
+     "never_seen": {
+      "balanced_brier": 0.31951630817351717,
+      "brier": 0.3370363957530765,
+      "object_recall": 0.5211839110716618,
+      "object_brier": 0.41210894867861614
+     },
+     "strip": {
+      "balanced_brier": 0.07447825527678315,
+      "brier": 0.019498044321775834,
+      "object_recall": 0.8416304202468962,
+      "object_brier": 0.13274568182679267
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 8.880269540067129e-10,
+      "brier": 1.1646924363112426e-09,
+      "object_recall": 1.0,
+      "object_brier": 6.923017714655089e-12
+     },
+     "memory": {
+      "balanced_brier": 0.02116393530838401,
+      "brier": 0.017592256904841615,
+      "object_recall": 0.9659193410767619,
+      "object_brier": 0.036598601160714006
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 8.880269540067129e-10,
+      "brier": 1.1646924363112426e-09,
+      "object_recall": 1.0,
+      "object_brier": 6.923017714655089e-12
+     },
+     "memory": {
+      "balanced_brier": 1.9688209530575933e-05,
+      "brier": 1.9395959945177316e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.202334111717621e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.9559191524071972e-05,
+      "brier": 1.9204628246556904e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2022177455273475e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.8406772145165121e-28,
+      "brier": 6.825705116588797e-28,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.005117284018313836,
+      "brier": 0.0007042395310994055,
+      "object_recall": 0.9884297183064398,
+      "object_brier": 0.009877536608324572
+     },
+     "predictive": {
+      "balanced_brier": 0.03615217684549259,
+      "brier": 0.016999937402022356,
+      "object_recall": 0.9132305641260482,
+      "object_brier": 0.07083604544434291
+     },
+     "never_seen": {
+      "balanced_brier": 0.06435261426504156,
+      "brier": 0.03445595087218323,
+      "object_recall": 0.8424436200802927,
+      "object_brier": 0.125949513707253
+     },
+     "strip": {
+      "balanced_brier": 0.024917063263072595,
+      "brier": 0.0021329185937743068,
+      "object_recall": 0.9387061055344955,
+      "object_brier": 0.04942199845839576
+     }
+    }
+   },
+   "low": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.046036985820667314,
+      "brier": 0.05650071562038176,
+      "object_recall": 0.9673514838448166,
+      "object_brier": 0.028541969375346827
+     },
+     "memory": {
+      "balanced_brier": 0.27892204360045836,
+      "brier": 0.32164239772308606,
+      "object_recall": 0.7306345305592404,
+      "object_brier": 0.2553654326728734
+     },
+     "predictive": {
+      "balanced_brier": 0.3131144699976018,
+      "brier": 0.32419409111018593,
+      "object_recall": 0.6015133726113144,
+      "object_brier": 0.3606265723074632
+     },
+     "never_seen": {
+      "balanced_brier": 0.31935729770576976,
+      "brier": 0.33928149421667103,
+      "object_recall": 0.5236853059301676,
+      "object_brier": 0.409620990303603
+     },
+     "strip": {
+      "balanced_brier": 0.14386382083334995,
+      "brier": 0.036289317240608784,
+      "object_recall": 0.7193650799439705,
+      "object_brier": 0.25072019158464376
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.060111645576835446,
+      "brier": 0.07527975414427195,
+      "object_recall": 0.9621648754802672,
+      "object_brier": 0.032992090250386706
+     },
+     "memory": {
+      "balanced_brier": 0.2944971842579394,
+      "brier": 0.3189249053586003,
+      "object_recall": 0.6201994068353869,
+      "object_brier": 0.3178584723295469
+     },
+     "predictive": {
+      "balanced_brier": 0.3139781711200688,
+      "brier": 0.30899390890400347,
+      "object_recall": 0.5628546241206284,
+      "object_brier": 0.3797400658797383
+     },
+     "never_seen": {
+      "balanced_brier": 0.31583770216646334,
+      "brier": 0.32294857882345834,
+      "object_recall": 0.4335098403621467,
+      "object_brier": 0.45054511862842356
+     },
+     "strip": {
+      "balanced_brier": 0.16243463687239582,
+      "brier": 0.035334731662592204,
+      "object_recall": 0.6452905083761862,
+      "object_brier": 0.29092967174234924
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.046036985820667314,
+      "brier": 0.05650071562038176,
+      "object_recall": 0.9673514838448166,
+      "object_brier": 0.028541969375346827
+     },
+     "memory": {
+      "balanced_brier": 0.02246518573486635,
+      "brier": 0.012544143820191405,
+      "object_recall": 0.959140568186282,
+      "object_brier": 0.03975130199061845
+     },
+     "predictive": {
+      "balanced_brier": 0.31366763357804006,
+      "brier": 0.3230109419301682,
+      "object_recall": 0.5983663321816232,
+      "object_brier": 0.3640256482869536
+     },
+     "never_seen": {
+      "balanced_brier": 0.32052127957976234,
+      "brier": 0.33817222918052947,
+      "object_recall": 0.5208627370478012,
+      "object_brier": 0.4133927721581379
+     },
+     "strip": {
+      "balanced_brier": 0.07471823498962599,
+      "brier": 0.0195173438113413,
+      "object_recall": 0.8416853565244736,
+      "object_brier": 0.13322356379370792
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 7.214829226354851e-06,
+      "brier": 5.5762382693817026e-06,
+      "object_recall": 1.0,
+      "object_brier": 8.125979348827196e-06
+     },
+     "memory": {
+      "balanced_brier": 0.021153709810016356,
+      "brier": 0.01759126008849795,
+      "object_recall": 0.9659193410767619,
+      "object_brier": 0.03657260654683074
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 7.214829226354851e-06,
+      "brier": 5.5762382693817026e-06,
+      "object_recall": 1.0,
+      "object_brier": 8.125979348827196e-06
+     },
+     "memory": {
+      "balanced_brier": 2.440031018833233e-05,
+      "brier": 2.4255330909172975e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.5642650176810868e-05
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.9559191524071972e-05,
+      "brier": 1.9204628246556904e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2022177455273475e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 1.06832434519324e-17,
+      "brier": 6.112316781640828e-17,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 0.005117284016932706,
+      "brier": 0.0007042395110571758,
+      "object_recall": 0.9884297183064398,
+      "object_brier": 0.009877536608324572
+     },
+     "predictive": {
+      "balanced_brier": 0.03615217821896235,
+      "brier": 0.0169999378103103,
+      "object_recall": 0.9132305641260482,
+      "object_brier": 0.07083604842731918
+     },
+     "never_seen": {
+      "balanced_brier": 0.06435261674416522,
+      "brier": 0.03445595254414341,
+      "object_recall": 0.8424436200802927,
+      "object_brier": 0.12594951945323088
+     },
+     "strip": {
+      "balanced_brier": 0.024917064578697152,
+      "brier": 0.002132918648887967,
+      "object_recall": 0.9387061055344955,
+      "object_brier": 0.049422001178954164
+     }
+    }
+   },
+   "high": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.07278270319046919,
+      "brier": 0.07848662140978956,
+      "object_recall": 0.9355645251873285,
+      "object_brier": 0.0590452688189511
+     },
+     "memory": {
+      "balanced_brier": 0.28390383568071503,
+      "brier": 0.324924252195353,
+      "object_recall": 0.7239706691368556,
+      "object_brier": 0.2601562342456166
+     },
+     "predictive": {
+      "balanced_brier": 0.31789051151880193,
+      "brier": 0.32501457862944205,
+      "object_recall": 0.5885439847988239,
+      "object_brier": 0.3702063058353996
+     },
+     "never_seen": {
+      "balanced_brier": 0.3218491198954837,
+      "brier": 0.3348614614415539,
+      "object_recall": 0.5121550432489324,
+      "object_brier": 0.4202662682516309
+     },
+     "strip": {
+      "balanced_brier": 0.14599497614674767,
+      "brier": 0.036209007031106695,
+      "object_recall": 0.7135956868645733,
+      "object_brier": 0.25520077168833366
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.08742176597053267,
+      "brier": 0.09714708376238347,
+      "object_recall": 0.9274921628665113,
+      "object_brier": 0.06708414325093232
+     },
+     "memory": {
+      "balanced_brier": 0.29990779142470086,
+      "brier": 0.3189823093322009,
+      "object_recall": 0.6051889509526364,
+      "object_brier": 0.32848978909790044
+     },
+     "predictive": {
+      "balanced_brier": 0.3173138786163082,
+      "brier": 0.30663553650962183,
+      "object_recall": 0.550224429322362,
+      "object_brier": 0.3887029185446575
+     },
+     "never_seen": {
+      "balanced_brier": 0.3172004938227475,
+      "brier": 0.3151062725293082,
+      "object_recall": 0.41544508513212136,
+      "object_brier": 0.461758263998399
+     },
+     "strip": {
+      "balanced_brier": 0.16689369144128674,
+      "brier": 0.03513225623194676,
+      "object_recall": 0.6313184748844122,
+      "object_brier": 0.3003757376326425
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.07278270319046919,
+      "brier": 0.07848662140978956,
+      "object_recall": 0.9355645251873285,
+      "object_brier": 0.0590452688189511
+     },
+     "memory": {
+      "balanced_brier": 0.206889238276874,
+      "brier": 0.109016476138569,
+      "object_recall": 0.5709579960763639,
+      "object_brier": 0.37180418216891725
+     },
+     "predictive": {
+      "balanced_brier": 0.3199173693130075,
+      "brier": 0.3173329871257349,
+      "object_recall": 0.5651785155171627,
+      "object_brier": 0.3904092632806876
+     },
+     "never_seen": {
+      "balanced_brier": 0.33954974070420957,
+      "brier": 0.3182079533320268,
+      "object_recall": 0.4300898697650449,
+      "object_brier": 0.5014294849545615
+     },
+     "strip": {
+      "balanced_brier": 0.1701001000298976,
+      "brier": 0.024109998025788802,
+      "object_recall": 0.6156836273780184,
+      "object_brier": 0.32391112137093125
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.10380068800116499,
+      "brier": 0.05560438266332506,
+      "object_recall": 0.7829349130553699,
+      "object_brier": 0.1773694492279111
+     },
+     "memory": {
+      "balanced_brier": 0.1985680269934468,
+      "brier": 0.11511607384647998,
+      "object_recall": 0.61672573275782,
+      "object_brier": 0.350658418768028
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.10380068800116499,
+      "brier": 0.05560438266332506,
+      "object_recall": 0.7829349130553699,
+      "object_brier": 0.1773694492279111
+     },
+     "memory": {
+      "balanced_brier": 0.14699362315120626,
+      "brier": 0.05577928425665533,
+      "object_recall": 0.6538155125628582,
+      "object_brier": 0.2752660716808558
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.9559191524071972e-05,
+      "brier": 1.9204628246556904e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2022177455273475e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 0.0035270665432969297,
+      "brier": 4.351894094413523e-05,
+      "object_recall": 0.9917037863377618,
+      "object_brier": 0.007040896479858104
+     },
+     "memory": {
+      "balanced_brier": 0.008259452110535939,
+      "brier": 0.0007901628951317795,
+      "object_recall": 0.9793918432032765,
+      "object_brier": 0.016138116665442927
+     },
+     "predictive": {
+      "balanced_brier": 0.03937835535387819,
+      "brier": 0.018429801922547666,
+      "object_recall": 0.9032794764250335,
+      "object_brier": 0.07706124870903583
+     },
+     "never_seen": {
+      "balanced_brier": 0.06903575450078153,
+      "brier": 0.03623951486721474,
+      "object_recall": 0.8297542883710364,
+      "object_brier": 0.13523453573562141
+     },
+     "strip": {
+      "balanced_brier": 0.026832682650275268,
+      "brier": 0.0022581746881677953,
+      "object_recall": 0.9332450256994357,
+      "object_brier": 0.05324558560736959
+     }
+    }
+   },
+   "all": {
+    "v2_temporal": {
+     "perception": {
+      "balanced_brier": 0.05394328340782067,
+      "brier": 0.06308404816586405,
+      "object_recall": 0.9580590842849044,
+      "object_brier": 0.03749634634117902
+     },
+     "memory": {
+      "balanced_brier": 0.2802987784993428,
+      "brier": 0.32204223934506315,
+      "object_recall": 0.7280710201646158,
+      "object_brier": 0.25722845921962356
+     },
+     "predictive": {
+      "balanced_brier": 0.31430073980870776,
+      "brier": 0.3238418523904933,
+      "object_recall": 0.5970599759088489,
+      "object_brier": 0.36345658854478124
+     },
+     "never_seen": {
+      "balanced_brier": 0.3198401205950073,
+      "brier": 0.3374226393535053,
+      "object_recall": 0.5199456784057175,
+      "object_brier": 0.41271906804400554
+     },
+     "strip": {
+      "balanced_brier": 0.1444265463810125,
+      "brier": 0.03621675038454991,
+      "object_recall": 0.717487530335629,
+      "object_brier": 0.25198016174915905
+     }
+    },
+    "v2_frame_only": {
+     "perception": {
+      "balanced_brier": 0.0678332490379937,
+      "brier": 0.0813511987928773,
+      "object_recall": 0.9519437309094703,
+      "object_brier": 0.042870457869405514
+     },
+     "memory": {
+      "balanced_brier": 0.29608580208134616,
+      "brier": 0.31869129406428853,
+      "object_recall": 0.615185692958407,
+      "object_brier": 0.32123871621500905
+     },
+     "predictive": {
+      "balanced_brier": 0.31485387370903606,
+      "brier": 0.3080182603892163,
+      "object_recall": 0.558520171217145,
+      "object_brier": 0.38246624176935223
+     },
+     "never_seen": {
+      "balanced_brier": 0.3161759421207862,
+      "brier": 0.32022461021514526,
+      "object_recall": 0.4271454345393041,
+      "object_brier": 0.4542742044800597
+     },
+     "strip": {
+      "balanced_brier": 0.16386273646624497,
+      "brier": 0.035249825954514535,
+      "object_recall": 0.640595359758095,
+      "object_brier": 0.29397832978248795
+     }
+    },
+    "hybrid": {
+     "perception": {
+      "balanced_brier": 0.05394328340782067,
+      "brier": 0.06308404816586405,
+      "object_recall": 0.9580590842849044,
+      "object_brier": 0.03749634634117902
+     },
+     "memory": {
+      "balanced_brier": 0.08393649275859749,
+      "brier": 0.04467549083305442,
+      "object_recall": 0.8297506826432284,
+      "object_brier": 0.1504736994632197
+     },
+     "predictive": {
+      "balanced_brier": 0.31535540948900986,
+      "brier": 0.32049783933226345,
+      "object_recall": 0.5871673711253033,
+      "object_brier": 0.3724725390702851
+     },
+     "never_seen": {
+      "balanced_brier": 0.3265291094858297,
+      "brier": 0.3311388594218776,
+      "object_recall": 0.49071217262816924,
+      "object_brier": 0.44231040193043847
+     },
+     "strip": {
+      "balanced_brier": 0.10643219676543557,
+      "brier": 0.02104179538630198,
+      "object_recall": 0.7663331347164626,
+      "object_brier": 0.19662678899714392
+     }
+    },
+    "mem_est": {
+     "perception": {
+      "balanced_brier": 0.034602634572806094,
+      "brier": 0.01853665335542896,
+      "object_recall": 0.9276449710184566,
+      "object_brier": 0.05912585840472765
+     },
+     "memory": {
+      "balanced_brier": 0.08029522403728238,
+      "brier": 0.05009986361327319,
+      "object_recall": 0.8495214716371147,
+      "object_brier": 0.14127654215852425
+     }
+    },
+    "mem_oracle_motion": {
+     "perception": {
+      "balanced_brier": 0.034602634572806094,
+      "brier": 0.01853665335542896,
+      "object_recall": 0.9276449710184566,
+      "object_brier": 0.05912585840472765
+     },
+     "memory": {
+      "balanced_brier": 0.049012570556975055,
+      "brier": 0.01860764518250323,
+      "object_recall": 0.8846051708542859,
+      "object_brier": 0.0917712458907166
+     }
+    },
+    "mem_perfect": {
+     "perception": {
+      "balanced_brier": 0.0,
+      "brier": 0.0,
+      "object_recall": 1.0,
+      "object_brier": 0.0
+     },
+     "memory": {
+      "balanced_brier": 1.9559191524071972e-05,
+      "brier": 1.9204628246556904e-05,
+      "object_recall": 1.0,
+      "object_brier": 2.2022177455273475e-05
+     }
+    },
+    "family_oracle": {
+     "perception": {
+      "balanced_brier": 0.0011756888477656468,
+      "brier": 1.4506313648065451e-05,
+      "object_recall": 0.9972345954459207,
+      "object_brier": 0.0023469654932860348
+     },
+     "memory": {
+      "balanced_brier": 0.006164673381927493,
+      "brier": 0.000732880645762787,
+      "object_recall": 0.9854170932720522,
+      "object_brier": 0.011964396627364024
+     },
+     "predictive": {
+      "balanced_brier": 0.03722757013944437,
+      "brier": 0.017476559044960108,
+      "object_recall": 0.9099135348923767,
+      "object_brier": 0.07291111419356598
+     },
+     "never_seen": {
+      "balanced_brier": 0.06591366183666278,
+      "brier": 0.03505047276118046,
+      "object_recall": 0.838213842843874,
+      "object_brier": 0.12904452296536842
+     },
+     "strip": {
+      "balanced_brier": 0.02555560349734834,
+      "brier": 0.0021746706436100234,
+      "object_recall": 0.9368857455894755,
+      "object_brier": 0.05069652841490651
+     }
+    }
+   }
+  }
+ },
+ "contrasts": [
+  {
+   "id": "P1_memory_vs_network",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "primary (mechanism): negative = memory better",
+   "mean": -0.20000355446206045,
+   "low": -0.21415587166448813,
+   "high": -0.186316289899106,
+   "scenes": 209
+  },
+  {
+   "id": "P2_alignment_cost",
+   "first": "mem_est",
+   "second": "mem_oracle_motion",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "primary: positive = estimated motion costs accuracy",
+   "mean": 0.03128265348030732,
+   "low": 0.025635113891133935,
+   "high": 0.03778034710404483,
+   "scenes": 209
+  },
+  {
+   "id": "P1_plain",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "co-reported (proper score)",
+   "mean": -0.27194237573179,
+   "low": -0.29240212016047656,
+   "high": -0.25090423308522675,
+   "scenes": 220
+  },
+  {
+   "id": "P2_plain",
+   "first": "mem_est",
+   "second": "mem_oracle_motion",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "co-reported (proper score)",
+   "mean": 0.031492218430769964,
+   "low": 0.02520064825674476,
+   "high": 0.038591825852058885,
+   "scenes": 220
+  },
+  {
+   "id": "P1_familiar",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "familiar",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": 0.04046106685327783,
+   "low": 0.03239443087008296,
+   "high": 0.049756198404503814,
+   "scenes": 139
+  },
+  {
+   "id": "P1_polygons",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "polygons",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": -0.16060325175479606,
+   "low": -0.17708834095410372,
+   "high": -0.14303603495707462,
+   "scenes": 122
+  },
+  {
+   "id": "P1_scale_10",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "scale_10",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": -0.22418600775313216,
+   "low": -0.24545072802197734,
+   "high": -0.20200270697085002,
+   "scenes": 110
+  },
+  {
+   "id": "P1_scale_20",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "scale_20",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": -0.24609535107646666,
+   "low": -0.27101497235910793,
+   "high": -0.22098866476247736,
+   "scenes": 162
+  },
+  {
+   "id": "P1_geometry",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "geometry",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": -0.2608066635270957,
+   "low": -0.2791534242394348,
+   "high": -0.24219050743796852,
+   "scenes": 133
+  },
+  {
+   "id": "P1_motion",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "motion",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": 0.019644333587474055,
+   "low": 0.009636969066284,
+   "high": 0.029783053352267972,
+   "scenes": 145
+  },
+  {
+   "id": "P1_combined",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "combined",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": -0.28328448599151396,
+   "low": -0.29945985470671677,
+   "high": -0.2664385622675256,
+   "scenes": 140
+  },
+  {
+   "id": "P1_clean",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "clean",
+   "role": "secondary (clean water)",
+   "mean": -0.25690652090847094,
+   "low": -0.2703800354112503,
+   "high": -0.24330508221889685,
+   "scenes": 209
+  },
+  {
+   "id": "P1_high",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "high",
+   "role": "secondary (high turbidity)",
+   "mean": -0.08533580868726821,
+   "low": -0.1050877699212813,
+   "high": -0.0644607257366473,
+   "scenes": 209
+  },
+  {
+   "id": "P2_high",
+   "first": "mem_est",
+   "second": "mem_oracle_motion",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "high",
+   "role": "secondary (high turbidity)",
+   "mean": 0.051574403842240525,
+   "low": 0.040516824018847965,
+   "high": 0.062276345120572216,
+   "scenes": 209
+  },
+  {
+   "id": "S1_perception_memory_vs_perfect",
+   "first": "mem_est",
+   "second": "mem_perfect",
+   "region": "memory",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary: cost of perception + alignment",
+   "mean": 0.08027566484575832,
+   "low": 0.07166188625046703,
+   "high": 0.08935143645202918,
+   "scenes": 209
+  },
+  {
+   "id": "S2_hybrid_strip",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary: whole hidden strip (Stage 7.6 region)",
+   "mean": -0.03799434961557691,
+   "low": -0.04907089022935143,
+   "high": -0.027803474567156747,
+   "scenes": 247
+  },
+  {
+   "id": "S2_hybrid_strip_plain",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "unfamiliar_pooled",
+   "metric": "brier",
+   "condition": "all",
+   "role": "co-reported (proper score)",
+   "mean": -0.015174954998247935,
+   "low": -0.01743176943486839,
+   "high": -0.01296356990087097,
+   "scenes": 288
+  },
+  {
+   "id": "S2_hybrid_strip_familiar",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "familiar",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary: does memory hurt where the prior is right?",
+   "mean": 0.019293557269820072,
+   "low": 0.014933771479198877,
+   "high": 0.02380382974378439,
+   "scenes": 201
+  },
+  {
+   "id": "S2_hybrid_strip_polygons",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "polygons",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": 0.006636150981911279,
+   "low": 0.00010252663776246244,
+   "high": 0.01298785318207168,
+   "scenes": 184
+  },
+  {
+   "id": "S2_hybrid_strip_scale_10",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "scale_10",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": 0.01847517462442861,
+   "low": 0.012533707201614452,
+   "high": 0.024684856332897215,
+   "scenes": 169
+  },
+  {
+   "id": "S2_hybrid_strip_scale_20",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "scale_20",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": -0.14469394975572575,
+   "low": -0.16753612355985653,
+   "high": -0.12274727942259127,
+   "scenes": 219
+  },
+  {
+   "id": "S2_hybrid_strip_geometry",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "geometry",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": -0.0060421900105506075,
+   "low": -0.012573134576459383,
+   "high": 0.0005623535234431118,
+   "scenes": 193
+  },
+  {
+   "id": "S2_hybrid_strip_motion",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "motion",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": 0.013746812304786443,
+   "low": 0.009424523341671452,
+   "high": 0.01854006132416882,
+   "scenes": 213
+  },
+  {
+   "id": "S2_hybrid_strip_combined",
+   "first": "hybrid",
+   "second": "v2_temporal",
+   "region": "strip",
+   "family": "combined",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (per family)",
+   "mean": -0.012729802921898419,
+   "low": -0.01990064637297742,
+   "high": -0.005885863645078784,
+   "scenes": 205
+  },
+  {
+   "id": "S3_visible_perception",
+   "first": "mem_est",
+   "second": "v2_temporal",
+   "region": "perception",
+   "family": "unfamiliar_pooled",
+   "metric": "balanced_brier",
+   "condition": "all",
+   "role": "secondary (mechanism): shape-agnostic intensity perception vs the network on visible pixels",
+   "mean": -0.019340648835014566,
+   "low": -0.02286499357553335,
+   "high": -0.01602445709554393,
+   "scenes": 288
+  }
+ ],
+ "ratios": {
+  "share_memory": {
+   "estimate": 0.4493135420444075,
+   "low": 0.3990344571184285,
+   "high": 0.5037070641078228,
+   "denominator_interval": [
+    2762226.4979334977,
+    3422848.3929922003
+   ],
+   "estimable": true,
+   "scenes": 288,
+   "meaning": "share of the network's hidden-region excess squared error over the family oracle that lies in the memory category (2)"
+  },
+  "share_predictive": {
+   "estimate": 0.23638585817227517,
+   "low": 0.20013863027863155,
+   "high": 0.27401268748673924,
+   "denominator_interval": [
+    2762226.4979334977,
+    3422848.3929922003
+   ],
+   "estimable": true,
+   "scenes": 288,
+   "meaning": "share in the predictive-imagination category (3)"
+  },
+  "share_never_seen": {
+   "estimate": 0.3143005997833175,
+   "low": 0.2636974549768888,
+   "high": 0.36360142583449767,
+   "denominator_interval": [
+    2762226.4979334977,
+    3422848.3929922003
+   ],
+   "estimable": true,
+   "scenes": 288,
+   "meaning": "share in the never-seen category (4)"
+  },
+  "removed_memory_mem_est": {
+   "estimate": 0.8001333789253462,
+   "low": 0.76901898054481,
+   "high": 0.8287275010481605,
+   "denominator_interval": [
+    1208053.4092223574,
+    1579225.821541972
+   ],
+   "estimable": true,
+   "scenes": 288,
+   "meaning": "fraction of the network's memory-category excess removed by mem_est"
+  },
+  "removed_memory_mem_oracle_motion": {
+   "estimate": 0.928917910589706,
+   "low": 0.9143100303633287,
+   "high": 0.9406741384250448,
+   "denominator_interval": [
+    1208053.4092223574,
+    1579225.821541972
+   ],
+   "estimable": true,
+   "scenes": 288,
+   "meaning": "same for mem_oracle_motion"
+  },
+  "removed_memory_mem_perfect": {
+   "estimate": 1.0014959906591545,
+   "low": 1.0006838589781375,
+   "high": 1.00257880949515,
+   "denominator_interval": [
+    1208053.4092223574,
+    1579225.821541972
+   ],
+   "estimable": true,
+   "scenes": 288,
+   "meaning": "same for mem_perfect"
+  },
+  "removed_hidden_hybrid": {
+   "estimate": 0.3615250842764884,
+   "low": 0.3152480746170892,
+   "high": 0.4139795322449964,
+   "denominator_interval": [
+    2762226.4979334977,
+    3422848.3929922003
+   ],
+   "estimable": true,
+   "scenes": 288,
+   "meaning": "HEADLINE: fraction of the network's whole hidden-region excess (categories 2-4) over the family oracle removed by the hybrid (memory where it has evidence)"
+  }
+ },
+ "motion": {
+  "familiar": {
+   "clean": {
+    "anchored_fraction": 0.9736689814814814,
+    "exact_offset_fraction": 0.985191637630662,
+    "exact_step_fraction": 0.9914571244358478
+   },
+   "low": {
+    "anchored_fraction": 0.9736689814814814,
+    "exact_offset_fraction": 0.985191637630662,
+    "exact_step_fraction": 0.9914571244358478
+   },
+   "high": {
+    "anchored_fraction": 0.9684606481481483,
+    "exact_offset_fraction": 0.766871731499391,
+    "exact_step_fraction": 0.8291201656893147
+   }
+  },
+  "polygons": {
+   "clean": {
+    "anchored_fraction": 0.9616608796296295,
+    "exact_offset_fraction": 0.9768683274021353,
+    "exact_step_fraction": 0.9808783017339167
+   },
+   "low": {
+    "anchored_fraction": 0.9616608796296295,
+    "exact_offset_fraction": 0.9768683274021353,
+    "exact_step_fraction": 0.9808783017339167
+   },
+   "high": {
+    "anchored_fraction": 0.9289641203703702,
+    "exact_offset_fraction": 0.7555288771135765,
+    "exact_step_fraction": 0.8021381522747643
+   }
+  },
+  "scale_10": {
+   "clean": {
+    "anchored_fraction": 0.9435763888888888,
+    "exact_offset_fraction": 0.9781175059952038,
+    "exact_step_fraction": 0.9842468001312766
+   },
+   "low": {
+    "anchored_fraction": 0.9435763888888888,
+    "exact_offset_fraction": 0.9781175059952038,
+    "exact_step_fraction": 0.9842468001312766
+   },
+   "high": {
+    "anchored_fraction": 0.9236111111111112,
+    "exact_offset_fraction": 0.7607519406789479,
+    "exact_step_fraction": 0.8145121707165504
+   }
+  },
+  "scale_20": {
+   "clean": {
+    "anchored_fraction": 0.9927662037037037,
+    "exact_offset_fraction": 0.9883855981416956,
+    "exact_step_fraction": 0.9927146024706999
+   },
+   "low": {
+    "anchored_fraction": 0.9927662037037037,
+    "exact_offset_fraction": 0.9883855981416956,
+    "exact_step_fraction": 0.9927146024706999
+   },
+   "high": {
+    "anchored_fraction": 0.9878472222222222,
+    "exact_offset_fraction": 0.8047317374843507,
+    "exact_step_fraction": 0.8658008658008658
+   }
+  },
+  "geometry": {
+   "clean": {
+    "anchored_fraction": 0.9500868055555556,
+    "exact_offset_fraction": 0.978906714200832,
+    "exact_step_fraction": 0.9810333551340746
+   },
+   "low": {
+    "anchored_fraction": 0.9500868055555556,
+    "exact_offset_fraction": 0.978906714200832,
+    "exact_step_fraction": 0.9810333551340746
+   },
+   "high": {
+    "anchored_fraction": 0.8897569444444444,
+    "exact_offset_fraction": 0.7281696133565292,
+    "exact_step_fraction": 0.7616748679950928
+   }
+  },
+  "motion": {
+   "clean": {
+    "anchored_fraction": 0.9745370370370371,
+    "exact_offset_fraction": 0.9772593896713614,
+    "exact_step_fraction": 0.985481068227547
+   },
+   "low": {
+    "anchored_fraction": 0.9745370370370371,
+    "exact_offset_fraction": 0.9772593896713614,
+    "exact_step_fraction": 0.985481068227547
+   },
+   "high": {
+    "anchored_fraction": 0.965133101851852,
+    "exact_offset_fraction": 0.7957281675921252,
+    "exact_step_fraction": 0.841176199686838
+   }
+  },
+  "combined": {
+   "clean": {
+    "anchored_fraction": 0.94921875,
+    "exact_offset_fraction": 0.9709302325581395,
+    "exact_step_fraction": 0.9760508308895407
+   },
+   "low": {
+    "anchored_fraction": 0.94921875,
+    "exact_offset_fraction": 0.9709302325581395,
+    "exact_step_fraction": 0.9760508308895407
+   },
+   "high": {
+    "anchored_fraction": 0.8930844907407407,
+    "exact_offset_fraction": 0.7008250145377011,
+    "exact_step_fraction": 0.7462323880863206
+   }
+  }
+ },
+ "category_pixels": {
+  "familiar": {
+   "perception": null,
+   "memory": 0.4146220113327498,
+   "predictive": 0.2291426728705026,
+   "never_seen": 0.3562353157967476
+  },
+  "polygons": {
+   "perception": null,
+   "memory": 0.419176912568306,
+   "predictive": 0.21637636612021857,
+   "never_seen": 0.36444672131147543
+  },
+  "scale_10": {
+   "perception": null,
+   "memory": 0.4103262419437632,
+   "predictive": 0.22949580790509325,
+   "never_seen": 0.36017795015114357
+  },
+  "scale_20": {
+   "perception": null,
+   "memory": 0.40546064530009346,
+   "predictive": 0.23511298466420594,
+   "never_seen": 0.3594263700357006
+  },
+  "geometry": {
+   "perception": null,
+   "memory": 0.4222682449906436,
+   "predictive": 0.2074704064254326,
+   "never_seen": 0.3702613485839238
+  },
+  "motion": {
+   "perception": null,
+   "memory": 0.43062911945156024,
+   "predictive": 0.20169017166090816,
+   "never_seen": 0.36768070888753157
+  },
+  "combined": {
+   "perception": null,
+   "memory": 0.4369930026627036,
+   "predictive": 0.19171465725431916,
+   "never_seen": 0.3712923400829773
+  }
+ },
+ "verdicts": {
+  "R1_memory_beats_network_on_seen_parts": "supported",
+  "R2_alignment_costs_accuracy": "supported",
+  "R3_how_much_memory_solves": "less_than_half"
+ }
+}

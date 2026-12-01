@@ -1,0 +1,13 @@
+[21:22:16] Stage 7.4 training only -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_4/smoke_20261128_b
+[21:22:20] frame_only_forecaster seed 74011 epoch 1: train 0.79781 selection 0.16193 val_rgb_mse 0.15703
+[21:22:22] temporal_forecaster seed 74021 epoch 1: train 0.64787 selection 0.11497 val_rgb_mse 0.14066
+[21:22:24] trajectory_cvae seed 74031 epoch 1: train 2.32734 selection 1.96733
+[21:22:24] training finished; test evaluation runs later with --resume
+[21:22:25] Stage 7.4 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_4/smoke_20261128_b (smoke=True, device=mps)
+[21:22:26] loaded frame_only_forecaster_seed74011.pt
+[21:22:26] loaded temporal_forecaster_seed74021.pt
+[21:22:26] loaded trajectory_cvae_seed74031.pt
+[21:22:26] evaluating the test scenes once
+[21:22:43] evaluated scene 1/2 (15 s)
+[21:22:57] evaluated scene 2/2 (29 s)
+[21:22:58] done

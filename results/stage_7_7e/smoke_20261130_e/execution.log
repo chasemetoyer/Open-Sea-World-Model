@@ -1,0 +1,6 @@
+[03:44:58] Stage 7.7E evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_7e/smoke_20261130_e (smoke=True, device=mps)
+[03:45:16] gate a 0.0 b 0.3 epsilon 0.3333 verification False (validation Brier 0.015229; edges {'a': False, 'b': False, 'epsilon': True}); fixed prior a -1.0000 epsilon 0.3333 verification True (validation Brier 0.016282)
+[03:45:16] evaluating the test scenes once
+[03:45:37] evaluated scene 1/2 (20 s)
+[03:45:49] evaluated scene 2/2 (31 s)
+[03:45:49] done: {'R1_novelty_rule_beats_no_novelty_rule': 'contradicted', 'R2_arbiter_beats_verification_alone': 'contradicted', 'R3_arbiter_beats_best_single_source': 'contradicted', 'R4_arbitration_gap': 'less_than_half_closed', 'R5_how_much': 'less_than_half'}

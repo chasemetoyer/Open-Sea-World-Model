@@ -1,0 +1,3013 @@
+{
+ "stage": "8.5",
+ "version": 1,
+ "mode": "pilot",
+ "smoke": false,
+ "question": "On the same latent scenes, where does each modality's single-modality system do better, and how much of what each gets right is evidence and how much prior knowledge? No fusion.",
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "test_seed": 859905,
+ "compositions_shapes_seed": 859906,
+ "test_scenes": 24,
+ "scenes": "experiments/stage_7_7c.py scene_arrays (optical, unchanged) and src/underwater_sonar_imagination.py acoustic_scene: the same latent episodes (unit-tested); eight families (the seven Stage 7.6 families and two held-out grammar compositions per scene) x 2 shapes x 12 frames",
+ "conditions": {
+  "optical": [
+   "clean",
+   "low",
+   "high"
+  ],
+  "acoustic": [
+   "clean",
+   "standard",
+   "degraded"
+  ],
+  "nominal_pair": [
+   "low",
+   "standard"
+  ],
+  "nominal_reason": "each simulator's middle condition; standard was the acoustic primary of Stages 8.2-8.4. Pooling over the grid is rejected: it would average each modality over a condition set that its own simulator happened to define",
+  "acoustic_conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  }
+ },
+ "pose": {
+  "name": "south",
+  "x": 3.2,
+  "y": 8.8,
+  "heading_deg": -90.0,
+  "other_poses": "not run: the acoustic systems were trained and calibrated at the south pose only, so other poses would test pose transfer, not modality"
+ },
+ "systems": {
+  "network": "optical: the Stage 7.1-v2 temporal networks (v2_temporal); acoustic: the Stage 8.2 temporal sonar networks",
+  "hybrid_broad": "memory + broad network: Stage 7.7C (optical) and Stage 8.4 (acoustic)",
+  "arbiter": "the Stage 7.7E arbiter (optical; reproduced exactly by src/underwater_modality_comparison.py optical_combinations) and the Stage 8.4 arbiter (acoustic; acoustic_condition_predictions)",
+  "library_perfect": "PRIVILEGED evidence-led reference: the library on the true evidence with true motion",
+  "family_oracle": "PRIVILEGED prior-informed reference: the family's exact templates (the optical oracle scores the noisy frames; the acoustic oracle the first-hit outcomes)",
+  "pairs": "three instances per system (Stage 7.7D pairs; Stage 8.4 pairs), averaged per scene",
+  "calibration_note": "the two arbiters were gated on different validation mixes and regions (Stage 7.7E: half familiar, the strip; Stage 8.4: a quarter familiar, the shadow), so arbiter against arbiter is partly a calibration comparison; the like-for-like layers are secondaries"
+ },
+ "privileged": [
+  "library_perfect",
+  "family_oracle"
+ ],
+ "frozen_inputs_sha256": {
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72011.pt": "0a0e09d76997225bf299e5777b4223eef0724ad7bd8723f1c853144a39c72ed0",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72012.pt": "68e0243a5fd98a484d60808f49a50c73892c164249c9b93ea7ec8aad3138769b",
+  "results/stage_7_1_v2/20261129_turbidity_v1/training/checkpoints/temporal_seed72013.pt": "97363a143bd8e2abebecc1ec62fe228db0f7e703b9ce4fce55e0395cf95bb78d",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779611.pt": "9ef8eb1f128601f5785460bc7f011c62a0fd3259c392de454c6c0b8e0dfb922a",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779612.pt": "3e7092eef0a2379864028c48127a35d577fa8a5162e3e6cbb42631b0ab1a55b1",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779613.pt": "c6d62227f70b15bf5b18786a1150cbda31ce15b2c1614f81eec1a2da1a1448bf",
+  "results/stage_7_7c/20261130_compositional_v1/calibration.json": "382f5f25ca8b20785c97888dd515783b01bc8f827129bc45df0b1f7580739830",
+  "results/stage_7_7e/20261130_arbitration_v1/calibration.json": "4abce5cbca9dfdbed07eb6e1bdb1df5307d7cf42a104b25fa264e0b93f3e84fd",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820611.pt": "5fca412101cdacaa84566cc899be1556668e8e7eb632a0ec4a6ca2e7373114ca",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820612.pt": "e860510a1e47ce31b5b24c97b098aa6df764c11ce233363b0dd9007f22e844a8",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/checkpoints/temporal_seed820613.pt": "36c738640e43724e9a670254f0034032dc4482a6a5611d6d7db16a83cdb4c141",
+  "results/stage_8_2/20261130_sonar_perception_v1/training/dataset_sha256.json": "80cd1fd193afde286471f47ac330a5e86aaae6463fa94c0679478cd11f2af335",
+  "results/stage_8_3/20261130_acoustic_memory_v1/training/memory_fit.json": "4df97fc77c963852c80e950c45e7d84bb75f71b94ce2cbf56278e03f09940962",
+  "results/stage_8_4/20261130_imagination_v1/training/calibration.json": "2b2440d0e27f370f4eb840a650488c4d47ad17f02e5414eb2479bfc1944d1408",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840611.pt": "d96cf0aa5280ea527444f993dd14b081788c17b7e06693bd43fb8db37663607a",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840612.pt": "ca0d0e0621221bc86b30b0e0cdab249d551c665cb640635d5ce4b7f5cb70eb1d",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840613.pt": "46896d3d6684ea877ce6286aaf84e4a044353dacd5cb2598b502110e1ef08060",
+  "results/stage_8_4/20261130_imagination_v1/training/dataset_sha256.json": "5cc5ce4fce9f961e818d70ba24ef0ecd439d788b3c7b34e0f2fd4729ce8f0ec4",
+  "results/stage_8_4/20261130_imagination_v1/training/training_artifact_sha256.json": "5cb6ec32fcb828c1e5b7c3cd2d9e0e0a00ae96cd6e15471c79c70a45e763b906",
+  "results/stage_8_4/20261130_imagination_v1/training/training_protocol_used.json": "d3279d1314406f544233f917524e40a0a66734ca95bba02e5506371005ef5ef0"
+ },
+ "protected_manifest_sha256": "84d7024496a8c620f5e94b1fd6c4d281c2977666f123e24ade8033abf5ef99d9",
+ "power_pilot": null,
+ "regions": {
+  "new_information": {
+   "camera": [
+    "not_yet"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "the sonar senses it now; the camera has not seen it so far"
+  },
+  "sensing_vs_camera_memory": {
+   "camera": [
+    "before"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "the sonar senses it now; the camera saw it earlier and remembers it"
+  },
+  "camera_advantage": {
+   "camera": [
+    "now"
+   ],
+   "sonar": [
+    "before",
+    "not_yet"
+   ],
+   "meaning": "the camera sees it now; the sonar does not"
+  },
+  "prior_only": {
+   "camera": [
+    "not_yet"
+   ],
+   "sonar": [
+    "not_yet"
+   ],
+   "meaning": "neither modality has seen it so far: only priors answer"
+  },
+  "both_now": {
+   "camera": [
+    "now"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "both sense it now"
+  },
+  "camera_memory": {
+   "camera": [
+    "before"
+   ],
+   "sonar": [
+    "before",
+    "not_yet"
+   ],
+   "meaning": "the camera remembers it; the sonar does not sense it now (secondary)"
+  },
+  "box": {
+   "meaning": "every pixel inside the dilated object box"
+  },
+  "definition": "evaluator-only, inside the dilated object box (Stage 7.7A pixel_categories, dilation 2, true positions): the camera's temporal category on its validity mask (now 1, before 2, not yet 3-4) and the sonar's on the true acoustic evidence (an observed object pixel or a wholly lit pixel); primaries score object and free pixels together; pixel class and range band are secondaries",
+  "range_edges_m": [
+   2.4,
+   4.7,
+   7.0,
+   9.4
+  ],
+  "range_bands": [
+   "near",
+   "mid",
+   "far"
+  ]
+ },
+ "metrics": {
+  "brier": "PRIMARY: plain Brier",
+  "estimator": "ratio of sums: squared error and pixel counts pooled over families, shapes, frames and scenes, instances averaged; scenes where a region is empty contribute nothing",
+  "interval": "scene bootstrap, 2,000 replicates, 95% percentile",
+  "contrast": "a linear combination of ratio-of-sums Briers; paired contrasts on one region share their denominator"
+ },
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 850900
+ },
+ "contrasts": [
+  {
+   "id": "P1_new_information",
+   "role": "primary: acoustic - optical arbiter where the sonar senses and the camera has not seen so far",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "P2_sensing_vs_camera_memory",
+   "role": "primary: acoustic - optical arbiter where the sonar senses and the camera remembers",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "P3_camera_advantage",
+   "role": "primary: acoustic - optical arbiter where the camera sees and the sonar does not (camera expected to win)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "P4_prior_only",
+   "role": "primary: acoustic - optical arbiter where neither has seen so far (two-sided)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_hybrid_broad_new_information",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "hybrid_broad",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "hybrid_broad",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_hybrid_broad_sensing_vs_camera_memory",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "hybrid_broad",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "hybrid_broad",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_hybrid_broad_camera_advantage",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "hybrid_broad",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "hybrid_broad",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_hybrid_broad_prior_only",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "hybrid_broad",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "hybrid_broad",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_network_new_information",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "network",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "network",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_network_sensing_vs_camera_memory",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "network",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "network",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_network_camera_advantage",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "network",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "network",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_network_prior_only",
+   "role": "secondary: like-for-like layer",
+   "terms": [
+    {
+     "system": "network",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "network",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_new_information_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_new_information_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_new_information_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_new_information_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_new_information_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_new_information_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_new_information_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_new_information_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_new_information_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_new_information_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_sensing_vs_camera_memory_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_sensing_vs_camera_memory_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_sensing_vs_camera_memory_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_advantage_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_advantage_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_advantage_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_advantage_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_advantage_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_advantage_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_advantage_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_advantage_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_camera_advantage_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_camera_advantage_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_prior_only_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_prior_only_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_prior_only_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_prior_only_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_prior_only_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_prior_only_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_prior_only_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_prior_only_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_prior_only_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_prior_only_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_low_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_both_now_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "both_now"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "both_now"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_both_now_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_both_now_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_low_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_camera_memory_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_camera_memory_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_camera_memory_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_memory_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_memory_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_clean_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_clean_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_clean_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_low_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_low_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_low_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_high_clean",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_high_standard",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_grid_box_high_degraded",
+   "role": "secondary: condition grid",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "box"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "box"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_box_object",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box_object"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box_object"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_box_free",
+   "role": "secondary: pixel class",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "box_free"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "box_free"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_turbidity_new_information_clean",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_turbidity_new_information_high",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_degradation_new_information_clean",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_degradation_new_information_degraded",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "new_information"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_optical_new_information_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_optical_new_information_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "optical",
+     "condition": "low",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_acoustic_new_information_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_acoustic_new_information_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "new_information"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_turbidity_sensing_vs_camera_memory_clean",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_turbidity_sensing_vs_camera_memory_high",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_degradation_sensing_vs_camera_memory_clean",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_degradation_sensing_vs_camera_memory_degraded",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_optical_sensing_vs_camera_memory_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_optical_sensing_vs_camera_memory_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "optical",
+     "condition": "low",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_acoustic_sensing_vs_camera_memory_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_acoustic_sensing_vs_camera_memory_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "sensing_vs_camera_memory"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_turbidity_camera_advantage_clean",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_turbidity_camera_advantage_high",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_degradation_camera_advantage_clean",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_degradation_camera_advantage_degraded",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_optical_camera_advantage_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_optical_camera_advantage_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "optical",
+     "condition": "low",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_acoustic_camera_advantage_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_acoustic_camera_advantage_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "camera_advantage"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_turbidity_prior_only_clean",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_turbidity_prior_only_high",
+   "role": "secondary: optical condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "high",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_degradation_prior_only_clean",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "clean",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_degradation_prior_only_degraded",
+   "role": "secondary: acoustic condition effect (arbiter)",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "degraded",
+     "region": "prior_only"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_optical_prior_only_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_optical_prior_only_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "optical",
+     "condition": "low",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_acoustic_prior_only_library_perfect",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "library_perfect",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_reference_acoustic_prior_only_family_oracle",
+   "role": "secondary, PRIVILEGED reference, within one modality only",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    },
+    {
+     "system": "family_oracle",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "prior_only"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_range_near",
+   "role": "secondary: range band",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_near"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_near"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_range_mid",
+   "role": "secondary: range band",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_mid"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_mid"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_range_far",
+   "role": "secondary: range band",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_far"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_far"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0
+   ]
+  },
+  {
+   "id": "S_range_far_minus_near",
+   "role": "secondary: range dependence (C5), far - near of acoustic - optical",
+   "terms": [
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_far"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_far"
+    },
+    {
+     "system": "arbiter",
+     "modality": "acoustic",
+     "condition": "standard",
+     "region": "both_now_object_near"
+    },
+    {
+     "system": "arbiter",
+     "modality": "optical",
+     "condition": "low",
+     "region": "both_now_object_near"
+    }
+   ],
+   "coefficients": [
+    1.0,
+    -1.0,
+    -1.0,
+    1.0
+   ]
+  }
+ ],
+ "verdict_rules": {
+  "P1_new_information": {
+   "contrast": "P1_new_information",
+   "rule": "acoustic better if the 95% interval lies below 0, optical better if above 0, otherwise inconclusive; undefined with pixels in fewer than 10 scenes in any term's region, or with fewer than 99% of the bootstrap replicates defined (a replicate that draws only empty scenes is undefined and dropped: the interval is conditional on a non-empty resample)"
+  },
+  "P2_sensing_vs_camera_memory": {
+   "contrast": "P2_sensing_vs_camera_memory",
+   "rule": "acoustic better if the 95% interval lies below 0, optical better if above 0, otherwise inconclusive; undefined with pixels in fewer than 10 scenes in any term's region, or with fewer than 99% of the bootstrap replicates defined (a replicate that draws only empty scenes is undefined and dropped: the interval is conditional on a non-empty resample)"
+  },
+  "P3_camera_advantage": {
+   "contrast": "P3_camera_advantage",
+   "rule": "acoustic better if the 95% interval lies below 0, optical better if above 0, otherwise inconclusive; undefined with pixels in fewer than 10 scenes in any term's region, or with fewer than 99% of the bootstrap replicates defined (a replicate that draws only empty scenes is undefined and dropped: the interval is conditional on a non-empty resample)"
+  },
+  "P4_prior_only": {
+   "contrast": "P4_prior_only",
+   "rule": "acoustic better if the 95% interval lies below 0, optical better if above 0, otherwise inconclusive; undefined with pixels in fewer than 10 scenes in any term's region, or with fewer than 99% of the bootstrap replicates defined (a replicate that draws only empty scenes is undefined and dropped: the interval is conditional on a non-empty resample)"
+  }
+ },
+ "wording_rule": "No overall verdict on which modality is better is drawn. Every claim names its region, pixel class, condition pair and system pair. The interaction of the two conditions is identically zero by construction (each modality's score depends only on its own condition, with no fusion), so the roadmap's C4 is reported as each modality's own-condition effect. Distances to the privileged references are read within one modality only: the optical oracle scores the noisy frames, the acoustic oracle the first-hit outcomes, so the two are not commensurable.",
+ "pilot_rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "P1_new_information",
+   "P2_sensing_vs_camera_memory",
+   "P3_camera_advantage",
+   "P4_prior_only"
+  ],
+  "precision": "the pilot's scene-bootstrap 95% half-width scaled by sqrt(24 / N) <= max(0.25 x |estimate|, 0.002), for all four primary contrasts",
+  "time_cap_minutes": 120,
+  "choice": "the smallest candidate meeting the precision rule whose projected evaluation time is within the cap; otherwise the largest candidate within the cap; if every candidate exceeds the cap, the smallest (flagged). Precommitted: the cap may bind, and an inconclusive primary is a reportable outcome"
+ },
+ "evaluation_device": "mps (networks; required for pilot and test runs and their verifies); numpy CPU otherwise",
+ "replay": {
+  "scenes": 2,
+  "relative_tolerance": 1e-06
+ },
+ "analysis_code_sha256": {
+  "src/underwater_modality_comparison.py": "1cf1de2de87c1d2eeb9620ff45a94f5946931997c7558d9ed3c2b5aabb905313",
+  "experiments/stage_8_5.py": "1644f382a19dd9bb6841b3067464e0bd91ee4fec87793201f5e8751dc3f8bf08"
+ }
+}

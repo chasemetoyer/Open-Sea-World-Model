@@ -1,0 +1,105 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 0,
+  "changed_files": []
+ },
+ "calibration": {
+  "memory": {
+   "intensity_weights": [
+    57.40762020222963,
+    -10.35449198403889
+   ],
+   "alpha": 0.1,
+   "alpha_grid": [
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0
+   ],
+   "validation_brier_on_remembered_pixels": [
+    0.046094505625084055,
+    0.04580705170189609,
+    0.04576535956808806,
+    0.049833786330668074,
+    0.07243724016582613
+   ],
+   "remembered_pixels": 88203,
+   "validation_data_sha256": "1585eb8f29be980e9744e5cd508ed3441d9a07fe1e1f22f603b27f37c6e2ff0f"
+  },
+  "priors": {
+   "near": {
+    "weights": [
+     -0.7528058072509544,
+     2.381702775806204
+    ],
+    "validation_brier": 0.04326804641380405,
+    "validation_brier_of_constant_base_rate": 0.06006547836579846,
+    "unknown_pixels": 114933,
+    "object_rate": 0.06418522095481716
+   },
+   "smooth": {
+    "weights": [
+     2.5439949293254345,
+     1.1170505862750661
+    ],
+    "validation_brier": 0.027208116786127896,
+    "validation_brier_of_constant_base_rate": 0.06006547836579846,
+    "unknown_pixels": 114933,
+    "object_rate": 0.06418522095481716
+   },
+   "convex": {
+    "weights": [
+     1.2349169737137822,
+     2.964258055071228
+    ],
+    "validation_brier": 0.045481493547639675,
+    "validation_brier_of_constant_base_rate": 0.06006547836579846,
+    "unknown_pixels": 114933,
+    "object_rate": 0.06418522095481716
+   },
+   "near_perfect": {
+    "weights": [
+     -0.7839834562091509,
+     2.766395765668688
+    ],
+    "validation_brier": 0.048904577535469285,
+    "validation_brier_of_constant_base_rate": 0.07393388567051909,
+    "unknown_pixels": 121608,
+    "object_rate": 0.08039767120584172
+   },
+   "smooth_perfect": {
+    "weights": [
+     3.4715832305195216,
+     2.0028365949823312
+    ],
+    "validation_brier": 0.02251915264815979,
+    "validation_brier_of_constant_base_rate": 0.07393388567051909,
+    "unknown_pixels": 121608,
+    "object_rate": 0.08039767120584172
+   },
+   "convex_perfect": {
+    "weights": [
+     1.182909349476748,
+     2.8188668798556185
+    ],
+    "validation_brier": 0.05011200291169898,
+    "validation_brier_of_constant_base_rate": 0.07393388567051909,
+    "unknown_pixels": 121608,
+    "object_rate": 0.08039767120584172
+   }
+  },
+  "validation_positions_sha256": "d10a36ba42d510c263db0e21d7407cbbd3488d599b700238d2a193eec96f44f8"
+ },
+ "verdicts": {
+  "R1_smooth_beats_network": "supported",
+  "R2_convex_beats_network": "null",
+  "R3_smoothness_beyond_proximity": "null",
+  "R3m_smoothness_beyond_proximity_completion": "supported",
+  "R4_closure_beyond_proximity": "supported",
+  "R4m_closure_beyond_proximity_completion": "null",
+  "R5_how_much_memory_and_smooth_solve": "less_than_half",
+  "R5_how_much_memory_and_convex_solve": "less_than_half"
+ }
+}

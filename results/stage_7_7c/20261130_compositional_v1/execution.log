@@ -1,0 +1,19 @@
+[00:30:10] Stage 7.7C evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_7c/20261130_compositional_v1 (smoke=False, device=mps)
+[00:32:29] calibration (validation data only): smooth tau - Brier 0.0105, library tau 4.0 Brier 0.0082, library_familiar tau 128.0 Brier 0.0094, smooth_perfect tau - Brier 0.0125, library_perfect tau 4.0 Brier 0.0090
+[00:32:33] evaluating the test scenes once
+[00:32:45] evaluated scene 1/168 (10 s)
+[00:34:42] evaluated scene 13/168 (127 s)
+[00:36:44] evaluated scene 25/168 (249 s)
+[00:38:42] evaluated scene 37/168 (367 s)
+[00:40:33] evaluated scene 49/168 (478 s)
+[00:42:27] evaluated scene 61/168 (592 s)
+[00:44:20] evaluated scene 73/168 (705 s)
+[00:46:19] evaluated scene 85/168 (824 s)
+[00:48:12] evaluated scene 97/168 (937 s)
+[00:50:08] evaluated scene 109/168 (1054 s)
+[00:51:57] evaluated scene 121/168 (1162 s)
+[00:53:48] evaluated scene 133/168 (1273 s)
+[00:55:44] evaluated scene 145/168 (1390 s)
+[00:57:42] evaluated scene 157/168 (1507 s)
+[00:59:32] evaluated scene 168/168 (1618 s)
+[00:59:35] done: {'R1_library_beats_broad_network': 'supported', 'R2_library_beats_smoothness': 'supported', 'R3a_held_out_compositions_vs_broad_network': 'null', 'R3b_held_out_compositions_vs_smoothness': 'supported', 'R4_how_much_memory_and_library_solve': 'most'}

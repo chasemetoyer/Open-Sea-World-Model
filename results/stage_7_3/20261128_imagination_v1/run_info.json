@@ -1,0 +1,49 @@
+{
+ "training": {
+  "cvae_s73011": {
+   "kind": "cvae",
+   "seed": 73011,
+   "selected_epoch": 12,
+   "score": 0.0037523775608860888
+  },
+  "cvae_s73012": {
+   "kind": "cvae",
+   "seed": 73012,
+   "selected_epoch": 11,
+   "score": 0.004094705465831794
+  },
+  "cvae_s73013": {
+   "kind": "cvae",
+   "seed": 73013,
+   "selected_epoch": 9,
+   "score": 0.003899487368471455
+  },
+  "structured_s73021": {
+   "kind": "structured",
+   "seed": 73021,
+   "selected_epoch": 11,
+   "score": 0.5490279123187065
+  },
+  "structured_s73022": {
+   "kind": "structured",
+   "seed": 73022,
+   "selected_epoch": 10,
+   "score": 0.5184607369204363
+  },
+  "structured_s73023": {
+   "kind": "structured",
+   "seed": 73023,
+   "selected_epoch": 9,
+   "score": 0.5487186076740423
+  }
+ },
+ "parameters": {
+  "cvae": 621185,
+  "structured": 445560
+ },
+ "device": "mps",
+ "protected": {
+  "verified_files": 883,
+  "changed_files": []
+ }
+}

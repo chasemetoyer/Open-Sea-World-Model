@@ -1,0 +1,13 @@
+{
+ "training_artifacts_verified": 13,
+ "data_regenerated": true,
+ "baselines_refit_exactly": true,
+ "training_code_unchanged": true,
+ "selection_rechecked": true,
+ "validation_replay_max_difference": 0.0,
+ "protected": {
+  "verified_files": 1895,
+  "changed_files": []
+ }
+}
+exit=0

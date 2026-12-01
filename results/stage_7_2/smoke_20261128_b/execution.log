@@ -1,0 +1,9 @@
+[20:38:34] Stage 7.2 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_2/smoke_20261128_b (smoke=True, device=mps)
+[20:38:35] generated 64 training and 16 validation episodes
+[20:38:37] frame_only seed 72011 epoch 1: train 0.36584 val unseen Brier 0.078786 val BCE 0.23751
+[20:38:37] temporal seed 72011 epoch 1: train 0.36421 val unseen Brier 0.079157 val BCE 0.23506
+[20:38:37] evaluating the test scenes once
+[20:38:37] building privileged simulator references (blurred placements for 4 templates x 3 conditions)
+[20:38:42] evaluated scene 1/6 (2 s)
+[20:38:53] evaluated scene 6/6 (13 s)
+[20:38:55] done

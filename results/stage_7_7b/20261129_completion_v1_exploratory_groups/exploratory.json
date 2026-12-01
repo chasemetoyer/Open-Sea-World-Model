@@ -1,0 +1,318 @@
+{
+ "label": "POST HOC exploratory analysis 2 (not prespecified): strip ratios per family group and the far region's share of the structure differences",
+ "results": {
+  "strip_ratios": {
+   "unfamiliar_pooled": {
+    "removed_strip_hybrid": {
+     "estimate": 0.29245860746904156,
+     "low": 0.2393734909855894,
+     "high": 0.35183881689345514,
+     "denominator_interval": [
+      2198350.4382546023,
+      2815252.1498317258
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_near": {
+     "estimate": 0.45029429731499243,
+     "low": 0.38426315981086456,
+     "high": 0.5146501255688446,
+     "denominator_interval": [
+      2198350.4382546023,
+      2815252.1498317258
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_smooth": {
+     "estimate": 0.5449506406890599,
+     "low": 0.48707138204352857,
+     "high": 0.6007170969840901,
+     "denominator_interval": [
+      2198350.4382546023,
+      2815252.1498317258
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_convex": {
+     "estimate": 0.47776691810925853,
+     "low": 0.4134424935142662,
+     "high": 0.5392913713228179,
+     "denominator_interval": [
+      2198350.4382546023,
+      2815252.1498317258
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_near": {
+     "estimate": 0.15783568984595084,
+     "low": 0.11485985599719148,
+     "high": 0.196843363754321,
+     "denominator_interval": [
+      2198350.4382546023,
+      2815252.1498317258
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_smooth": {
+     "estimate": 0.2524920332200183,
+     "low": 0.21269832929451893,
+     "high": 0.28977334294270085,
+     "denominator_interval": [
+      2198350.4382546023,
+      2815252.1498317258
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_convex": {
+     "estimate": 0.18530831064021694,
+     "low": 0.1424049926721835,
+     "high": 0.22448718536516185,
+     "denominator_interval": [
+      2198350.4382546023,
+      2815252.1498317258
+     ],
+     "estimable": true,
+     "scenes": 192
+    }
+   },
+   "shape_unfamiliar": {
+    "removed_strip_hybrid": {
+     "estimate": 0.34641751621787603,
+     "low": 0.29180119655971404,
+     "high": 0.40315688177158127,
+     "denominator_interval": [
+      1391042.7758013585,
+      1769791.5247305762
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_near": {
+     "estimate": 0.7339346001376809,
+     "low": 0.7054591350727918,
+     "high": 0.7620002260510943,
+     "denominator_interval": [
+      1391042.7758013585,
+      1769791.5247305762
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_smooth": {
+     "estimate": 0.7636129098601256,
+     "low": 0.7324177810122399,
+     "high": 0.79413280261236,
+     "denominator_interval": [
+      1391042.7758013585,
+      1769791.5247305762
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_convex": {
+     "estimate": 0.7372005464216559,
+     "low": 0.7087822987262019,
+     "high": 0.7653886019659905,
+     "denominator_interval": [
+      1391042.7758013585,
+      1769791.5247305762
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_near": {
+     "estimate": 0.38751708391980483,
+     "low": 0.3464500988464158,
+     "high": 0.42666823387581154,
+     "denominator_interval": [
+      1391042.7758013585,
+      1769791.5247305762
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_smooth": {
+     "estimate": 0.4171953936422496,
+     "low": 0.37363777795098446,
+     "high": 0.45948203407656174,
+     "denominator_interval": [
+      1391042.7758013585,
+      1769791.5247305762
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_convex": {
+     "estimate": 0.39078303020377997,
+     "low": 0.3496902073936129,
+     "high": 0.429961384245599,
+     "denominator_interval": [
+      1391042.7758013585,
+      1769791.5247305762
+     ],
+     "estimable": true,
+     "scenes": 192
+    }
+   },
+   "size_or_motion": {
+    "removed_strip_hybrid": {
+     "estimate": 0.19961140514240908,
+     "low": 0.1409806271769035,
+     "high": 0.2638961550175994,
+     "denominator_interval": [
+      780167.3557481029,
+      1058796.2815520384
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_near": {
+     "estimate": -0.0377661396880882,
+     "low": -0.14730973051268084,
+     "high": 0.0690954029834112,
+     "denominator_interval": [
+      780167.3557481029,
+      1058796.2815520384
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_smooth": {
+     "estimate": 0.1686980362965539,
+     "low": 0.07427340704138657,
+     "high": 0.258106042480067,
+     "denominator_interval": [
+      780167.3557481029,
+      1058796.2815520384
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "removed_strip_convex": {
+     "estimate": 0.03135895440532471,
+     "low": -0.07498234029937903,
+     "high": 0.13561547129437992,
+     "denominator_interval": [
+      780167.3557481029,
+      1058796.2815520384
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_near": {
+     "estimate": -0.23737754483049725,
+     "low": -0.31518307389460987,
+     "high": -0.16843164844707906,
+     "denominator_interval": [
+      780167.3557481029,
+      1058796.2815520384
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_smooth": {
+     "estimate": -0.030913368845855185,
+     "low": -0.0920454538769858,
+     "high": 0.023799244938957836,
+     "denominator_interval": [
+      780167.3557481029,
+      1058796.2815520384
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "added_strip_convex": {
+     "estimate": -0.16825245073708436,
+     "low": -0.24351636611370284,
+     "high": -0.09979337518620629,
+     "denominator_interval": [
+      780167.3557481029,
+      1058796.2815520384
+     ],
+     "estimable": true,
+     "scenes": 192
+    }
+   }
+  },
+  "far_share_of_structure_difference": {
+   "unfamiliar_pooled": {
+    "near_minus_smooth": {
+     "estimate": 0.03294841492465007,
+     "low": -0.06183517316496228,
+     "high": 0.10001508006314125,
+     "denominator_interval": [
+      185801.25696906672,
+      286217.1286695959
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "near_minus_convex": {
+     "estimate": 0.0876664290696137,
+     "low": 0.003750384970008461,
+     "high": 0.1530291536687554,
+     "denominator_interval": [
+      53329.50376894306,
+      83871.8594947886
+     ],
+     "estimable": true,
+     "scenes": 192
+    }
+   },
+   "shape_unfamiliar": {
+    "near_minus_smooth": {
+     "estimate": 0.2785488441225017,
+     "low": 0.23497675762036302,
+     "high": 0.3254841543741665,
+     "denominator_interval": [
+      36411.485537812165,
+      57993.3733874115
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "near_minus_convex": {
+     "estimate": 1.1202382580787493,
+     "low": 0.9049360612419378,
+     "high": 1.4502392931147057,
+     "denominator_interval": [
+      3765.9462863984045,
+      6611.994862732875
+     ],
+     "estimable": true,
+     "scenes": 192
+    }
+   },
+   "size_or_motion": {
+    "near_minus_smooth": {
+     "estimate": -0.027799201366494074,
+     "low": -0.15106342338378986,
+     "high": 0.05150966533608289,
+     "denominator_interval": [
+      139424.84182889535,
+      238476.75799027475
+     ],
+     "estimable": true,
+     "scenes": 192
+    },
+    "near_minus_convex": {
+     "estimate": 0.0037205776330884546,
+     "low": -0.09681470166719999,
+     "high": 0.0712954576453242,
+     "denominator_interval": [
+      48371.12328625372,
+      78114.92953352226
+     ],
+     "estimable": true,
+     "scenes": 192
+    }
+   }
+  }
+ }
+}

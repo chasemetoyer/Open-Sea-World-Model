@@ -1,0 +1,18 @@
+{
+ "artifacts_verified": 13,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 24,
+ "replay_scenes": 2,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "P1_new_information": "acoustic better",
+  "P2_sensing_vs_camera_memory": "inconclusive",
+  "P3_camera_advantage": "optical better",
+  "P4_prior_only": "inconclusive"
+ },
+ "protected": {
+  "verified_files": 2343,
+  "changed_files": []
+ }
+}
+exit=0

@@ -1,0 +1,15 @@
+Stage 8.1 --verify results/stage_8_1/20261130_acoustic_v1, run 2026-11-30 14:01:27-14:20:48 by research/stage_8_1/run_all_verifies.sh (exit 0, 1161 s).
+
+{
+ "artifacts_verified": 13,
+ "summary_reconstructed": true,
+ "all_checks_regenerated_bit_for_bit": true,
+ "examples_regenerated_bit_for_bit": true,
+ "sonar_sequences_regenerated": 6048,
+ "optical_sequences_regenerated": 2016,
+ "verdict": "environment validated",
+ "protected": {
+  "verified_files": 1819,
+  "changed_files": []
+ }
+}

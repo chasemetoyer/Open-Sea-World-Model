@@ -1,0 +1,15 @@
+{
+ "REPORT.md": "a97284e6b63a3d73e8ad9b287f681ad5d0c12923fb12e0f992c2c0c2143016c8",
+ "conditions.png": "95451515babb0a04424692c283c879a1bf0db6ef7a7e8f1896ffcfb20dbad4f5",
+ "environment.json": "b16f05ce1dcc9224607d940db1e267c6db135874074dfafa91588aaa06bd71b5",
+ "evaluator_only/examples.npz": "4a979238299ac5351fb7039991f25b51e8d787760232f86a6e1da3115d30b146",
+ "families.png": "73e2d07b19692021ecabd8ec36443cf485c94014dda7b409bb2af99ed344ac85",
+ "overview.png": "eaf829af3d7e02f18742d06038b0c52caec56af9aa558a0987b83826dbe7ac09",
+ "poses.png": "84ab18ccb2ef6b3b4e9fa335e02db29bec092ffbc6c38d17e58ccaf50ea07741",
+ "protocol_used.json": "b42da3d851e21f68a631a5087b5297ce9e68c61a1e49ea000d1ac733d652ca7a",
+ "raw_checks.npz": "27ca4c3e49c6f0073df94ce30052354f3fe3128773f47085c6b85d2d369694a3",
+ "run_info.json": "39d08cc9166acb7c988a2812cd52d2c5c264334136bc9a6258ebda271f3433bb",
+ "sequence.gif": "e95031e5fb1810ccdbc5e068f876192f3d8a9f8b25328a6b18d7598f02c8d705",
+ "summary.json": "8aae7935abd1f75c948c7b5807061d86eae37571d6a37bee24813508de17f48d",
+ "validation.png": "1fa1fe8cf690ec0562a3956a7ba727b734bee68ccf405f163dce7ecebc2c2a32"
+}

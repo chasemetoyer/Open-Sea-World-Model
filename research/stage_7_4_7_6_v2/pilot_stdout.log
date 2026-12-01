@@ -1,0 +1,16 @@
+{
+ "chosen_test_scenes": {
+  "forecasting": 150,
+  "discovery": 264
+ },
+ "seconds_per_scene": {
+  "forecasting": 6.843124442630344,
+  "discovery": 10.936784419748518
+ },
+ "projected_half_width": {
+  "F1_forecaster_brier": 6.514474348860102e-05,
+  "F1_cvae_energy": 0.00042649336848565704,
+  "D1_polygons_unseen": 0.0014806259501494836,
+  "D1_polygons_deep": 0.003950212673173817
+ }
+}

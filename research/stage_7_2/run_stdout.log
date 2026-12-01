@@ -1,0 +1,120 @@
+[20:39:58] Stage 7.2 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_2/20261128_perception_v1 (smoke=False, device=mps)
+[20:40:19] generated 4096 training and 512 validation episodes
+[20:40:55] frame_only seed 72011 epoch 1: train 0.04297 val unseen Brier 0.011881 val BCE 0.01408
+[20:41:28] frame_only seed 72011 epoch 2: train 0.01217 val unseen Brier 0.009620 val BCE 0.01031
+[20:42:00] frame_only seed 72011 epoch 3: train 0.00921 val unseen Brier 0.008495 val BCE 0.00820
+[20:42:33] frame_only seed 72011 epoch 4: train 0.00815 val unseen Brier 0.008152 val BCE 0.00751
+[20:43:06] frame_only seed 72011 epoch 5: train 0.00720 val unseen Brier 0.007919 val BCE 0.00703
+[20:43:39] frame_only seed 72011 epoch 6: train 0.00698 val unseen Brier 0.007390 val BCE 0.00650
+[20:44:13] frame_only seed 72011 epoch 7: train 0.00663 val unseen Brier 0.007464 val BCE 0.00651
+[20:44:45] frame_only seed 72011 epoch 8: train 0.00648 val unseen Brier 0.007199 val BCE 0.00620
+[20:45:18] frame_only seed 72011 epoch 9: train 0.00624 val unseen Brier 0.007015 val BCE 0.00603
+[20:45:52] frame_only seed 72011 epoch 10: train 0.00607 val unseen Brier 0.006963 val BCE 0.00597
+[20:46:24] frame_only seed 72011 epoch 11: train 0.00598 val unseen Brier 0.006990 val BCE 0.00596
+[20:46:57] frame_only seed 72011 epoch 12: train 0.00587 val unseen Brier 0.007043 val BCE 0.00606
+[20:47:30] frame_only seed 72011 epoch 13: train 0.00576 val unseen Brier 0.006925 val BCE 0.00591
+[20:48:04] frame_only seed 72011 epoch 14: train 0.00568 val unseen Brier 0.006975 val BCE 0.00597
+[20:48:39] frame_only seed 72011 epoch 15: train 0.00563 val unseen Brier 0.006985 val BCE 0.00598
+[20:49:14] frame_only seed 72012 epoch 1: train 0.04895 val unseen Brier 0.011802 val BCE 0.01404
+[20:49:46] frame_only seed 72012 epoch 2: train 0.01194 val unseen Brier 0.009791 val BCE 0.01023
+[20:50:18] frame_only seed 72012 epoch 3: train 0.00961 val unseen Brier 0.008825 val BCE 0.00875
+[20:50:51] frame_only seed 72012 epoch 4: train 0.00824 val unseen Brier 0.008233 val BCE 0.00772
+[20:51:25] frame_only seed 72012 epoch 5: train 0.00768 val unseen Brier 0.007689 val BCE 0.00693
+[20:52:01] frame_only seed 72012 epoch 6: train 0.00676 val unseen Brier 0.007765 val BCE 0.00682
+[20:52:38] frame_only seed 72012 epoch 7: train 0.00667 val unseen Brier 0.007183 val BCE 0.00625
+[20:53:15] frame_only seed 72012 epoch 8: train 0.00642 val unseen Brier 0.007126 val BCE 0.00612
+[20:53:52] frame_only seed 72012 epoch 9: train 0.00621 val unseen Brier 0.007039 val BCE 0.00608
+[20:54:29] frame_only seed 72012 epoch 10: train 0.00605 val unseen Brier 0.006935 val BCE 0.00593
+[20:55:05] frame_only seed 72012 epoch 11: train 0.00594 val unseen Brier 0.006935 val BCE 0.00592
+[20:55:41] frame_only seed 72012 epoch 12: train 0.00584 val unseen Brier 0.006897 val BCE 0.00589
+[20:56:15] frame_only seed 72012 epoch 13: train 0.00575 val unseen Brier 0.006877 val BCE 0.00587
+[20:56:47] frame_only seed 72012 epoch 14: train 0.00567 val unseen Brier 0.006953 val BCE 0.00594
+[20:57:18] frame_only seed 72012 epoch 15: train 0.00562 val unseen Brier 0.006953 val BCE 0.00595
+[20:57:51] frame_only seed 72013 epoch 1: train 0.05233 val unseen Brier 0.011832 val BCE 0.01553
+[20:58:24] frame_only seed 72013 epoch 2: train 0.01267 val unseen Brier 0.009477 val BCE 0.01028
+[20:58:58] frame_only seed 72013 epoch 3: train 0.00973 val unseen Brier 0.010712 val BCE 0.01059
+[20:59:30] frame_only seed 72013 epoch 4: train 0.00823 val unseen Brier 0.008099 val BCE 0.00765
+[21:00:01] frame_only seed 72013 epoch 5: train 0.00756 val unseen Brier 0.007673 val BCE 0.00696
+[21:00:32] frame_only seed 72013 epoch 6: train 0.00688 val unseen Brier 0.007391 val BCE 0.00663
+[21:01:03] frame_only seed 72013 epoch 7: train 0.00660 val unseen Brier 0.007170 val BCE 0.00637
+[21:01:35] frame_only seed 72013 epoch 8: train 0.00636 val unseen Brier 0.007016 val BCE 0.00613
+[21:02:07] frame_only seed 72013 epoch 9: train 0.00639 val unseen Brier 0.006934 val BCE 0.00600
+[21:02:41] frame_only seed 72013 epoch 10: train 0.00611 val unseen Brier 0.007017 val BCE 0.00607
+[21:03:14] frame_only seed 72013 epoch 11: train 0.00595 val unseen Brier 0.006973 val BCE 0.00599
+[21:03:48] frame_only seed 72013 epoch 12: train 0.00583 val unseen Brier 0.006962 val BCE 0.00597
+[21:04:21] frame_only seed 72013 epoch 13: train 0.00571 val unseen Brier 0.006915 val BCE 0.00595
+[21:04:54] frame_only seed 72013 epoch 14: train 0.00561 val unseen Brier 0.006972 val BCE 0.00602
+[21:05:28] frame_only seed 72013 epoch 15: train 0.00554 val unseen Brier 0.006976 val BCE 0.00603
+[21:06:01] temporal seed 72011 epoch 1: train 0.04249 val unseen Brier 0.011429 val BCE 0.01387
+[21:06:35] temporal seed 72011 epoch 2: train 0.01109 val unseen Brier 0.008685 val BCE 0.00950
+[21:07:08] temporal seed 72011 epoch 3: train 0.00879 val unseen Brier 0.007078 val BCE 0.00722
+[21:07:42] temporal seed 72011 epoch 4: train 0.00691 val unseen Brier 0.006020 val BCE 0.00589
+[21:08:15] temporal seed 72011 epoch 5: train 0.00584 val unseen Brier 0.005409 val BCE 0.00518
+[21:08:48] temporal seed 72011 epoch 6: train 0.00491 val unseen Brier 0.005127 val BCE 0.00467
+[21:09:21] temporal seed 72011 epoch 7: train 0.00463 val unseen Brier 0.004783 val BCE 0.00426
+[21:09:54] temporal seed 72011 epoch 8: train 0.00411 val unseen Brier 0.004545 val BCE 0.00419
+[21:10:27] temporal seed 72011 epoch 9: train 0.00374 val unseen Brier 0.004141 val BCE 0.00375
+[21:11:01] temporal seed 72011 epoch 10: train 0.00349 val unseen Brier 0.004098 val BCE 0.00369
+[21:11:34] temporal seed 72011 epoch 11: train 0.00316 val unseen Brier 0.004082 val BCE 0.00372
+[21:12:08] temporal seed 72011 epoch 12: train 0.00287 val unseen Brier 0.004234 val BCE 0.00390
+[21:12:41] temporal seed 72011 epoch 13: train 0.00261 val unseen Brier 0.004133 val BCE 0.00401
+[21:13:14] temporal seed 72011 epoch 14: train 0.00241 val unseen Brier 0.004131 val BCE 0.00407
+[21:13:47] temporal seed 72011 epoch 15: train 0.00232 val unseen Brier 0.004146 val BCE 0.00414
+[21:14:21] temporal seed 72012 epoch 1: train 0.04867 val unseen Brier 0.010490 val BCE 0.01297
+[21:14:59] temporal seed 72012 epoch 2: train 0.01130 val unseen Brier 0.008297 val BCE 0.00894
+[21:15:33] temporal seed 72012 epoch 3: train 0.00832 val unseen Brier 0.007406 val BCE 0.00770
+[21:16:10] temporal seed 72012 epoch 4: train 0.00689 val unseen Brier 0.006153 val BCE 0.00600
+[21:16:47] temporal seed 72012 epoch 5: train 0.00585 val unseen Brier 0.005469 val BCE 0.00511
+[21:17:20] temporal seed 72012 epoch 6: train 0.00501 val unseen Brier 0.005427 val BCE 0.00498
+[21:17:55] temporal seed 72012 epoch 7: train 0.00446 val unseen Brier 0.004929 val BCE 0.00440
+[21:18:29] temporal seed 72012 epoch 8: train 0.00409 val unseen Brier 0.004816 val BCE 0.00429
+[21:19:01] temporal seed 72012 epoch 9: train 0.00376 val unseen Brier 0.004449 val BCE 0.00400
+[21:19:31] temporal seed 72012 epoch 10: train 0.00337 val unseen Brier 0.004313 val BCE 0.00388
+[21:20:04] temporal seed 72012 epoch 11: train 0.00307 val unseen Brier 0.004450 val BCE 0.00404
+[21:20:37] temporal seed 72012 epoch 12: train 0.00279 val unseen Brier 0.004492 val BCE 0.00428
+[21:21:15] temporal seed 72012 epoch 13: train 0.00254 val unseen Brier 0.004450 val BCE 0.00424
+[21:21:48] temporal seed 72012 epoch 14: train 0.00236 val unseen Brier 0.004564 val BCE 0.00469
+[21:22:46] temporal seed 72012 epoch 15: train 0.00227 val unseen Brier 0.004593 val BCE 0.00473
+[21:23:48] temporal seed 72013 epoch 1: train 0.05197 val unseen Brier 0.011513 val BCE 0.01564
+[21:24:46] temporal seed 72013 epoch 2: train 0.01177 val unseen Brier 0.007713 val BCE 0.00881
+[21:25:46] temporal seed 72013 epoch 3: train 0.00853 val unseen Brier 0.007308 val BCE 0.00770
+[21:26:46] temporal seed 72013 epoch 4: train 0.00690 val unseen Brier 0.006622 val BCE 0.00671
+[21:27:43] temporal seed 72013 epoch 5: train 0.00591 val unseen Brier 0.005534 val BCE 0.00539
+[21:28:40] temporal seed 72013 epoch 6: train 0.00507 val unseen Brier 0.005156 val BCE 0.00496
+[21:29:35] temporal seed 72013 epoch 7: train 0.00473 val unseen Brier 0.005099 val BCE 0.00474
+[21:30:30] temporal seed 72013 epoch 8: train 0.00425 val unseen Brier 0.004448 val BCE 0.00407
+[21:31:26] temporal seed 72013 epoch 9: train 0.00381 val unseen Brier 0.004279 val BCE 0.00389
+[21:32:22] temporal seed 72013 epoch 10: train 0.00350 val unseen Brier 0.004285 val BCE 0.00385
+[21:33:18] temporal seed 72013 epoch 11: train 0.00314 val unseen Brier 0.004080 val BCE 0.00377
+[21:34:14] temporal seed 72013 epoch 12: train 0.00289 val unseen Brier 0.004060 val BCE 0.00369
+[21:35:10] temporal seed 72013 epoch 13: train 0.00264 val unseen Brier 0.004139 val BCE 0.00383
+[21:36:05] temporal seed 72013 epoch 14: train 0.00248 val unseen Brier 0.004167 val BCE 0.00393
+[21:37:00] temporal seed 72013 epoch 15: train 0.00239 val unseen Brier 0.004172 val BCE 0.00398
+[21:37:00] evaluating the test scenes once
+[21:37:00] building privileged simulator references (blurred placements for 4 templates x 3 conditions)
+[21:37:06] evaluated scene 1/240 (3 s)
+[21:37:38] evaluated scene 11/240 (35 s)
+[21:38:10] evaluated scene 21/240 (67 s)
+[21:38:43] evaluated scene 31/240 (101 s)
+[21:39:15] evaluated scene 41/240 (132 s)
+[21:39:46] evaluated scene 51/240 (164 s)
+[21:40:18] evaluated scene 61/240 (195 s)
+[21:40:50] evaluated scene 71/240 (227 s)
+[21:41:21] evaluated scene 81/240 (259 s)
+[21:41:53] evaluated scene 91/240 (290 s)
+[21:42:25] evaluated scene 101/240 (322 s)
+[21:42:56] evaluated scene 111/240 (354 s)
+[21:43:28] evaluated scene 121/240 (386 s)
+[21:44:02] evaluated scene 131/240 (419 s)
+[21:44:34] evaluated scene 141/240 (451 s)
+[21:45:07] evaluated scene 151/240 (484 s)
+[21:45:38] evaluated scene 161/240 (516 s)
+[21:46:10] evaluated scene 171/240 (548 s)
+[21:46:43] evaluated scene 181/240 (580 s)
+[21:47:14] evaluated scene 191/240 (612 s)
+[21:47:46] evaluated scene 201/240 (643 s)
+[21:48:19] evaluated scene 211/240 (676 s)
+[21:48:51] evaluated scene 221/240 (708 s)
+[21:49:23] evaluated scene 231/240 (741 s)
+[21:49:51] evaluated scene 240/240 (769 s)
+[21:49:56] done

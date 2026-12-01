@@ -1,0 +1,23 @@
+{
+ "python": "3.12.12",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_training_protocol_sha256": "acf2336f4c71222c2ba5a407e029d65f203b5ddd3874a78158044dd5cc1a37b8",
+ "source_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_benchmark_v2.py": "a3a16c5ec4fbd64ff1fde51186e8774f2cea561b14eded9bffc620c8ca5fb059",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_generative.py": "3cc6c0982dbdc8b003caaf7b0e316eba2bd4c3f130042fc45488b4978c6056e1",
+  "src/underwater_forecast.py": "3701725b9d81ead0da09c3d039a0717037f17794e888707732c7ef490e17ce6b",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_3.py": "5b310f39a2888160e695fb013ba3a77fba9dffb7259498ca8b61a351b3888222",
+  "experiments/stage_7_4.py": "cefae179306982ddbade215e11c29f90f623da6cdf61a5b1e428e35770160f6e",
+  "experiments/stage_7_4_7_6_v2_train.py": "64b4efe2f0349ffc87653b10534c3655978ec47838cab4dd035bcab56f9ecdf2"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "training": {
+  "frame_only_forecaster_s74011": {
+   "kind": "frame_only_forecaster",
+   "seed": 74011,
+   "selected_epoch": 10,
+   "score": 0.02245075860992074
+  },
+  "frame_only_forecaster_s74012": {
+   "kind": "frame_only_forecaster",
+   "seed": 74012,
+   "selected_epoch": 10,
+   "score": 0.022426187759265304
+  },
+  "frame_only_forecaster_s74013": {
+   "kind": "frame_only_forecaster",
+   "seed": 74013,
+   "selected_epoch": 10,
+   "score": 0.02248639357276261
+  },
+  "temporal_forecaster_s74021": {
+   "kind": "temporal_forecaster",
+   "seed": 74021,
+   "selected_epoch": 10,
+   "score": 0.006727148487698287
+  },
+  "temporal_forecaster_s74022": {
+   "kind": "temporal_forecaster",
+   "seed": 74022,
+   "selected_epoch": 10,
+   "score": 0.006501872034277767
+  },
+  "temporal_forecaster_s74023": {
+   "kind": "temporal_forecaster",
+   "seed": 74023,
+   "selected_epoch": 10,
+   "score": 0.006702158221742138
+  },
+  "trajectory_cvae_s74031": {
+   "kind": "trajectory_cvae",
+   "seed": 74031,
+   "selected_epoch": 10,
+   "score": 0.04670456750318408
+  },
+  "trajectory_cvae_s74032": {
+   "kind": "trajectory_cvae",
+   "seed": 74032,
+   "selected_epoch": 9,
+   "score": 0.05036541260778904
+  },
+  "trajectory_cvae_s74033": {
+   "kind": "trajectory_cvae",
+   "seed": 74033,
+   "selected_epoch": 10,
+   "score": 0.04069118679035455
+  }
+ },
+ "parameters": {
+  "frame_only_forecaster": 445296,
+  "temporal_forecaster": 445296,
+  "trajectory_cvae": 622469
+ },
+ "device": "mps",
+ "protected": {
+  "verified_files": 966,
+  "changed_files": []
+ }
+}

@@ -1,0 +1,5 @@
+[20:00:37] Stage 8.3 training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_3/review_smoke_a/training (smoke=True, device=mps)
+[20:00:47] regenerated 64 training and 16 validation episodes (11 s)
+[20:00:48] evidence reader values {'lit': 0.00028674505156856277, 'first': 0.01828475250554663, 'near': 0.7996067967982025, 'echo': 0.5816237450894806, 'behind': 0.23270203177902068, 'uncovered': 0.0}; alpha 0.03
+[20:00:50] forecaster_s830611 epoch 1: train 0.57622 val future Brier 0.157297 val BCE 0.50126
+[20:00:50] training done (13 s)

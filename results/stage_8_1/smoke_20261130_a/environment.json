@@ -1,0 +1,23 @@
+{
+ "python": "3.12.12",
+ "machine": "arm64",
+ "processor": "arm",
+ "versions": {
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": null,
+ "source_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_discovery.py": "32e9a80f9f5651bb2b0838f4ff05b7b092e20a2a3ec077b9b7c98a5d5673d430",
+  "src/underwater_retest_v2.py": "cd71d97f34360904144e190fcd0abfd4b48d78162785f430211620647c322b39",
+  "src/underwater_sonar.py": "22a77acd45b2248a8c29263678b60ccdd53faa56ff1d049f03b7f813842bc095",
+  "src/underwater_multimodal.py": "f576e43b96baa5019f1feb5ad37f2be9ee1cf5c59397683f80707b2d899d5a89",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_8_1.py": "bb632971a994c63464d42e477e1ce7083c38e9798be4ce1dfb23fe8cb8a3a021",
+  "tests/test_stage_8_1.py": "e0d623ddb958033ec9e30a51b70211f877286b84eccf2a77d268b440bc07a41b"
+ }
+}

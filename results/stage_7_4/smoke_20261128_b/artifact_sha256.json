@@ -1,0 +1,18 @@
+{
+ "REPORT.md": "8f44157d156c19054363af3d5d4221e3a6a150551f6e14d6454535fa10592f01",
+ "checkpoints/frame_only_forecaster_seed74011.pt": "1a55d0a0bed742f59e0d2473c9a3e6c52bb7541fe80dee70086fa019edd2837c",
+ "checkpoints/temporal_forecaster_seed74021.pt": "412382148405180fda68ec1814e9bb877cd0849e87bf932842d7c9fe73c9b049",
+ "checkpoints/trajectory_cvae_seed74031.pt": "2214582d173026b17e574d2ea65d837798f465e41cc24e8b2db29fd6b6ce926d",
+ "dataset_sha256.json": "2d62ad24073a7280a0d45c3fc608bdb7ff5a73988b7a43fba9a5a5993844719d",
+ "environment.json": "10f86c5d881aaea24a6570f4e367185f3fd1723208a44fda97a2d172539f2fab",
+ "environment_training.json": "041e0a297043062327f44535787b32b3f744277caf6db55c44c8418801eee636",
+ "example_trajectories.png": "f223d05b1237ae8125ba44379a65b9fb499951d2816bc660b6834fd819d0ba5a",
+ "examples.npz": "bc4b0a4a82c2bdda9d2b489572363deba44c2d036deb2572eeaca3856c5928c9",
+ "horizon_curves.png": "6b48f2378c646595ad1aa7a77ec0b9fadb7ccee6313ae4142dff6d9894950af5",
+ "protocol_used.json": "9e6b366fab0e9a470df3c54cb0590c6ee8d150c161a8878a3b2e46a7fe547bbb",
+ "raw_metrics.npz": "1f4e49398acd1f0b19340da64363025f422248ebb397bd652221a5c2df1aee46",
+ "run_info.json": "3df1ae0e7cc5978b1828931bf5e770c035843e88ed842f86a2901edeb28828a4",
+ "summary.json": "77e440d1e1e138187ed94f3cd6d64d0d9b0e1bfd9e6585154c8987dcf2dcaae7",
+ "training_history.json": "4fb3e6893a9d1b98c7434af5c71f648417486f5f2183ef37808e1b5a80b9634f",
+ "trajectory_comparison.png": "5f70c74169e029fd21a0933baf350e8ce0931b58e9e946d45648c9218597f33e"
+}

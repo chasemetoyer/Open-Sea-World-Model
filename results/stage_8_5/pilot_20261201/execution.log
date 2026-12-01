@@ -1,0 +1,11 @@
+[05:23:58] Stage 8.5 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_5/pilot_20261201 (mode=pilot, device=mps, attempt 1)
+[05:24:16] optical and acoustic systems, calibrations and references ready (18 s)
+[05:24:58] evaluated scene 1/24 (42 s)
+[05:28:12] evaluated scene 5/24 (236 s)
+[05:31:25] evaluated scene 9/24 (430 s)
+[05:34:23] evaluated scene 13/24 (607 s)
+[05:37:13] evaluated scene 17/24 (777 s)
+[05:40:15] evaluated scene 21/24 (959 s)
+[05:42:30] evaluated scene 24/24 (1095 s)
+[05:42:31] evaluation finished in 1095 s
+[05:42:32] done: {'P1_new_information': 'acoustic better', 'P2_sensing_vs_camera_memory': 'inconclusive', 'P3_camera_advantage': 'optical better', 'P4_prior_only': 'inconclusive'}

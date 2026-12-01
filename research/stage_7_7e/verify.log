@@ -1,0 +1,20 @@
+{
+ "artifacts_verified": 9,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_no_leak_checks_rerun_on_all_test_scenes": true,
+ "calibration_and_gate_rederived": true,
+ "replay_scenes": 2,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_novelty_rule_beats_no_novelty_rule": "supported",
+  "R2_arbiter_beats_verification_alone": "supported",
+  "R3_arbiter_beats_best_single_source": "supported",
+  "R4_arbitration_gap": "less_than_half_closed",
+  "R5_how_much": "most"
+ },
+ "protected": {
+  "verified_files": 1723,
+  "changed_files": []
+ }
+}

@@ -1,0 +1,4 @@
+86c86
+< TEST_SCENES = {"forecasting": None, "discovery": None}
+---
+> TEST_SCENES = {"forecasting": 150, "discovery": 264}

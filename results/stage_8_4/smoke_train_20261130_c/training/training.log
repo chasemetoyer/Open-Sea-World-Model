@@ -1,0 +1,6 @@
+[23:46:49] Stage 8.4 training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_4/smoke_train_20261130_c/training (smoke=True, device=mps)
+[23:47:06] generated 64 training and 16 validation grammar episodes; regenerated 16 familiar validation episodes (17 s)
+[23:47:07] temporal seed 840611 epoch 1: train 0.43623 val shadow Brier 0.114654 val BCE 0.26561
+[23:47:30] priors calibrated (23 s): library tau 1.0, library_familiar tau 512.0, library_perfect tau 2.0
+[23:47:33] eta 0.3 (interior True); gate a 1.0 b 0.1 epsilon 0.1667 verification False; fixed prior a -1.0000 epsilon 0.1667 verification True (25 s)
+[23:47:33] training done (44 s)

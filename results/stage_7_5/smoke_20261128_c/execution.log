@@ -1,0 +1,5 @@
+[23:42:00] Stage 7.5 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_5/smoke_20261128_c (smoke=True, device=mps)
+[23:42:03] agent 0: beta 0.01 (validation mean log p(true trajectory) -0.589)
+[23:42:10] evaluated scene 1/2 (7 s)
+[23:42:16] evaluated scene 2/2 (13 s)
+[23:42:17] done

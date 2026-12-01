@@ -1,0 +1,11 @@
+[00:57:21] Stage 8.4 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_8_4/pilot_20261130 (mode=pilot, device=mps, attempt 1)
+[00:57:37] models, libraries, held-out shapes and perfect-geometry catalogs ready (16 s)
+[00:57:59] evaluated scene 1/24 (22 s)
+[00:59:37] evaluated scene 5/24 (121 s)
+[01:01:15] evaluated scene 9/24 (219 s)
+[01:02:49] evaluated scene 13/24 (312 s)
+[01:04:30] evaluated scene 17/24 (413 s)
+[01:06:12] evaluated scene 21/24 (515 s)
+[01:07:34] evaluated scene 24/24 (597 s)
+[01:07:34] evaluation finished in 597 s
+[01:07:36] done: {'R1': 'supported', 'R2': 'contradicted', 'R3': 'contradicted', 'R4': 'contradicted', 'R5': 'supported'}

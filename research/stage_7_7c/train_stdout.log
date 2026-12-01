@@ -1,0 +1,49 @@
+[23:27:19] Stage 7.7C training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_7c/20261129_broad_v1/training (smoke=False, device=mps)
+[23:27:40] generated 4096 training and 512 validation v2 episodes
+[23:28:12] temporal seed 779611 epoch 1: train 0.06792 val unseen Brier 0.015151 val BCE 0.02063
+[23:28:43] temporal seed 779611 epoch 2: train 0.01816 val unseen Brier 0.014117 val BCE 0.01641
+[23:29:13] temporal seed 779611 epoch 3: train 0.01587 val unseen Brier 0.013690 val BCE 0.01553
+[23:29:44] temporal seed 779611 epoch 4: train 0.01479 val unseen Brier 0.012963 val BCE 0.01437
+[23:30:14] temporal seed 779611 epoch 5: train 0.01423 val unseen Brier 0.013391 val BCE 0.01428
+[23:30:44] temporal seed 779611 epoch 6: train 0.01361 val unseen Brier 0.012567 val BCE 0.01368
+[23:31:14] temporal seed 779611 epoch 7: train 0.01324 val unseen Brier 0.012505 val BCE 0.01364
+[23:31:44] temporal seed 779611 epoch 8: train 0.01268 val unseen Brier 0.012262 val BCE 0.01307
+[23:32:14] temporal seed 779611 epoch 9: train 0.01220 val unseen Brier 0.012514 val BCE 0.01319
+[23:32:44] temporal seed 779611 epoch 10: train 0.01186 val unseen Brier 0.012209 val BCE 0.01288
+[23:33:16] temporal seed 779611 epoch 11: train 0.01136 val unseen Brier 0.012271 val BCE 0.01300
+[23:33:49] temporal seed 779611 epoch 12: train 0.01103 val unseen Brier 0.012190 val BCE 0.01295
+[23:34:21] temporal seed 779611 epoch 13: train 0.01070 val unseen Brier 0.012236 val BCE 0.01311
+[23:34:54] temporal seed 779611 epoch 14: train 0.01049 val unseen Brier 0.012240 val BCE 0.01319
+[23:35:28] temporal seed 779611 epoch 15: train 0.01038 val unseen Brier 0.012277 val BCE 0.01325
+[23:36:00] temporal seed 779612 epoch 1: train 0.05073 val unseen Brier 0.015024 val BCE 0.01901
+[23:36:33] temporal seed 779612 epoch 2: train 0.01806 val unseen Brier 0.014644 val BCE 0.01637
+[23:37:06] temporal seed 779612 epoch 3: train 0.01592 val unseen Brier 0.014253 val BCE 0.01584
+[23:37:38] temporal seed 779612 epoch 4: train 0.01509 val unseen Brier 0.013603 val BCE 0.01466
+[23:38:11] temporal seed 779612 epoch 5: train 0.01442 val unseen Brier 0.012957 val BCE 0.01392
+[23:38:43] temporal seed 779612 epoch 6: train 0.01385 val unseen Brier 0.012803 val BCE 0.01372
+[23:39:16] temporal seed 779612 epoch 7: train 0.01352 val unseen Brier 0.012825 val BCE 0.01378
+[23:39:47] temporal seed 779612 epoch 8: train 0.01317 val unseen Brier 0.012734 val BCE 0.01364
+[23:40:19] temporal seed 779612 epoch 9: train 0.01266 val unseen Brier 0.012365 val BCE 0.01307
+[23:40:50] temporal seed 779612 epoch 10: train 0.01223 val unseen Brier 0.012176 val BCE 0.01291
+[23:41:21] temporal seed 779612 epoch 11: train 0.01188 val unseen Brier 0.012195 val BCE 0.01317
+[23:41:52] temporal seed 779612 epoch 12: train 0.01152 val unseen Brier 0.012064 val BCE 0.01298
+[23:42:21] temporal seed 779612 epoch 13: train 0.01129 val unseen Brier 0.012042 val BCE 0.01284
+[23:42:51] temporal seed 779612 epoch 14: train 0.01110 val unseen Brier 0.012099 val BCE 0.01296
+[23:43:21] temporal seed 779612 epoch 15: train 0.01100 val unseen Brier 0.012092 val BCE 0.01295
+[23:43:51] temporal seed 779613 epoch 1: train 0.05911 val unseen Brier 0.015552 val BCE 0.01949
+[23:44:21] temporal seed 779613 epoch 2: train 0.01754 val unseen Brier 0.014288 val BCE 0.01605
+[23:44:51] temporal seed 779613 epoch 3: train 0.01547 val unseen Brier 0.013086 val BCE 0.01453
+[23:45:22] temporal seed 779613 epoch 4: train 0.01445 val unseen Brier 0.013097 val BCE 0.01425
+[23:45:52] temporal seed 779613 epoch 5: train 0.01398 val unseen Brier 0.012906 val BCE 0.01387
+[23:46:22] temporal seed 779613 epoch 6: train 0.01330 val unseen Brier 0.013807 val BCE 0.01428
+[23:46:52] temporal seed 779613 epoch 7: train 0.01273 val unseen Brier 0.012272 val BCE 0.01306
+[23:47:22] temporal seed 779613 epoch 8: train 0.01232 val unseen Brier 0.012778 val BCE 0.01359
+[23:47:52] temporal seed 779613 epoch 9: train 0.01189 val unseen Brier 0.012148 val BCE 0.01312
+[23:48:22] temporal seed 779613 epoch 10: train 0.01144 val unseen Brier 0.011987 val BCE 0.01283
+[23:48:51] temporal seed 779613 epoch 11: train 0.01100 val unseen Brier 0.012149 val BCE 0.01306
+[23:49:21] temporal seed 779613 epoch 12: train 0.01067 val unseen Brier 0.012198 val BCE 0.01316
+[23:49:51] temporal seed 779613 epoch 13: train 0.01037 val unseen Brier 0.012098 val BCE 0.01319
+[23:50:21] temporal seed 779613 epoch 14: train 0.01020 val unseen Brier 0.012221 val BCE 0.01335
+[23:50:51] temporal seed 779613 epoch 15: train 0.01010 val unseen Brier 0.012252 val BCE 0.01340
+[23:50:51] training done
+exit=0

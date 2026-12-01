@@ -1,0 +1,31 @@
+{
+ "python": "3.12.12",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": null,
+ "source_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_benchmark_v2.py": "a3a16c5ec4fbd64ff1fde51186e8774f2cea561b14eded9bffc620c8ca5fb059",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_reference.py": "d65897264560934c0c9b4d0dbdf91ec389accb2d6890daa69ce8f8707444b182",
+  "src/underwater_reference_v2.py": "ac64d5d7c5e8aacbb4a25a2a692fbe7bfd177d3279b971bdcf4cf6b7aa89888f",
+  "src/underwater_metrics.py": "68ccd7bd29b7f1a4ef33ba832004d44adaab3bde680f465e2cd659a56547bd1c",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_1_v2_train.py": "764588592a90c4a7872119e182e07b0b0d1428c5c59db5e07cd0538bd495be5e",
+  "experiments/stage_7_1_v2.py": "5e1916cafce28e7f8ebac52a86608291d34d6f6489c0a123f2b140c970d818e8",
+  "tests/test_stage_7_1_v2.py": "a390fed8de067014a4ecc2fe4eb92d330ca218e738f7bde62707fae36ef12def"
+ },
+ "checkpoint_sha256": {
+  "results/stage_7_2/20261128_perception_v1/checkpoints/frame_only_seed72011.pt": "4eb751278638217f6428ac6dc86c16c289ca47fe3242d2b76ef0a7f7525347f1",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/temporal_seed72011.pt": "3c66d3449d0074d46e3044fed7ecc9c8688842120d775fac54cf3c13ed618aec",
+  "results/stage_7_1_v2/smoke_20261129_a/training/checkpoints/frame_only_seed72011.pt": "64253bd51c81a1eb8b31b28f305860993f2d76b595799440f509563001f93839",
+  "results/stage_7_1_v2/smoke_20261129_a/training/checkpoints/temporal_seed72011.pt": "b3339362bd2c59534b71393f68dfd7ea939b17968d7b41e21918431277a33499"
+ }
+}

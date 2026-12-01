@@ -1,0 +1,38 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 0,
+  "changed_files": []
+ },
+ "training_check": {
+  "training_artifacts_verified": 7,
+  "data_regenerated": true,
+  "training_code_unchanged": true,
+  "validation_replay_difference": {
+   "frame_only_forecaster_s74011": 0.0,
+   "temporal_forecaster_s74021": 0.0,
+   "trajectory_cvae_s74031": 0.0
+  },
+  "replay_tolerance": {
+   "frame_only_forecaster": 1e-05,
+   "temporal_forecaster": 1e-05,
+   "trajectory_cvae": 0.0001
+  }
+ },
+ "verdicts": {
+  "R_F1_turbidity_degrades_forecasts_in_v2": "contradicted",
+  "R_FA_stage_7_4_result_was_leakage": "not_supported",
+  "stage_7_4_claim": "upheld (turbidity still improves forecasts without leakage)",
+  "R_D1_turbidity_hurts_unfamiliar_reconstruction_in_v2": "null",
+  "R_DA_stage_7_6_benefit_was_leakage": "not_supported",
+  "stage_7_6_claim": "not upheld (no detectable benefit, or cost, without leakage)",
+  "ideal_observer_forecasting": "no_detectable_cost",
+  "ideal_observer_discovery": "no_detectable_cost",
+  "v2_interval_excludes_original_estimate": {
+   "F1_forecaster_brier": true,
+   "F1_cvae_energy": true,
+   "D1_polygons_unseen": null,
+   "D1_polygons_deep": null
+  }
+ }
+}

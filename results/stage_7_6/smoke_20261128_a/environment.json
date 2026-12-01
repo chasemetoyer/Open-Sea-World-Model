@@ -1,0 +1,34 @@
+{
+ "python": "3.12.12",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": null,
+ "source_sha256": {
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_reference.py": "d65897264560934c0c9b4d0dbdf91ec389accb2d6890daa69ce8f8707444b182",
+  "src/underwater_metrics.py": "68ccd7bd29b7f1a4ef33ba832004d44adaab3bde680f465e2cd659a56547bd1c",
+  "src/underwater_generative.py": "3cc6c0982dbdc8b003caaf7b0e316eba2bd4c3f130042fc45488b4978c6056e1",
+  "src/underwater_forecast.py": "3701725b9d81ead0da09c3d039a0717037f17794e888707732c7ef490e17ce6b",
+  "src/underwater_belief.py": "493cf27e4000ba4d9dd47ef4f52c8b8002b189a5dfbe03059eda23c78dc9594d",
+  "src/underwater_discovery.py": "32e9a80f9f5651bb2b0838f4ff05b7b092e20a2a3ec077b9b7c98a5d5673d430",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_7_3.py": "3d37d577f9ccf534203c2b447e14ec680f3e8cf1a66c5cd9b81f3dd37f4c17e2",
+  "experiments/stage_7_6.py": "05ad6ea5f321da6588a18dcd908b002f04f404843b6b562c49c3f1325ce1dbd8",
+  "tests/test_stage_7_6.py": "609d9ffc8043df0f80cc2a8a6076fa66c3afc98f8a159da51c1dca33d36a14f8"
+ },
+ "checkpoint_sha256": {
+  "results/stage_7_2/20261128_perception_v1/checkpoints/temporal_seed72011.pt": "3c66d3449d0074d46e3044fed7ecc9c8688842120d775fac54cf3c13ed618aec",
+  "results/stage_7_2/20261128_perception_v1/checkpoints/frame_only_seed72011.pt": "4eb751278638217f6428ac6dc86c16c289ca47fe3242d2b76ef0a7f7525347f1",
+  "results/stage_7_3/smoke_20261128_c/checkpoints/cvae_seed73011.pt": "6c3146bb0528ed771b2d99fa7a8d99ac61415c402c00477e4ee6f729fffe9068",
+  "results/stage_7_3/smoke_20261128_c/checkpoints/structured_seed73021.pt": "52a47267eea1f82db847698f4e415c4b28f6894275845de8a3a361be12331ee6",
+  "results/stage_7_4/smoke_20261128_a/checkpoints/temporal_forecaster_seed74021.pt": "e595a1e96df210126339d69bd0f42442e6c7725f1c3a3b4fb8d064bcd9be08a8",
+  "results/stage_7_4/smoke_20261128_a/checkpoints/trajectory_cvae_seed74031.pt": "39459ca943e725708635c2881e47a6c40e5380957dd843c8c3dff936c713a4bb"
+ }
+}

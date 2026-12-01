@@ -1,0 +1,35 @@
+{
+ "device": "mps",
+ "protected": {
+  "verified_files": 1447,
+  "changed_files": []
+ },
+ "calibration": {
+  "intensity_weights": [
+   56.43413529298248,
+   -10.076346669653644
+  ],
+  "alpha": 0.01,
+  "alpha_grid": [
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "validation_brier_on_remembered_pixels": [
+   0.012832440857745769,
+   0.012895690850977123,
+   0.014157015729582471,
+   0.02189571275260753,
+   0.0531963644546286
+  ],
+  "remembered_pixels": 1091923,
+  "validation_data_sha256": "c0d33c4067d20753176760859174bcbb2d84460eb763981ed83d9add62447f53"
+ },
+ "verdicts": {
+  "R1_memory_beats_network_on_seen_parts": "supported",
+  "R2_alignment_costs_accuracy": "supported",
+  "R3_how_much_memory_solves": "less_than_half"
+ }
+}

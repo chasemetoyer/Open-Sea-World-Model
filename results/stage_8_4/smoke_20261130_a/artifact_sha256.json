@@ -1,0 +1,15 @@
+{
+ "REPORT.md": "dcb9ff5c8eb26546f78fcf8a92fddd4e280dfe45345292225becc78c80b0fe85",
+ "dataset_sha256.json": "537c4f45f14512b3187139c45e439ae701713fbfd5e2857e9bc26f3ba22f17be",
+ "environment.json": "9168e580dfc3fd6c7a93c2bf14a8689fb800ccde28e58cfcc24f58064e5a5549",
+ "examples.npz": "6e0b74e99688d0235c60dd642e84bff6bfc9c89c3fe57ad0c893593f9108a8fb",
+ "examples.png": "4e680db3beac6842bab5f9ff9c22b1a0a10a2785eb42e11f5bb95d0bffd508cb",
+ "novelty.png": "df4ed2befc10618dc08511dd59c724606109d7c594dc1d07934e47976639b1d9",
+ "protocol_used.json": "5a7e1d4ef4912e000f99969d0c3dffe30ea5cb09f483fb1bb079363fccfc625c",
+ "raw_metrics.npz": "7342977507bee7deee97a8a4b37471cd9cf7b538de8ada03f8c923e6a5ecb180",
+ "removed_share.png": "1fc73894e7711e4356b3141916e104238192a45a5ebea65e0d113fcf94ca3955",
+ "run_info.json": "220a967b945d2926c5ddb30ab4543c48b3e87fc0a2f25799867cba5853d7f2e6",
+ "shadow_brier.png": "cbc426ff52abac92819f614bb9ad3dc3ca5f1a07a28033c72a5b83b60799e4d6",
+ "summary.json": "83763f28db6052329d2652f32a5254b1fc0cab7d08aea544223744cd2b238da1",
+ "timing.json": "eb8af50be5224dea60fe27b217f8bd3a572a2c0fadd2972b6c6b07c07b04e430"
+}

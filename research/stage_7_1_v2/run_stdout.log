@@ -1,0 +1,47 @@
+{
+ "training_artifacts_verified": 10,
+ "data_regenerated": true,
+ "training_code_unchanged": true,
+ "validation_replay_max_difference": 0.0
+}
+[04:54:57] Stage 7.1-v2 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_1_v2/20261129_turbidity_v1 (smoke=False, device=mps)
+[04:55:17] building privileged references (7.1 and v2, three conditions)
+[04:55:19] evaluating the test scenes once
+[04:55:21] evaluated scene 1/720 (2 s)
+[04:55:50] evaluated scene 21/720 (32 s)
+[04:56:19] evaluated scene 41/720 (61 s)
+[04:56:48] evaluated scene 61/720 (90 s)
+[04:57:17] evaluated scene 81/720 (119 s)
+[04:57:47] evaluated scene 101/720 (148 s)
+[04:58:16] evaluated scene 121/720 (177 s)
+[04:58:45] evaluated scene 141/720 (206 s)
+[04:59:14] evaluated scene 161/720 (235 s)
+[04:59:43] evaluated scene 181/720 (265 s)
+[05:00:12] evaluated scene 201/720 (294 s)
+[05:00:42] evaluated scene 221/720 (323 s)
+[05:01:11] evaluated scene 241/720 (352 s)
+[05:01:40] evaluated scene 261/720 (381 s)
+[05:02:09] evaluated scene 281/720 (410 s)
+[05:02:38] evaluated scene 301/720 (439 s)
+[05:03:07] evaluated scene 321/720 (469 s)
+[05:03:36] evaluated scene 341/720 (498 s)
+[05:04:05] evaluated scene 361/720 (527 s)
+[05:04:35] evaluated scene 381/720 (556 s)
+[05:05:04] evaluated scene 401/720 (585 s)
+[05:05:33] evaluated scene 421/720 (614 s)
+[05:06:02] evaluated scene 441/720 (643 s)
+[05:06:31] evaluated scene 461/720 (672 s)
+[05:07:00] evaluated scene 481/720 (701 s)
+[05:07:29] evaluated scene 501/720 (731 s)
+[05:07:58] evaluated scene 521/720 (760 s)
+[05:08:27] evaluated scene 541/720 (789 s)
+[05:08:56] evaluated scene 561/720 (818 s)
+[05:09:26] evaluated scene 581/720 (847 s)
+[05:09:55] evaluated scene 601/720 (876 s)
+[05:10:24] evaluated scene 621/720 (905 s)
+[05:10:53] evaluated scene 641/720 (934 s)
+[05:11:22] evaluated scene 661/720 (964 s)
+[05:11:51] evaluated scene 681/720 (993 s)
+[05:12:20] evaluated scene 701/720 (1022 s)
+[05:12:48] evaluated scene 720/720 (1049 s)
+[05:12:52] done: {'Q1_turbidity_hurts_in_v2': 'supported', 'T2_ideal_observer': 'turbidity_costs_information', 'Q2_reversal_was_leakage': 'supported'}

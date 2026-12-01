@@ -1,0 +1,24 @@
+{
+ "training": {
+  "cvae_s73011": {
+   "kind": "cvae",
+   "seed": 73011,
+   "selected_epoch": 1,
+   "score": 0.32665276527404785
+  },
+  "structured_s73021": {
+   "kind": "structured",
+   "seed": 73021,
+   "selected_epoch": 1,
+   "score": 10.695869445800781
+  }
+ },
+ "parameters": {
+  "cvae": 621185,
+  "structured": 445560
+ },
+ "device": "mps",
+ "protected": {
+  "verified_files": 0
+ }
+}

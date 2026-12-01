@@ -1,0 +1,75 @@
+{
+ "training_artifacts_verified": 13,
+ "data_regenerated": true,
+ "training_code_unchanged": true,
+ "validation_replay_difference": {
+  "frame_only_forecaster_s74011": 0.0,
+  "frame_only_forecaster_s74012": 0.0,
+  "frame_only_forecaster_s74013": 0.0,
+  "temporal_forecaster_s74021": 0.0,
+  "temporal_forecaster_s74022": 0.0,
+  "temporal_forecaster_s74023": 0.0,
+  "trajectory_cvae_s74031": 0.0,
+  "trajectory_cvae_s74032": 0.0,
+  "trajectory_cvae_s74033": 0.0
+ },
+ "replay_tolerance": {
+  "frame_only_forecaster": 1e-05,
+  "temporal_forecaster": 1e-05,
+  "trajectory_cvae": 0.0001
+ }
+}
+{
+ "artifacts_verified": 28,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_checks_rerun_on_all_test_scenes": true,
+ "replay_scenes_per_part": 2,
+ "replay_max_difference": {
+  "forecasting": 0.0,
+  "discovery": 0.0
+ },
+ "replay_note": "forecasting NLL compared relative to max(1, |value|)",
+ "training": {
+  "training_artifacts_verified": 13,
+  "data_regenerated": true,
+  "training_code_unchanged": true,
+  "validation_replay_difference": {
+   "frame_only_forecaster_s74011": 0.0,
+   "frame_only_forecaster_s74012": 0.0,
+   "frame_only_forecaster_s74013": 0.0,
+   "temporal_forecaster_s74021": 0.0,
+   "temporal_forecaster_s74022": 0.0,
+   "temporal_forecaster_s74023": 0.0,
+   "trajectory_cvae_s74031": 0.0,
+   "trajectory_cvae_s74032": 0.0,
+   "trajectory_cvae_s74033": 0.0
+  },
+  "replay_tolerance": {
+   "frame_only_forecaster": 1e-05,
+   "temporal_forecaster": 1e-05,
+   "trajectory_cvae": 0.0001
+  }
+ },
+ "verdicts": {
+  "R_F1_turbidity_degrades_forecasts_in_v2": "supported",
+  "R_FA_stage_7_4_result_was_leakage": "supported",
+  "stage_7_4_claim": "overturned (turbidity degrades forecasts once leakage is removed)",
+  "R_D1_turbidity_hurts_unfamiliar_reconstruction_in_v2": "null",
+  "R_DA_stage_7_6_benefit_was_leakage": "supported",
+  "stage_7_6_claim": "not upheld (no detectable benefit, or cost, without leakage)",
+  "ideal_observer_forecasting": "turbidity_costs_information",
+  "ideal_observer_discovery": "turbidity_costs_information",
+  "v2_interval_excludes_original_estimate": {
+   "F1_forecaster_brier": true,
+   "F1_cvae_energy": true,
+   "D1_polygons_unseen": true,
+   "D1_polygons_deep": true
+  }
+ },
+ "protected": {
+  "verified_files": 1318,
+  "changed_files": []
+ }
+}
+exit=0

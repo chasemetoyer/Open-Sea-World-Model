@@ -1,0 +1,15 @@
+{
+ "checkpoints/frame_only_forecaster_seed74011.pt": "615ff87ff6a751dbf7c00fffa2c52ddb992f4d3352c0e19955a1c61ff28d27a5",
+ "checkpoints/frame_only_forecaster_seed74012.pt": "775a9aed3e37918da4326c6c991878274869501c7d20cddeecf253f57687d36e",
+ "checkpoints/frame_only_forecaster_seed74013.pt": "b50dbdd0e9af0ee7ce035e1916cb710d4359c22a97bdfe338db0a7fe7caf084d",
+ "checkpoints/temporal_forecaster_seed74021.pt": "3c14b997ead7fdf1527f18ee653d87713ab576eb540e0ff67c9420b485c55115",
+ "checkpoints/temporal_forecaster_seed74022.pt": "bdb65d18f4aefc7c1f7fd2c5f40f6e99a91deb275ddd579b7a1b2e20fc952c74",
+ "checkpoints/temporal_forecaster_seed74023.pt": "893c7908e9bda81d8ca6ebc4c1417a9de22c9b7195675984d4c19a87c47cafb3",
+ "checkpoints/trajectory_cvae_seed74031.pt": "d0cfb9fe4a3e084ac9017e691548b6fb12d3af239dd8e0dde72b66292746109d",
+ "checkpoints/trajectory_cvae_seed74032.pt": "02adf6c5cdb77d82c0cbe9a0830988c303f1f7cb866b5571239c44650e53a7f4",
+ "checkpoints/trajectory_cvae_seed74033.pt": "7be745823b61036028cf383cf637160d0554ff8ca02400fda71449fb40cdccf9",
+ "dataset_sha256.json": "bb00326f7dea75a480c31a8041663a1cd01dbee4708e342b0d3de5b46360f9a9",
+ "training_environment.json": "c993ce7966795a53e00a107eaa0d58caf0ba2f1af63b3487a05de22c8b41dbd8",
+ "training_history.json": "79afa1821187c714b65068ed068daa5b8e6066fb22085e9841c1b365a1fc3493",
+ "training_protocol_used.json": "acf2336f4c71222c2ba5a407e029d65f203b5ddd3874a78158044dd5cc1a37b8"
+}

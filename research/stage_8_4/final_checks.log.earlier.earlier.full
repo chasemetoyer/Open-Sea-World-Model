@@ -1,0 +1,28 @@
+{
+ "training_artifacts_verified": 13,
+ "data_regenerated": true,
+ "baselines_refit_exactly": true,
+ "training_code_unchanged": true,
+ "selection_rechecked": true,
+ "validation_replay_max_difference": 0.0,
+ "protected": {
+  "verified_files": 1895,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 28,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 48,
+ "replay_scenes": 3,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "P1": "supported",
+  "P2": "descriptive (gap reported)",
+  "P3": "supported"
+ },
+ "protected": {
+  "verified_files": 1895,
+  "changed_files": []
+ }
+}

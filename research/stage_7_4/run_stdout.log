@@ -1,0 +1,28 @@
+[23:48:31] Stage 7.4 run -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_4/20261128_prediction_v1 (smoke=False, device=mps)
+[23:48:53] loaded frame_only_forecaster_seed74011.pt
+[23:48:53] loaded frame_only_forecaster_seed74012.pt
+[23:48:53] loaded frame_only_forecaster_seed74013.pt
+[23:48:53] loaded temporal_forecaster_seed74021.pt
+[23:48:53] loaded temporal_forecaster_seed74022.pt
+[23:48:53] loaded temporal_forecaster_seed74023.pt
+[23:48:53] loaded trajectory_cvae_seed74031.pt
+[23:48:53] loaded trajectory_cvae_seed74032.pt
+[23:48:53] loaded trajectory_cvae_seed74033.pt
+[23:48:53] evaluating the test scenes once
+[23:49:22] evaluated scene 1/150 (27 s)
+[23:53:31] evaluated scene 11/150 (275 s)
+[23:57:33] evaluated scene 21/150 (517 s)
+[00:01:33] evaluated scene 31/150 (758 s)
+[00:05:36] evaluated scene 41/150 (1001 s)
+[00:09:40] evaluated scene 51/150 (1245 s)
+[00:13:39] evaluated scene 61/150 (1484 s)
+[00:17:34] evaluated scene 71/150 (1719 s)
+[00:21:28] evaluated scene 81/150 (1952 s)
+[00:25:20] evaluated scene 91/150 (2185 s)
+[00:29:13] evaluated scene 101/150 (2417 s)
+[00:33:05] evaluated scene 111/150 (2649 s)
+[00:36:57] evaluated scene 121/150 (2882 s)
+[00:40:49] evaluated scene 131/150 (3114 s)
+[00:44:45] evaluated scene 141/150 (3349 s)
+[00:48:16] evaluated scene 150/150 (3561 s)
+[00:48:18] done

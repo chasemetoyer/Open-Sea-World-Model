@@ -1,0 +1,315 @@
+{
+ "stage": "7.3",
+ "version": 1,
+ "smoke": false,
+ "train_seed": 720100,
+ "validation_seed": 720200,
+ "test_seed": 730310,
+ "burned_test_seeds": {
+  "730300": "first 3 scenes evaluated by an early smoke run (frozen 7.2 models seen)"
+ },
+ "train_episodes": 4096,
+ "validation_episodes": 512,
+ "test_scenes": 180,
+ "test_shapes": [
+  "square",
+  "triangle",
+  "crescent",
+  "chevron"
+ ],
+ "test_conditions": {
+  "clean": {
+   "turbidity": 0.0,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 0.0,
+   "noise_std": 0.0
+  },
+  "low": {
+   "turbidity": 0.35,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  },
+  "high": {
+   "turbidity": 1.2,
+   "attenuation_rgb": [
+    0.3,
+    0.14,
+    0.08
+   ],
+   "water_rgb": [
+    0.025,
+    0.16,
+    0.23
+   ],
+   "scattering_sigma": 1.2,
+   "noise_std": 0.025
+  }
+ },
+ "test_occlusion_fractions": [
+  0.1,
+  0.25,
+  0.4
+ ],
+ "samples_per_frame": 32,
+ "stage_7_2_temporal": {
+  "run": "results/stage_7_2/20261128_perception_v1",
+  "seeds": [
+   72011,
+   72012,
+   72013
+  ],
+  "use": "frozen; marginals for factorized and single-reconstruction generators"
+ },
+ "cvae": {
+  "seeds": [
+   73011,
+   73012,
+   73013
+  ],
+  "latent": 16,
+  "width": 32,
+  "architecture": "PerceptionNet encoder + causal ConvGRU memory; Gaussian prior p(z|frames<=t); posterior q(z|frames<=t, true mask) for training only; z broadcast at 8x8",
+  "loss": "per-pixel negative ELBO: (sum over pixels of BCE + beta*KL) / 4096; beta rises linearly 0->1 over the first 2 epochs",
+  "sample": "decoder probability >= 0.5 for one prior draw of z (Probabilistic U-Net convention)",
+  "selection": "lowest validation per-pixel negative ELBO with beta = 1"
+ },
+ "structured": {
+  "seeds": [
+   73021,
+   73022,
+   73023
+  ],
+  "architecture": "temporal PerceptionNet with 24 output maps; logit of top-left (r,c) read at pixel (r+7,c+7)",
+  "catalog": "2 familiar templates (the training support) x 12 cardinal velocities x 50 x 50 positions",
+  "renderer": "supplied template placement (not learned)",
+  "loss": "cross-entropy of the true (template, velocity, position) at every frame",
+  "selection": "lowest validation cross-entropy"
+ },
+ "training": {
+  "epochs": 15,
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0
+ },
+ "generators": {
+  "single_reconstruction": "Stage 7.2 temporal p >= 0.5, repeated K times (zero diversity)",
+  "factorized": "every pixel independently Bernoulli(p) from the Stage 7.2 temporal marginal",
+  "cvae": "K prior draws of z, thresholded decoder",
+  "cvae_shuffled": "CVAE samples, each pixel permuted across samples",
+  "structured": "K draws from the learned catalog distribution, rendered",
+  "structured_shuffled": "structured samples, permuted per pixel",
+  "reference_familiar": "PRIVILEGED exact posterior over the familiar catalog, sampled",
+  "reference_expanded": "PRIVILEGED exact posterior including crescent/chevron templates, sampled"
+ },
+ "validity": "one non-empty 4-connected component whose bounding box fits in 15 x 15 (simulator constraints)",
+ "metrics": [
+  "unseen_marginal_brier",
+  "unseen_marginal_balanced_brier",
+  "unseen_energy_score",
+  "unseen_nearest_error",
+  "unseen_best_iou",
+  "unseen_coverage_iou90",
+  "unseen_exact_coverage",
+  "unseen_diversity",
+  "deep_marginal_brier",
+  "deep_marginal_balanced_brier",
+  "deep_energy_score",
+  "deep_nearest_error",
+  "deep_best_iou",
+  "deep_coverage_iou90",
+  "deep_exact_coverage",
+  "deep_diversity",
+  "visible_diversity",
+  "valid_rate",
+  "analytic_unseen_brier",
+  "log_prob_true",
+  "unseen_object_pixels",
+  "deep_object_pixels"
+ ],
+ "analysis_frames": "unseen_* and other metrics: frames with object pixels in the strip; deep_*: frames with object pixels in the deep region",
+ "log_prob_true": "log probability of the exact true mask: factorized exact; structured/reference exact (0 outside support); CVAE IWAE lower bound (K=32) under its Bernoulli decoder",
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 730900
+ },
+ "contrasts": [
+  {
+   "id": "H1_coverage",
+   "type": "generator",
+   "first": "cvae",
+   "second": "factorized",
+   "family": "familiar",
+   "metric": "unseen_coverage_iou90"
+  },
+  {
+   "id": "H1_energy",
+   "type": "generator",
+   "first": "cvae",
+   "second": "factorized",
+   "family": "familiar",
+   "metric": "unseen_energy_score"
+  },
+  {
+   "id": "H1_valid",
+   "type": "generator",
+   "first": "cvae",
+   "second": "factorized",
+   "family": "familiar",
+   "metric": "valid_rate"
+  },
+  {
+   "id": "H1_nearest",
+   "type": "generator",
+   "first": "cvae",
+   "second": "factorized",
+   "family": "familiar",
+   "metric": "unseen_nearest_error"
+  },
+  {
+   "id": "H2_marginal_identity",
+   "type": "generator",
+   "first": "cvae_shuffled",
+   "second": "cvae",
+   "family": "familiar",
+   "metric": "unseen_marginal_brier"
+  },
+  {
+   "id": "H2_coverage",
+   "type": "generator",
+   "first": "cvae_shuffled",
+   "second": "cvae",
+   "family": "familiar",
+   "metric": "unseen_coverage_iou90"
+  },
+  {
+   "id": "H2_energy",
+   "type": "generator",
+   "first": "cvae_shuffled",
+   "second": "cvae",
+   "family": "familiar",
+   "metric": "unseen_energy_score"
+  },
+  {
+   "id": "H2_valid",
+   "type": "generator",
+   "first": "cvae_shuffled",
+   "second": "cvae",
+   "family": "familiar",
+   "metric": "valid_rate"
+  },
+  {
+   "id": "H2_structured_coverage",
+   "type": "generator",
+   "first": "structured_shuffled",
+   "second": "structured",
+   "family": "familiar",
+   "metric": "unseen_coverage_iou90"
+  },
+  {
+   "id": "H3_energy_vs_single",
+   "type": "generator",
+   "first": "cvae",
+   "second": "single_reconstruction",
+   "family": "familiar",
+   "metric": "unseen_energy_score"
+  },
+  {
+   "id": "H3_deep_energy_vs_single",
+   "type": "generator",
+   "first": "cvae",
+   "second": "single_reconstruction",
+   "family": "familiar",
+   "metric": "deep_energy_score"
+  },
+  {
+   "id": "H3_diversity_where",
+   "type": "metric",
+   "first": "unseen_diversity",
+   "second": "visible_diversity",
+   "generator": "cvae",
+   "family": "familiar"
+  },
+  {
+   "id": "H4_structured_vs_cvae_coverage",
+   "type": "generator",
+   "first": "structured",
+   "second": "cvae",
+   "family": "familiar",
+   "metric": "unseen_coverage_iou90"
+  },
+  {
+   "id": "H4_structured_vs_cvae_energy",
+   "type": "generator",
+   "first": "structured",
+   "second": "cvae",
+   "family": "familiar",
+   "metric": "unseen_energy_score"
+  },
+  {
+   "id": "H4_heldout_structured_vs_cvae",
+   "type": "generator",
+   "first": "structured",
+   "second": "cvae",
+   "family": "held_out",
+   "metric": "unseen_best_iou"
+  },
+  {
+   "id": "H4_family_cvae",
+   "type": "family",
+   "first": "held_out",
+   "second": "familiar",
+   "generator": "cvae",
+   "metric": "unseen_best_iou"
+  },
+  {
+   "id": "H5_reference_gap_energy",
+   "type": "generator",
+   "first": "cvae",
+   "second": "reference_familiar",
+   "family": "familiar",
+   "metric": "unseen_energy_score"
+  },
+  {
+   "id": "H5_reference_gap_coverage",
+   "type": "generator",
+   "first": "cvae",
+   "second": "reference_familiar",
+   "family": "familiar",
+   "metric": "unseen_coverage_iou90"
+  }
+ ],
+ "visualization": {
+  "scenes": [
+   0,
+   1
+  ],
+  "shapes": [
+   "square",
+   "crescent"
+  ],
+  "condition": "high",
+  "frame_rule": "frame with the most hidden object pixels (earliest on ties)",
+  "samples_shown": 8
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "chosen_test_scenes": 120,
+ "projected": {
+  "P1_mixture_vs_library": 0.00025731986956080763,
+  "P2_mixture_vs_uniform": 0.00017914586753393574,
+  "removed_strip_mixture": 0.04766755138645919,
+  "arbitration_closure": 0.043389269109896766
+ },
+ "seconds_per_scene": 10.559550861517588
+}

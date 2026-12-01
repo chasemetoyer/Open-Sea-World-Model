@@ -1,0 +1,239 @@
+{
+ "label": "POST HOC exploratory analysis (not prespecified): library advantage against expressibility",
+ "per_family": {
+  "familiar": {
+   "mean_expressibility": 0.9157608695652174,
+   "library_minus_broad_network": {
+    "id": "P1_familiar",
+    "first": "library",
+    "second": "hybrid_broad",
+    "region": "strip",
+    "family": "familiar",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.000382991696361149,
+    "low": -0.0010603273487779295,
+    "high": 0.0002706777766190554,
+    "scenes": 168
+   },
+   "library_minus_smooth": {
+    "id": "P2_familiar",
+    "first": "library",
+    "second": "smooth",
+    "region": "strip",
+    "family": "familiar",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.0029481035664321214,
+    "low": -0.003787286772493841,
+    "high": -0.002151281433943202,
+    "scenes": 168
+   }
+  },
+  "polygons": {
+   "mean_expressibility": 0.8541482635839476,
+   "library_minus_broad_network": {
+    "id": "P1_polygons",
+    "first": "library",
+    "second": "hybrid_broad",
+    "region": "strip",
+    "family": "polygons",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": 3.2289479043774614e-05,
+    "low": -0.00020465893320346834,
+    "high": 0.0002576884607089201,
+    "scenes": 168
+   },
+   "library_minus_smooth": {
+    "id": "P2_polygons",
+    "first": "library",
+    "second": "smooth",
+    "region": "strip",
+    "family": "polygons",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.00018590902899558713,
+    "low": -0.0004652273935573257,
+    "high": 5.113231828701031e-05,
+    "scenes": 168
+   }
+  },
+  "scale_10": {
+   "mean_expressibility": 0.9285714285714286,
+   "library_minus_broad_network": {
+    "id": "P1_scale_10",
+    "first": "library",
+    "second": "hybrid_broad",
+    "region": "strip",
+    "family": "scale_10",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.00031880324123541613,
+    "low": -0.0006644422664133596,
+    "high": -3.3257833060811594e-05,
+    "scenes": 168
+   },
+   "library_minus_smooth": {
+    "id": "P2_scale_10",
+    "first": "library",
+    "second": "smooth",
+    "region": "strip",
+    "family": "scale_10",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.0006228456658339928,
+    "low": -0.0010503556463013228,
+    "high": -0.0003083274340427415,
+    "scenes": 168
+   }
+  },
+  "scale_20": {
+   "mean_expressibility": 0.9285714285714286,
+   "library_minus_broad_network": {
+    "id": "P1_scale_20",
+    "first": "library",
+    "second": "hybrid_broad",
+    "region": "strip",
+    "family": "scale_20",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.003685545648689197,
+    "low": -0.004980674264558748,
+    "high": -0.0025138615202577983,
+    "scenes": 168
+   },
+   "library_minus_smooth": {
+    "id": "P2_scale_20",
+    "first": "library",
+    "second": "smooth",
+    "region": "strip",
+    "family": "scale_20",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.005024480792580867,
+    "low": -0.006447665201828208,
+    "high": -0.003725908106083164,
+    "scenes": 168
+   }
+  },
+  "geometry": {
+   "mean_expressibility": 0.6069182389937107,
+   "library_minus_broad_network": {
+    "id": "P1_geometry",
+    "first": "library",
+    "second": "hybrid_broad",
+    "region": "strip",
+    "family": "geometry",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": 0.0007091913897940433,
+    "low": 0.0004028849442900901,
+    "high": 0.001040778524446031,
+    "scenes": 168
+   },
+   "library_minus_smooth": {
+    "id": "P2_geometry",
+    "first": "library",
+    "second": "smooth",
+    "region": "strip",
+    "family": "geometry",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": 0.0014566823964770352,
+    "low": 0.001057820036347598,
+    "high": 0.0018742145109862359,
+    "scenes": 168
+   }
+  },
+  "motion": {
+   "mean_expressibility": 0.9157608695652174,
+   "library_minus_broad_network": {
+    "id": "P1_motion",
+    "first": "library",
+    "second": "hybrid_broad",
+    "region": "strip",
+    "family": "motion",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.0009602285211217157,
+    "low": -0.0016925686843842385,
+    "high": -0.00029396620409225546,
+    "scenes": 168
+   },
+   "library_minus_smooth": {
+    "id": "P2_motion",
+    "first": "library",
+    "second": "smooth",
+    "region": "strip",
+    "family": "motion",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": -0.0030434254353232013,
+    "low": -0.00411378523770183,
+    "high": -0.002116482693598718,
+    "scenes": 168
+   }
+  },
+  "combined": {
+   "mean_expressibility": 0.6069182389937107,
+   "library_minus_broad_network": {
+    "id": "P1_combined",
+    "first": "library",
+    "second": "hybrid_broad",
+    "region": "strip",
+    "family": "combined",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": 0.0006471540952701733,
+    "low": 0.0002799821093305954,
+    "high": 0.001058575666003289,
+    "scenes": 168
+   },
+   "library_minus_smooth": {
+    "id": "P2_combined",
+    "first": "library",
+    "second": "smooth",
+    "region": "strip",
+    "family": "combined",
+    "metric": "brier",
+    "condition": "all",
+    "role": "secondary (per family)",
+    "mean": 0.001423926294444345,
+    "low": 0.0009531564812906818,
+    "high": 0.0019088976120453446,
+    "scenes": 168
+   }
+  }
+ },
+ "compositions": {
+  "scenes": 168,
+  "spearman_expressibility_vs_difference": 0.011826726934971984,
+  "median_expressibility": 0.8255145261242822,
+  "lower_half": {
+   "mean": -4.698200019400532e-05,
+   "low": -0.0006934952951192981,
+   "high": 0.0005574369154144795,
+   "scenes": 84
+  },
+  "upper_half": {
+   "mean": -4.7004712618023164e-05,
+   "low": -0.0006578988818787649,
+   "high": 0.0005024338433075785,
+   "scenes": 84
+  }
+ }
+}

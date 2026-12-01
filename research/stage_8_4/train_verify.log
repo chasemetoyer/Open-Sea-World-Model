@@ -1,0 +1,17 @@
+[00:55:15] priors calibrated (790 s): library tau 1.0, library_familiar tau 512.0, library_perfect tau 2.0
+[00:57:08] eta 0.03 (interior False); gate a 0.0 b 1.0 epsilon 0.3333 verification False; fixed prior a -1.0986 epsilon 0.3333 verification False (903 s)
+{
+ "training_artifacts_verified": 8,
+ "data_regenerated": true,
+ "familiar_validation_identical_to_stage_8_2": true,
+ "experience_identical_to_stage_7_7c": true,
+ "training_code_unchanged": true,
+ "selection_rechecked": true,
+ "validation_replay_max_difference": 0.0,
+ "calibration_refit_max_difference": 0.0,
+ "protected": {
+  "verified_files": 2210,
+  "changed_files": []
+ }
+}
+exit=0

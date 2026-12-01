@@ -1,0 +1,4 @@
+[23:27:05] Stage 7.7C training -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_7_7c/smoke_train_20261129_a/training (smoke=True, device=mps)
+[23:27:06] generated 64 training and 16 validation v2 episodes
+[23:27:08] temporal seed 799815 epoch 1: train 0.38294 val unseen Brier 0.072327 val BCE 0.24691
+[23:27:08] training done

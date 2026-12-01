@@ -1,0 +1,25 @@
+{
+ "artifacts_verified": 12,
+ "summary_reconstructed": true,
+ "test_data_regenerated": true,
+ "runtime_no_leak_checks_rerun_on_all_test_scenes": true,
+ "calibration_rederived": true,
+ "replay_scenes": 2,
+ "completion_consistency_checked_on_replayed_scenes": true,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "R1_smooth_beats_network": "supported",
+  "R2_convex_beats_network": "supported",
+  "R3_smoothness_beyond_proximity": "supported",
+  "R3m_smoothness_beyond_proximity_completion": "supported",
+  "R4_closure_beyond_proximity": "supported",
+  "R4m_closure_beyond_proximity_completion": "supported",
+  "R5_how_much_memory_and_smooth_solve": "unresolved",
+  "R5_how_much_memory_and_convex_solve": "unresolved"
+ },
+ "protected": {
+  "verified_files": 1511,
+  "changed_files": []
+ }
+}
+exit=0

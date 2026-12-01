@@ -1,0 +1,10 @@
+{
+ "artifacts_verified": 22,
+ "summary_reconstructed": true,
+ "data_regenerated": true,
+ "scene_0_replay_max_difference": 0.0,
+ "protected": {
+  "verified_files": 966,
+  "changed_files": []
+ }
+}
