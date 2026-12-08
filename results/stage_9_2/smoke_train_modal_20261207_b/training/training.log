@@ -1,0 +1,3 @@
+[00:42:50] seed 920611 on NVIDIA L4 (torch 2.15.0+cu132, CUDA 13.2); arrays loaded and hashed (9 s)
+[00:42:55] shared seed 920611 epoch 1: train 31.81786 validation objective 8.09034 (both 2.51739 camera only 7.84791 sonar only 13.90571); box Brier both 0.15286
+[00:42:55] seed 920611 done: selected epoch 1 (14 s)

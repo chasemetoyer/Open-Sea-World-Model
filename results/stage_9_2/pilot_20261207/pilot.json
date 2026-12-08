@@ -1,0 +1,97 @@
+{
+ "recommended_test_scenes": 48,
+ "candidates_within_cap": [
+  48,
+  96,
+  144,
+  192,
+  240
+ ],
+ "no_candidate_within_cap": false,
+ "precision_met_at_recommended": true,
+ "projected_scene_minutes": {
+  "48": 16.773911666870116,
+  "96": 33.54782333374023,
+  "144": 50.32173500061035,
+  "192": 67.09564666748047,
+  "240": 83.86955833435059
+ },
+ "precision_met": {
+  "48": {
+   "L1_camera_to_sonar": true,
+   "L2_sonar_to_camera": true,
+   "L3_encoding_agreement": true
+  },
+  "96": {
+   "L1_camera_to_sonar": true,
+   "L2_sonar_to_camera": true,
+   "L3_encoding_agreement": true
+  },
+  "144": {
+   "L1_camera_to_sonar": true,
+   "L2_sonar_to_camera": true,
+   "L3_encoding_agreement": true
+  },
+  "192": {
+   "L1_camera_to_sonar": true,
+   "L2_sonar_to_camera": true,
+   "L3_encoding_agreement": true
+  },
+  "240": {
+   "L1_camera_to_sonar": true,
+   "L2_sonar_to_camera": true,
+   "L3_encoding_agreement": true
+  }
+ },
+ "seconds_per_scene": 20.967389583587646,
+ "floors": {
+  "L1_camera_to_sonar": 1.8533595826894893e-05,
+  "L2_sonar_to_camera": 5.436323384518004e-05,
+  "L3_encoding_agreement": 0.02
+ },
+ "details": {
+  "L1_camera_to_sonar": {
+   "id": "L1_camera_to_sonar",
+   "estimate": -0.005194820360012,
+   "low": -0.006355725084834376,
+   "high": -0.004309502428917249,
+   "half_width": 0.0010231113279585637,
+   "term_values": [
+    0.00697685029687764,
+    0.01217167065688964
+   ],
+   "scenes_with_pixels": 24,
+   "scenes": 24,
+   "bootstrap_replicates_defined": 1.0
+  },
+  "L2_sonar_to_camera": {
+   "id": "L2_sonar_to_camera",
+   "estimate": -0.008453623248727605,
+   "low": -0.009551095485734068,
+   "high": -0.007333489992862007,
+   "half_width": 0.0011088027464360305,
+   "term_values": [
+    0.030658164694681102,
+    0.03911178794340871
+   ],
+   "scenes_with_pixels": 24,
+   "scenes": 24,
+   "bootstrap_replicates_defined": 1.0
+  },
+  "L3_encoding_agreement": {
+   "id": "L3_encoding_agreement",
+   "estimate": 0.40798611111111105,
+   "low": 0.3350694444444444,
+   "high": 0.4756944444444445,
+   "half_width": 0.07031250000000003,
+   "term_values": [
+    0.9340277777777777,
+    0.5260416666666666
+   ],
+   "scenes_with_pixels": 24,
+   "scenes": 24,
+   "bootstrap_replicates_defined": 1.0
+  }
+ },
+ "rule": "the smallest candidate n within the time cap (n x scene seconds <= cap - reserved minutes, the reserve covering the context and the metamers) at which every listed primary meets the precision rule: a defined pilot verdict (pixels in >= 10 scenes, >= 99% of replicates defined) and pilot half-width x sqrt(pilot scenes / n) <= max(0.25 |estimate|, floor). Floors: L1 and L2, 0.1% of the mean squared error of a model-free constant predictor (each channel's pooled mean of the actual observations in the region over the pilot scenes; evaluator-only); L3, 0.02. The floors only stop an unbounded demand for an estimate near zero: a floor large against the effects would pick the smallest scene count exactly when the effects are smallest. Else the largest candidate within the cap. If no candidate is within the cap, the smallest is recommended and pilot.json flags it. L4 and L5 are fixed by the 64 pairs per kind."
+}

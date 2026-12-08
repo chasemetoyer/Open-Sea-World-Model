@@ -1,7 +1,8 @@
 # Stage 9 roadmap: multimodal fusion and cross-modal belief revision
 
-**Status:** Stage 9.1 is complete: the run is verified and its results are in `research/stage_9_1/README.md`. The
-final checks across Stages 7–9.1 are deferred. Stages 9.2–9.7 are designs only.
+**Status:** Stages 9.1 and 9.2 are complete. Their runs are verified, and their results are in
+`research/stage_9_1/README.md` and `research/stage_9_2/README.md`. The chained final checks across Stages 7–9.1 are
+deferred; 9.2's own final checks have run. Stages 9.3–9.7 are designs only.
 - The overall status is in `research/stage_9/PROGRESS.md`.
 - Stage 8 is complete and frozen: `research/stage_8/`, `research/stage_8_1/` … `research/stage_8_5/`.
 
@@ -103,8 +104,11 @@ Cross-modality is presented as an extension of the original concept, not as part
   - JSON holds shares, not counts
   - status given as implemented, executed, verified and scientifically supported
 - **Compute:**
-  - the MacBook Pro M4 Pro only, with no paid compute
-  - training on MPS, batched exactly as recorded
+  - **9.1:** the MacBook Pro M4 Pro only, with no paid compute.
+  - **From 9.2 on, approved by the user on 2026-12-07:** training may run on Modal GPUs, paid with the user's credits.
+    - Data generation, test runs and every verify stay on the Mac, so the bit-exact checks hold.
+    - The training protocol records the device, the GPU type and the library versions.
+  - training batched exactly as recorded
   - numpy renders on 8 workers
   - each test run capped at about 2 h
 - **Commits:** only when the user asks.
@@ -167,17 +171,258 @@ The secondaries cover:
 - metamer pairs
 - conditions and families
 
-## 9.2–9.7 designs
+## 9.2 Shared latent world representation: complete (results in `research/stage_9_2/README.md`)
+
+**Approved** by the user on 2026-12-07 ("Approve, train on Modal"), as written below. The amendment: training runs on
+Modal GPUs. Data generation, the test run and every verify stay on the Mac.
+
+**Question.** Can both sensors describe the same underlying object? In 9.2 that means one latent state, built by one
+model from either sensor alone, does three things:
+1. It predicts the other sensor's actual observations better than the state built from a scene that differs only in
+   shape.
+2. It lies closer to the state built from the other sensor alone than to that shape-mismatched scene's, beyond what an
+   untrained network gets from the shared pixel grid.
+3. On exact metamers, its prediction of the other sensor flags the member that its own belief disfavours, in both
+   directions. This is the detection half of 9.6.
+
+**Carried over from 9.1**
+- **Wording is one-way.** A gain that survives a mismatch is not evidence. But a net harm under the cross-scene control
+  does not rule out a prior benefit. Every primary therefore rests on the partner control. It holds the trajectory and
+  every draw fixed, so position, colour, depth, the strip, the target strength and the noise all cancel.
+- **Reveals.** 9.1's last-k reveals always included the scored frame. 9.2 reveals the first k frames and scores the last
+  frame (the proposal under Controlled reveal above).
+- **Memory.** FusionNet keeps memory only at 8 × 8, and it scored poorly where the camera had seen before: 0.088 against
+  0.009 for pooling, on camera-memory pixels.
+  - 9.2 keeps the same backbone, so the occupancy comparison with FusionNet stays like for like. It will likely show the
+    same gap.
+  - The first-k reveals measure that gap directly.
+
+### Part A: the kit, accepted pass or fail before any contrast
+
+**Reused unchanged** from `src/underwater_fusion.py`, `src/underwater_fusion_kit.py` and `experiments/stage_9_1.py`:
+- 9.1's joint scenes and missing-sensor encoding (`pack_inputs`)
+- the partner and cross-scene builders
+- the metamer constructor
+
+**New.** These go in a new module, because 9.1's `training_presence` is pinned by its training protocol.
+- **Encodings:** first-k reveals (`sonar_first{k}`, `camera_first{k}`) and the all-absent encoding `none`.
+- **Cross-modal targets:** the scene's actual camera frame on its valid pixels, and its actual sonar features on covered
+  pixels.
+- **Two-way metamer edits.** 9.1's edits go one way: camera pairs erase hidden pixels, and sonar pairs add shadowed
+  ones.
+  - 9.2 alternates the direction by pair. Camera pairs also add canvas pixels hidden in every frame, and sonar pairs
+    also erase object pixels shadowed in every ping. K1 verifies each pair.
+  - Object size then no longer tells which member was edited. L4 and L5 need that.
+- **A PRIVILEGED noise floor for camera → sonar:** the true scene's sonar features, averaged over 8 fresh noise draws in
+  the same acoustic condition.
+  - The display is log-compressed, so a clean render would be a biased floor.
+  - It is a bound, never an input.
+
+| | criterion |
+|---|---|
+| K1–K2 | as in 9.1, on fresh metamer pairs |
+| K3 | leakage, covering the new model: every output is bit-identical when the forbidden fields are perturbed, including both sensor heads and the memory states. The leaky positive control fails. |
+| K4 | on exact metamers, the blind encoding's outputs and states are bit-identical. This is the sketch's "a single-sensor latent does not separate the pair". It holds by construction, so it is a check, not a result. |
+| K5 | the mismatch, reveal and `none` encodings are exact |
+| K6 | the training arrays hash to 9.1's stored digests, so the experience is FusionNet's |
+| K7 | the floor's noise draws never reuse the scene's `noise_seed` |
+
+### Part B: the model and its training
+
+**SharedLatentNet** is a new model; `src/underwater_models.py` stays frozen.
+- **Encoders:** two, each the `PerceptionNet` encoder design (64 → 8 px), with separate weights.
+  - camera: RGB and validity mask
+  - sonar: mean, max, min and coverage
+- **Fusion:** at every scale, the mean over the sensors present in that frame.
+  - Presence is public: an all-false mask, or zero coverage.
+  - With one sensor present, the fused features are that sensor's encoding. So camera-only and sonar-only encodings
+    share one space.
+- **The shared latent:** the ConvGRU state at 8 × 8 on the fused codes.
+- **Decoders:**
+  - **occupancy:** the `PerceptionNet` decoder, with skips from the fused features, as in FusionNet
+  - **the two sensors:** one skip-free decoder that reads only the shared state, with an RGB head and a sonar-feature
+    head. The state is then the only path from one sensor to the other's prediction, so L1–L3 test one representation.
+- **Inputs are public only:** FusionNet's packed inputs, split by sensor.
+
+**Training**
+- **Data:** exactly FusionNet's training and validation episodes, regenerated by 9.1's own function (K6).
+- **Recipe:** the Stage 7.2 recipe, as in 9.1, with three fresh seeds.
+- **Presence patterns,** one drawn per episode and epoch:
+  - both, camera only, sonar only, none
+  - sonar first k, camera first k (k = 1, 3 or 6)
+  - random per-frame dropout
+- **Loss:**
+  - **occupancy:** binary cross-entropy on every pixel of every frame
+  - **each sensor:** squared error on its observed pixels, only on frames where that sensor is withheld from the input.
+    A present sensor would simply be copied through, which teaches nothing about the other sensor.
+  - **weighting:** each of the three terms is divided by the loss of the training-mean predictor, then they are summed
+    with equal weights. The weights are fixed in advance and not tuned.
+- **Selection:** the epoch with the lowest validation objective, averaged over both, camera only and sonar only.
+- **Negative control:** each seed's untrained initial weights are saved, so each trained seed has its own null.
+
+**References**
+- **frozen FusionNet (9.1):** its occupancy, and its camera-only and sonar-only outputs
+- **frozen single-sensor networks,** trained separately on the same broad experience: the 7.7C optical and 8.4 acoustic
+  networks
+- **PRIVILEGED:** the noise floor
+- **Not run: the frozen 7.7E and 8.4 arbiters.**
+  - Their optical pipeline took most of 9.1's 53 s per scene.
+  - The bare 7.7C and 8.4 networks already give separately formed beliefs.
+
+### Part C: data, contrasts and verdicts
+
+- **Scenes:** fresh, as in 9.1.
+  - 8 families × 2 shapes × 12 frames, south pose
+  - optical clean, low and high × acoustic clean, standard and degraded
+- **Metamers:** 64 fresh pairs per kind. 9.1 used 32, but L4 and L5 are shares, so they need more.
+- **Primaries:**
+  - at the nominal pair (optical low, acoustic standard), over every frame, averaged over the three seeds
+  - the scene count comes from the power pilot under the 2 h cap. The pilot sizes L1–L3 only. L4 and L5 depend only on
+    the 64 metamer pairs per kind, so that count fixes their precision.
+  - intervals: a scene bootstrap with ratio of sums and 9.1's rules for thin regions; a pair bootstrap for metamers
+
+| rule | contrast | measure | where |
+|---|---|---|---|
+| L1 | camera → sonar: matched − partner camera, camera only in | squared error of the predicted sonar features against the actual ones | the object's acoustic footprint (evaluator-only): observed, mixed or shadow in either partner |
+| L2 | sonar → camera: matched − partner sonar, sonar only in | squared error of the predicted RGB against the actual frame | camera-valid pixels of the dilated box |
+| L3 | encoding agreement: trained − untrained network, each seed against its own initial weights | share of two-choice trials won. A trial asks whether the camera-only state is closer to its own scene's sonar-only state than to the partner's, and the reverse. | the shared state: cosine similarity after removing each sensor's validation mean, averaged over frames |
+| L4 | camera metamers: does the camera-only prediction of the sonar flag the member that its own occupancy disfavours? | share of pairs where the member with the larger sonar residual has the larger camera-only Brier, minus 0.5 | residual over the covered tile; Brier on the difference pixels |
+| L5 | sonar metamers: the reverse | the same, with the sensors swapped | residual over the valid camera pixels; Brier on the difference pixels |
+
+**Pre-freeze amendments (2026-12-07).** These were adopted after the independent review of the evaluation runner and
+kit. Nothing was frozen yet, and no trained network existed. The rows above stay as approved; where they differ, these
+amendments apply.
+- **L3's trial is now pair-level.**
+  - **The problem:** the two partners share their trajectory and every draw. So in the row's per-anchor trial, the
+    state the partners share can decide the outcome. When it does, one partner wins and the other loses, and the share
+    sits near 0.5 whatever the encoders learned about shape. A unit-test positive control shows this.
+  - **The new trial:** for a sequence i and its partner j, is the true matching more similar in total than the swapped
+    one, sim(c_i, s_i) + sim(c_j, s_j) > sim(c_i, s_j) + sim(c_j, s_i)? What the partners share cancels, so only how
+    their differences agree across the sensors decides it.
+  - **Unchanged:** the contrast (trained − untrained, each seed against its own initial weights), the similarity and
+    the state.
+  - **Kept as secondaries:** the per-anchor trial, and every agreement reference in both forms.
+- **Partner pairs with identical inputs.** Some partner pairs give one sensor bit-identical inputs at the nominal pair.
+  Such a pair carries no shape evidence for L1–L3 and dilutes them without bias. The shares are reported. L1–L3 on the
+  informative pairs (both sensors' inputs differ) are secondaries.
+- **The pilot's floors for L1 and L2 are model-free and small.** They were 2% of the no-input rung's error, which
+  depends on the trained model. They are now 0.1% of the error of a constant predictor: each channel's mean of the
+  actual observations in the region, over the pilot scenes. It is evaluator-only, because its pixels are the scored
+  region.
+  - **Why small:** the floor only stops the rule from demanding unbounded precision for an estimate near zero. A floor
+    that is large against the effects would pick the smallest scene count exactly when the effects are smallest.
+    With a small floor, a pilot that shows no clear effect falls through to the largest count within the 2 h cap.
+- **L4 and L5 need an accepted kit.** If K1 or K4 fails for camera (sonar) pairs, L4 (L5) is undefined. A shortfall of
+  pairs counts as a K1 failure.
+- **Smaller fixes:**
+  - `--verify`'s replay check can no longer be fooled by an undefined value
+  - the validity check is undefined, not failed, when its interval is undefined
+  - the detector's bootstrap uses every replicate
+  - PRIVILEGED outputs carry the label in their names
+  - the kit's acceptance record holds shares
+  - the test run checks the pilot's artifacts against its manifest
+
+- **Verdicts,** as in 9.1:
+  - a primary is decided when its 95% interval excludes 0; otherwise it is inconclusive
+  - each is judged alone, as in 9.1
+- **Wording:**
+  - **L1 and L2 negative:** one sensor carries scene-specific shape information that predicts the other sensor's
+    observations. Absolute errors are not claims. The camera cannot know the acoustic condition or the target strength,
+    and the sonar cannot know colour.
+  - **L3 positive:** the two encoders share a latent space beyond what an untrained network gets from the common pixel
+    grid. It does not show that the shared state tells which recordings belong together better than two separately
+    formed beliefs do. The output-level references below address that.
+  - **L4 and L5 positive:** the cross-modal prediction flags the surprising member. This is detection only; revision is
+    9.6.
+- **Pre-registered qualifiers for L4 and L5.** They decide the wording, not the verdict.
+  - **Controls on the same pairs:** the `none` encoding, and the blind sensor taken from another metamer pair. Neither
+    knows this scene's object, so their flags show what object size alone does.
+  - **Edited member:** the share of pairs whose disfavoured member is the edited one is reported. If it is at least 0.9,
+    L4 and L5 are worded as flagging the edited member: the one that departs from the model's typical completion. They
+    are not worded as tracking a belief that varies from scene to scene.
+  - **Object size:** the share is also reported separately for pairs whose disfavoured member has more object pixels and
+    for pairs where it has fewer.
+    - L4 and L5 are worded as following the model's belief rather than object size only if both point estimates exceed
+      0.5, with at least 10 pairs in each subgroup.
+    - The two-way edits make both subgroups possible.
+  - **These rules are fixed before training,** because a smoke model's beliefs say nothing about the trained model's.
+- **Validity check: occupancy is non-inferior to FusionNet.**
+  - **Rule:** at the nominal pair, on the box, for both sensors, camera only and sonar only, the upper 95% bound of
+    SharedLatentNet − FusionNet must be below 10% of FusionNet's Brier.
+  - **If it fails:** the failure is reported and rules out any "better world representation" wording. It does not
+    change L1–L5.
+
+**Secondary**
+- **Ladders** for L1 and L2: none, cross-scene, partner, matched.
+  - **Sonar → camera:** the magnitudes scale with each object's colour contrast against the water, so the signs carry
+    the claim.
+  - **Camera → sonar:** also the share of the gap closed between the no-input prediction and the PRIVILEGED floor.
+- **Agreement references, on L3's trials:**
+  - the model's own decoded camera-only against sonar-only occupancy
+  - FusionNet's two single-sensor outputs
+  - the 7.7C and 8.4 networks
+  - cross-scene and other-family trials
+  - an upper reference: within-sensor agreement across conditions (camera low against high, sonar standard against
+    degraded)
+- **Cross-modal discrepancy as a mismatch detector** (a 9.6 precursor): the public residual's AUROC and paired share,
+  matched against partner-mismatched, in both directions.
+- **Metamers:**
+  - occupancy on the difference pixels, both sensors against the blind one, for SharedLatentNet and FusionNet on the
+    same pairs
+  - benefit and harm by member
+  - the 0.25 bound that any blind system obeys
+  - the doubly ambiguous pairs, which are identical by construction
+- **First-k reveals:** occupancy at the last frame, with one sensor present throughout and the other for only the first
+  0, 1, 3, 6 or 12 frames. Scored on the box, and on the box pixels the camera does not see at the last frame.
+- **Occupancy against FusionNet** on 9.1's regions, with ECE.
+- **Results by condition pair and family.**
+
+**Link to 9.6**
+- The sensor decoders are conditioned on a belief, not on a hypothesis. They serve 9.6's detection step: L4, L5 and the
+  discrepancy detector.
+- 9.6's learned forward-model variant needs hypothesis → predicted observation, so a decoder that takes an occupancy
+  hypothesis. That is left to 9.4, which builds the hypothesis scoring, or to 9.5.
+
+### Files (all new)
+- `src/underwater_shared_latent.py`: the model, the presence patterns, the loss and the training loop
+- `src/underwater_shared_latent_kit.py`: the two-way metamer edits, the PRIVILEGED noise floor, the regions and the
+  L3–L5 statistics
+- `experiments/stage_9_2_train.py` and `experiments/stage_9_2.py`, with 9.1's modes
+- `experiments/stage_9_2_modal.py`: the Modal side of training (the reproducibility probe, the remote generation of the
+  training episodes, one GPU call per seed, spawned by one orchestrating call that survives a lost client). It holds
+  no seed literal; everything arrives in inputs staged on the Mac.
+- `tests/test_stage_9_2.py`
+- `research/stage_9/protected_sha256_before_stage_9_2.json`: every Stage 7–9.1 file except this roadmap and PROGRESS.
+  That includes both fusion modules, the 9.1 experiments, tests, research and results, and the 9.1 manifest.
+- `research/stage_9_2/`:
+  - `PROTOCOL.md`, `training_protocol.json` and `protocol.json`
+  - `README.md`
+  - `run_all_verifies.sh`, which chains 9.1's
+- `results/stage_9_2/<run>/`
+
+### Order of work
+1. Implement the module, the kit checks and the tests. Then smoke-train one epoch and smoke-evaluate, on smoke seeds.
+2. Get an independent code review of the evaluation runner and kit, and adopt its findings.
+   - This moved here from step 3 (2026-12-07). The frozen training protocol pins `src/underwater_shared_latent.py`,
+     which the runner also calls, so a fix there after the freeze would break the training verify for good.
+3. Take the protected snapshot, freeze the training protocol, train three seeds on Modal and verify the training.
+   - The snapshot moved here from step 4 (2026-12-07), so that it covers the training window. `--collect` of a full run
+     requires it.
+   - The training code had its own independent review before this step.
+4. Run the power pilot on smoke seeds and freeze `protocol.json`.
+5. Make one test run, then `--verify`.
+6. Run the final checks: every unit test, 9.2's verify and the seed scans.
+   - The chained verify back to Stage 7 would run 9.1's deferred final checks for the first time.
+   - It runs only if you want it.
+7. Write the README, then report.
+
+**Estimate:** about 6 h.
+- **Training:** about 45–60 min. Two encoders make it about 1.5–2× FusionNet's 10 min per seed.
+- **Test run:** about 45 min, without the arbiter pipeline.
+
+## 9.3–9.7 designs
 
 Each later study gets its own protocol after the one before it.
-
-**9.2 Shared latent world representation**
-- **Design:** sensor-specific encoders feed one object latent. Decoders output occupancy and each sensor's features.
-- **Tests:**
-  - cross-modal prediction: camera only to sonar features, and the reverse
-  - whether the camera-only and sonar-only encodings of one object agree, against mismatched pairs
-  - on metamers, a single-sensor latent should not separate the pair, but the joint latent should
-- **Controls:** the kit's.
 
 **9.3 Adaptive sensory arbitration**
 - **Design:** trust learned from public signals only, such as cross-sensor consistency and each sensor's
@@ -238,7 +483,8 @@ Each later study gets its own protocol after the one before it.
   - dose–response over revealed pings and frames
   - persistent against regenerative
   - conditions
-  - the known sensor model against a learned forward model (from 9.2 or 9.5)
+  - the known sensor model against a learned forward model: hypothesis-conditioned, from 9.4 or 9.5. 9.2's
+    belief-conditioned decoders feed only the detection step.
 - **Figures,** in both directions: the hypothesis, the predicted against the actual return, and the revised belief.
 
 **9.7 Active multimodal perception**
@@ -247,5 +493,6 @@ Each later study gets its own protocol after the one before it.
 - **Comparisons:** random and fixed policies, and a PRIVILEGED oracle, on belief improvement per action within a budget.
 - **Earlier code:** the 9×9 information-gain code of Stages 4–6 does not transfer, but its designs and metrics do.
 
-**Order:** 9.1 through 9.7 as listed. 9.6 needs 9.4's joint scoring. The learned forward models of 9.2 and 9.5 add a
-secondary variant to 9.6.
+**Order:** 9.1 through 9.7 as listed. 9.6 needs 9.4's joint scoring. A hypothesis-conditioned learned forward model
+from 9.4 or 9.5 adds a secondary variant to 9.6. 9.2's cross-modal decoders add a learned discrepancy to its detection
+step.

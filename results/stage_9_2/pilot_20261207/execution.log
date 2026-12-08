@@ -1,0 +1,12 @@
+[22:07:50] Stage 9.2 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_2/pilot_20261207 (mode=pilot, device=mps, attempt 1)
+[22:09:02] networks, centring means and inputs ready (72 s)
+[22:09:25] evaluated scene 1/24 (22 s)
+[22:10:53] evaluated scene 5/24 (111 s)
+[22:12:19] evaluated scene 9/24 (196 s)
+[22:13:38] evaluated scene 13/24 (276 s)
+[22:15:02] evaluated scene 17/24 (360 s)
+[22:16:25] evaluated scene 21/24 (442 s)
+[22:17:25] evaluated scene 24/24 (503 s)
+[22:17:36] metamers: accepted=True camera 8; sonar 8; double 8
+[22:17:36] evaluation finished in 514 s
+[22:17:38] done: {'L1_camera_to_sonar': 'matched camera predicts the sonar better', 'L2_sonar_to_camera': 'matched sonar predicts the camera better', 'L3_encoding_agreement': 'the trained encodings agree more than the untrained ones', 'L4_camera_metamers': 'undefined', 'L5_sonar_metamers': 'undefined'}; kit accepted True

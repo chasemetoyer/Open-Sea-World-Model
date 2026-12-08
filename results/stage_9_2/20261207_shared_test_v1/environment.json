@@ -1,0 +1,14 @@
+{
+ "python": "3.12.12",
+ "machine": "arm64",
+ "device": "mps",
+ "versions": {
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "matplotlib": "3.11.2",
+  "pillow": "13.0.0"
+ },
+ "frozen_protocol_sha256": "3dc517b10a771184e55f936b86faf5fdd9d53381e1dcc2a66d760fb0add4172e",
+ "attempt": 1,
+ "attempt_note": "attempts after the first restarted a run that wrote no raw metrics"
+}

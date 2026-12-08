@@ -1,0 +1,150 @@
+{
+ "stage": "9.2",
+ "version": 1,
+ "smoke": true,
+ "part": "training: SharedLatentNet (two sensor encoders, one shared recurrent state, occupancy and sensor decoders) on Stage 9.1's training episodes; training and validation episodes only",
+ "experience": "Stage 9.1's training episodes: the Stage 7.7C grammar library seen by the camera and the sonar",
+ "data": {
+  "function": "experiments/stage_9_1_train.py datasets (imported unchanged), with its frozen settings",
+  "train_episodes": 64,
+  "validation_episodes": 16,
+  "check": null,
+  "arrays": [
+   "frames",
+   "masks",
+   "features",
+   "occupancy",
+   "regions",
+   "positions"
+  ],
+  "seeds": [
+   929911,
+   929912
+  ]
+ },
+ "network": {
+  "architecture": "src/underwater_shared_latent.py SharedLatentNet: two PerceptionNet-design encoders (camera RGB and validity mask; sonar mean, max, min and coverage), the mean over present sensors at every scale, one ConvGRU shared state at 8 x 8, the PerceptionNet occupancy decoder with fused skips, a skip-free sensor decoder reading only the shared state (RGB and sonar-feature heads)",
+  "width": 32,
+  "inputs": "FusionNet's packed public inputs (src/underwater_fusion.py pack_tensors, unchanged); presence read from the inputs (all-false mask, zero coverage)"
+ },
+ "presence": {
+  "patterns": [
+   [
+    "both",
+    0.25
+   ],
+   [
+    "camera_only",
+    0.2
+   ],
+   [
+    "sonar_only",
+    0.2
+   ],
+   [
+    "none",
+    0.05
+   ],
+   [
+    "sonar_first",
+    0.1
+   ],
+   [
+    "camera_first",
+    0.1
+   ],
+   [
+    "random_dropout",
+    0.1
+   ]
+  ],
+  "first_counts": [
+   1,
+   3,
+   6
+  ],
+  "random_dropout": 0.25,
+  "seed": 920650,
+  "draw": "one pattern per episode and epoch (training_presence), from SeedSequence([seed, network seed, epoch]), in the order of the batch's sorted episode indices"
+ },
+ "loss": {
+  "terms": [
+   "occupancy",
+   "camera",
+   "sonar"
+  ],
+  "scales": {
+   "occupancy": 0.12648570434061335,
+   "camera": 0.0046274608591930525,
+   "sonar": 0.011210530349821689
+  },
+  "rule": "sum over terms of (mean term / its scale), equal weights fixed in advance. occupancy: binary cross-entropy on every pixel of every frame; camera: squared RGB error on valid pixels of frames where the camera is withheld; sonar: squared feature error on covered pixels of frames where the sonar is withheld",
+  "scales_from": "src/underwater_shared_latent.py loss_scales on the training arrays (the loss of the training-mean predictor of each term)"
+ },
+ "training": {
+  "epochs": 2,
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0 over all steps",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "seeds": [
+   920611,
+   920612
+  ],
+  "function": "src/underwater_shared_latent.py train_shared (the Stage 7.2 train_network recipe with SharedLatentNet, the presence patterns and the shared loss)",
+  "initial_weights": "torch.manual_seed(seed), then the model is built on the CPU; saved in the checkpoint as the seed's L3 null"
+ },
+ "selection": {
+  "rule": "the epoch with the lowest validation objective, averaged over the encodings; a non-finite objective never wins, ties go to the earliest epoch, and training fails if no epoch is finite (src/underwater_shared_latent.py selection_value and selected_epoch)",
+  "encodings": [
+   "both",
+   "camera_only",
+   "sonar_only"
+  ],
+  "box": "Stage 7.7A pixel_categories != 0 at dilation 2 on the true positions (reported box Brier only)",
+  "dilation": 2,
+  "canvas": 20
+ },
+ "compute": {
+  "platform": "Modal",
+  "gpu": "L4",
+  "gpu_name": "NVIDIA L4",
+  "python": "3.12",
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "approved": "by the user on 2026-12-07 (\"Approve, train on Modal\")",
+  "image": "Modal debian_slim, Python 3.12, numpy 2.5.5, torch 2.15.0 (the Mac's versions)",
+  "tf32": false,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "calls": "one per seed (experiments/stage_9_2_modal.py train_remote). Modal retries a call from scratch on any failure, up to twice; each training start is a line in the seed's .attempts file, the report counts them, and the log keeps every attempt. A run name that exists on the volume is refused",
+  "reproducibility": "training is not claimed to be bit-reproducible: not every CUDA backward kernel is deterministic, so a retried call may select different weights. The verify re-scores the selected weights and regenerates the initial weights; it does not retrain",
+  "code": "the inputs staged on the Mac pin the SHA-256 of every src/*.py file and of the Modal script; every Modal call, and every local entrypoint before it launches one, refuses on any difference, and --collect checks the reported hashes",
+  "data": "regenerated on Modal and kept only if every array hashes to the expected digests; otherwise the Mac's arrays, uploaded. The training call re-hashes them, the coverage map and the seed's initial weights before training.",
+  "verify": "on the Mac: the data regenerate (K6), the loss scales reproduce exactly, the initial weights regenerate on the CPU, and the selected weights re-score on MPS within 0.0001 of every recorded validation score"
+ },
+ "recipe_copied_from": {
+  "path": "research/stage_7_2/protocol.json",
+  "sha256": "76d74ceda2823683b534a5ef082769b56020c75659253661c08f6d5b56297247",
+  "keys": [
+   "epochs",
+   "batch_size",
+   "learning_rate",
+   "schedule",
+   "weight_decay",
+   "gradient_clip"
+  ]
+ },
+ "frozen_inputs_sha256": {
+  "results/stage_9_1/20261201_fusion_v1/training/dataset_sha256.json": "3b5dcf857fc8831b035ee2d2962ad1939303200ac8dfb075298ffb6c6f49a528",
+  "research/stage_9_1/training_protocol.json": "80fcbdf25bffa256bf08860b60987f79a304b5eefd0130da883404be811746b8"
+ },
+ "checkpoints": "<run>/training/checkpoints/shared_seed{seed}.pt",
+ "test_data": "none generated by this script",
+ "code_sha256": {
+  "src/underwater_shared_latent.py": "f377452a8ee29fb1012625cfd3f490825b49f8ff71db1ff6f002035994ed0213",
+  "experiments/stage_9_2_train.py": "04360c69f8f8e0bf18f356fc9df7bbd21fd1cd7beebf296fb30c0d4ceb545982",
+  "experiments/stage_9_2_modal.py": "f58e525dc74f2b1e334298f7259835f0cbefee278dff5ecc397316e99c9cf1b5"
+ }
+}

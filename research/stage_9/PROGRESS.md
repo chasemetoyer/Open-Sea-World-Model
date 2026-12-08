@@ -9,7 +9,7 @@ This is a living document, excluded from every Stage 9 protected snapshot.
 | Study | Question | Status |
 |---|---|---|
 | 9.1 | Multimodal fusion baselines | complete: run verified, README written; final checks deferred |
-| 9.2 | Shared latent world representation | designed |
+| 9.2 | Shared latent world representation | complete: run verified, 9.2 final checks run, README written; the chained Stage 7–9.1 checks deferred |
 | 9.3 | Adaptive sensory arbitration | designed |
 | 9.4 | Joint generative imagination | designed |
 | 9.5 | Multimodal future prediction | designed |
@@ -210,3 +210,274 @@ This is a living document, excluded from every Stage 9 protected snapshot.
       Stage 8.5 identifiability critique
   - **Not answered:** the last-k reveals always include the scored frame, so they cannot show evidence accumulating. The
     README proposes first-k reveals on fresh seeds for the next protocol.
+- **2026-12-07: Stage 9.2 started at the user's request** ("we can skip it and start stage 9.2", relayed by the session
+  that started this one). The deferred Stage 7–9.1 final checks stay deferred.
+  - **The detailed design** is in `research/stage_9/ROADMAP.md`, marked proposed and awaiting approval. No code, training
+    or runs yet.
+  - **The model, SharedLatentNet:**
+    - two sensor encoders, fused by the mean over the sensors present
+    - one 8 × 8 recurrent shared state
+    - an occupancy decoder with skips, as in FusionNet
+    - a skip-free decoder for both sensors, reading only the shared state
+  - **Training:** FusionNet's exact episodes. Sensor losses apply only on frames where that sensor is withheld.
+  - **Primaries:**
+    - L1 and L2: cross-modal prediction, matched against partner, in each direction
+    - L3: encoding agreement against an untrained network
+    - L4 and L5: on exact metamers, whether one sensor's prediction of the other flags the member that its own belief
+      disfavours
+  - **A design check** (the advisor) settled six points before writing:
+    - the shared state is the only path between sensors
+    - no loss on present sensors
+    - a stronger null for agreement, with output-level references
+    - a noise floor averaged over fresh noise draws
+    - metamers scored by cross-modal discrepancy
+    - occupancy non-inferiority as a validity check
+  - **A second check** found that L4 and L5 confounded the edited member with object size, because 9.1's metamer edits go
+    one way. The fixes:
+    - two-way edits
+    - controls on the same pairs
+    - pre-registered wording rules
+    - each seed's own untrained weights as its L3 null
+    - the pilot sizes L1–L3 only
+- **2026-12-07: Stage 9.2 approved** ("Approve, train on Modal").
+  - **Amendment:** training may run on Modal GPUs, paid with the user's credits.
+    - Data generation, the test run and every verify stay on the Mac.
+    - The Stage 9 compute rule in the roadmap is updated.
+  - **Before training:** a short Modal probe checks whether the training episodes regenerate there bit for bit.
+    - If they do, they are generated remotely.
+    - If not, the Mac's arrays, which hash to Stage 9.1's stored digests, are uploaded.
+- **2026-12-07: Stage 9.2 implementation, smoke training and the Modal set-up.** Status: implemented and smoke-run;
+  nothing frozen yet.
+  - **Implemented:**
+    - `src/underwater_shared_latent.py`: SharedLatentNet (603,879 parameters; FusionNet has 445,953), the presence
+      patterns, the shared loss, the training loop, the validation scores and the checkpoint record
+    - `src/underwater_shared_latent_kit.py`: the two-way metamer edits, the PRIVILEGED noise floor, the regions and the
+      L3–L5 statistics
+    - `experiments/stage_9_2_train.py` and `experiments/stage_9_2_modal.py`; the metamer set in `experiments/stage_9_2.py`
+    - `tests/test_stage_9_2.py`: 28 tests pass
+  - **K3 is not covered yet.** The tests check K4 (blind outputs bit-identical within each metamer pair) and a leak
+    positive control. The K3 test, which pushes perturbed forbidden latent fields through the real packet → pack →
+    predict path, comes with the runner. An earlier version could not fail (the perturbed latent never reached the
+    model) and was removed.
+  - **Metamer yields** on the feasibility seeds (80 candidates per kind and direction):
+
+    | kind, direction | accepted | mean edit (pixels) |
+    |---|---|---|
+    | camera, erase (9.1's rule) | 29% | 99 |
+    | camera, add (reverse) | 39% | 50 |
+    | sonar, add (9.1's rule) | 98% | 53 |
+    | sonar, erase (reverse) | 38% | 154 |
+    | double, add | 36% | 38 |
+
+    The sonar erasure removes everything behind the object's front shell, so its edits are the largest. The size
+    subgroups of L4 and L5 are there for this.
+  - **Local smoke training** (MPS, one epoch on smoke data): its verify passed (`results/stage_9_2/smoke_train_20261207_a`).
+  - **The Modal probe:**
+    - On Modal's Linux x86 CPUs (Python 3.12.10, numpy 2.5.5, torch 2.15.0+cu132), the 64 probe episodes, the coverage
+      map and every seed's initial weights are bit-identical to the Mac's.
+    - So the full training episodes are generated remotely, and kept only if they hash to Stage 9.1's digests (K6).
+  - **Modal smoke runs:**
+    - smoke b: generation and training, collected as `results/stage_9_2/smoke_train_modal_20261207_b`. Its verify stops at
+      the training-code hash, as expected, because the code changed after it was staged.
+    - Fixed on the way:
+      - remote returns carried torch's version type, which the Modal CLI cannot unpickle; every return now passes
+        through JSON
+      - `modal volume get` of a folder needs a trailing slash and an existing target
+      - a failed collect left a partial results folder, which was deleted
+  - **Loss scales** pinned from the 4,096 training episodes regenerated on the Mac, with K6 holding: occupancy 0.1223,
+    camera 0.00488, sonar 0.01107. The training script holds them at full precision.
+  - **The advisor's pre-freeze check.** Four blocking points, all adopted:
+    1. Nothing checked that Modal ran the staged code. Now:
+       - the staged inputs pin the SHA-256 of every `src/*.py` file and of the Modal script
+       - every remote call, and every local entrypoint before it launches one, refuses on any difference
+       - `--collect` checks the hashes in every report
+    2. `--collect` now reads the per-seed reports written on the volume, not the Mac client's report of a detached run.
+    3. The GPU → Mac replay had never been measured. On the smoke c checkpoint it is 5.9 × 10⁻⁷, on MPS and on the CPU
+       alike, far under the 10⁻⁴ tolerance. The tolerance stays.
+    4. The protected snapshot is taken before the full training. It moves from step 4 to step 2 of the roadmap's order
+       of work.
+    - **Not claimed:** bit-reproducible training. The protocol's compute block says so, and each report counts its
+      attempts. Measured on the smoke data: two identical training calls on the L4 gave bit-identical weights.
+  - **Smoke c**, with the code then final: the probe matched all 53 code pins, the remote generation was identical, and
+    both training calls passed. Its collect failed: the new `modal/` folder was never created. That is fixed, so a last
+    smoke (d) runs on the final code.
+- **2026-12-07: the training code's independent review, and smoke d.** Status: the training path is final and
+  smoke-verified on Modal; nothing frozen yet.
+  - **The review** (a separately briefed agent) found nothing that would make the trained networks or the epoch
+    selection wrong while the numbers stay finite. Its findings, all adopted:
+    1. **NaN handling.** A NaN validation objective in the first epoch would have locked the selection there (a
+       comparison with NaN is false), and the verify's `max` skipped a NaN difference. Now a non-finite objective
+       counts as +inf and never wins, training fails if no epoch is finite, and the verify requires every score to be
+       finite.
+    2. **The record.** The training environment file described the Mac, which only collected the record, as the
+       training device. It now records each seed's Modal environment and labels the Mac as the collector. The retry
+       wording said "if preempted"; Modal retries a call on any failure, up to twice.
+    3. **Attempts and checks.** The train entrypoint refuses a run name that already exists on the volume. The attempts
+       line is written after the data, coverage-map and initial-weight checks. Each training call checks the seed's
+       initial weights against the Mac's before and after training. The report carries the checkpoint's SHA-256 and
+       the selected weights' digest.
+    4. **Cross-checks.** `--collect` checks everything before writing anything: the code pins, the probe, and each seed's
+       report, attempts file and checkpoint against the staged inputs and against each other, including the selection
+       replayed from the checkpoint's own history. The verify replays the selection and checks the history file and the
+       Modal reports against the checkpoints.
+    5. **The GPU check** is equality with the device name (it was a substring match), and the protocol's compute block
+       must equal the Modal script's.
+    6. **Smoke training** now runs two networks for two epochs, so the selection and the multi-seed paths are exercised.
+  - **Tests:** 36 pass in one run. New among them:
+    - the runner's wiring tests, run for the first time: three for K3 (network outputs ignore every forbidden field; a
+      leaky packing is caught; the PRIVILEGED floor does read the latent) and two for the partner and cross-scene
+      mappings
+    - three tests of the selection rules
+  - **Smoke d**, on the final code:
+    - the probe matched the Mac (episodes, coverage map, initial weights) and the remote generation was identical
+    - both networks trained on the L4 at the first attempt, were collected, and verified on the Mac: replay difference
+      3.1 × 10⁻⁷ against the 10⁻⁴ tolerance
+    - the train entrypoint refused the existing run name
+    - four tampered copies of the record were each refused by `--collect` before anything was written: an extra
+      attempts line, a report's selected epoch, a swapped checkpoint, and another GPU name
+  - **Loss scales** recomputed from the regenerated training episodes: exactly equal to the pinned values.
+  - **The runner's smoke evaluation** (2 scenes, on the local smoke network) ran end to end and the kit's acceptance
+    held. Every primary is undefined at that size, as expected.
+  - An independent review of the evaluation runner and kit is under way.
+  - **The advisor's check before the freeze:**
+    - **Hold the freeze until the evaluation review is in.** The frozen training protocol hashes
+      `src/underwater_shared_latent.py`, which the runner also calls (`predict_shared`, `load_shared`, `presence`). A
+      fix there after the freeze would break the training verify for good.
+    - **Detached runs.** Modal's client warned that a detached run keeps alive only the last function the local
+      entrypoint triggered if the Mac disconnects. The full training takes about 15–20 minutes, and the entrypoint
+      spawned the three seeds itself, so a sleeping Mac could have killed two of them. The entrypoint now makes one
+      call, `train_all_remote`, which spawns and awaits every seed's training call. It is not retried, so no seed is
+      ever trained by two calls at once. A last smoke (e) checks this by killing the local client mid-run.
+- **2026-12-07: the evaluation runner's independent review, adopted before any freeze.** Status: the runner and kit
+  are final pending smoke e; nothing frozen yet.
+  - **The review** (a separately briefed agent). Its findings, all adopted:
+    1. **Blocking: the replay check had a NaN hole.** `--verify` took the largest relative difference with `max`, which
+       a NaN skips, and it compared undefined entries only by position. A replay that turned a number into NaN, or one
+       NaN-producing scene, could pass. Now every replayed array must keep its shape, its set of undefined entries and
+       their values, and the final check fails unless the difference is a number within the tolerance.
+    2. **L3's trial could not see shape.** The partners share their trajectory and every draw, so in the roadmap's
+       per-anchor trial the state they share can decide the outcome: one partner wins and the other loses, and the
+       share sits near 0.5 whatever the encoders learned. L3 now uses a pair-level trial: is the true matching of the
+       two partners more similar in total than the swapped one? It is computed as the sign of the inner product of the
+       two sensors' partner differences, so what the partners share cancels. The per-anchor trial stays as a
+       secondary, and every agreement reference is reported in both forms. A dated amendment under the roadmap's L3
+       row records this; the row itself is unchanged.
+    3. **Partner pairs that are exact metamers for one sensor.** Such a pair carries no shape evidence for L1–L3. The
+       run now records, per sequence, whether the partner's sonar or camera inputs are bit-identical at the nominal
+       pair. It reports the shares, and L1–L3 on the informative pairs (both inputs differ) as secondaries.
+    4. **The pilot's floors depended on the trained model** (2% of the no-input rung). They are now a share of a
+       model-free constant predictor's error: each channel's mean of the actual observations in the region over the
+       pilot scenes. It is labelled evaluator-only, because its pixels are the scored region. The share was 2% at
+       first and became 0.1% before the pilot (see the training entry below).
+    5. **L4 and L5 are undefined if the kit fails** K1 or K4 for that kind of pair. A shortfall of pairs counts as a K1
+       failure.
+    6. **K3 gaps.** New tests: the range bands are never read by a network (with a leaky positive control), and the
+       metamer path reads only the public fields of a rendered member (with a leaky positive control).
+    7. **The validity check** is now undefined, not failed, when an interval is undefined.
+    8. **Labels and smaller fixes:**
+       - PRIVILEGED outputs carry the label in their names (`floor_PRIVILEGED`, `gap_closed_share_PRIVILEGED`), and so
+         does the figure
+       - the detector's bootstrap uses every replicate, and its paired share skips undefined entries
+       - the kit's acceptance record holds shares, not counts
+       - the test run checks the pilot's artifacts against its manifest
+       - the pilot record gives each candidate's projected minutes and whether it meets the precision rule, and flags a
+         cap that no candidate fits
+  - **Tests:** 46 pass in one run. New among them:
+    - L3's pair trial: a positive control where a large state shared by both partners splits every per-anchor pair
+      (one partner wins, one loses) while every pair-level trial is won; agreement with the definition on cosine and
+      on negative-MSD similarities; an exact tie when one sensor's inputs are identical; NaN never counted as a loss
+    - the summary helpers: undefined trials and masks, the constant predictor, the replay check, the pilot rule
+    - the two K3 tests above
+  - **Smoke evaluation (b),** 2 scenes on the local smoke network, then its `--verify`: kit accepted, replay difference
+    0.0. Recomputed by hand from the raw metrics, L3 (pair-level), its per-anchor secondary, the informative-pair L3
+    and both constant predictors equal the summary's values. A quarter of the partner sequences in these smoke scenes
+    had bit-identical sonar inputs, and their pair trials tie at exactly 0.5 for both the trained and the untrained
+    weights. Every primary is undefined at 2 scenes, as expected; nothing is interpreted.
+- **2026-12-07: smoke e, the last smoke before the freeze.** Status: the training and evaluation code are final.
+  - **Staged fresh** with the current code pins (the kit edit changed them). The probe matched the Mac (episodes,
+    coverage map, initial weights), and the remote generation was identical.
+  - **The kill test** for detached runs:
+    - The local client was killed (SIGKILL) the moment the first seed's "attempt 1 on NVIDIA L4" line arrived. By then
+      `train_all_remote` had been triggered.
+    - Both seeds' "done" lines were stamped 5.5 and 6.5 s after the kill. Both checkpoints and reports were committed
+      to the volume, each seed with one attempt.
+    - `--collect` assembled the record with no local client report, which is the path a sleeping Mac would leave.
+      `--verify` passed: validation replay 3.1 × 10⁻⁷ against the 10⁻⁴ tolerance.
+  - **Smoke evaluation (c)** on smoke e's two networks, so the multi-network path ran: kit accepted, `--verify` replay
+    difference 0.0, and the hand check from the raw metrics matched the summary. About 19 s per scene with two
+    networks. Every primary is undefined at 2 scenes; nothing is interpreted.
+  - The runner now points its smoke mode at smoke e. Smoke evaluations a and b no longer verify, by design: their
+    settings pin the runner's earlier hash.
+- **2026-12-07: the protected snapshot, the training freeze and the training.** Status: the three SharedLatentNet
+  networks are trained on Modal and verified on the Mac.
+  - **Snapshot:** `protected_sha256_before_stage_9_2.json`, 2,596 files of Stages 7 to 9.1. It leaves out this
+    roadmap, this log and every 9.2 file.
+  - **The training protocol** was frozen at 21:32 EST (sha256 `8bf95f23…`). The staged settings equal it, and the probe
+    on the full inputs matched the Mac (episodes, coverage map, initial weights).
+  - **The remote generation differed from the Mac's,** in the sonar arrays only. The camera frames and masks, the
+    conditions and the positions were identical, as were the probe's episodes and every smoke set.
+    - A likely cause is platform floating point in the sonar renderer (Linux x86_64 against the Mac's arm64): rare
+      last-bit differences that change a stored value only occasionally. This was not investigated further, because
+      the protocol does not depend on it.
+    - As the frozen protocol prescribes, the Modal copy was discarded. The Mac's arrays were exported, hashed to Stage
+      9.1's digests and uploaded (5.7 GB). Each training call re-hashed them against the same digests before training.
+  - **Training:** three seeds in parallel on NVIDIA L4s, about 12.5 minutes, each at its first attempt, with TF32 off
+    and cuDNN deterministic. The Mac client stayed connected throughout. Selected epochs: 14, 15 and 15 of 15, so the
+    validation objective was still falling at the end of the fixed recipe. The recipe stays as frozen.
+  - **The training verify on the Mac passed:**
+    - the data regenerated and are Stage 9.1's (K6)
+    - the loss scales reproduced exactly, the initial weights regenerated on the CPU, and the selection replayed
+    - the Modal reports agree with the checkpoints
+    - the selected weights re-score on MPS within 9.6 × 10⁻⁹ of every recorded validation score (tolerance 10⁻⁴)
+    - all 2,596 protected files are unchanged
+  - **The runner's last changes before the pilot,** which pins its hash:
+    - `training_run` is now compared between the pilot and the test run, like every other non-mode field
+    - the L1 and L2 pilot floors dropped from 2% to 0.1% of the constant predictor's error. A floor that is large
+      against the effects would pick the smallest scene count exactly when the effects are smallest; with a small one,
+      a pilot without a clear effect falls through to the largest count within the cap
+    - the pilot folder is named for the day it ran
+    - the report prints three significant figures (L1 and L2 effects are small in absolute terms) and adds the
+      agreement references and the detector
+    - a pilot-mode build and a test-mode build with a stub pilot record differ only in the mode fields
+- **2026-12-07: the power pilot and the protocol freeze.** Status: `protocol.json` is frozen; the single test run is
+  next.
+  - **The pilot** (`results/stage_9_2/pilot_20261207`, 22:07–22:17 EST, pilot smoke seeds, MPS): 24 scenes and 8
+    metamer pairs per kind, at 21.0 s per scene, so every candidate fits the cap. L1–L3 meet the precision rule at
+    every candidate, and the rule gives the smallest: 48 test scenes. L4 and L5 are undefined at 8 pairs, by design.
+  - **Its verify passed:** 14 artifacts, the summary rebuilds, all 24 scenes' data regenerate, the two-scene replay
+    differs by 0.0, the metamers regenerate and the kit is accepted, and the 2,596 protected files are unchanged.
+  - **The advisor's check before the freeze:**
+    - the 9.2 unit tests, rerun with the pilot on disk: 46 pass
+    - the metamer budget: up to 4,000 candidates per kind and direction; at the pilot's acceptance shares, 64 pairs
+      per kind need at most about 230
+    - two pilot observations are recorded in `PROTOCOL.md` before any test data existed. The validity check is expected
+      to fail at every candidate size, so a failure reads "not shown non-inferior", never "inferior". The metamer
+      controls flagged as often as the blind encoding. Neither changed a rule.
+  - **Frozen:** `research/stage_9_2/protocol.json` at 22:24:49 EST (sha256 `3dc517b1…`). `PROTOCOL.md` was written
+    right after it and before the test run (sha256 `a8ed51fa…`).
+- **2026-12-07: the single test run.** `results/stage_9_2/20261207_shared_test_v1`, 22:25–22:45 EST on the Mac (MPS):
+  48 scenes and 64 metamer pairs per kind, kit accepted. The SHA-256 of its `artifact_sha256.json`, recorded right after
+  the run: `f15e3614…`. Its `--verify` is next.
+- **2026-12-07: the test run's verify, the results, the final checks and the README.** Status: Stage 9.2 is complete.
+  - **The verify passed:** 13 artifacts, the summary rebuilds, all 48 scenes' data regenerate bit for bit, the
+    two-scene replay differs by 0.0, the metamers regenerate, the kit is accepted, the verdicts are the same, and the
+    2,596 protected files are unchanged.
+  - **The primaries** (SharedLatentNet at the nominal pair; all five decided):
+    - L1, camera → sonar, matched − partner camera on the acoustic footprint: −0.00522 [−0.00604, −0.00451]
+    - L2, sonar → camera, matched − partner sonar on camera-valid box pixels: −0.00785 [−0.00862, −0.00716]
+    - L3, trained − untrained pair-level agreement of the shared state: +0.374 [0.342, 0.407]
+    - L4, camera metamers: +0.297 [0.203, 0.391], but the pre-registered qualifiers leave it not separable from
+      object size
+    - L5, sonar metamers: +0.344 [0.250, 0.422]; by the qualifiers it flags the edited member, and not by object size
+      alone
+  - **The validity check holds:** occupancy is non-inferior to FusionNet's with both sensors, camera only and sonar
+    only. The pilot's projection that it would fail, recorded in `PROTOCOL.md`, was wrong.
+  - **Secondaries worth carrying forward:**
+    - decoded occupancy from separately formed beliefs matches recordings as well as the shared state does
+    - the shared state carries camera evidence forward over frames but not sonar evidence (first-k reveals)
+    - the mismatch detector is weak (AUROC 0.70 and 0.62)
+  - **The final checks** (`research/stage_9_2/final_checks.log`, with `--skip-earlier`) pass: the 46 unit tests and
+    the training, pilot and test verifies, with the 2,596 protected files unchanged. The chained Stage 7–9.1 checks
+    stay deferred.
+  - **Written:** `research/stage_9_2/README.md`, with the claims table. ROADMAP and this log are updated. The seed
+    checks were rerun after these documents were written.

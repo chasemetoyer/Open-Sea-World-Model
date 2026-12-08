@@ -1,0 +1,41 @@
+earlier stages skipped (--skip-earlier): Stages 7.1-9.1 were not re-verified in this run
+unit tests 9.2 exit=0 (92 s)
+verify 9.2 training (results/stage_9_2/20261207_shared_v1) exit=0 (341 s)
+verify 9.2 pilot (results/stage_9_2/pilot_20261207) exit=0 (161 s)
+verify 9.2 (results/stage_9_2/20261207_shared_test_v1) exit=0 (268 s)
+end Mon Dec  7 23:05:08 EST 2026
+Ran 46 tests in 91.168s
+OK
+ "training_artifacts_verified": 14,
+ "experience_identical_to_stage_9_1": true,
+ "selection_replayed": true,
+ "modal_reports_agree": true,
+ "validation_replay_max_difference": 9.552817870073227e-09,
+  "verified_files": 2596,
+  "changed_files": []
+ "artifacts_verified": 14,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 24,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+  "L1_camera_to_sonar": "matched camera predicts the sonar better",
+  "L2_sonar_to_camera": "matched sonar predicts the camera better",
+  "L3_encoding_agreement": "the trained encodings agree more than the untrained ones",
+  "L4_camera_metamers": "undefined",
+  "L5_sonar_metamers": "undefined"
+  "verified_files": 2596,
+  "changed_files": []
+ "artifacts_verified": 13,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 48,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+  "L1_camera_to_sonar": "matched camera predicts the sonar better",
+  "L2_sonar_to_camera": "matched sonar predicts the camera better",
+  "L3_encoding_agreement": "the trained encodings agree more than the untrained ones",
+  "L4_camera_metamers": "flags the member its own belief disfavours",
+  "L5_sonar_metamers": "flags the member its own belief disfavours"
+  "verified_files": 2596,
+  "changed_files": []

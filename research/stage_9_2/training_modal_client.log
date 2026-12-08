@@ -1,0 +1,83 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/chasemetoyer/Desktop/Open-Sea-World-Model/experiments/stage_9_2_modal
+│   .py
+├── ✓ Uploaded /Users/chasemetoyer/Desktop/Open-Sea-World-Model/src
+├── ✓ Created Function generate_remote.
+├── ✓ Created Function probe_remote.
+├── ✓ Created Function train_remote.
+├── ✓ Created Function staged_remote.
+└── ✓ Created Function train_all_remote.
+[02:48:05] seed 920612 attempt 1 on NVIDIA L4 (torch 2.15.0+cu132, CUDA 13.2); arrays, coverage map and initial weights checked (27 s)
+[02:48:18] seed 920611 attempt 1 on NVIDIA L4 (torch 2.15.0+cu132, CUDA 13.2); arrays, coverage map and initial weights checked (40 s)
+[02:48:18] seed 920613 attempt 1 on NVIDIA L4 (torch 2.15.0+cu132, CUDA 13.2); arrays, coverage map and initial weights checked (40 s)
+[02:48:51] shared seed 920612 epoch 1: train 3.05040 validation objective 0.57775 (both 0.08489 camera only 0.81896 sonar only 0.82941); box Brier both 0.02052
+[02:49:07] shared seed 920611 epoch 1: train 2.95049 validation objective 0.59069 (both 0.08085 camera only 0.80101 sonar only 0.89022); box Brier both 0.01925
+[02:49:09] shared seed 920613 epoch 1: train 3.17795 validation objective 0.55514 (both 0.07870 camera only 0.80469 sonar only 0.78203); box Brier both 0.01896
+[02:49:34] shared seed 920612 epoch 2: train 1.45393 validation objective 0.51885 (both 0.07173 camera only 0.73159 sonar only 0.75323); box Brier both 0.01823
+[02:49:51] shared seed 920611 epoch 2: train 1.38135 validation objective 0.51725 (both 0.06364 camera only 0.74157 sonar only 0.74655); box Brier both 0.01612
+[02:49:55] shared seed 920613 epoch 2: train 1.41629 validation objective 0.51795 (both 0.06442 camera only 0.73932 sonar only 0.75011); box Brier both 0.01652
+[02:50:16] shared seed 920612 epoch 3: train 1.32782 validation objective 0.50017 (both 0.05959 camera only 0.70429 sonar only 0.73663); box Brier both 0.01530
+[02:50:36] shared seed 920611 epoch 3: train 1.34693 validation objective 0.48974 (both 0.05769 camera only 0.67865 sonar only 0.73288); box Brier both 0.01482
+[02:50:40] shared seed 920613 epoch 3: train 1.34165 validation objective 0.49599 (both 0.06113 camera only 0.68261 sonar only 0.74424); box Brier both 0.01585
+[02:50:59] shared seed 920612 epoch 4: train 1.30009 validation objective 0.48007 (both 0.05478 camera only 0.66651 sonar only 0.71893); box Brier both 0.01407
+[02:51:20] shared seed 920611 epoch 4: train 1.31943 validation objective 0.48452 (both 0.05772 camera only 0.66406 sonar only 0.73178); box Brier both 0.01479
+[02:51:26] shared seed 920613 epoch 4: train 1.29396 validation objective 0.51046 (both 0.05594 camera only 0.70306 sonar only 0.77237); box Brier both 0.01441
+[02:51:42] shared seed 920612 epoch 5: train 1.24797 validation objective 0.46892 (both 0.05141 camera only 0.64436 sonar only 0.71098); box Brier both 0.01311
+[02:52:05] shared seed 920611 epoch 5: train 1.26276 validation objective 0.46888 (both 0.05251 camera only 0.64690 sonar only 0.70724); box Brier both 0.01364
+[02:52:12] shared seed 920613 epoch 5: train 1.25008 validation objective 0.48111 (both 0.05213 camera only 0.66127 sonar only 0.72993); box Brier both 0.01355
+[02:52:25] shared seed 920612 epoch 6: train 1.21807 validation objective 0.46854 (both 0.05046 camera only 0.64221 sonar only 0.71295); box Brier both 0.01304
+[02:52:50] shared seed 920611 epoch 6: train 1.24762 validation objective 0.46460 (both 0.05049 camera only 0.63740 sonar only 0.70589); box Brier both 0.01307
+[02:52:57] shared seed 920613 epoch 6: train 1.20905 validation objective 0.46700 (both 0.04873 camera only 0.64296 sonar only 0.70932); box Brier both 0.01269
+[02:53:08] shared seed 920612 epoch 7: train 1.25139 validation objective 0.46174 (both 0.04870 camera only 0.63451 sonar only 0.70201); box Brier both 0.01258
+[02:53:35] shared seed 920611 epoch 7: train 1.26185 validation objective 0.46661 (both 0.04935 camera only 0.63801 sonar only 0.71248); box Brier both 0.01283
+[02:53:43] shared seed 920613 epoch 7: train 1.19159 validation objective 0.46059 (both 0.04694 camera only 0.63129 sonar only 0.70356); box Brier both 0.01224
+[02:53:51] shared seed 920612 epoch 8: train 1.22621 validation objective 0.45927 (both 0.04761 camera only 0.62872 sonar only 0.70147); box Brier both 0.01239
+[02:54:19] shared seed 920611 epoch 8: train 1.20970 validation objective 0.45441 (both 0.04606 camera only 0.62794 sonar only 0.68923); box Brier both 0.01207
+[02:54:28] shared seed 920613 epoch 8: train 1.20551 validation objective 0.45846 (both 0.04575 camera only 0.62020 sonar only 0.70944); box Brier both 0.01193
+[02:54:35] shared seed 920612 epoch 9: train 1.19217 validation objective 0.45656 (both 0.04815 camera only 0.61929 sonar only 0.70225); box Brier both 0.01253
+[02:55:04] shared seed 920611 epoch 9: train 1.19410 validation objective 0.45441 (both 0.04630 camera only 0.62254 sonar only 0.69439); box Brier both 0.01218
+[02:55:14] shared seed 920613 epoch 9: train 1.21878 validation objective 0.45374 (both 0.04452 camera only 0.62359 sonar only 0.69312); box Brier both 0.01162
+[02:55:18] shared seed 920612 epoch 10: train 1.18082 validation objective 0.45220 (both 0.04507 camera only 0.62094 sonar only 0.69058); box Brier both 0.01180
+[02:55:49] shared seed 920611 epoch 10: train 1.17562 validation objective 0.44713 (both 0.04504 camera only 0.61105 sonar only 0.68531); box Brier both 0.01170
+[02:56:00] shared seed 920613 epoch 10: train 1.18940 validation objective 0.45001 (both 0.04484 camera only 0.61165 sonar only 0.69355); box Brier both 0.01170
+[02:56:01] shared seed 920612 epoch 11: train 1.19015 validation objective 0.44928 (both 0.04434 camera only 0.61313 sonar only 0.69036); box Brier both 0.01163
+[02:56:34] shared seed 920611 epoch 11: train 1.19491 validation objective 0.44495 (both 0.04417 camera only 0.60637 sonar only 0.68432); box Brier both 0.01153
+[02:56:44] shared seed 920612 epoch 12: train 1.17387 validation objective 0.44670 (both 0.04366 camera only 0.61189 sonar only 0.68456); box Brier both 0.01146
+[02:56:46] shared seed 920613 epoch 11: train 1.14905 validation objective 0.44824 (both 0.04346 camera only 0.60963 sonar only 0.69163); box Brier both 0.01137
+[02:57:18] shared seed 920611 epoch 12: train 1.17948 validation objective 0.44365 (both 0.04318 camera only 0.60592 sonar only 0.68185); box Brier both 0.01134
+[02:57:27] shared seed 920612 epoch 13: train 1.14083 validation objective 0.44410 (both 0.04316 camera only 0.60885 sonar only 0.68029); box Brier both 0.01130
+[02:57:31] shared seed 920613 epoch 12: train 1.15144 validation objective 0.44630 (both 0.04311 camera only 0.60441 sonar only 0.69139); box Brier both 0.01126
+[02:58:03] shared seed 920611 epoch 13: train 1.16597 validation objective 0.44277 (both 0.04337 camera only 0.60437 sonar only 0.68058); box Brier both 0.01136
+[02:58:10] shared seed 920612 epoch 14: train 1.15344 validation objective 0.44315 (both 0.04331 camera only 0.60494 sonar only 0.68120); box Brier both 0.01132
+[02:58:17] shared seed 920613 epoch 13: train 1.12089 validation objective 0.44561 (both 0.04324 camera only 0.60407 sonar only 0.68952); box Brier both 0.01129
+[02:58:48] shared seed 920611 epoch 14: train 1.15810 validation objective 0.44093 (both 0.04317 camera only 0.60097 sonar only 0.67866); box Brier both 0.01130
+[02:58:53] shared seed 920612 epoch 15: train 1.17309 validation objective 0.44311 (both 0.04323 camera only 0.60432 sonar only 0.68178); box Brier both 0.01130
+[02:58:54] seed 920612 done: selected epoch 15 (676 s)
+[02:59:02] shared seed 920613 epoch 14: train 1.13110 validation objective 0.44528 (both 0.04274 camera only 0.60515 sonar only 0.68794); box Brier both 0.01117
+[02:59:33] shared seed 920611 epoch 15: train 1.15972 validation objective 0.44109 (both 0.04321 camera only 0.60062 sonar only 0.67946); box Brier both 0.01131
+[02:59:33] seed 920611 done: selected epoch 14 (714 s)
+[02:59:48] shared seed 920613 epoch 15: train 1.13605 validation objective 0.44371 (both 0.04284 camera only 0.60330 sonar only 0.68498); box Brier both 0.01119
+[02:59:48] seed 920613 done: selected epoch 15 (730 s)
+[
+ {
+  "seed": 920611,
+  "selected_epoch": 14,
+  "seconds": 714.4177141189575,
+  "data_identical": true
+ },
+ {
+  "seed": 920612,
+  "selected_epoch": 15,
+  "seconds": 675.6568424701691,
+  "data_identical": true
+ },
+ {
+  "seed": 920613,
+  "selected_epoch": 15,
+  "seconds": 729.745772600174,
+  "data_identical": true
+ }
+]
+[modal-client] 2026-12-07T22:00:01-0500 Timed out waiting for final app logs.

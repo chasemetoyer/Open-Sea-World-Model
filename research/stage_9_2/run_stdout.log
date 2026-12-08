@@ -1,0 +1,19 @@
+[22:25:22] Stage 9.2 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_2/20261207_shared_test_v1 (mode=test, device=mps, attempt 1)
+[22:26:38] networks, centring means and inputs ready (76 s)
+[22:27:00] evaluated scene 1/48 (22 s)
+[22:28:42] evaluated scene 5/48 (124 s)
+[22:30:12] evaluated scene 9/48 (214 s)
+[22:31:36] evaluated scene 13/48 (298 s)
+[22:33:00] evaluated scene 17/48 (382 s)
+[22:34:23] evaluated scene 21/48 (465 s)
+[22:35:46] evaluated scene 25/48 (547 s)
+[22:37:11] evaluated scene 29/48 (633 s)
+[22:38:35] evaluated scene 33/48 (717 s)
+[22:39:57] evaluated scene 37/48 (799 s)
+[22:41:29] evaluated scene 41/48 (891 s)
+[22:42:55] evaluated scene 45/48 (977 s)
+[22:43:57] evaluated scene 48/48 (1039 s)
+[22:45:22] metamers: accepted=True camera 64; sonar 64; double 64
+[22:45:22] evaluation finished in 1124 s
+Bad value in file '/Users/chasemetoyer/.matplotlib/matplotlibrc', line 1 ('backend : inline'): Key backend: 'inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']
+[22:45:25] done: {'L1_camera_to_sonar': 'matched camera predicts the sonar better', 'L2_sonar_to_camera': 'matched sonar predicts the camera better', 'L3_encoding_agreement': 'the trained encodings agree more than the untrained ones', 'L4_camera_metamers': 'flags the member its own belief disfavours', 'L5_sonar_metamers': 'flags the member its own belief disfavours'}; kit accepted True

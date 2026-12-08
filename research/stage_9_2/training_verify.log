@@ -1,0 +1,17 @@
+{
+ "training_artifacts_verified": 14,
+ "data_regenerated": true,
+ "experience_identical_to_stage_9_1": true,
+ "training_code_unchanged": true,
+ "loss_scales_reproduced": true,
+ "initial_weights_regenerated": true,
+ "selection_replayed": true,
+ "modal_reports_agree": true,
+ "validation_replay_max_difference": 9.552817870073227e-09,
+ "validation_tolerance": 0.0001,
+ "replay_device": "mps",
+ "protected": {
+  "verified_files": 2596,
+  "changed_files": []
+ }
+}

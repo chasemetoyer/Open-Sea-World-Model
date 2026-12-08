@@ -1,0 +1,62 @@
+..............................................
+----------------------------------------------------------------------
+Ran 46 tests in 91.168s
+
+OK
+{
+ "training_artifacts_verified": 14,
+ "data_regenerated": true,
+ "experience_identical_to_stage_9_1": true,
+ "training_code_unchanged": true,
+ "loss_scales_reproduced": true,
+ "initial_weights_regenerated": true,
+ "selection_replayed": true,
+ "modal_reports_agree": true,
+ "validation_replay_max_difference": 9.552817870073227e-09,
+ "validation_tolerance": 0.0001,
+ "replay_device": "mps",
+ "protected": {
+  "verified_files": 2596,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 14,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 24,
+ "replay_scenes": 2,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "L1_camera_to_sonar": "matched camera predicts the sonar better",
+  "L2_sonar_to_camera": "matched sonar predicts the camera better",
+  "L3_encoding_agreement": "the trained encodings agree more than the untrained ones",
+  "L4_camera_metamers": "undefined",
+  "L5_sonar_metamers": "undefined"
+ },
+ "protected": {
+  "verified_files": 2596,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 13,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 48,
+ "replay_scenes": 2,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "L1_camera_to_sonar": "matched camera predicts the sonar better",
+  "L2_sonar_to_camera": "matched sonar predicts the camera better",
+  "L3_encoding_agreement": "the trained encodings agree more than the untrained ones",
+  "L4_camera_metamers": "flags the member its own belief disfavours",
+  "L5_sonar_metamers": "flags the member its own belief disfavours"
+ },
+ "protected": {
+  "verified_files": 2596,
+  "changed_files": []
+ }
+}

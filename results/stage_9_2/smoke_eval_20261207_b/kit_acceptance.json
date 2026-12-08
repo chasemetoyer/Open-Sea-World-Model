@@ -1,0 +1,55 @@
+{
+ "camera": {
+  "camera_0": {
+   "acceptance_share": 0.6666666666666666,
+   "rejection_shares": {
+    "edit too small": 0.3333333333333333
+   }
+  },
+  "camera_1": {
+   "acceptance_share": 0.3333333333333333,
+   "rejection_shares": {
+    "edit too small": 0.6666666666666666
+   }
+  },
+  "pairs": 4,
+  "K1_all_identical": true,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": 1.0,
+  "K4_blind_outputs_identical": true,
+  "edit_pixels_mean": 44.75
+ },
+ "sonar": {
+  "sonar_0": {
+   "acceptance_share": 1.0,
+   "rejection_shares": {}
+  },
+  "sonar_1": {
+   "acceptance_share": 0.4,
+   "rejection_shares": {
+    "edited shape too small": 0.6
+   }
+  },
+  "pairs": 4,
+  "K1_all_identical": true,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": 1.0,
+  "K4_blind_outputs_identical": true,
+  "edit_pixels_mean": 126.0
+ },
+ "double": {
+  "double_0": {
+   "acceptance_share": 0.3333333333333333,
+   "rejection_shares": {
+    "edit too small": 0.6666666666666666
+   }
+  },
+  "pairs": 4,
+  "K1_all_identical": true,
+  "K1_identical_share": 1.0,
+  "K2_other_sensor_differs_share": null,
+  "K4_blind_outputs_identical": true,
+  "edit_pixels_mean": 26.0
+ },
+ "accepted": true
+}

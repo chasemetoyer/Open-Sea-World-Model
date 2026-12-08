@@ -1,0 +1,13 @@
+{
+ "checkpoints/shared_seed920611.pt": "27176b722725672cc95a900db1174fdc89db8e3995d52a29c9a5bee4af4ac449",
+ "checkpoints/shared_seed920612.pt": "5a28cf1b0aeeee0bb55a04251bb635745492248a19144deeef4659380b5ff935",
+ "dataset_sha256.json": "417c360480a3764b4dec9c3cd2d8a3712e4a31e35cbc7729082a3d52209c4149",
+ "modal/code_sha256.json": "efd01ffb2b4be745e800ac19d83a0cdc4b6c36f0da9cb3b31fd4f9dacd9f072f",
+ "modal/shared_seed920611.attempts": "00deaf0bf43b51916d41b45664a40391dcf8a4b55d85af38a30da63fe4b4eec1",
+ "modal/shared_seed920611.json": "181298e6e7b5f0d16d0d722b3ca1047e200dd2c540eaaf352e985c7122f13ed9",
+ "modal/shared_seed920612.attempts": "00deaf0bf43b51916d41b45664a40391dcf8a4b55d85af38a30da63fe4b4eec1",
+ "modal/shared_seed920612.json": "c884b8f369cb9a2b353cdadaf64633b1c455e1ab6ffb0e997a95c32da679b780",
+ "training_environment.json": "e1347cfe47a5619c611d66428cacdb1eb3aae35906b0c0facd0fd2936424588c",
+ "training_history.json": "7b4222e217a50790aebc7890d0fab09726e9b7084e7fe5d44857afa4e8429dde",
+ "training_protocol_used.json": "f884482c8c40d7082c052793373b14070cb1089770c6b8d2eaedadb71a0e4e27"
+}

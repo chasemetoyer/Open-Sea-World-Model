@@ -1,0 +1,7 @@
+[20:24:34] Stage 9.2 evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_2/smoke_eval_20261207_a (mode=smoke, device=mps, attempt 1)
+[20:24:50] networks, centring means and inputs ready (15 s)
+[20:25:06] evaluated scene 1/2 (16 s)
+[20:25:22] evaluated scene 2/2 (32 s)
+[20:25:28] metamers: accepted=True camera 4; sonar 4; double 4
+[20:25:28] evaluation finished in 38 s
+[20:25:28] done: {'L1_camera_to_sonar': 'undefined', 'L2_sonar_to_camera': 'undefined', 'L3_encoding_agreement': 'undefined', 'L4_camera_metamers': 'undefined', 'L5_sonar_metamers': 'undefined'}; kit accepted True

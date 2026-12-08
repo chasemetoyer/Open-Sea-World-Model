@@ -1,0 +1,387 @@
+{
+ "stage": "9.2",
+ "version": 1,
+ "mode": "smoke",
+ "smoke": true,
+ "question": "Does one shared latent state, fed by either sensor, carry scene-specific information that predicts the other sensor's observations, and do the two sensors' encodings of the same object agree?",
+ "acoustic_environment": {
+  "version": "8.1",
+  "module": "src/underwater_sonar.py",
+  "approximation_level": "physically motivated 2D approximation; NOT a calibrated acoustic simulator (no measured beam pattern, source level, receiver sensitivity, target strength, seafloor backscatter or gain law; levels are relative)",
+  "world": {
+   "pixel_size_m": 0.1,
+   "camera_height_m": 8.0,
+   "tile_m": 6.4,
+   "objects": "upright prisms on the seafloor: footprint = occupancy, height = 8 - depth >= 2 m",
+   "sonar": "nominal altitude config.altitude, top beam edge horizontal: every object blocks the beam completely and its shadow reaches the end of the range window",
+   "optical_strip": "camera-side occluder at 7 m, never ensonified"
+  },
+  "reads_from_latent": [
+   "occupancy",
+   "noise_seed[:2] (scene identity for the acoustic random streams)"
+  ],
+  "image_formation": [
+   "exact first hits of fixed fine rays with occupied pixel squares (slab method)",
+   "incidence from a least-squares line through neighbouring visible hit points",
+   "echo energy: Lambert cos^2 x footprint + specular lobe (walls), Lambert's law sin^2(grazing) (seafloor, before the first hit only), point clutter; all x r^-4 10^(-2 alpha0 r / 10)",
+   "coherent speckle: CN(0,1) phases fixed per episode on the fine polar grid; clutter has its own phases",
+   "shaded line-array beam pattern along bearing and Gaussian pulse along range, at the output cells",
+   "per condition: extra attenuation, complex Gaussian receiver noise, |.|^2; clean = noise-free expectation",
+   "gain 30 log10 r + 2 alpha0 r, dB re a fixed reference, fixed dynamic range, float32 in [0, 1]"
+  ],
+  "not_modelled": [
+   "vertical beam pattern and elevation (2D approximation)",
+   "layover",
+   "near-range dimming",
+   "slant-range correction",
+   "multipath",
+   "crosstalk",
+   "Doppler",
+   "refraction",
+   "finite shadows from object height",
+   "motion during a ping",
+   "off-axis beam broadening (a steered line array widens as 1/cos(bearing); here the beam width is the same at every bearing)"
+  ],
+  "condition_semantics": {
+   "snr_db": "mean seafloor echo at the last range bin over the receiver noise, before gain and before extra attenuation",
+   "false_returns_per_ping": "expected active false-return candidates per ping, before the shadow cut"
+  },
+  "descriptive_parameters": [
+   "frequency_hz",
+   "sound_speed (not used in computation; the beam pattern is set by beamwidth_deg and the absorption is given directly)"
+  ],
+  "calibration_would_require": [
+   "measured transmit/receive beam patterns",
+   "source level and receiver sensitivity",
+   "pulse length and bandwidth",
+   "absolute gain, TVG, saturation, ADC range and self-noise",
+   "measured target strength",
+   "measured seafloor backscatter versus angle at the operating frequency",
+   "sound-speed profile and absorption",
+   "quantitative validation against recorded images"
+  ],
+  "random_streams": {
+   "5": "per-episode speckle phases and target-strength factor",
+   "6": "per-ping receiver noise",
+   "7": "per-ping false-return candidates"
+  },
+  "config": {
+   "frequency_hz": 900000.0,
+   "sound_speed": 1500.0,
+   "aperture_deg": 120.0,
+   "beams": 256,
+   "rays_per_beam": 4,
+   "beamwidth_deg": 1.0,
+   "shading": "hann",
+   "beam_support_deg": 4.0,
+   "min_range": 2.0,
+   "max_range": 10.0,
+   "range_bins": 160,
+   "pulse_fwhm": 0.075,
+   "fine_range_step": 0.0125,
+   "altitude": 0.5,
+   "absorption_db_per_m": 0.3,
+   "mu_object_db": -10.0,
+   "mu_floor_db": -20.0,
+   "specular_fraction": 0.2,
+   "specular_width_deg": 10.0,
+   "target_strength_spread_db": 3.0,
+   "surface_window": 0.1,
+   "surface_gap": 0.15,
+   "surface_rays": 48,
+   "isolated_incidence_deg": 80.0,
+   "false_candidates": 64,
+   "false_strength_db": -45.0,
+   "false_strength_spread_db": 6.0,
+   "dynamic_range_db": 60.0,
+   "headroom_db": 6.0
+  },
+  "conditions": {
+   "clean": {
+    "speckle": false,
+    "snr_db": null,
+    "false_returns_per_ping": 0.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "standard": {
+    "speckle": true,
+    "snr_db": 10.0,
+    "false_returns_per_ping": 1.0,
+    "extra_attenuation_db_per_m": 0.0
+   },
+   "degraded": {
+    "speckle": true,
+    "snr_db": 0.0,
+    "false_returns_per_ping": 3.0,
+    "extra_attenuation_db_per_m": 0.5
+   }
+  },
+  "literature": "research/stage_8_1/LITERATURE.md"
+ },
+ "test_seed": 929903,
+ "compositions_shapes_seed": 929904,
+ "metamer_seed": 929905,
+ "metamer_shapes_seed": 929906,
+ "floor_seed": 929913,
+ "test_scenes": 2,
+ "metamer_pairs": 4,
+ "scenes": "as Stage 9.1: experiments/stage_7_7c.py scene_arrays (camera) and src/underwater_sonar_imagination.py acoustic_scene (the same latents); eight families x 2 shapes x 12 frames, south pose",
+ "conditions": {
+  "optical": [
+   "clean",
+   "low",
+   "high"
+  ],
+  "acoustic": [
+   "clean",
+   "standard",
+   "degraded"
+  ],
+  "nominal_pair": [
+   "low",
+   "standard"
+  ]
+ },
+ "training_run": "results/stage_9_2/smoke_train_modal_20261207_e",
+ "fusion_training_run": "results/stage_9_1/20261201_fusion_v1",
+ "systems": {
+  "shared": "SharedLatentNet, every seed of the training run, public inputs only; groups: shared|clean|clean, shared|clean|standard, shared|clean|degraded, shared|low|clean, shared|low|standard, shared|low|degraded, shared|high|clean, shared|high|standard, shared|high|degraded, shared_camera_only|clean|-, shared_camera_only|low|-, shared_camera_only|high|-, shared_sonar_only|-|clean, shared_sonar_only|-|standard, shared_sonar_only|-|degraded, shared_none|-|-, shared_cross_camera_only|low|-, shared_cross_sonar_only|-|standard, shared_sonar_first1|low|standard, shared_sonar_first3|low|standard, shared_sonar_first6|low|standard, shared_camera_first1|low|standard, shared_camera_first3|low|standard, shared_camera_first6|low|standard",
+  "initial": "each seed's untrained initial weights (from its checkpoint): camera only and sonar only at the nominal pair (the L3 null)",
+  "fusion": "FusionNet, the three Stage 9.1 seeds: fusion|clean|clean, fusion|clean|standard, fusion|clean|degraded, fusion|low|clean, fusion|low|standard, fusion|low|degraded, fusion|high|clean, fusion|high|standard, fusion|high|degraded, fusion_camera_only|clean|-, fusion_camera_only|low|-, fusion_camera_only|high|-, fusion_sonar_only|-|clean, fusion_sonar_only|-|standard, fusion_sonar_only|-|degraded",
+  "frozen": "Stage 7.7C v2_broad (camera, nominal optical) and Stage 8.4 broad (sonar, nominal acoustic), instance i with instance i",
+  "partner": "the same scene's other shape slot of the family (same trajectory and draws): a partner-mismatched prediction is the partner sequence's own single-sensor prediction",
+  "cross": "the same family and shape slot in the next scene ((i + 1) mod N), nominal conditions",
+  "batching": "one batch per group of the scene's 16 sequences, in (family, slot) order; metamer members in batches of two (A, B)"
+ },
+ "privileged": {
+  "labels": "every output of the floor is named floor_PRIVILEGED (summary ladders, figure)",
+  "noise_floor": "the mean sonar features of the true scene at the nominal acoustic condition over 8 fresh noise draws (floor_seed, (scene x 16 + sequence) x 8 + m, 2), times 0.888889 (= 8/9); K7: never the scene's noise seed"
+ },
+ "regions": {
+  "new_information": {
+   "camera": [
+    "not_yet"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "the sonar senses it now; the camera has not seen it so far"
+  },
+  "sensing_vs_camera_memory": {
+   "camera": [
+    "before"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "the sonar senses it now; the camera saw it earlier and remembers it"
+  },
+  "camera_advantage": {
+   "camera": [
+    "now"
+   ],
+   "sonar": [
+    "before",
+    "not_yet"
+   ],
+   "meaning": "the camera sees it now; the sonar does not"
+  },
+  "prior_only": {
+   "camera": [
+    "not_yet"
+   ],
+   "sonar": [
+    "not_yet"
+   ],
+   "meaning": "neither modality has seen it so far: only priors answer"
+  },
+  "both_now": {
+   "camera": [
+    "now"
+   ],
+   "sonar": [
+    "now"
+   ],
+   "meaning": "both sense it now"
+  },
+  "camera_memory": {
+   "camera": [
+    "before"
+   ],
+   "sonar": [
+    "before",
+    "not_yet"
+   ],
+   "meaning": "the camera remembers it; the sonar does not sense it now (secondary)"
+  },
+  "box": {
+   "meaning": "every pixel inside the dilated object box"
+  },
+  "camera_not_yet": {
+   "camera": [
+    "not_yet"
+   ],
+   "meaning": "every box pixel the camera has not seen so far (new information, sonar memory and prior only)"
+  },
+  "camera_unseen_now": {
+   "camera": [
+    "before",
+    "not_yet"
+   ],
+   "meaning": "every box pixel the camera does not see at the frame (memory or prior)"
+  },
+  "definition": "evaluator-only Stage 8.5 bins inside the dilated object box (dilation 2): camera temporal category (Stage 7.7A categories on the first condition's validity mask, as Stage 7.7C), sonar temporal category on the true acoustic evidence, pixel class, range band",
+  "L1": "the acoustic footprint: observed, mixed or shadow (true acoustic regions) in the sequence or its partner, every frame",
+  "L2": "camera-valid pixels (nominal optical condition) of the dilated object box (Stage 7.7A categories != 0 at dilation 2), every frame",
+  "detector": "public: the covered tile (coverage > 0) for camera -> sonar, the valid camera pixels for sonar -> camera",
+  "last_frame": 11
+ },
+ "metrics": {
+  "L1_L2": "squared error summed over the region and the three channels, averaged over the networks, ratio of sums over sequences and scenes; rungs: matched, partner, cross, none",
+  "L3": "pair-level matching trials (src/underwater_shared_latent_kit.py pair_trials): for a sequence i and its partner j, is the true matching of camera-only and sonar-only states more similar in total than the swapped one, sim(c_i, s_i) + sim(c_j, s_j) > sim(c_i, s_j) + sim(c_j, s_i)? sim is the cosine of states centred by each network's validation mean of that encoding, per frame, averaged over frames, so the trial is the sign of the frame mean of <c_i - c_j, s_i - s_j> and what the partners share cancels; a tie scores 0.5. The trial is symmetric, so each partner pair enters once per member, twice with one value (intervals resample scenes). Share of trials won, trained minus each seed's own untrained weights, averaged over the networks",
+  "L3_anchor_secondary": "the roadmap's per-anchor trials (is c_i closer to s_i than to s_j, and is s_i closer to c_i than to c_j), reported as a secondary with the same contrast",
+  "partner_identity": "the share of sequences whose partner's sonar (camera) inputs at the nominal pair are bit-identical. Such a pair carries no shape evidence for L1-L3 (an identical input gives identical predictions, an identical target no expected difference) and dilutes them without bias. Secondary: L1, L2 and L3 on the informative pairs, whose camera and sonar inputs both differ",
+  "ladders": "L1 and L2 per rung, with the model-free constant predictor (evaluator-only: its pixels are the scored region) and, for L1, the PRIVILEGED floor and the share of the none-to-floor gap the matched rung closes (gap_closed_share_PRIVILEGED)",
+  "L4_L5": "per metamer pair, the blind encoding's prediction of the other sensor: its squared-error residual against each member's actual observation (camera pairs: sonar features on the covered tile; sonar pairs: RGB on the member's valid camera pixels), and the blind occupancy Brier on the difference pixels; both averaged over the networks before taking signs; flag score (1 + sign dr x sign dBrier) / 2; L = mean score - 0.5",
+  "references": "agreement trials as L3 (pair-level, and the per-anchor form) with: the decoded occupancies (similarity -MSD) of SharedLatentNet, FusionNet and the frozen networks; the cross-scene and other-family sequence in place of the partner; within-sensor agreement across conditions (camera low/high, sonar standard/degraded) as the upper reference",
+  "detector": "the residual of the matched against the partner-mismatched prediction, both directions: AUROC (positive = mismatched; scene bootstrap over all replicates) and the paired share",
+  "brier": "plain Brier, ratio of sums, networks averaged per pixel's squared error",
+  "interval": "scene bootstrap, 2,000 replicates, 95% percentile (metamers: pair bootstrap)",
+  "ece": "10 equal-width bins at the nominal pair for shared, shared_camera_only, shared_sonar_only, fusion, fusion_camera_only, fusion_sonar_only in box, camera_not_yet, prior_only"
+ },
+ "metamers": {
+  "kinds": [
+   "camera",
+   "sonar",
+   "double"
+  ],
+  "pairs_per_kind": "metamer_pairs (top level; set by the mode)",
+  "rules": "src/underwater_shared_latent_kit.py two_way_pair: direction 0 is Stage 9.1's rule, direction 1 the reverse (camera and sonar); doubles keep 9.1's rule",
+  "edit_signs": {
+   "camera_0": "erase",
+   "camera_1": "add",
+   "sonar_0": "add",
+   "sonar_1": "erase",
+   "double_0": "add"
+  },
+  "draws": "a reversible kind's direction d takes draw 2 j + d with base template j; the double kind draw j; fractions as Stage 9.1; pair p has direction p mod 2",
+  "max_candidates": 4000,
+  "controls": {
+   "none": "the none encoding: no sensor (object size and prior only)",
+   "other_pair": "the blind sensor of the next pair of the same kind (member A)"
+  },
+  "acceptance": {
+   "K1": "every pair bit-identical in its target sensor(s) in all three conditions",
+   "K2": "the other sensor differs at the nominal condition for >= 90% of camera and sonar pairs",
+   "K4": "every SharedLatentNet output (occupancy, both sensor heads, states) bit-identical on both members under the blind encoding",
+   "gate": "L4 (L5) is undefined when K1 or K4 fails for camera (sonar) pairs",
+   "record": "kit_acceptance.json reports acceptance and rejection shares of the candidates examined"
+  }
+ },
+ "primary": {
+  "L1_camera_to_sonar": {
+   "negative": "matched camera predicts the sonar better",
+   "positive": "partner-mismatched camera predicts the sonar better"
+  },
+  "L2_sonar_to_camera": {
+   "negative": "matched sonar predicts the camera better",
+   "positive": "partner-mismatched sonar predicts the camera better"
+  },
+  "L3_encoding_agreement": {
+   "negative": "the untrained encodings agree more",
+   "positive": "the trained encodings agree more than the untrained ones"
+  },
+  "L4_camera_metamers": {
+   "negative": "flags the member its own belief favours",
+   "positive": "flags the member its own belief disfavours"
+  },
+  "L5_sonar_metamers": {
+   "negative": "flags the member its own belief favours",
+   "positive": "flags the member its own belief disfavours"
+  }
+ },
+ "validity": {
+  "encodings": [
+   "both",
+   "camera_only",
+   "sonar_only"
+  ],
+  "margin": 0.1,
+  "region": "box",
+  "pair": [
+   "low",
+   "standard"
+  ]
+ },
+ "verdicts": "a primary is decided when its 95% interval excludes 0; else inconclusive; undefined when fewer than 10 scenes have pixels, fewer than 99% of the replicates are defined, or (L4, L5) fewer than 10 pairs or the kit's K1 or K4 failing for that kind; the validity check is undefined (not a failure) when its interval is",
+ "wording": {
+  "every_claim": "Every claim names its contrast, region, condition pair and system.",
+  "L1_L2_negative": "One sensor carries scene-specific shape information that predicts the other sensor's observations. Absolute errors are not claims: the camera cannot know the acoustic condition or the target strength, and the sonar cannot know colour.",
+  "L3_positive": "The two encoders share a latent space beyond what an untrained network gets from the common pixel grid. It does not show that the shared state tells which recordings belong together better than two separately formed beliefs do (see the output-level references).",
+  "L4_L5_positive": "The cross-modal prediction flags the surprising member. This is detection only; revision is 9.6.",
+  "L4_L5_edited": "If the share of pairs whose disfavoured member is the edited one is at least 0.9, L4 and L5 are worded as flagging the edited member (the one that departs from the model's typical completion), not as tracking a belief that varies from scene to scene.",
+  "L4_L5_size": "L4 and L5 are worded as following the model's belief rather than object size only if both size subgroups' flag shares exceed 0.5 with at least 10 pairs each.",
+  "validity": "If SharedLatentNet's occupancy is not shown non-inferior to FusionNet's (upper 95% bound of the box Brier difference below 10% of FusionNet's, for both, camera only and sonar only at the nominal pair), no 'better world representation' wording is used. L1-L5 are unchanged."
+ },
+ "pilot_rule": {
+  "candidates": [
+   48,
+   96,
+   144,
+   192,
+   240
+  ],
+  "contrasts": [
+   "L1_camera_to_sonar",
+   "L2_sonar_to_camera",
+   "L3_encoding_agreement"
+  ],
+  "time_cap_minutes": 120,
+  "reserved_minutes": 20,
+  "rule": "the smallest candidate n within the time cap (n x scene seconds <= cap - reserved minutes, the reserve covering the context and the metamers) at which every listed primary meets the precision rule: a defined pilot verdict (pixels in >= 10 scenes, >= 99% of replicates defined) and pilot half-width x sqrt(pilot scenes / n) <= max(0.25 |estimate|, floor). Floors: L1 and L2, 2% of the mean squared error of a model-free constant predictor (each channel's pooled mean of the actual observations in the region over the pilot scenes; evaluator-only); L3, 0.02. Else the largest candidate within the cap. If no candidate is within the cap, the smallest is recommended and pilot.json flags it. L4 and L5 are fixed by the 64 pairs per kind.",
+  "floor_share_of_constant": 0.02,
+  "l3_floor": 0.02
+ },
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": 920900
+ },
+ "evaluation_device": "mps (networks; required for pilot and test runs and their verifies)",
+ "replay": {
+  "scenes": 2,
+  "relative_tolerance": 1e-06
+ },
+ "frozen_inputs_sha256": {
+  "research/stage_9_1/training_protocol.json": "80fcbdf25bffa256bf08860b60987f79a304b5eefd0130da883404be811746b8",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779611.pt": "9ef8eb1f128601f5785460bc7f011c62a0fd3259c392de454c6c0b8e0dfb922a",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779612.pt": "3e7092eef0a2379864028c48127a35d577fa8a5162e3e6cbb42631b0ab1a55b1",
+  "results/stage_7_7c/20261129_broad_v1/training/checkpoints/temporal_seed779613.pt": "c6d62227f70b15bf5b18786a1150cbda31ce15b2c1614f81eec1a2da1a1448bf",
+  "results/stage_9_1/20261201_fusion_v1/training/checkpoints/fusion_seed910611.pt": "3589723986ce4a392dde1f48c4a18c19887d8488422e4c14cdcf57fa591079bb",
+  "results/stage_9_1/20261201_fusion_v1/training/checkpoints/fusion_seed910612.pt": "9f26b0202c9aa468ceaf63dc242431fa45af28f613057b027a479654333d6842",
+  "results/stage_9_1/20261201_fusion_v1/training/checkpoints/fusion_seed910613.pt": "c0a639f92e78e352a98064fbc8546901ed748f14a71a43722aa82aaeae93a672",
+  "results/stage_9_1/20261201_fusion_v1/training/dataset_sha256.json": "3b5dcf857fc8831b035ee2d2962ad1939303200ac8dfb075298ffb6c6f49a528",
+  "results/stage_9_1/20261201_fusion_v1/training/training_artifact_sha256.json": "fdbe0c35605e9e3fec71b91fc7a3343a2d00723789e649247779d3a08c17ddce",
+  "results/stage_9_2/smoke_train_modal_20261207_e/training/checkpoints/shared_seed920611.pt": "27176b722725672cc95a900db1174fdc89db8e3995d52a29c9a5bee4af4ac449",
+  "results/stage_9_2/smoke_train_modal_20261207_e/training/checkpoints/shared_seed920612.pt": "5a28cf1b0aeeee0bb55a04251bb635745492248a19144deeef4659380b5ff935",
+  "results/stage_9_2/smoke_train_modal_20261207_e/training/training_artifact_sha256.json": "60d90e6047d5f22ebf9fc57580105dbf53f237ae26bd8200aad26d366cd39d21",
+  "results/stage_9_2/smoke_train_modal_20261207_e/training/training_protocol_used.json": "f884482c8c40d7082c052793373b14070cb1089770c6b8d2eaedadb71a0e4e27",
+  "results/stage_8_4/20261130_imagination_v1/training/calibration.json": "2b2440d0e27f370f4eb840a650488c4d47ad17f02e5414eb2479bfc1944d1408",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840611.pt": "d96cf0aa5280ea527444f993dd14b081788c17b7e06693bd43fb8db37663607a",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840612.pt": "ca0d0e0621221bc86b30b0e0cdab249d551c665cb640635d5ce4b7f5cb70eb1d",
+  "results/stage_8_4/20261130_imagination_v1/training/checkpoints/broad_seed840613.pt": "46896d3d6684ea877ce6286aaf84e4a044353dacd5cb2598b502110e1ef08060",
+  "results/stage_8_4/20261130_imagination_v1/training/dataset_sha256.json": "5cc5ce4fce9f961e818d70ba24ef0ecd439d788b3c7b34e0f2fd4729ce8f0ec4",
+  "results/stage_8_4/20261130_imagination_v1/training/training_artifact_sha256.json": "5cb6ec32fcb828c1e5b7c3cd2d9e0e0a00ae96cd6e15471c79c70a45e763b906",
+  "results/stage_8_4/20261130_imagination_v1/training/training_protocol_used.json": "d3279d1314406f544233f917524e40a0a66734ca95bba02e5506371005ef5ef0"
+ },
+ "protected_manifest_sha256": null,
+ "training_protocol_sha256": null,
+ "power_pilot": null,
+ "analysis_code_sha256": {
+  "src/underwater_shared_latent.py": "f377452a8ee29fb1012625cfd3f490825b49f8ff71db1ff6f002035994ed0213",
+  "src/underwater_shared_latent_kit.py": "87de90aa3bd73180fbccdc96c2f02e4bf05b71d38147b5d9a6f16cd7a55c6efa",
+  "src/underwater_fusion.py": "5f55d5039e143f751b80ce7846feb07be7b3bb0ca35c1a4e93a1b655a100bd65",
+  "src/underwater_fusion_kit.py": "2a4b52020c3fa91e7b023fa97fa940df7b9766f10acbfc6e4762b4bf8e6f1281",
+  "experiments/stage_9_2.py": "9c79c45f3763bd8a53cce17d293a46702f7a78294cd09eeba58dc7cf54e878df",
+  "experiments/stage_9_2_train.py": "724e0b10b6d873c9f4895d3a5b5ca55e4e033f658a7ca83d7b60d23cf2e21661"
+ }
+}

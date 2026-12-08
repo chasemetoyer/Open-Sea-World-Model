@@ -1,0 +1,8 @@
+[02:29:29] seed 920611 attempt 1 on NVIDIA L4 (torch 2.15.0+cu132, CUDA 13.2); arrays, coverage map and initial weights checked (2 s)
+[02:29:34] shared seed 920611 epoch 1: train 31.51663 validation objective 7.29215 (both 2.37015 camera only 7.12834 sonar only 12.37795); box Brier both 0.14952
+[02:29:35] shared seed 920611 epoch 2: train 15.68725 validation objective 6.58344 (both 2.24051 camera only 6.29774 sonar only 11.21208); box Brier both 0.14704
+[02:29:35] seed 920611 done: selected epoch 2 (8 s)
+[02:29:30] seed 920612 attempt 1 on NVIDIA L4 (torch 2.15.0+cu132, CUDA 13.2); arrays, coverage map and initial weights checked (3 s)
+[02:29:35] shared seed 920612 epoch 1: train 35.83544 validation objective 7.55735 (both 2.16741 camera only 6.02496 sonar only 14.47968); box Brier both 0.14243
+[02:29:35] shared seed 920612 epoch 2: train 18.57010 validation objective 6.69339 (both 2.06483 camera only 5.23118 sonar only 12.78418); box Brier both 0.13855
+[02:29:36] seed 920612 done: selected epoch 2 (8 s)

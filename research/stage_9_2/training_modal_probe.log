@@ -1,0 +1,24 @@
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/chasemetoyer/Desktop/Open-Sea-World-Model/experiments/stage_9_2_modal
+│   .py
+├── ✓ Uploaded /Users/chasemetoyer/Desktop/Open-Sea-World-Model/src
+├── ✓ Created Function probe_remote.
+├── ✓ Created Function generate_remote.
+├── ✓ Created Function train_remote.
+├── ✓ Created Function train_all_remote.
+└── ✓ Created Function staged_remote.
+{
+ "episodes_identical": true,
+ "coverage_identical": true,
+ "initial_weights_identical": true,
+ "seconds": 16.50069808959961,
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "machine": "x86_64",
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cu132"
+ }
+}
+Stopping app - local entrypoint completed.

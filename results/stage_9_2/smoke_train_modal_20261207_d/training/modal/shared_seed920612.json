@@ -1,0 +1,128 @@
+{
+ "seed": 920612,
+ "attempts": 1,
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "machine": "x86_64",
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "cudnn": 92600,
+  "gpu": "NVIDIA L4"
+ },
+ "code_sha256": {
+  "src/agent.py": "501d3d4357262c7f17ef9d25f62ef67adfc5bd7896b85400adf308cc67d6dc19",
+  "src/autoregressive_world_model.py": "566803632d8e65f026cdf048b4a45decce0938a4b7d533dd91d9cf21b3a6aba6",
+  "src/bayesian_predictor.py": "289c7551f8e8bbaf580a0e868f85f1aec117ccf73cbcd4c44cf3b41783f602da",
+  "src/create_world.py": "3a54f06001c819b42d653b740e27d920dccaede2211a3248f94f5025c125ceb7",
+  "src/dataset.py": "c89ed5fcd7d4f9f85fc8d665a1cda78f02b3a2392b37270824b703efee0d8921",
+  "src/dynamic_environment.py": "07eb909ac8d3b4e9305cb51cd52fbb268f09000cef0d27a2ddb29c1c10ac8610",
+  "src/environment.py": "fcb489696bb48a4a1876672acb57797c2de5a57f01b01ff54ebb6ae4938d8c43",
+  "src/generative_dynamics.py": "7bc498e5c86a02f8d6606bdbeb3dc6dac984b904c7a94acdab29be6f6ea9c50b",
+  "src/generative_world_model.py": "43e3b21354139b82aa9feb0ad57a802dbcbfdfc36646805895df49c11eadde2a",
+  "src/hypotheses.py": "acf7fe1b3c30d96a426483305a478069f5c65cea13d2d33252dc098c6325d4c0",
+  "src/hypothesis_model.py": "b5ca7771e4f29e5fc69ddbb4c9e6e727581246a2df3244bba2ca9f147218f775",
+  "src/independent_belief_model.py": "3762574b1bd94107d423e51b8ef2cb736b3c7e0c677d3a08bc8ab8bf4201bf45",
+  "src/inference.py": "65bbe8e2a3a308ec4db2be2031867f3df5829d81df3e19b3886c19df22ec4e9a",
+  "src/information.py": "8a7eb1a701d1b217f272ccc6a756e29b5167c1149a8de9c310f186ba9f407244",
+  "src/memory.py": "31158d1b653988dfe8e0f8d65b817f4a6395b9ff8d8f497c8f090b32d39a543f",
+  "src/model.py": "3d2112aafd3328acdfa7a3e6d22a37a07570237084b9894e309cfd755ba64e56",
+  "src/neural_dynamics.py": "e74388b075170ce81568fdced4f9f2bef5a807523dc4910253d59646fe5147e1",
+  "src/randomized_environment.py": "a5ee760229b11243efd91285b1a6a3e1fe1d184b7401e27fe4be1371a7dc7b5b",
+  "src/recurrent_belief_model.py": "0fe1a46e83d0a386ce2b0cd7b0628a12b7743dd190216fd557b2b81183b39c9a",
+  "src/structural_prior.py": "e3b494ab7bc936af6d963b084f658838858ec42b8ca4304b069a0bd80686acf0",
+  "src/structured_dynamics.py": "bd992542d26420a407397b8b4d824f9a2d47bae7e3daa9833cfbb857522cd9e5",
+  "src/temporal_bayesian.py": "d7824a92b4bcea712226b9b13ec35de7126f1633d26af402b55726d163f08f36",
+  "src/underwater_arbitration.py": "990318c10faaeabcb745878a601b06ae87b1057d5ab045fc4601cb792b0acf86",
+  "src/underwater_belief.py": "e59ed61cb98c33df9f7f1f89a21b895d79accf09c0dc4e1d7f11d9e21138cd88",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_benchmark_v2.py": "a3a16c5ec4fbd64ff1fde51186e8774f2cea561b14eded9bffc620c8ca5fb059",
+  "src/underwater_completion.py": "4106ec9e35c02917029422b82e10f87defbd6761d0590c5a5295f01577eff3d5",
+  "src/underwater_compositional.py": "afff8cc9bff9c361e37ea90db67d36ffff9b2fbc03fe72f64f86850a8073fa78",
+  "src/underwater_discovery.py": "32e9a80f9f5651bb2b0838f4ff05b7b092e20a2a3ec077b9b7c98a5d5673d430",
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_forecast.py": "3701725b9d81ead0da09c3d039a0717037f17794e888707732c7ef490e17ce6b",
+  "src/underwater_fusion.py": "5f55d5039e143f751b80ce7846feb07be7b3bb0ca35c1a4e93a1b655a100bd65",
+  "src/underwater_fusion_kit.py": "2a4b52020c3fa91e7b023fa97fa940df7b9766f10acbfc6e4762b4bf8e6f1281",
+  "src/underwater_generative.py": "3cc6c0982dbdc8b003caaf7b0e316eba2bd4c3f130042fc45488b4978c6056e1",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "src/underwater_metrics.py": "68ccd7bd29b7f1a4ef33ba832004d44adaab3bde680f465e2cd659a56547bd1c",
+  "src/underwater_modality_comparison.py": "1cf1de2de87c1d2eeb9620ff45a94f5946931997c7558d9ed3c2b5aabb905313",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_multimodal.py": "f576e43b96baa5019f1feb5ad37f2be9ee1cf5c59397683f80707b2d899d5a89",
+  "src/underwater_reference.py": "d65897264560934c0c9b4d0dbdf91ec389accb2d6890daa69ce8f8707444b182",
+  "src/underwater_reference_v2.py": "ac64d5d7c5e8aacbb4a25a2a692fbe7bfd177d3279b971bdcf4cf6b7aa89888f",
+  "src/underwater_retest_v2.py": "cd71d97f34360904144e190fcd0abfd4b48d78162785f430211620647c322b39",
+  "src/underwater_shared_latent.py": "f377452a8ee29fb1012625cfd3f490825b49f8ff71db1ff6f002035994ed0213",
+  "src/underwater_shared_latent_kit.py": "2badc4f843951b6fbfb5534465e3866973b91a91498bf0a50e08a32fc5452091",
+  "src/underwater_sonar.py": "6f16d01ab96ea35f0a118c16fe67fc810043f113ae1bc3b3a66273ca4284fea4",
+  "src/underwater_sonar_imagination.py": "28f1dd9f811751c6ed24675b74327c4a0ccd3f27ea9e365387d0cef1a089643a",
+  "src/underwater_sonar_memory.py": "9f5acac776092ab1aaf8f975d2a89063cf809a9cf00ff83ea63a6468785ea394",
+  "src/underwater_sonar_perception.py": "f3e2d95b985cc9f1d8aebbe809e392fcb4caa435ddd1ed13f62872b6056b5aec",
+  "src/underwater_sonar_reference.py": "56a60d23f488842b3cdb5c17c2bbadefbb4e1c5b644ce3acd1a2087af9ed32e3",
+  "src/underwater_verification.py": "8af5ac6fadbc16bc9faa6de30b8190f8bcfa7a42fa63b7daec54e715f9142038",
+  "experiments/stage_9_2_modal.py": "f58e525dc74f2b1e334298f7259835f0cbefee278dff5ecc397316e99c9cf1b5"
+ },
+ "data_digests": {
+  "train": {
+   "sonar": {
+    "arrays": "2f1ce017220bba3188e92fc2378bec0d4d31fbf6ab041cc46050189c0997402a",
+    "conditions": "a6c3b8a6846e7f0db428f94ab9d9832692ce06cb66a9e5492d2f7e800e411360",
+    "positions": "e07a85ea7946a5b77342f7341b4f882fe66c9e21a04308b00ad90d463ea3b428"
+   },
+   "camera": {
+    "frames_masks": "54b43825f4d569dfe84177fcd5f232fba0677f48e493e410c15987616b6e523a"
+   }
+  },
+  "validation": {
+   "sonar": {
+    "arrays": "5187cfabbd84ab23ecab5cfbef81e5db26ffbc46a5490c72b6199146d219f855",
+    "conditions": "cde265d52ce43c1485218fa05b603af350ca85a9a7f7f50edaeb3b54c4c56fda",
+    "positions": "8ffb9008773123f3929f6d7d90373bfc7a5812e3a9b9b9ae485f463d4e11040a"
+   },
+   "camera": {
+    "frames_masks": "860e21d8b49557b9370e14c83a93c5a18c0f533c88ac6e1f155e548c5610fe06"
+   }
+  }
+ },
+ "data_identical": true,
+ "initial_sha256": "b0b2f627af2e5001ef9eed332a8eaa3ea9fa8649f738b9e5b898f7ca9567c67b",
+ "initial_identical": true,
+ "selected_sha256": "5fd51de90af2ffc3b1fa5ec3f73dd93537adfd68d109325ec53ec12f4f28dd59",
+ "checkpoint_sha256": "fe7663ae695b9beb1aeffbdb55260b346b9fe144abffe8171d3bc469a8bdbca1",
+ "selected_epoch": 2,
+ "selected_validation": {
+  "both": {
+   "objective": 2.0648292393226058,
+   "occupancy_loss": 0.2611713806788127,
+   "camera_loss": 0.0,
+   "sonar_loss": 0.0,
+   "box_brier": 0.13855090032734513
+  },
+  "camera_only": {
+   "objective": 5.2311779831071785,
+   "occupancy_loss": 0.2606397867202759,
+   "camera_loss": 0.0,
+   "sonar_loss": 0.03554356429311964,
+   "box_brier": 0.12841946523369088
+  },
+  "sonar_only": {
+   "objective": 12.78417742613236,
+   "occupancy_loss": 0.26761217912038165,
+   "camera_loss": 0.0493677285084097,
+   "sonar_loss": 0.0,
+   "box_brier": 0.14921596547141802
+  },
+  "objective_mean": 6.693394882854048
+ },
+ "seconds": 7.483391761779785,
+ "backends": {
+  "tf32_matmul": false,
+  "tf32_cudnn": false,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "checkpoints/shared_seed920611.pt": "8f1c89310e55bea0a722e506cc30d6289aef6046a326510ea684817077046134",
+ "dataset_sha256.json": "417c360480a3764b4dec9c3cd2d8a3712e4a31e35cbc7729082a3d52209c4149",
+ "training_environment.json": "cc0422168a3ee83fd9831a7059adb4338a0ae512e743b4b9a8bcd8ebb13a22e7",
+ "training_history.json": "a0c9c6c2bc4fdbf9824c020eeeb7c7509f777722ab2cef68dae287d00cb52d19",
+ "training_protocol_used.json": "1857b4b50c72a095e9129fba4da90f8aae2a1eff2e667c301f9815b49e29aee9"
+}
