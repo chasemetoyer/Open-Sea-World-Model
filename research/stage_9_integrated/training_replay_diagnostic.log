@@ -1,0 +1,8 @@
+[01:41:55] validation episodes regenerated (61 s) on mps
+[01:46:38] results/stage_9_integrated/20261208_final_v1 trunk_wide_seed930611.pt: mac-recorded 6.51e-06 emulated-mac 9.14e-06 (282 s)
+[01:49:59] results/stage_9_integrated/20261208_final_v1 trunk_wide_seed930612.pt: mac-recorded 3.70e-04 emulated-mac 3.03e-05 (201 s)
+[01:53:32] results/stage_9_integrated/20261208_final_v1 trunk_wide_seed930613.pt: mac-recorded 8.38e-05 emulated-mac 3.46e-04 (213 s)
+[01:54:44] results/stage_9_integrated/20261208_sweep_v1 trunk_hires_seed930601.pt: mac-recorded 1.01e-05 emulated-mac 1.17e-04 (72 s)
+[01:55:29] results/stage_9_integrated/20261208_sweep_v1 trunk_long_seed930601.pt: mac-recorded 2.82e-04 emulated-mac 5.46e-04 (44 s)
+[01:56:16] results/stage_9_integrated/20261208_sweep_v1 trunk_original_seed930601.pt: mac-recorded 2.56e-05 emulated-mac 4.53e-04 (48 s)
+[01:58:03] results/stage_9_integrated/20261208_sweep_v1 trunk_wide_seed930601.pt: mac-recorded 1.97e-04 emulated-mac 1.39e-04 (107 s)

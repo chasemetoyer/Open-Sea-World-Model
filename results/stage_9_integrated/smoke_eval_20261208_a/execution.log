@@ -1,0 +1,4 @@
+[01:05:17] Stage 9 integrated evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/smoke_eval_20261208_a (mode=smoke, device=mps)
+[01:08:04] scene 0 done (163 s)
+[01:09:00] metamers done (219 s)
+[01:09:00] evaluation finished in 223 s; verdicts {'R1_camera_wrong': 'no difference detected at this precision', 'R2_sonar_wrong': 'revision lowers the error on the difference pixels', 'R3_doubly_ambiguous': 'no difference detected at this precision', 'R4_detection': 'the discrepancy flags the member the committed belief disfavours', 'R5_acoustic_retention': 'undefined', 'R6_recovery_cost': 'no difference detected at this precision'}

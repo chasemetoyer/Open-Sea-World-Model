@@ -1,0 +1,8 @@
+{
+ "checkpoints/trunk_hires_seed930601.pt": "6e7c6f7c0aed15d2ecd93e39574c9f6c1166b33c1252011bb3237210595887d4",
+ "checkpoints/trunk_original_seed930601.pt": "23990b1cce00946f089c608fcc631f1f525caf1aa83bf1067ae076926ab2a141",
+ "dataset_sha256.json": "0bf1e27eadbccb8a10a00096b1a55ee753ae5984060a20cbd8458d3c36bd3a72",
+ "training_environment.json": "94d28c993b055404564c6f34ff6479a6ab1e4d7ca0877d4f1829c36da34a8d96",
+ "training_history.json": "bc6f611d512d17fd061eee61af995c8be9db7731bfbfbea07f551d9745f70b19",
+ "training_protocol_used.json": "95f0bc486e0ed4f98eae200450685cb304d833810100f8105a4a35d4485ec89b"
+}

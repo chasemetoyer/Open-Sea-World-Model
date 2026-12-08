@@ -1,0 +1,504 @@
+{
+ "engine_trunk": "results/stage_9_integrated/20261208_final_v1/training/checkpoints/trunk_wide_seed930612.pt",
+ "calibration_run": "results/stage_9_integrated/20261208_calibration_v3",
+ "seeds": "smoke",
+ "privileged": "the truths, the Brier scores and the choice of the member shown (the one the committed belief disfavours) read the evaluator's latent scene; the engine never does",
+ "pairs": {
+  "camera": {
+   "difference_share_of_pixels": 0.01318359375,
+   "shown_member": "B",
+   "brier_committed_on_difference": 0.9871455495171586,
+   "other_member_brier_committed": 0.0016300693830105836,
+   "brier_revised_on_difference": 0.8450627588956532,
+   "committed_top3_weights": [
+    0.33860259058651293,
+    0.33069870470674356,
+    0.33069870470674356
+   ],
+   "hypotheses_committed": 128,
+   "surprise_unweighted": [
+    0.049199426120011935,
+    0.035383912252981986,
+    0.023450149976941503,
+    0.01668790636788664,
+    0.03273129275659947,
+    0.0208460520721907,
+    0.013963726796351494,
+    0.013779345208456917,
+    0.015072801265135993,
+    0.016206513928104016,
+    0.020440217572897268,
+    0.02451131065877199
+   ],
+   "surprise": [
+    0.04258103777003619,
+    0.029841552529582316,
+    0.020132617474949654,
+    0.014173940654623962,
+    0.028047432187692678,
+    0.0180561112823181,
+    0.012353299978837384,
+    0.012175400461337915,
+    0.013446541201361129,
+    0.014298877884403538,
+    0.017966891482924296,
+    0.02145191255586454
+   ],
+   "lineage": [
+    {
+     "mass_held": 0.31646164947225364,
+     "mass_lineage": 0.9999182567940378,
+     "top_held": true,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.22176149299587472,
+     "mass_lineage": 0.9998903050488088,
+     "top_held": true,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.1780682070897651,
+     "mass_lineage": 0.9999155772409031,
+     "top_held": true,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.15924410921014817,
+     "mass_lineage": 0.999779235755129,
+     "top_held": true,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.1231699514339721,
+     "mass_lineage": 0.9997134135193498,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.09894873178362393,
+     "mass_lineage": 0.9975026164118727,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.08589959556321376,
+     "mass_lineage": 0.9973094316156477,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.0718061798039965,
+     "mass_lineage": 0.9965360736062717,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.06621335426761206,
+     "mass_lineage": 0.9959547052708757,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.06426733983934496,
+     "mass_lineage": 0.9955573023505497,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.06185747898680403,
+     "mass_lineage": 0.9954060486047606,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.059296526151374276,
+     "mass_lineage": 0.9953098138082006,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    }
+   ],
+   "reliability_of_revealed": {
+    "sonar_0": 0.8640901476544178,
+    "sonar_1": 0.8399166281766628,
+    "sonar_2": 0.8495912070831488,
+    "sonar_3": 0.8343321272964309,
+    "sonar_4": 0.8462364623754615,
+    "sonar_5": 0.8502888020334466,
+    "sonar_6": 0.8547843576192076,
+    "sonar_7": 0.8500854272354696,
+    "sonar_8": 0.8603419129678255,
+    "sonar_9": 0.8562783287768025,
+    "sonar_10": 0.8498138101533194,
+    "sonar_11": 0.8426939742466172
+   },
+   "shown_step": 0
+  },
+  "sonar": {
+   "difference_share_of_pixels": 0.009521484375,
+   "shown_member": "B",
+   "brier_committed_on_difference": 0.9751439036794708,
+   "other_member_brier_committed": 0.00035453568151894914,
+   "brier_revised_on_difference": 0.0007525478261094014,
+   "committed_top3_weights": [
+    0.33414966866937706,
+    0.33414966866937706,
+    0.3317006626612458
+   ],
+   "hypotheses_committed": 131,
+   "surprise_unweighted": [
+    2.9849238713358286,
+    1.5462386495976848,
+    0.562070002138281,
+    0.24256706591325106,
+    0.18994024800470122,
+    0.17044437871244789,
+    0.13189969608603924,
+    0.1145998371110597,
+    0.10152056180134039,
+    0.07593182470094284,
+    0.06856507414299351,
+    0.05957288749322487
+   ],
+   "surprise": [
+    2.991306492450626,
+    1.5336822805485752,
+    0.5587558177241174,
+    0.24455660388199085,
+    0.19134905458604656,
+    0.1718116785421948,
+    0.1332889734456959,
+    0.11579721903389384,
+    0.10283050603975852,
+    0.07705063739203055,
+    0.06962107060086709,
+    0.06070305486422889
+   ],
+   "lineage": [
+    {
+     "mass_held": 0.6715656286210936,
+     "mass_lineage": 0.7891299535367028,
+     "top_held": false,
+     "top_lineage": false,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.11862520548052215,
+     "mass_lineage": 0.5736797184849083,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.014434449638021549,
+     "mass_lineage": 0.7239053964944426,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.003469233100575136,
+     "mass_lineage": 0.7329822099850362,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.000977494181683501,
+     "mass_lineage": 0.7226153053230515,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 0.00030998575025425557,
+     "mass_lineage": 0.7616046835405399,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 128
+    },
+    {
+     "mass_held": 9.799582050425608e-05,
+     "mass_lineage": 0.7844079607471135,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 127
+    },
+    {
+     "mass_held": 3.206971126709029e-05,
+     "mass_lineage": 0.8155005130302165,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 105
+    },
+    {
+     "mass_held": 9.98149496715323e-06,
+     "mass_lineage": 0.8439274826164245,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 78
+    },
+    {
+     "mass_held": 2.9993727412236223e-06,
+     "mass_lineage": 0.8670439407899617,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 71
+    },
+    {
+     "mass_held": 9.316940795289986e-07,
+     "mass_lineage": 0.8857913429158262,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 65
+    },
+    {
+     "mass_held": 2.078244213140437e-07,
+     "mass_lineage": 0.902880879713207,
+     "top_held": false,
+     "top_lineage": true,
+     "hypotheses": 62
+    }
+   ],
+   "reliability_of_revealed": {
+    "camera_0": 0.9999910083915139,
+    "camera_1": 0.9999994663677755,
+    "camera_2": 0.9999994699527844,
+    "camera_3": 0.9999994639684346,
+    "camera_4": 0.999999467923561,
+    "camera_5": 0.9999994803882616,
+    "camera_6": 0.9999994586368774,
+    "camera_7": 0.9999994651570888,
+    "camera_8": 0.9999994669053601,
+    "camera_9": 0.99999946733465,
+    "camera_10": 0.9999994670841721,
+    "camera_11": 0.9999994696708697
+   },
+   "shown_step": 0
+  }
+ },
+ "imagination": {
+  "frames_seen": 9,
+  "hypotheses": 129,
+  "top3_weights": [
+   0.3333333333333333,
+   0.3333333333333333,
+   0.3333333333333333
+  ],
+  "forecast_box_brier": [
+   0.0862325017190702,
+   0.08623072975560096,
+   0.08622915326071778
+  ],
+  "persistence_box_brier": [
+   0.1255808955349259,
+   0.1567791739946429,
+   0.18249312586909414
+  ]
+ },
+ "active": {
+  "eig": {
+   "poses": [
+    "west",
+    "west",
+    "west",
+    "west",
+    "west",
+    "west",
+    "west",
+    "west",
+    "west",
+    "west",
+    "west",
+    "west"
+   ],
+   "online_box_brier": [
+    0.09514046533251658,
+    0.10185330812096695,
+    0.10703677190572175,
+    0.10940630350684555,
+    0.11125006635137519,
+    0.11203335174913848,
+    0.11241906912652608,
+    0.11260600043221432,
+    0.11273337185738656,
+    0.11277425955894385,
+    0.11269776880059434,
+    0.11264347422297843
+   ],
+   "mean_online_box_brier": 0.10938285091376736,
+   "evaluations": 4049,
+   "information": [
+    {
+     "south": 0.042425465448012206,
+     "west": 0.0934111978184356,
+     "northeast": 0.049047990488514874
+    },
+    {
+     "south": 0.08817745844756575,
+     "west": 0.13414803778546588,
+     "northeast": 0.05380637210034729
+    },
+    {
+     "south": 0.035963415694270535,
+     "west": 0.07130648728879227,
+     "northeast": 0.02195328339178833
+    },
+    {
+     "south": 0.03059684097657479,
+     "west": 0.0645769213604463,
+     "northeast": 0.022179962033079623
+    },
+    {
+     "south": 0.03090294581964694,
+     "west": 0.059974369006576975,
+     "northeast": 0.01926610737202109
+    },
+    {
+     "south": 0.03000635228308397,
+     "west": 0.05956830675754132,
+     "northeast": 0.01599365711528148
+    },
+    {
+     "south": 0.030826651381486155,
+     "west": 0.058818590964662354,
+     "northeast": 0.01687888526397077
+    },
+    {
+     "south": 0.03340480111140451,
+     "west": 0.05821354832983293,
+     "northeast": 0.01232047353403136
+    },
+    {
+     "south": 0.03439980547229657,
+     "west": 0.061734989890590945,
+     "northeast": 0.009723280723074344
+    },
+    {
+     "south": 0.03538131174622562,
+     "west": 0.06239073958472814,
+     "northeast": 0.011167713542188349
+    },
+    {
+     "south": 0.03626942927020182,
+     "west": 0.06258164575901981,
+     "northeast": 0.007911013356243307
+    },
+    {
+     "south": 0.035695902257610185,
+     "west": 0.06652730215614225,
+     "northeast": 0.010399570936556718
+    }
+   ]
+  },
+  "south": {
+   "poses": [
+    "south",
+    "south",
+    "south",
+    "south",
+    "south",
+    "south",
+    "south",
+    "south",
+    "south",
+    "south",
+    "south",
+    "south"
+   ],
+   "online_box_brier": [
+    0.08566247826915892,
+    0.08889462810889825,
+    0.0878712039795215,
+    0.08770954255330435,
+    0.0892420814190899,
+    0.08985232550378093,
+    0.09124068064734817,
+    0.09600909342248277,
+    0.09926580458830794,
+    0.10210188670029696,
+    0.10566881799198384,
+    0.10888898840310574
+   ],
+   "mean_online_box_brier": 0.09436729429893993,
+   "evaluations": 4562
+  },
+  "round_robin": {
+   "poses": [
+    "south",
+    "west",
+    "northeast",
+    "south",
+    "west",
+    "northeast",
+    "south",
+    "west",
+    "northeast",
+    "south",
+    "west",
+    "northeast"
+   ],
+   "online_box_brier": [
+    0.08566247826915892,
+    0.0891435978487486,
+    0.08681135125912112,
+    0.0879056047705516,
+    0.09560400508076992,
+    0.09437975234887921,
+    0.0955670390060684,
+    0.10051382030018613,
+    0.09988885838688841,
+    0.10114902982514959,
+    0.10382150304281779,
+    0.10357701597819052
+   ],
+   "mean_online_box_brier": 0.09533533800971085,
+   "evaluations": 4627
+  },
+  "random": {
+   "poses": [
+    "west",
+    "northeast",
+    "northeast",
+    "northeast",
+    "south",
+    "west",
+    "northeast",
+    "west",
+    "south",
+    "west",
+    "west",
+    "northeast"
+   ],
+   "online_box_brier": [
+    0.09514046533251658,
+    0.09407256711842672,
+    0.09736001517888904,
+    0.09691068754044048,
+    0.09467858764025561,
+    0.09829041495577598,
+    0.0975699892170306,
+    0.10198458744913408,
+    0.10268781065844784,
+    0.10361562015231734,
+    0.10216947712620453,
+    0.10065347662622959
+   ],
+   "mean_online_box_brier": 0.09876114158297238,
+   "evaluations": 4520
+  }
+ },
+ "seconds": 37.7
+}

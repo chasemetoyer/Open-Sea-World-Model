@@ -1,0 +1,31 @@
+{
+ "trained_on": "this machine",
+ "training": {
+  "python": "3.12.12",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "versions": {
+   "numpy": "2.5.5",
+   "torch": "2.15.0"
+  },
+  "device": "mps"
+ },
+ "collected_on": null,
+ "frozen_training_protocol_sha256": null,
+ "source_sha256": {
+  "src/underwater_shared_latent.py": "f377452a8ee29fb1012625cfd3f490825b49f8ff71db1ff6f002035994ed0213",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_fusion.py": "5f55d5039e143f751b80ce7846feb07be7b3bb0ca35c1a4e93a1b655a100bd65",
+  "src/underwater_sonar.py": "6f16d01ab96ea35f0a118c16fe67fc810043f113ae1bc3b3a66273ca4284fea4",
+  "src/underwater_sonar_perception.py": "f3e2d95b985cc9f1d8aebbe809e392fcb4caa435ddd1ed13f62872b6056b5aec",
+  "src/underwater_sonar_imagination.py": "28f1dd9f811751c6ed24675b74327c4a0ccd3f27ea9e365387d0cef1a089643a",
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "experiments/stage_7_2.py": "8dc5acc2577e98fd9797ac517895b7b26dd22c2ca045a4fe219a9845db1fd598",
+  "experiments/stage_8_4_train.py": "1c1ebb3756d316b3736ee66d0d6208574c730c3f2368443682634b209214624c",
+  "experiments/stage_9_1_train.py": "252e50b24930a2c4ff3751d432c12278fc9e7e19c816950be37a7c4b02e701e4",
+  "experiments/stage_9_2_train.py": "724e0b10b6d873c9f4895d3a5b5ca55e4e033f658a7ca83d7b60d23cf2e21661"
+ }
+}

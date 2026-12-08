@@ -1,0 +1,68 @@
+{
+ "diagnostic": "sonar-fit",
+ "label": "PRIVILEGED development diagnostic (validation episodes; reads the truth)",
+ "episodes": {
+  "draws": "Stage 8.2's validation draws (VALIDATION_SEED_8_2, by name)",
+  "first": 48,
+  "count": 16
+ },
+ "calibration_run": "results/stage_9_integrated/20261208_calibration_v1",
+ "calibration_chosen": {
+  "tau_camera": 2700.0,
+  "tau_sonar": 540.0,
+  "floor": 0.005,
+  "beta": 0.0,
+  "gamma": 0.0
+ },
+ "code_sha256": {
+  "src/underwater_world_belief.py": "4bec06aa0f841de8a98afd5c793566f46585504dbaedbeefb5306274a1ab2d80",
+  "src/underwater_world_sensors.py": "6f69cfe665fe31950736a6e864cec2a21747f599b515709b185989bc366cc0f4",
+  "src/underwater_world_arbitration.py": "bc70b6f878b6c5e2197088f61995052c7627263bbee8baed02df80ac343fd8c0",
+  "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17",
+  "experiments/stage_9_integrated.py": "2c6864413742f7bf7985bd7582ff2e5ba348209ed2741d1a7848eb7c2a516c1f"
+ },
+ "script_sha256": "20e2e0e808c88ff718897b0dc27df4e25fb32b38ffb7112411e372e34dc09f20",
+ "seconds": 5.474269866943359,
+ "result": {
+  "pings": 192,
+  "fit_z": {
+   "mean": -7.14900519827961,
+   "median": -6.251479586157339,
+   "share_below_minus_3": 0.6510416666666666,
+   "share_above_3": 0.2604166666666667
+  },
+  "by_region": {
+   "observed": {
+    "pixel_pings": 2828,
+    "mean_excess_nats_per_pixel": -0.1263705484108561,
+    "z_independent": -8.79623248617546
+   },
+   "lit": {
+    "pixel_pings": 669820,
+    "mean_excess_nats_per_pixel": -0.10886271215471763,
+    "z_independent": -105.83169723617621
+   },
+   "mixed": {
+    "pixel_pings": 10406,
+    "mean_excess_nats_per_pixel": -0.041978116405708914,
+    "z_independent": -4.546036350900796
+   },
+   "shadow": {
+    "pixel_pings": 103378,
+    "mean_excess_nats_per_pixel": -0.006690034824949466,
+    "z_independent": -2.212028736984632
+   },
+   "lit_near": {
+    "pixel_pings": 11779,
+    "mean_excess_nats_per_pixel": -2.8423513815861328,
+    "z_independent": -357.808321449668
+   },
+   "lit_far": {
+    "pixel_pings": 658041,
+    "mean_excess_nats_per_pixel": -0.0599329903938666,
+    "z_independent": -57.77495427356809
+   }
+  },
+  "lit_near_distance": 2
+ }
+}

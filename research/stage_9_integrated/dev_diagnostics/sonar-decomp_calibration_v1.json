@@ -1,0 +1,442 @@
+{
+ "diagnostic": "sonar-decomp",
+ "label": "PRIVILEGED development diagnostic (validation episodes; reads the truth)",
+ "episodes": {
+  "draws": "Stage 8.2's validation draws (VALIDATION_SEED_8_2, by name)",
+  "first": 0,
+  "count": 16
+ },
+ "calibration_run": "results/stage_9_integrated/20261208_calibration_v1",
+ "calibration_chosen": {
+  "tau_camera": 2700.0,
+  "tau_sonar": 540.0,
+  "floor": 0.005,
+  "beta": 0.0,
+  "gamma": 0.0
+ },
+ "code_sha256": {
+  "src/underwater_world_belief.py": "4bec06aa0f841de8a98afd5c793566f46585504dbaedbeefb5306274a1ab2d80",
+  "src/underwater_world_sensors.py": "6f69cfe665fe31950736a6e864cec2a21747f599b515709b185989bc366cc0f4",
+  "src/underwater_world_arbitration.py": "bc70b6f878b6c5e2197088f61995052c7627263bbee8baed02df80ac343fd8c0",
+  "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17",
+  "experiments/stage_9_integrated.py": "2c6864413742f7bf7985bd7582ff2e5ba348209ed2741d1a7848eb7c2a516c1f"
+ },
+ "script_sha256": "20e2e0e808c88ff718897b0dc27df4e25fb32b38ffb7112411e372e34dc09f20",
+ "seconds": 32.76505398750305,
+ "result": {
+  "sonar_only": {
+   "median_best_minus_truth_nats": 46.87160906261852,
+   "mean_false_positive_pixels_per_frame": 30.75,
+   "mean_false_negative_pixels_per_frame": 38.0,
+   "centroid_offset_rows_cols": {
+    "mean": [
+     0.620714480144545,
+     -0.3825176638836507
+    ],
+    "per_episode": [
+     [
+      5.190713101160864,
+      2.5052515201768935
+     ],
+     [
+      6.057686499546968,
+      -0.03246753246753187
+     ],
+     [
+      4.872294372294371,
+      -1.3484848484848513
+     ],
+     [
+      -3.173209549071615,
+      -0.7437665782493372
+     ],
+     [
+      -0.7553191489361701,
+      -0.5838788870703766
+     ],
+     [
+      -0.5689289501590645,
+      -1.2431954754330157
+     ],
+     [
+      -1.7759615384615408,
+      0.7221153846153854
+     ],
+     [
+      1.247319095250969,
+      0.4471028205821386
+     ],
+     [
+      -1.2417898193760255,
+      -0.387931034482758
+     ],
+     [
+      -0.696202531645569,
+      -1.128519762335312
+     ],
+     [
+      -0.20655934314313384,
+      -1.2628811292033788
+     ],
+     [
+      -4.447902483304162,
+      2.6544770796861816
+     ],
+     [
+      2.5663394109396926,
+      -2.7091164095371667
+     ],
+     [
+      -0.42319749216300906,
+      -0.39576802507837056
+     ],
+     [
+      0.8695887445887465,
+      -0.9431818181818196
+     ],
+     [
+      2.4165613147914016,
+      -1.6700379266750929
+     ]
+    ],
+    "share_rows_positive": 0.4375,
+    "share_cols_positive": 0.25
+   },
+   "transitions": {
+    "lit->observed": {
+     "nats": 1394.3269256059446,
+     "pixel_pings": 388,
+     "nats_per_pixel": 3.5936260969225375
+    },
+    "lit->mixed": {
+     "nats": 1084.7405866957308,
+     "pixel_pings": 1989,
+     "nats_per_pixel": 0.5453698273985574
+    },
+    "shadow->mixed": {
+     "nats": 643.1011097227395,
+     "pixel_pings": 1222,
+     "nats_per_pixel": 0.5262693205587066
+    },
+    "lit->shadow": {
+     "nats": 428.5412913715662,
+     "pixel_pings": 1176,
+     "nats_per_pixel": 0.3644058600098352
+    },
+    "shadow->lit": {
+     "nats": 276.94987553665976,
+     "pixel_pings": 607,
+     "nats_per_pixel": 0.4562600914936734
+    },
+    "shadow->observed": {
+     "nats": 250.56761968870234,
+     "pixel_pings": 63,
+     "nats_per_pixel": 3.977263804582577
+    },
+    "mixed->observed": {
+     "nats": 110.35253228933847,
+     "pixel_pings": 137,
+     "nats_per_pixel": 0.8054929364185289
+    },
+    "mixed->lit": {
+     "nats": 95.17087776901421,
+     "pixel_pings": 1251,
+     "nats_per_pixel": 0.07607584154197779
+    },
+    "mixed->shadow": {
+     "nats": 64.48549127159737,
+     "pixel_pings": 1871,
+     "nats_per_pixel": 0.0344657890281119
+    },
+    "observed->mixed": {
+     "nats": -205.76907787258256,
+     "pixel_pings": 144,
+     "nats_per_pixel": -1.4289519296707123
+    },
+    "observed->lit": {
+     "nats": -215.319018622861,
+     "pixel_pings": 43,
+     "nats_per_pixel": -5.007419037740953
+    },
+    "observed->shadow": {
+     "nats": -1355.7006075364093,
+     "pixel_pings": 466,
+     "nats_per_pixel": -2.909228771537359
+    }
+   },
+   "by_band_top": {
+    "lit->observed band0": {
+     "nats": 562.3706161290664,
+     "pixel_pings": 104
+    },
+    "lit->shadow band4": {
+     "nats": 471.4734498707275,
+     "pixel_pings": 508
+    },
+    "mixed->shadow band4": {
+     "nats": 423.24530470152916,
+     "pixel_pings": 658
+    },
+    "lit->mixed band4": {
+     "nats": 374.0442861274905,
+     "pixel_pings": 654
+    },
+    "lit->observed band1": {
+     "nats": 308.6596650844964,
+     "pixel_pings": 123
+    },
+    "shadow->mixed band4": {
+     "nats": 273.7236312856165,
+     "pixel_pings": 557
+    },
+    "lit->mixed band3": {
+     "nats": 247.2281627085159,
+     "pixel_pings": 539
+    },
+    "lit->observed band2": {
+     "nats": 232.68546223846226,
+     "pixel_pings": 74
+    },
+    "lit->observed band3": {
+     "nats": 207.89189646836232,
+     "pixel_pings": 69
+    },
+    "lit->mixed band1": {
+     "nats": 199.48516397714693,
+     "pixel_pings": 181
+    },
+    "shadow->lit band4": {
+     "nats": 183.5108857798721,
+     "pixel_pings": 302
+    },
+    "shadow->mixed band3": {
+     "nats": 180.9513762520185,
+     "pixel_pings": 424
+    },
+    "lit->shadow band3": {
+     "nats": 174.76646132653886,
+     "pixel_pings": 339
+    },
+    "shadow->observed band3": {
+     "nats": 164.88481302953812,
+     "pixel_pings": 39
+    },
+    "lit->mixed band2": {
+     "nats": 145.3113584760782,
+     "pixel_pings": 465
+    },
+    "mixed->lit band4": {
+     "nats": 132.36289125569482,
+     "pixel_pings": 545
+    }
+   }
+  },
+  "joint": {
+   "median_best_minus_truth_nats": 34.31737863330636,
+   "mean_false_positive_pixels_per_frame": 3.8125,
+   "mean_false_negative_pixels_per_frame": 8.9375,
+   "centroid_offset_rows_cols": {
+    "mean": [
+     0.16900841097130018,
+     -0.12420403273114403
+    ],
+    "per_episode": [
+     [
+      0.3458962172378328,
+      -0.3981211262125131
+     ],
+     [
+      -0.17414032508371946,
+      -0.05762476517193349
+     ],
+     [
+      0.015151515151515582,
+      -0.3484848484848513
+     ],
+     [
+      0.025710828796128737,
+      0.10738052026618128
+     ],
+     [
+      -0.10314523589269238,
+      -0.0462534690101748
+     ],
+     [
+      -0.06491959499702205,
+      -0.19575143934881822
+     ],
+     [
+      0.03040123456790056,
+      0.032561728395066325
+     ],
+     [
+      -0.032194869520218106,
+      0.18891845937754
+     ],
+     [
+      -0.06453634085213,
+      0.030701754385965785
+     ],
+     [
+      0.021746186303148878,
+      0.03683868873742213
+     ],
+     [
+      -0.6046323863349667,
+      0.6068022405005777
+     ],
+     [
+      -0.10336341263330695,
+      0.8682526661197659
+     ],
+     [
+      1.320916568742658,
+      -1.8180963572267927
+     ],
+     [
+      0.0042283298097256505,
+      -0.06818181818181805
+     ],
+     [
+      1.9964285714285737,
+      -0.9249999999999977
+     ],
+     [
+      0.09058728881737466,
+      -0.001206757843924322
+     ]
+    ],
+    "share_rows_positive": 0.5625,
+    "share_cols_positive": 0.4375
+   },
+   "transitions": {
+    "shadow->mixed": {
+     "nats": 742.979136705067,
+     "pixel_pings": 1350,
+     "nats_per_pixel": 0.5503549160778275
+    },
+    "lit->observed": {
+     "nats": 391.2606724760835,
+     "pixel_pings": 127,
+     "nats_per_pixel": 3.080792696662075
+    },
+    "lit->mixed": {
+     "nats": 328.5177882644114,
+     "pixel_pings": 496,
+     "nats_per_pixel": 0.6623342505330876
+    },
+    "shadow->lit": {
+     "nats": 306.56147964720213,
+     "pixel_pings": 502,
+     "nats_per_pixel": 0.6106802383410401
+    },
+    "shadow->observed": {
+     "nats": 237.4430513432253,
+     "pixel_pings": 76,
+     "nats_per_pixel": 3.1242506755687542
+    },
+    "mixed->shadow": {
+     "nats": 218.13690148505484,
+     "pixel_pings": 446,
+     "nats_per_pixel": 0.48909619167052654
+    },
+    "lit->shadow": {
+     "nats": 121.50235373349535,
+     "pixel_pings": 102,
+     "nats_per_pixel": 1.1911995464068172
+    },
+    "mixed->lit": {
+     "nats": 36.937261314344596,
+     "pixel_pings": 1394,
+     "nats_per_pixel": 0.02649731801602912
+    },
+    "mixed->observed": {
+     "nats": -122.3368325511652,
+     "pixel_pings": 57,
+     "nats_per_pixel": -2.146260220195881
+    },
+    "observed->mixed": {
+     "nats": -162.8022580842136,
+     "pixel_pings": 88,
+     "nats_per_pixel": -1.850025660047882
+    },
+    "observed->lit": {
+     "nats": -354.8866545799215,
+     "pixel_pings": 69,
+     "nats_per_pixel": -5.14328484898437
+    },
+    "observed->shadow": {
+     "nats": -405.25976896398623,
+     "pixel_pings": 139,
+     "nats_per_pixel": -2.9155379062157283
+    }
+   },
+   "by_band_top": {
+    "shadow->mixed band4": {
+     "nats": 390.56067196021974,
+     "pixel_pings": 723
+    },
+    "lit->observed band2": {
+     "nats": 190.75104423814184,
+     "pixel_pings": 55
+    },
+    "shadow->lit band4": {
+     "nats": 179.19770292113967,
+     "pixel_pings": 278
+    },
+    "shadow->mixed band3": {
+     "nats": 153.3350604823559,
+     "pixel_pings": 372
+    },
+    "mixed->shadow band4": {
+     "nats": 150.85274792958054,
+     "pixel_pings": 176
+    },
+    "lit->observed band3": {
+     "nats": 139.24121849764026,
+     "pixel_pings": 47
+    },
+    "lit->mixed band3": {
+     "nats": 113.629086591112,
+     "pixel_pings": 150
+    },
+    "lit->mixed band4": {
+     "nats": 110.78474513441137,
+     "pixel_pings": 178
+    },
+    "shadow->mixed band5": {
+     "nats": 109.05143822893527,
+     "pixel_pings": 181
+    },
+    "shadow->observed band4": {
+     "nats": 107.39518103916811,
+     "pixel_pings": 25
+    },
+    "lit->shadow band4": {
+     "nats": 89.6336044163754,
+     "pixel_pings": 65
+    },
+    "shadow->mixed band2": {
+     "nats": 85.58673441739589,
+     "pixel_pings": 71
+    },
+    "mixed->lit band4": {
+     "nats": 84.83957064086853,
+     "pixel_pings": 707
+    },
+    "lit->mixed band2": {
+     "nats": 75.91288437944065,
+     "pixel_pings": 100
+    },
+    "mixed->shadow band3": {
+     "nats": 69.48244439425281,
+     "pixel_pings": 127
+    },
+    "shadow->observed band2": {
+     "nats": 65.54597128311644,
+     "pixel_pings": 32
+    }
+   }
+  }
+ }
+}

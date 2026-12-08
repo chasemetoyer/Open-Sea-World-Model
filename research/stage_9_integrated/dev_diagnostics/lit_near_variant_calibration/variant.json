@@ -1,0 +1,22 @@
+{
+ "what": "PRIVILEGED-development variant calibration for the lit_near criterion (research/stage_9_integrated/dev_diagnostics/sonar_lit_near_criterion.md): calibration.json is a copy of 20261208_calibration_v1's (its temperatures, floor, prior and reliability model, unchanged); sonar_tables.npz is refitted with the lit_near likelihood codes on the same training episodes.",
+ "calibration_copied_from": "results/stage_9_integrated/20261208_calibration_v1",
+ "calibration_json_sha256": "b4f240adcde801578262e770db0a6ab7afbfc37649b7fd23412be53e0e26d999",
+ "table_episodes": 256,
+ "likelihood_codes": [
+  "outside",
+  "observed",
+  "lit",
+  "mixed",
+  "shadow",
+  "lit_near"
+ ],
+ "variant_code_sha256": {
+  "src/underwater_world_belief.py": "d640e306c3a7453bfdb857b0f9789d5c8d2c56f0d15f3f9e678d74fd07aac135",
+  "src/underwater_world_sensors.py": "9e92154ede77a80f565b0b2179c7dc2213eb752449a54bdc4e94772f540980ce",
+  "src/underwater_world_arbitration.py": "bc70b6f878b6c5e2197088f61995052c7627263bbee8baed02df80ac343fd8c0",
+  "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17"
+ },
+ "sonar_tables_sha256": "85dad1b9b460a587682347fed03ce1af114309a27804fbdfbc3bed8a7041ef93",
+ "seconds": 42.02321410179138
+}

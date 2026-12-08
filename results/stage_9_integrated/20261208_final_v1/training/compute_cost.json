@@ -1,0 +1,18 @@
+{
+ "wide_s930611": {
+  "seconds": 1422.9698944091797,
+  "billed_seconds": 1482.9698944091797,
+  "estimated_cost_usd": 0.42099867557949494
+ },
+ "wide_s930612": {
+  "seconds": 1433.721929550171,
+  "billed_seconds": 1493.721929550171,
+  "estimated_cost_usd": 0.4240510588889652
+ },
+ "wide_s930613": {
+  "seconds": 1428.2428584098816,
+  "billed_seconds": 1488.2428584098816,
+  "estimated_cost_usd": 0.4224956114708053
+ },
+ "total_estimated_cost_usd": 1.2675453459392654
+}

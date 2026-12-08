@@ -1,0 +1,100 @@
+start Tue Dec  8 08:27:11 EST 2026
+unittest (all tests) exit=1 (606 s)
+verify 7.1 exit=0 (2 s)
+verify 7.2 exit=0 (21 s)
+verify 7.3 exit=0 (38 s)
+verify 7.4 exit=0 (43 s)
+verify 7.5 exit=0 (1 s)
+verify 7.6 exit=0 (5 s)
+verify 7.1-v2 exit=0 (76 s)
+verify 7.4/7.6-v2 exit=0 (195 s)
+verify 7.7A exit=0 (133 s)
+verify 7.7B exit=0 (115 s)
+verify 7.7C training exit=0 (26 s)
+verify 7.7C exit=0 (241 s)
+verify 7.7D exit=0 (259 s)
+verify 7.7E (results/stage_7_7e/20261130_arbitration_v1) exit=0 (430 s)
+end Tue Dec  8 09:03:42 EST 2026
+
+Ran 428 tests in 605.500s
+FAILED (failures=1)
+  "replayed_arrays_exact": 1088,
+    "verified_files": 525,
+    "changed_files": []
+ "artifacts_verified": 25,
+ "replay_max_brier_difference": 0.0,
+  "verified_files": 792,
+  "changed_files": []
+ "artifacts_verified": 21,
+ "scene_0_replay_max_difference": 0.0,
+  "verified_files": 883,
+  "changed_files": []
+ "artifacts_verified": 22,
+ "scene_0_replay_max_difference": 0.0,
+  "verified_files": 966,
+  "changed_files": []
+ "artifacts_verified": 8,
+  "verified_files": 970,
+  "changed_files": []
+ "artifacts_verified": 9,
+  "verified_files": 1104,
+  "changed_files": []
+ "validation_replay_max_difference": 0.0
+ "artifacts_verified": 25,
+ "replay_max_metric_difference": 0.0,
+  "validation_replay_max_difference": 0.0
+  "verified_files": 1173,
+  "changed_files": []
+ "artifacts_verified": 28,
+ "replay_max_difference": {
+  "verified_files": 1318,
+  "changed_files": []
+ "artifacts_verified": 12,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1447,
+  "changed_files": []
+ "artifacts_verified": 12,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1511,
+  "changed_files": []
+ "validation_replay_max_difference": 0.0
+ "artifacts_verified": 13,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1589,
+  "changed_files": []
+ "artifacts_verified": 9,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1674,
+  "changed_files": []
+ "artifacts_verified": 9,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1723,
+  "changed_files": []
+verify 8.1 (results/stage_8_1/20261130_acoustic_v1) exit=0 (1161 s)
+end Tue Dec  8 09:23:03 EST 2026
+ "artifacts_verified": 13,
+ "all_checks_regenerated_bit_for_bit": true,
+ "examples_regenerated_bit_for_bit": true,
+ "sonar_sequences_regenerated": 6048,
+ "optical_sequences_regenerated": 2016,
+ "verdict": "environment validated",
+  "verified_files": 1819,
+  "changed_files": []
+verify 8.2 training (results/stage_8_2/20261130_sonar_perception_v1) exit=0 (323 s)
+verify 8.2 (results/stage_8_2/20261130_sonar_perception_v1) exit=0 (146 s)
+end Tue Dec  8 09:30:52 EST 2026
+ "training_artifacts_verified": 13,
+ "data_regenerated": true,
+ "baselines_refit_exactly": true,
+ "validation_replay_max_difference": 0.0,
+  "verified_files": 1895,
+  "changed_files": []
+ "artifacts_verified": 28,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 48,
+ "replay_max_relative_difference": 0.0,
+  "P1": "supported",
+  "P2": "descriptive (gap reported)",
+  "P3": "supported"
+  "verified_files": 1895,
+  "changed_files": []

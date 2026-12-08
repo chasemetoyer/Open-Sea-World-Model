@@ -1,0 +1,18 @@
+{
+ "checkpoints/trunk_wide_seed930611.pt": "7edfd2a3a075d8d6f1685bcc853c6c41e0e1a67fda1457e8ff38ec8d0c75d72e",
+ "checkpoints/trunk_wide_seed930612.pt": "5a001057cbf67030943d7bb66ac924d68482a6706a8926158acd2d89e4140227",
+ "checkpoints/trunk_wide_seed930613.pt": "96957138e54f41acf429e194681376e24ebbefb30c1c2b26143fd5606f9310bf",
+ "compute_cost.json": "90c4b743485fc9473e199c81296cd5530524b3137dd2a9eae67b7c2cb65bd58d",
+ "dataset_sha256.json": "3b5dcf857fc8831b035ee2d2962ad1939303200ac8dfb075298ffb6c6f49a528",
+ "modal/code_sha256.json": "787339b3cfa1aabd23a89df25cfd5a1a8dc1271e6d5c5f538bc332dd20df5ee3",
+ "modal/trunk_wide_seed930611.attempts": "b57f4bb00e4768a6a45cf2aa5647e65b384d4247723a03e6f22c50d0d72ada30",
+ "modal/trunk_wide_seed930611.json": "300633a523724ffe85abf529dfa75c97f6d110146972d2d68a16e1499adb3238",
+ "modal/trunk_wide_seed930612.attempts": "5f06fb252ea279330d6f3205fe54a1e62d3ccd7751056cdda578bc50cafe024d",
+ "modal/trunk_wide_seed930612.json": "856361ebcb98f8dad2ed78430d70d653bafd9b8c3f2714f97922f2a7623c5d21",
+ "modal/trunk_wide_seed930613.attempts": "5f06fb252ea279330d6f3205fe54a1e62d3ccd7751056cdda578bc50cafe024d",
+ "modal/trunk_wide_seed930613.json": "c161f6371f5910c82bacee1971d267e029dd1b343cc6235e5f6265f18d68c56d",
+ "staged_inputs.json": "8b8915c4e68fc38806090c277fb2c40356c83443ec511d38ff506f7e28b24139",
+ "training_environment.json": "174ab4eaf24f7fb17b1ff1da37ada3583a87719511974a6fa130d8622197bf2f",
+ "training_history.json": "a7d84a1587722ab27fbeba3c7480270b7cc8b873a9d3bde0fccc275799adfee5",
+ "training_protocol_used.json": "b3ecf5b8538b3432cb6dc7aad47fea711f9a55e1b7420ab0c58ac0d347bac402"
+}

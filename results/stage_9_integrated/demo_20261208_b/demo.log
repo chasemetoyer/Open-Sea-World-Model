@@ -1,0 +1,7 @@
+[06:43:48] demo -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/demo_20261208_b: engine trunk results/stage_9_integrated/20261208_final_v1/training/checkpoints/trunk_wide_seed930612.pt, calibration results/stage_9_integrated/20261208_calibration_v3; smoke seeds
+[06:43:53] metamer pairs found and rendered (6 s)
+[06:44:06] camera wrong: camera commits, sonar reveals: member B, Brier on the difference pixels 0.987 committed -> 0.845 revised (the other member's committed: 0.002); largest unweighted surprise at step 0; after the last step {'mass_held': 0.059296526151374276, 'mass_lineage': 0.9953098138082006, 'top_held': False, 'top_lineage': True, 'hypotheses': 128} (19 s)
+[06:44:18] sonar wrong: sonar commits, camera reveals: member B, Brier on the difference pixels 0.975 committed -> 0.001 revised (the other member's committed: 0.000); largest unweighted surprise at step 0; after the last step {'mass_held': 2.078244213140437e-07, 'mass_lineage': 0.902880879713207, 'top_held': False, 'top_lineage': True, 'hypotheses': 62} (31 s)
+[06:44:19] imagination: forecast box Brier [0.0862325017190702, 0.08623072975560096, 0.08622915326071778] against persistence [0.1255808955349259, 0.1567791739946429, 0.18249312586909414] (32 s)
+[06:44:24] active: mean online box Brier eig 0.1094, south 0.0944, round_robin 0.0953, random 0.0988; eig poses ['west', 'west', 'west', 'west', 'west', 'west', 'west', 'west', 'west', 'west', 'west', 'west'] (37 s)
+[06:44:25] demo written (37.7 s)

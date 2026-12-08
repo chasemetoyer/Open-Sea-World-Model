@@ -1,0 +1,1556 @@
+{
+ "what": "post-hoc diagnostic of the training verify's replay miss; replaces no check and changes no tolerance",
+ "emulation": "inputs and weights of every F.conv2d and F.linear call rounded to TF32 (10-bit mantissa, round half away from zero), float32 accumulation; the GPU's algorithms and summation order are not emulated",
+ "subset_episodes": 64,
+ "device": "mps",
+ "machine": "macOS-27.2.1-arm64-arm-64bit",
+ "torch": "2.15.0",
+ "script_sha256": "41b7af12b67ab891368a71e4dcbb84675a1509aa8f2178aea661d5fbc32667b8",
+ "summary": {
+  "largest_mac_minus_recorded": 0.00037001073360443115,
+  "largest_emulated_minus_mac": 0.0005458792050678785,
+  "largest_emulated_minus_recorded": 0.0005572040875752027,
+  "largest_subset_mps_minus_cpu": 1.1920928955078125e-07,
+  "smallest_selection_margin": 0.0004354237591162047,
+  "verify_tolerance": 0.0001
+ },
+ "runs": {
+  "results/stage_9_integrated/20261208_final_v1": {
+   "checkpoints": {
+    "trunk_wide_seed930611.pt": {
+     "mac_minus_recorded": {
+      "entry": "sonar_only/objective",
+      "difference": 6.510807101456351e-06,
+      "relative": 3.695576984267839e-06
+     },
+     "emulated_minus_recorded": {
+      "entry": "both/head_scores_loss",
+      "difference": 1.450876394915035e-05,
+      "relative": 1.3235494108090893e-05
+     },
+     "emulated_minus_mac": {
+      "entry": "camera_only/objective",
+      "difference": 9.139931245183419e-06,
+      "relative": 5.899424293309368e-06
+     },
+     "subset_mps_minus_cpu": {
+      "entry": "sonar_first3/head_scores_loss",
+      "difference": 7.947285984855057e-08,
+      "relative": 6.359625041994321e-08
+     },
+     "entries_over_tolerance": 0.0,
+     "selection": {
+      "selected_epoch": 10,
+      "epochs": 15,
+      "margin": 0.011879556906155386
+     },
+     "entries": {
+      "both/objective": {
+       "recorded": 0.8701870600692372,
+       "mac": 0.870190647784896,
+       "tf32_emulated": 0.8701985651002804
+      },
+      "both/occupancy_loss": {
+       "recorded": 0.005538047679389517,
+       "mac": 0.005538024182897061,
+       "tf32_emulated": 0.005538133787922561
+      },
+      "both/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/heads_loss": {
+       "recorded": 0.00417557069643711,
+       "mac": 0.004175506279959033,
+       "tf32_emulated": 0.004175611645526563
+      },
+      "both/head_scores_loss": {
+       "recorded": 1.0962011565764744,
+       "mac": 1.0962071269750595,
+       "tf32_emulated": 1.0962156653404236
+      },
+      "both/box_brier": {
+       "recorded": 0.011799615278535269,
+       "mac": 0.011799577863899721,
+       "tf32_emulated": 0.011799866704886145
+      },
+      "both/head_coverage": {
+       "recorded": 0.008347033048441829,
+       "mac": 0.008346854189081758,
+       "tf32_emulated": 0.008347127611757904
+      },
+      "both/last_box_brier": {
+       "recorded": 0.012416926601866038,
+       "mac": 0.012416955624367735,
+       "tf32_emulated": 0.012417194172628092
+      },
+      "camera_only/objective": {
+       "recorded": 1.5492908323596786,
+       "mac": 1.5492920649137174,
+       "tf32_emulated": 1.5493012048449626
+      },
+      "camera_only/occupancy_loss": {
+       "recorded": 0.016315797770706315,
+       "mac": 0.016315845384572942,
+       "tf32_emulated": 0.016316159007449944
+      },
+      "camera_only/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "camera_only/sonar_loss": {
+       "recorded": 0.005489833549492889,
+       "mac": 0.005489835644968682,
+       "tf32_emulated": 0.005489876985342966
+      },
+      "camera_only/heads_loss": {
+       "recorded": 0.013301358480627338,
+       "mac": 0.013301331084221601,
+       "tf32_emulated": 0.01330140745267272
+      },
+      "camera_only/head_scores_loss": {
+       "recorded": 1.124190131823222,
+       "mac": 1.124191348751386,
+       "tf32_emulated": 1.1241944183905919
+      },
+      "camera_only/box_brier": {
+       "recorded": 0.03281361950158247,
+       "mac": 0.032813677555175114,
+       "tf32_emulated": 0.032814286212985766
+      },
+      "camera_only/head_coverage": {
+       "recorded": 0.02656356011150424,
+       "mac": 0.026563426602162883,
+       "tf32_emulated": 0.02656364461637411
+      },
+      "camera_only/last_box_brier": {
+       "recorded": 0.0340568605145061,
+       "mac": 0.034056850179154774,
+       "tf32_emulated": 0.03405746737710454
+      },
+      "sonar_only/objective": {
+       "recorded": 1.7617836481753768,
+       "mac": 1.7617771373682753,
+       "tf32_emulated": 1.7617775563625186
+      },
+      "sonar_only/occupancy_loss": {
+       "recorded": 0.019839761235440772,
+       "mac": 0.0198395315092057,
+       "tf32_emulated": 0.019839706597849727
+      },
+      "sonar_only/camera_loss": {
+       "recorded": 0.002632431375662866,
+       "mac": 0.0026324296543079433,
+       "tf32_emulated": 0.002632394501968582
+      },
+      "sonar_only/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_only/heads_loss": {
+       "recorded": 0.013944585885231694,
+       "mac": 0.01394453621469438,
+       "tf32_emulated": 0.013944844792907437
+      },
+      "sonar_only/head_scores_loss": {
+       "recorded": 1.3119815687338512,
+       "mac": 1.3119761993487675,
+       "tf32_emulated": 1.311981275677681
+      },
+      "sonar_only/box_brier": {
+       "recorded": 0.043721582028549186,
+       "mac": 0.04372111759980803,
+       "tf32_emulated": 0.0437215711696038
+      },
+      "sonar_only/head_coverage": {
+       "recorded": 0.028140479315274955,
+       "mac": 0.028140370168952093,
+       "tf32_emulated": 0.0281410885299546
+      },
+      "sonar_only/last_box_brier": {
+       "recorded": 0.043465452577776766,
+       "mac": 0.043464722004154896,
+       "tf32_emulated": 0.04346539181843868
+      },
+      "sonar_first3/objective": {
+       "recorded": 1.3112089281254184,
+       "mac": 1.3112133676650686,
+       "tf32_emulated": 1.3112141900159742
+      },
+      "sonar_first3/occupancy_loss": {
+       "recorded": 0.012410479093280932,
+       "mac": 0.01241050191068401,
+       "tf32_emulated": 0.012410699971951544
+      },
+      "sonar_first3/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_first3/sonar_loss": {
+       "recorded": 0.0035305089248275317,
+       "mac": 0.003530517806885419,
+       "tf32_emulated": 0.0035305047166292315
+      },
+      "sonar_first3/heads_loss": {
+       "recorded": 0.010081837070174515,
+       "mac": 0.010081798497897884,
+       "tf32_emulated": 0.010081870597787201
+      },
+      "sonar_first3/head_scores_loss": {
+       "recorded": 1.1203899035851161,
+       "mac": 1.1203951239585876,
+       "tf32_emulated": 1.120394840836525
+      },
+      "sonar_first3/box_brier": {
+       "recorded": 0.026083153893994203,
+       "mac": 0.02608319141304269,
+       "tf32_emulated": 0.026083636351369045
+      },
+      "sonar_first3/head_coverage": {
+       "recorded": 0.02062772198678098,
+       "mac": 0.020627581168534075,
+       "tf32_emulated": 0.020627767789255753
+      },
+      "sonar_first3/last_box_brier": {
+       "recorded": 0.034113444579452576,
+       "mac": 0.034113482893330715,
+       "tf32_emulated": 0.03411392679145021
+      },
+      "objective_mean": {
+       "recorded": 1.3937538468680977,
+       "mac": 1.3937532833556296,
+       "tf32_emulated": 1.3937591087692536
+      }
+     },
+     "seconds": 281.8981029987335
+    },
+    "trunk_wide_seed930612.pt": {
+     "mac_minus_recorded": {
+      "entry": "camera_only/head_scores_loss",
+      "difference": 0.00037001073360443115,
+      "relative": 0.0003376808364105861
+     },
+     "emulated_minus_recorded": {
+      "entry": "camera_only/head_scores_loss",
+      "difference": 0.0003576924403507764,
+      "relative": 0.00032643886099942954
+     },
+     "emulated_minus_mac": {
+      "entry": "sonar_first3/objective",
+      "difference": 3.0304418976445646e-05,
+      "relative": 2.3308826254947295e-05
+     },
+     "subset_mps_minus_cpu": {
+      "entry": "camera_only/objective",
+      "difference": 5.771906108620328e-08,
+      "relative": 3.547750756076542e-08
+     },
+     "entries_over_tolerance": 0.10810810810810811,
+     "selection": {
+      "selected_epoch": 10,
+      "epochs": 15,
+      "margin": 0.019881336952462192
+     },
+     "entries": {
+      "both/objective": {
+       "recorded": 0.8645416829950501,
+       "mac": 0.8646530703181186,
+       "tf32_emulated": 0.8646734944041943
+      },
+      "both/occupancy_loss": {
+       "recorded": 0.005487593298312277,
+       "mac": 0.005487588176038116,
+       "tf32_emulated": 0.005487576747934024
+      },
+      "both/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/heads_loss": {
+       "recorded": 0.00412277173018083,
+       "mac": 0.004122791734213631,
+       "tf32_emulated": 0.004122738027945161
+      },
+      "both/head_scores_loss": {
+       "recorded": 1.0895457019408543,
+       "mac": 1.0896999488274257,
+       "tf32_emulated": 1.0897290011246998
+      },
+      "both/box_brier": {
+       "recorded": 0.011746377802191508,
+       "mac": 0.011746375331085347,
+       "tf32_emulated": 0.011746290791411167
+      },
+      "both/head_coverage": {
+       "recorded": 0.008203131835566905,
+       "mac": 0.00820316549133674,
+       "tf32_emulated": 0.00820308568504901
+      },
+      "both/last_box_brier": {
+       "recorded": 0.012161008034951837,
+       "mac": 0.012160947693203705,
+       "tf32_emulated": 0.012160953121873087
+      },
+      "camera_only/objective": {
+       "recorded": 1.52589777907019,
+       "mac": 1.5256319773904736,
+       "tf32_emulated": 1.5256509460816106
+      },
+      "camera_only/occupancy_loss": {
+       "recorded": 0.01585935044568032,
+       "mac": 0.015859361776771646,
+       "tf32_emulated": 0.01585944090038538
+      },
+      "camera_only/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "camera_only/sonar_loss": {
+       "recorded": 0.005526954618593057,
+       "mac": 0.005526963905948732,
+       "tf32_emulated": 0.005527075845748186
+      },
+      "camera_only/heads_loss": {
+       "recorded": 0.01299655728507787,
+       "mac": 0.012996578395056227,
+       "tf32_emulated": 0.01299649519690623
+      },
+      "camera_only/head_scores_loss": {
+       "recorded": 1.0957409888505936,
+       "mac": 1.0953709781169891,
+       "tf32_emulated": 1.0953832964102428
+      },
+      "camera_only/box_brier": {
+       "recorded": 0.03181993996243905,
+       "mac": 0.03181995096060169,
+       "tf32_emulated": 0.03182020085556283
+      },
+      "camera_only/head_coverage": {
+       "recorded": 0.025579298201573317,
+       "mac": 0.025579335581404555,
+       "tf32_emulated": 0.0255791679638373
+      },
+      "camera_only/last_box_brier": {
+       "recorded": 0.03292141965323437,
+       "mac": 0.032921200627304296,
+       "tf32_emulated": 0.03292159023872996
+      },
+      "sonar_only/objective": {
+       "recorded": 1.7891425237908942,
+       "mac": 1.7891476624191698,
+       "tf32_emulated": 1.7891338383769653
+      },
+      "sonar_only/occupancy_loss": {
+       "recorded": 0.019408162295197446,
+       "mac": 0.019408128457143903,
+       "tf32_emulated": 0.01940817292779684
+      },
+      "sonar_only/camera_loss": {
+       "recorded": 0.002617978259344786,
+       "mac": 0.0026179719680983677,
+       "tf32_emulated": 0.002617960285603283
+      },
+      "sonar_only/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_only/heads_loss": {
+       "recorded": 0.013693515366564194,
+       "mac": 0.01369354121076564,
+       "tf32_emulated": 0.01369337427119414
+      },
+      "sonar_only/head_scores_loss": {
+       "recorded": 1.3617522964874904,
+       "mac": 1.3617612967888515,
+       "tf32_emulated": 1.3617468376954396
+      },
+      "sonar_only/box_brier": {
+       "recorded": 0.04315439285972418,
+       "mac": 0.04315433828656275,
+       "tf32_emulated": 0.043154382279213296
+      },
+      "sonar_only/head_coverage": {
+       "recorded": 0.027621897152694082,
+       "mac": 0.027622005324496206,
+       "tf32_emulated": 0.027621643220432732
+      },
+      "sonar_only/last_box_brier": {
+       "recorded": 0.04279588362808993,
+       "mac": 0.042795786329631,
+       "tf32_emulated": 0.042795799692509476
+      },
+      "sonar_first3/objective": {
+       "recorded": 1.3001370120882738,
+       "mac": 1.3001263403391468,
+       "tf32_emulated": 1.3001566447581232
+      },
+      "sonar_first3/occupancy_loss": {
+       "recorded": 0.012112671392969787,
+       "mac": 0.012112716368089119,
+       "tf32_emulated": 0.01211272191721946
+      },
+      "sonar_first3/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_first3/sonar_loss": {
+       "recorded": 0.0036906790402200487,
+       "mac": 0.003690701409208554,
+       "tf32_emulated": 0.003690892019895492
+      },
+      "sonar_first3/heads_loss": {
+       "recorded": 0.010004051572953662,
+       "mac": 0.010004090416866044,
+       "tf32_emulated": 0.010003969732982418
+      },
+      "sonar_first3/head_scores_loss": {
+       "recorded": 1.0892329861720402,
+       "mac": 1.0892144391934078,
+       "tf32_emulated": 1.0892338752746582
+      },
+      "sonar_first3/box_brier": {
+       "recorded": 0.025229473169031676,
+       "mac": 0.025229553288558214,
+       "tf32_emulated": 0.02522959421842929
+      },
+      "sonar_first3/head_coverage": {
+       "recorded": 0.02022370148920401,
+       "mac": 0.020223744576942437,
+       "tf32_emulated": 0.020223576889766563
+      },
+      "sonar_first3/last_box_brier": {
+       "recorded": 0.03284983544400222,
+       "mac": 0.03284971361213358,
+       "tf32_emulated": 0.03285011763041261
+      },
+      "objective_mean": {
+       "recorded": 1.393193995285378,
+       "mac": 1.3931442367092541,
+       "tf32_emulated": 1.3931527596209232
+      }
+     },
+     "seconds": 201.1494059562683
+    },
+    "trunk_wide_seed930613.pt": {
+     "mac_minus_recorded": {
+      "entry": "sonar_only/head_scores_loss",
+      "difference": 8.37842623393481e-05,
+      "relative": 6.970549107698182e-05
+     },
+     "emulated_minus_recorded": {
+      "entry": "camera_only/head_scores_loss",
+      "difference": 0.00035261114438367436,
+      "relative": 0.00035989528512327595
+     },
+     "emulated_minus_mac": {
+      "entry": "camera_only/head_scores_loss",
+      "difference": 0.00034641226132703373,
+      "relative": 0.00035357058432248855
+     },
+     "subset_mps_minus_cpu": {
+      "entry": "both/head_scores_loss",
+      "difference": 1.1920928955078125e-07,
+      "relative": 1.2679099143243685e-07
+     },
+     "entries_over_tolerance": 0.0,
+     "selection": {
+      "selected_epoch": 1,
+      "epochs": 15,
+      "margin": 0.016576825222721414
+     },
+     "entries": {
+      "both/objective": {
+       "recorded": 0.7751259387302584,
+       "mac": 0.7751196218220721,
+       "tf32_emulated": 0.7751289280306288
+      },
+      "both/occupancy_loss": {
+       "recorded": 0.008490866244149705,
+       "mac": 0.008490787663807472,
+       "tf32_emulated": 0.008491228412215909
+      },
+      "both/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/heads_loss": {
+       "recorded": 0.006774900597520173,
+       "mac": 0.006774596714725097,
+       "tf32_emulated": 0.006774921668693423
+      },
+      "both/head_scores_loss": {
+       "recorded": 0.901467484732469,
+       "mac": 0.901463064054648,
+       "tf32_emulated": 0.9014672835667928
+      },
+      "both/box_brier": {
+       "recorded": 0.01754820909271999,
+       "mac": 0.017547754339577608,
+       "tf32_emulated": 0.017548932743977938
+      },
+      "both/head_coverage": {
+       "recorded": 0.012752124274787282,
+       "mac": 0.012751517531213799,
+       "tf32_emulated": 0.012752191551522641
+      },
+      "both/last_box_brier": {
+       "recorded": 0.018176536151994913,
+       "mac": 0.01817619164028411,
+       "tf32_emulated": 0.01817727325045979
+      },
+      "camera_only/objective": {
+       "recorded": 1.6739959186551134,
+       "mac": 1.6739928315212216,
+       "tf32_emulated": 1.6737383035717115
+      },
+      "camera_only/occupancy_loss": {
+       "recorded": 0.020656475176413853,
+       "mac": 0.02065657777711749,
+       "tf32_emulated": 0.020657488455375034
+      },
+      "camera_only/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "camera_only/sonar_loss": {
+       "recorded": 0.007221282226964831,
+       "mac": 0.007221286961187919,
+       "tf32_emulated": 0.007221178487978048
+      },
+      "camera_only/heads_loss": {
+       "recorded": 0.017814659047871828,
+       "mac": 0.01781467340576152,
+       "tf32_emulated": 0.017814393465717632
+      },
+      "camera_only/head_scores_loss": {
+       "recorded": 0.9797603885332743,
+       "mac": 0.9797541896502177,
+       "tf32_emulated": 0.9794077773888906
+      },
+      "camera_only/box_brier": {
+       "recorded": 0.03779612978900207,
+       "mac": 0.03779631620089788,
+       "tf32_emulated": 0.037797036650159106
+      },
+      "camera_only/head_coverage": {
+       "recorded": 0.03072695300104096,
+       "mac": 0.030726954532430698,
+       "tf32_emulated": 0.030726427455927696
+      },
+      "camera_only/last_box_brier": {
+       "recorded": 0.039770258386021384,
+       "mac": 0.03977041174593143,
+       "tf32_emulated": 0.03977107780190564
+      },
+      "sonar_only/objective": {
+       "recorded": 1.831442793075114,
+       "mac": 1.831464339378016,
+       "tf32_emulated": 1.8313803222247573
+      },
+      "sonar_only/occupancy_loss": {
+       "recorded": 0.02528897300362587,
+       "mac": 0.02528611073891322,
+       "tf32_emulated": 0.025288757868111134
+      },
+      "sonar_only/camera_loss": {
+       "recorded": 0.0029602641983656457,
+       "mac": 0.002960245272199338,
+       "tf32_emulated": 0.0029603238428768264
+      },
+      "sonar_only/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_only/heads_loss": {
+       "recorded": 0.01850641759422918,
+       "mac": 0.018504998569066327,
+       "tf32_emulated": 0.018506458184371393
+      },
+      "sonar_only/head_scores_loss": {
+       "recorded": 1.2019750674565632,
+       "mac": 1.2020588517189026,
+       "tf32_emulated": 1.2018735110759735
+      },
+      "sonar_only/box_brier": {
+       "recorded": 0.05602087519428937,
+       "mac": 0.05601345769928675,
+       "tf32_emulated": 0.05602033920788246
+      },
+      "sonar_only/head_coverage": {
+       "recorded": 0.036598607101580104,
+       "mac": 0.036595577316599966,
+       "tf32_emulated": 0.03659822216588787
+      },
+      "sonar_only/last_box_brier": {
+       "recorded": 0.05576137098108757,
+       "mac": 0.05575375330517436,
+       "tf32_emulated": 0.05576088699433264
+      },
+      "sonar_first3/objective": {
+       "recorded": 1.6146678599286108,
+       "mac": 1.6146587942257793,
+       "tf32_emulated": 1.614655199008106
+      },
+      "sonar_first3/occupancy_loss": {
+       "recorded": 0.016898183695351083,
+       "mac": 0.01689822079303364,
+       "tf32_emulated": 0.016899062010149162
+      },
+      "sonar_first3/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_first3/sonar_loss": {
+       "recorded": 0.007321542818789129,
+       "mac": 0.007321535920103391,
+       "tf32_emulated": 0.0073213548985896285
+      },
+      "sonar_first3/heads_loss": {
+       "recorded": 0.014156581989179054,
+       "mac": 0.014156510626586774,
+       "tf32_emulated": 0.014156305696815252
+      },
+      "sonar_first3/head_scores_loss": {
+       "recorded": 0.9690410842498144,
+       "mac": 0.9690297693014145,
+       "tf32_emulated": 0.9690402497847875
+      },
+      "sonar_first3/box_brier": {
+       "recorded": 0.032448306062879545,
+       "mac": 0.032448272233088146,
+       "tf32_emulated": 0.03244972607881473
+      },
+      "sonar_first3/head_coverage": {
+       "recorded": 0.025850307477108498,
+       "mac": 0.0258501970778304,
+       "tf32_emulated": 0.02584983615711354
+      },
+      "sonar_first3/last_box_brier": {
+       "recorded": 0.04029506758633248,
+       "mac": 0.040295158829737096,
+       "tf32_emulated": 0.040296346768754425
+      },
+      "objective_mean": {
+       "recorded": 1.4268548834868284,
+       "mac": 1.426858930907103,
+       "tf32_emulated": 1.4267491846090323
+      }
+     },
+     "seconds": 212.80461478233337
+    }
+   }
+  },
+  "results/stage_9_integrated/20261208_sweep_v1": {
+   "checkpoints": {
+    "trunk_hires_seed930601.pt": {
+     "mac_minus_recorded": {
+      "entry": "camera_only/objective",
+      "difference": 1.0095353932371154e-05,
+      "relative": 6.332939631954861e-06
+     },
+     "emulated_minus_recorded": {
+      "entry": "both/head_scores_loss",
+      "difference": 0.00011372566223144531,
+      "relative": 0.00013611411732453125
+     },
+     "emulated_minus_mac": {
+      "entry": "sonar_only/head_scores_loss",
+      "difference": 0.00011695424715685299,
+      "relative": 0.00010146663807025547
+     },
+     "subset_mps_minus_cpu": {
+      "entry": "sonar_only/head_scores_loss",
+      "difference": 7.947285962650597e-08,
+      "relative": 6.876850253138079e-08
+     },
+     "entries_over_tolerance": 0.0,
+     "selection": {
+      "selected_epoch": 1,
+      "epochs": 15,
+      "margin": 0.04993019508216734
+     },
+     "entries": {
+      "both/objective": {
+       "recorded": 0.7418074429730889,
+       "mac": 0.7418046075526252,
+       "tf32_emulated": 0.7417263687408624
+      },
+      "both/occupancy_loss": {
+       "recorded": 0.009789921847792963,
+       "mac": 0.009790020102324585,
+       "tf32_emulated": 0.009789936865369478
+      },
+      "both/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/heads_loss": {
+       "recorded": 0.007218744372949004,
+       "mac": 0.007218783081043512,
+       "tf32_emulated": 0.00721884691544498
+      },
+      "both/head_scores_loss": {
+       "recorded": 0.8355170240004858,
+       "mac": 0.8355115403731664,
+       "tf32_emulated": 0.8354032983382543
+      },
+      "both/box_brier": {
+       "recorded": 0.019326497275828067,
+       "mac": 0.01932672440876907,
+       "tf32_emulated": 0.019326254202512102
+      },
+      "both/head_coverage": {
+       "recorded": 0.013173703304207125,
+       "mac": 0.013173796440546403,
+       "tf32_emulated": 0.013174080165298942
+      },
+      "both/last_box_brier": {
+       "recorded": 0.0198460002314818,
+       "mac": 0.01984629176146738,
+       "tf32_emulated": 0.01984552120360756
+      },
+      "camera_only/objective": {
+       "recorded": 1.594102347262531,
+       "mac": 1.5941124426164635,
+       "tf32_emulated": 1.5940511025921542
+      },
+      "camera_only/occupancy_loss": {
+       "recorded": 0.022518817723418277,
+       "mac": 0.022519347645963233,
+       "tf32_emulated": 0.022516557325919468
+      },
+      "camera_only/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "camera_only/sonar_loss": {
+       "recorded": 0.006727184996836715,
+       "mac": 0.006727181892428134,
+       "tf32_emulated": 0.006726914939160149
+      },
+      "camera_only/heads_loss": {
+       "recorded": 0.018528044301395614,
+       "mac": 0.01852815963017444,
+       "tf32_emulated": 0.018527961956957977
+      },
+      "camera_only/head_scores_loss": {
+       "recorded": 0.9017021656036377,
+       "mac": 0.9017092337210973,
+       "tf32_emulated": 0.9016915212074915
+      },
+      "camera_only/box_brier": {
+       "recorded": 0.041485125843170934,
+       "mac": 0.0414856611334916,
+       "tf32_emulated": 0.04148261492087613
+      },
+      "camera_only/head_coverage": {
+       "recorded": 0.032515732039130586,
+       "mac": 0.032515902023391066,
+       "tf32_emulated": 0.0325161765598052
+      },
+      "camera_only/last_box_brier": {
+       "recorded": 0.04264918908006684,
+       "mac": 0.042649734139352316,
+       "tf32_emulated": 0.0426465493895797
+      },
+      "sonar_only/objective": {
+       "recorded": 1.770999518299777,
+       "mac": 1.7710013620771226,
+       "tf32_emulated": 1.7709094171841717
+      },
+      "sonar_only/occupancy_loss": {
+       "recorded": 0.025356722995638847,
+       "mac": 0.025356619308392208,
+       "tf32_emulated": 0.02535616032158335
+      },
+      "sonar_only/camera_loss": {
+       "recorded": 0.0027893114429430993,
+       "mac": 0.002789304618688304,
+       "tf32_emulated": 0.002789324217668465
+      },
+      "sonar_only/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_only/heads_loss": {
+       "recorded": 0.01968084981975456,
+       "mac": 0.019680732550720375,
+       "tf32_emulated": 0.019679773986960452
+      },
+      "sonar_only/head_scores_loss": {
+       "recorded": 1.1526304533084233,
+       "mac": 1.1526374518871307,
+       "tf32_emulated": 1.1525204976399739
+      },
+      "sonar_only/box_brier": {
+       "recorded": 0.05345493535659788,
+       "mac": 0.05345470175005482,
+       "tf32_emulated": 0.053452781665762845
+      },
+      "sonar_only/head_coverage": {
+       "recorded": 0.03800256126436562,
+       "mac": 0.03800238139568049,
+       "tf32_emulated": 0.03800015572952797
+      },
+      "sonar_only/last_box_brier": {
+       "recorded": 0.05282648782689877,
+       "mac": 0.05282625335014045,
+       "tf32_emulated": 0.05282466295880642
+      },
+      "sonar_first3/objective": {
+       "recorded": 1.5002900055511375,
+       "mac": 1.5002976029822026,
+       "tf32_emulated": 1.500236891334288
+      },
+      "sonar_first3/occupancy_loss": {
+       "recorded": 0.01824174316910406,
+       "mac": 0.01824208543015023,
+       "tf32_emulated": 0.018240428064018488
+      },
+      "sonar_first3/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_first3/sonar_loss": {
+       "recorded": 0.00649591869916077,
+       "mac": 0.006495923666214502,
+       "tf32_emulated": 0.006495307130670106
+      },
+      "sonar_first3/heads_loss": {
+       "recorded": 0.015010033578922352,
+       "mac": 0.015010132531945905,
+       "tf32_emulated": 0.015010148480844995
+      },
+      "sonar_first3/head_scores_loss": {
+       "recorded": 0.8890059391657511,
+       "mac": 0.8890108466148376,
+       "tf32_emulated": 0.8890225340922674
+      },
+      "sonar_first3/box_brier": {
+       "recorded": 0.03551903330442782,
+       "mac": 0.03551958711064254,
+       "tf32_emulated": 0.03551652530569524
+      },
+      "sonar_first3/head_coverage": {
+       "recorded": 0.02744143338344174,
+       "mac": 0.027441591743061964,
+       "tf32_emulated": 0.027441818458351225
+      },
+      "sonar_first3/last_box_brier": {
+       "recorded": 0.04362319937467475,
+       "mac": 0.04362387618359023,
+       "tf32_emulated": 0.04361955141324734
+      },
+      "objective_mean": {
+       "recorded": 1.368969769511799,
+       "mac": 1.3689728040820703,
+       "tf32_emulated": 1.3688956295057295
+      }
+     },
+     "seconds": 72.19374895095825
+    },
+    "trunk_long_seed930601.pt": {
+     "mac_minus_recorded": {
+      "entry": "sonar_first3/head_scores_loss",
+      "difference": 0.000282322367032517,
+      "relative": 0.00026346954866770205
+     },
+     "emulated_minus_recorded": {
+      "entry": "camera_only/head_scores_loss",
+      "difference": 0.0005572040875752027,
+      "relative": 0.0005197065371270793
+     },
+     "emulated_minus_mac": {
+      "entry": "camera_only/head_scores_loss",
+      "difference": 0.0005458792050678785,
+      "relative": 0.0005091383948693799
+     },
+     "subset_mps_minus_cpu": {
+      "entry": "sonar_only/head_scores_loss",
+      "difference": 1.1920928955078125e-07,
+      "relative": 9.111719429748506e-08
+     },
+     "entries_over_tolerance": 0.05405405405405406,
+     "selection": {
+      "selected_epoch": 4,
+      "epochs": 45,
+      "margin": 0.025338020388356863
+     },
+     "entries": {
+      "both/objective": {
+       "recorded": 0.78445158108457,
+       "mac": 0.7844533583876562,
+       "tf32_emulated": 0.7844570261651418
+      },
+      "both/occupancy_loss": {
+       "recorded": 0.006489422152905415,
+       "mac": 0.006489419358937691,
+       "tf32_emulated": 0.006489417748525739
+      },
+      "both/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/heads_loss": {
+       "recorded": 0.004869918280746788,
+       "mac": 0.004869907512329519,
+       "tf32_emulated": 0.004869911606268336
+      },
+      "both/head_scores_loss": {
+       "recorded": 0.9586871365706126,
+       "mac": 0.958689754207929,
+       "tf32_emulated": 0.9586948106686274
+      },
+      "both/box_brier": {
+       "recorded": 0.0137573392159281,
+       "mac": 0.013757354355803879,
+       "tf32_emulated": 0.013757275767667075
+      },
+      "both/head_coverage": {
+       "recorded": 0.009603552316541157,
+       "mac": 0.009603540413466408,
+       "tf32_emulated": 0.009603440733916448
+      },
+      "both/last_box_brier": {
+       "recorded": 0.014524059846416295,
+       "mac": 0.014523977007009472,
+       "tf32_emulated": 0.01452412342448656
+      },
+      "camera_only/objective": {
+       "recorded": 1.5636035042381498,
+       "mac": 1.5636117806657226,
+       "tf32_emulated": 1.5639926028521827
+      },
+      "camera_only/occupancy_loss": {
+       "recorded": 0.017101993318647146,
+       "mac": 0.017101947218179703,
+       "tf32_emulated": 0.017101867978150647
+      },
+      "camera_only/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "camera_only/sonar_loss": {
+       "recorded": 0.00583230046969321,
+       "mac": 0.005832308230714666,
+       "tf32_emulated": 0.005832198308780789
+      },
+      "camera_only/heads_loss": {
+       "recorded": 0.015070718247443438,
+       "mac": 0.015070691704750061,
+       "tf32_emulated": 0.015070402606700858
+      },
+      "camera_only/head_scores_loss": {
+       "recorded": 1.072151392698288,
+       "mac": 1.0721627175807953,
+       "tf32_emulated": 1.0727085967858632
+      },
+      "camera_only/box_brier": {
+       "recorded": 0.03366176174674603,
+       "mac": 0.03366180935904504,
+       "tf32_emulated": 0.03366190138164633
+      },
+      "camera_only/head_coverage": {
+       "recorded": 0.0277743705980397,
+       "mac": 0.027774315607226523,
+       "tf32_emulated": 0.027774197411782508
+      },
+      "camera_only/last_box_brier": {
+       "recorded": 0.03562937419628967,
+       "mac": 0.03562931834363353,
+       "tf32_emulated": 0.03562961023901032
+      },
+      "sonar_only/objective": {
+       "recorded": 1.740958020856331,
+       "mac": 1.7409941491317953,
+       "tf32_emulated": 1.7409791662860075
+      },
+      "sonar_only/occupancy_loss": {
+       "recorded": 0.020610486157238483,
+       "mac": 0.02061053893218438,
+       "tf32_emulated": 0.020610310525322955
+      },
+      "sonar_only/camera_loss": {
+       "recorded": 0.002708769307273239,
+       "mac": 0.0027087660393202385,
+       "tf32_emulated": 0.002708691767661136
+      },
+      "sonar_only/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_only/heads_loss": {
+       "recorded": 0.014755933778360486,
+       "mac": 0.014755945885553956,
+       "tf32_emulated": 0.014755427914982041
+      },
+      "sonar_only/head_scores_loss": {
+       "recorded": 1.2435018867254257,
+       "mac": 1.2435521632432938,
+       "tf32_emulated": 1.243560940027237
+      },
+      "sonar_only/box_brier": {
+       "recorded": 0.04552922890189996,
+       "mac": 0.04552932816379818,
+       "tf32_emulated": 0.045529010052385244
+      },
+      "sonar_only/head_coverage": {
+       "recorded": 0.029699058874025505,
+       "mac": 0.029699067923146662,
+       "tf32_emulated": 0.02969804439793534
+      },
+      "sonar_only/last_box_brier": {
+       "recorded": 0.04535592801877046,
+       "mac": 0.04535595641488723,
+       "tf32_emulated": 0.04535588187508071
+      },
+      "sonar_first3/objective": {
+       "recorded": 1.3964550762569399,
+       "mac": 1.3962515577200634,
+       "tf32_emulated": 1.3962425450999887
+      },
+      "sonar_first3/occupancy_loss": {
+       "recorded": 0.013734305820738276,
+       "mac": 0.013734278501942754,
+       "tf32_emulated": 0.013734347186982632
+      },
+      "sonar_first3/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_first3/sonar_loss": {
+       "recorded": 0.004608189945833551,
+       "mac": 0.0046081953268084265,
+       "tf32_emulated": 0.0046080441593571945
+      },
+      "sonar_first3/heads_loss": {
+       "recorded": 0.011579962447285652,
+       "mac": 0.011579946692412099,
+       "tf32_emulated": 0.011579925077967346
+      },
+      "sonar_first3/head_scores_loss": {
+       "recorded": 1.0715559671322505,
+       "mac": 1.071273644765218,
+       "tf32_emulated": 1.0712795555591583
+      },
+      "sonar_first3/box_brier": {
+       "recorded": 0.028044954077620195,
+       "mac": 0.028044918229178695,
+       "tf32_emulated": 0.02804505396599603
+      },
+      "sonar_first3/head_coverage": {
+       "recorded": 0.02262402925371821,
+       "mac": 0.02262402939293546,
+       "tf32_emulated": 0.022623971200125565
+      },
+      "sonar_first3/last_box_brier": {
+       "recorded": 0.0363377359997924,
+       "mac": 0.03633774717032362,
+       "tf32_emulated": 0.036338013175123356
+      },
+      "objective_mean": {
+       "recorded": 1.3630043687263502,
+       "mac": 1.3630197627283913,
+       "tf32_emulated": 1.3631429317677775
+      }
+     },
+     "seconds": 44.49519610404968
+    },
+    "trunk_original_seed930601.pt": {
+     "mac_minus_recorded": {
+      "entry": "both/head_scores_loss",
+      "difference": 2.561509609222412e-05,
+      "relative": 2.416503388292002e-05
+     },
+     "emulated_minus_recorded": {
+      "entry": "camera_only/head_scores_loss",
+      "difference": 0.0004593183596928174,
+      "relative": 0.00044904288548202194
+     },
+     "emulated_minus_mac": {
+      "entry": "camera_only/head_scores_loss",
+      "difference": 0.0004534622033436353,
+      "relative": 0.0004433151999672338
+     },
+     "subset_mps_minus_cpu": {
+      "entry": "sonar_first3/head_scores_loss",
+      "difference": 7.947285984855057e-08,
+      "relative": 6.834916113281524e-08
+     },
+     "entries_over_tolerance": 0.0,
+     "selection": {
+      "selected_epoch": 3,
+      "epochs": 15,
+      "margin": 0.009707161052598279
+     },
+     "entries": {
+      "both/objective": {
+       "recorded": 0.8675239119970112,
+       "mac": 0.8675418552383425,
+       "tf32_emulated": 0.8677869692431123
+      },
+      "both/occupancy_loss": {
+       "recorded": 0.007281923006909589,
+       "mac": 0.007281873452787598,
+       "tf32_emulated": 0.0072817902934427066
+      },
+      "both/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/heads_loss": {
+       "recorded": 0.005298360677746435,
+       "mac": 0.005298344922872881,
+       "tf32_emulated": 0.005298162519466132
+      },
+      "both/head_scores_loss": {
+       "recorded": 1.0600066284338634,
+       "mac": 1.0600322435299556,
+       "tf32_emulated": 1.0603750546773274
+      },
+      "both/box_brier": {
+       "recorded": 0.015105400298549496,
+       "mac": 0.015105273262810196,
+       "tf32_emulated": 0.015105133071040909
+      },
+      "both/head_coverage": {
+       "recorded": 0.010329321277667568,
+       "mac": 0.010329293503826484,
+       "tf32_emulated": 0.010328802206156359
+      },
+      "both/last_box_brier": {
+       "recorded": 0.015998802461842435,
+       "mac": 0.01599866293459956,
+       "tf32_emulated": 0.015998658602103803
+      },
+      "camera_only/objective": {
+       "recorded": 1.60661231364547,
+       "mac": 1.6066201907902702,
+       "tf32_emulated": 1.6069317038478954
+      },
+      "camera_only/occupancy_loss": {
+       "recorded": 0.020390849094837904,
+       "mac": 0.02039085072465241,
+       "tf32_emulated": 0.020391661440953612
+      },
+      "camera_only/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "camera_only/sonar_loss": {
+       "recorded": 0.006280833932881554,
+       "mac": 0.006280873074299759,
+       "tf32_emulated": 0.006280650695164998
+      },
+      "camera_only/heads_loss": {
+       "recorded": 0.01642970407071213,
+       "mac": 0.01642971656595667,
+       "tf32_emulated": 0.01642945680456857
+      },
+      "camera_only/head_scores_loss": {
+       "recorded": 1.0228830575942993,
+       "mac": 1.0228889137506485,
+       "tf32_emulated": 1.0233423759539921
+      },
+      "camera_only/box_brier": {
+       "recorded": 0.03594681032055731,
+       "mac": 0.035946868931018956,
+       "tf32_emulated": 0.03594805979536303
+      },
+      "camera_only/head_coverage": {
+       "recorded": 0.029189758743057046,
+       "mac": 0.029189809557352765,
+       "tf32_emulated": 0.029189506063750932
+      },
+      "camera_only/last_box_brier": {
+       "recorded": 0.03830259266751999,
+       "mac": 0.0383026584379375,
+       "tf32_emulated": 0.03830378018894736
+      },
+      "sonar_only/objective": {
+       "recorded": 1.7304338138490423,
+       "mac": 1.7304371698713705,
+       "tf32_emulated": 1.7305504563377667
+      },
+      "sonar_only/occupancy_loss": {
+       "recorded": 0.021305060014128685,
+       "mac": 0.02130502586563428,
+       "tf32_emulated": 0.021304360901316006
+      },
+      "sonar_only/camera_loss": {
+       "recorded": 0.002734725600677471,
+       "mac": 0.002734731848234678,
+       "tf32_emulated": 0.002734625010637519
+      },
+      "sonar_only/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_only/heads_loss": {
+       "recorded": 0.015662637849648792,
+       "mac": 0.015662618369484942,
+       "tf32_emulated": 0.015661937650293112
+      },
+      "sonar_only/head_scores_loss": {
+       "recorded": 1.2033880402644475,
+       "mac": 1.2033915271361668,
+       "tf32_emulated": 1.2035941630601883
+      },
+      "sonar_only/box_brier": {
+       "recorded": 0.046433713342071456,
+       "mac": 0.04643361449782499,
+       "tf32_emulated": 0.046432479041945834
+      },
+      "sonar_only/head_coverage": {
+       "recorded": 0.0315254665245733,
+       "mac": 0.03152542615157122,
+       "tf32_emulated": 0.03152399207469393
+      },
+      "sonar_only/last_box_brier": {
+       "recorded": 0.046277671188963185,
+       "mac": 0.046277646342361006,
+       "tf32_emulated": 0.04627663452190614
+      },
+      "sonar_first3/objective": {
+       "recorded": 1.5073379229324662,
+       "mac": 1.507352910000737,
+       "tf32_emulated": 1.5074797027485425
+      },
+      "sonar_first3/occupancy_loss": {
+       "recorded": 0.01594042933235566,
+       "mac": 0.01594035839661956,
+       "tf32_emulated": 0.01594116313693424
+      },
+      "sonar_first3/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_first3/sonar_loss": {
+       "recorded": 0.005564236289097203,
+       "mac": 0.00556426084841843,
+       "tf32_emulated": 0.0055642301492668965
+      },
+      "sonar_first3/heads_loss": {
+       "recorded": 0.012658836785703897,
+       "mac": 0.01265880100739499,
+       "tf32_emulated": 0.012658536822224656
+      },
+      "sonar_first3/head_scores_loss": {
+       "recorded": 1.0682506610949833,
+       "mac": 1.0682695706685383,
+       "tf32_emulated": 1.0684430599212646
+      },
+      "sonar_first3/box_brier": {
+       "recorded": 0.030433792381829014,
+       "mac": 0.030433782497404367,
+       "tf32_emulated": 0.030434781381162696
+      },
+      "sonar_first3/head_coverage": {
+       "recorded": 0.023887924947731832,
+       "mac": 0.02388792411242834,
+       "tf32_emulated": 0.02388732624395445
+      },
+      "sonar_first3/last_box_brier": {
+       "recorded": 0.038615690025771116,
+       "mac": 0.038615697020402816,
+       "tf32_emulated": 0.038616979334749404
+      },
+      "objective_mean": {
+       "recorded": 1.4015233464971744,
+       "mac": 1.401533071966661,
+       "tf32_emulated": 1.4017563764762582
+      }
+     },
+     "seconds": 47.91504406929016
+    },
+    "trunk_wide_seed930601.pt": {
+     "mac_minus_recorded": {
+      "entry": "both/head_scores_loss",
+      "difference": 0.00019683937231707027,
+      "relative": 0.0001623761101092972
+     },
+     "emulated_minus_recorded": {
+      "entry": "sonar_first3/head_scores_loss",
+      "difference": 7.110337416338375e-05,
+      "relative": 5.889937722976945e-05
+     },
+     "emulated_minus_mac": {
+      "entry": "both/head_scores_loss",
+      "difference": 0.00013900796572374752,
+      "relative": 0.00011465139313144955
+     },
+     "subset_mps_minus_cpu": {
+      "entry": "both/head_scores_loss",
+      "difference": 7.947285962650597e-08,
+      "relative": 5.995157465920541e-08
+     },
+     "entries_over_tolerance": 0.08108108108108109,
+     "selection": {
+      "selected_epoch": 14,
+      "epochs": 15,
+      "margin": 0.0004354237591162047
+     },
+     "entries": {
+      "both/objective": {
+       "recorded": 0.9480002651506529,
+       "mac": 0.9481422684703351,
+       "tf32_emulated": 0.9480419333718243
+      },
+      "both/occupancy_loss": {
+       "recorded": 0.005121446796692908,
+       "mac": 0.005121461697854102,
+       "tf32_emulated": 0.0051214241539128125
+      },
+      "both/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "both/heads_loss": {
+       "recorded": 0.0038715708651579916,
+       "mac": 0.0038715576423176876,
+       "tf32_emulated": 0.0038715875998605043
+      },
+      "both/head_scores_loss": {
+       "recorded": 1.2122434278329213,
+       "mac": 1.2124402672052383,
+       "tf32_emulated": 1.2123012592395146
+      },
+      "both/box_brier": {
+       "recorded": 0.010967602291332368,
+       "mac": 0.010967611966931141,
+       "tf32_emulated": 0.010967573751796415
+      },
+      "both/head_coverage": {
+       "recorded": 0.007765297312946279,
+       "mac": 0.00776529717372903,
+       "tf32_emulated": 0.0077653851590301125
+      },
+      "both/last_box_brier": {
+       "recorded": 0.011517761685224209,
+       "mac": 0.011517676418575786,
+       "tf32_emulated": 0.01151772624227699
+      },
+      "camera_only/objective": {
+       "recorded": 1.5826820763027092,
+       "mac": 1.5827191831308556,
+       "tf32_emulated": 1.582643575133631
+      },
+      "camera_only/occupancy_loss": {
+       "recorded": 0.015177788135285178,
+       "mac": 0.01517771747118483,
+       "tf32_emulated": 0.015177756159876784
+      },
+      "camera_only/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "camera_only/sonar_loss": {
+       "recorded": 0.005388193117040727,
+       "mac": 0.005388194798595375,
+       "tf32_emulated": 0.005388215494652589
+      },
+      "camera_only/heads_loss": {
+       "recorded": 0.012363250444953641,
+       "mac": 0.012363217732248208,
+       "tf32_emulated": 0.012363240355625749
+      },
+      "camera_only/head_scores_loss": {
+       "recorded": 1.2067532787720363,
+       "mac": 1.2068056811889012,
+       "tf32_emulated": 1.2066975782314937
+      },
+      "camera_only/box_brier": {
+       "recorded": 0.03049250238380024,
+       "mac": 0.030492362748899948,
+       "tf32_emulated": 0.03049236358420344
+      },
+      "camera_only/head_coverage": {
+       "recorded": 0.024645959316033365,
+       "mac": 0.02464593363045101,
+       "tf32_emulated": 0.024645770537444333
+      },
+      "camera_only/last_box_brier": {
+       "recorded": 0.031396100108725726,
+       "mac": 0.03139585352185878,
+       "tf32_emulated": 0.031395714673199585
+      },
+      "sonar_only/objective": {
+       "recorded": 1.7849160388956073,
+       "mac": 1.7848894883176036,
+       "tf32_emulated": 1.7849176434572436
+      },
+      "sonar_only/occupancy_loss": {
+       "recorded": 0.019115793130670983,
+       "mac": 0.019115736552824576,
+       "tf32_emulated": 0.01911567524075508
+      },
+      "sonar_only/camera_loss": {
+       "recorded": 0.0025639709583521993,
+       "mac": 0.002563973282618237,
+       "tf32_emulated": 0.0025639769000849275
+      },
+      "sonar_only/sonar_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_only/heads_loss": {
+       "recorded": 0.013442272242779532,
+       "mac": 0.013442176782215634,
+       "tf32_emulated": 0.013442416520168384
+      },
+      "sonar_only/head_scores_loss": {
+       "recorded": 1.3773887604475021,
+       "mac": 1.3773530175288518,
+       "tf32_emulated": 1.3773889988660812
+      },
+      "sonar_only/box_brier": {
+       "recorded": 0.042438352330317654,
+       "mac": 0.04243828439230036,
+       "tf32_emulated": 0.04243817343615327
+      },
+      "sonar_only/head_coverage": {
+       "recorded": 0.027332973192789933,
+       "mac": 0.02733284803648349,
+       "tf32_emulated": 0.02733345279621118
+      },
+      "sonar_only/last_box_brier": {
+       "recorded": 0.04208471248818187,
+       "mac": 0.04208460788189877,
+       "tf32_emulated": 0.04208451434174942
+      },
+      "sonar_first3/objective": {
+       "recorded": 1.3432358713324053,
+       "mac": 1.3431595224981667,
+       "tf32_emulated": 1.3431837695948836
+      },
+      "sonar_first3/occupancy_loss": {
+       "recorded": 0.011331485312742492,
+       "mac": 0.011331502619820336,
+       "tf32_emulated": 0.011331455588030318
+      },
+      "sonar_first3/camera_loss": {
+       "recorded": 0.0,
+       "mac": 0.0,
+       "tf32_emulated": 0.0
+      },
+      "sonar_first3/sonar_loss": {
+       "recorded": 0.003354599112989726,
+       "mac": 0.0033546001305458724,
+       "tf32_emulated": 0.0033545985093547236
+      },
+      "sonar_first3/heads_loss": {
+       "recorded": 0.009363912550422052,
+       "mac": 0.009363892410571376,
+       "tf32_emulated": 0.009363849724953374
+      },
+      "sonar_first3/head_scores_loss": {
+       "recorded": 1.2072007805109024,
+       "mac": 1.2070948431889217,
+       "tf32_emulated": 1.207129677136739
+      },
+      "sonar_first3/box_brier": {
+       "recorded": 0.023707242677007894,
+       "mac": 0.023707237804404195,
+       "tf32_emulated": 0.023707213998254692
+      },
+      "sonar_first3/head_coverage": {
+       "recorded": 0.01899495675827616,
+       "mac": 0.01899489598994717,
+       "tf32_emulated": 0.018994911582279006
+      },
+      "sonar_first3/last_box_brier": {
+       "recorded": 0.031107105102954564,
+       "mac": 0.031107214198329652,
+       "tf32_emulated": 0.031107066580281447
+      },
+      "objective_mean": {
+       "recorded": 1.4385327934496566,
+       "mac": 1.4385836466395983,
+       "tf32_emulated": 1.4385343839875662
+      }
+     },
+     "seconds": 106.93620705604553
+    }
+   },
+   "arm_selection": {
+    "recorded_choice": "wide",
+    "recorded_arm_score": {
+     "original": 1.0,
+     "wide": 0.7908560420422566,
+     "hires": 1.1957132749039114,
+     "long": 0.9319732728653906
+    },
+    "mac_arm_score": {
+     "hires": 1.1957281343034756,
+     "long": 0.9319760051116326,
+     "original": 1.0,
+     "wide": 0.7908585440649659
+    },
+    "mac_choice": "wide"
+   }
+  }
+ },
+ "seconds": 1029.3742218017578
+}

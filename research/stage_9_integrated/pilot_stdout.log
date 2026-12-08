@@ -1,0 +1,10 @@
+[02:59:31] Stage 9 integrated evaluation -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/pilot_20261208 (mode=pilot, device=mps)
+[03:02:59] scene 0 done (204 s)
+[03:05:05] scene 1 done (330 s)
+[03:07:32] scene 2 done (476 s)
+[03:10:00] scene 3 done (625 s)
+[03:12:22] scene 4 done (767 s)
+[03:14:41] scene 5 done (906 s)
+[03:16:23] metamers done (1008 s)
+[03:16:24] evaluation finished in 1012 s; verdicts {'R1_camera_wrong': 'revision lowers the error on the difference pixels', 'R2_sonar_wrong': 'revision lowers the error on the difference pixels', 'R3_doubly_ambiguous': 'revision lowers the error on the difference pixels', 'R4_detection': 'no difference detected at this precision', 'R5_acoustic_retention': 'no difference detected at this precision', 'R6_recovery_cost': 'a difference smaller than the effect floor (0.002) was detected'}
+[03:16:24] pilot: recommended test scenes 32 (largest candidate within the cap (precision rule not met)); projected minutes {'12': 43.9, '18': 59.0, '24': 74.1, '32': 94.2, '48': 134.5}

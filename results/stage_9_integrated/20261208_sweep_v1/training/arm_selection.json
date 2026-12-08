@@ -1,0 +1,45 @@
+{
+ "rule": "the arm with the lowest arm_score at its selected epoch: the mean over (box Brier with both sensors, acoustic retention = last-frame box Brier under sonar_first3, head coverage = per frame the lowest box Brier over the heads, averaged over the selection encodings), each divided by the reference arm's; ties go to the reference arm",
+ "measures": {
+  "original": {
+   "box_brier": 0.015105400298549496,
+   "retention": 0.038615690025771116,
+   "head_coverage": 0.023681515515099307
+  },
+  "wide": {
+   "box_brier": 0.010967602291332368,
+   "retention": 0.031107105102954564,
+   "head_coverage": 0.019914743273923192
+  },
+  "hires": {
+   "box_brier": 0.019326497275828067,
+   "retention": 0.04362319937467475,
+   "head_coverage": 0.027897332202567775
+  },
+  "long": {
+   "box_brier": 0.0137573392159281,
+   "retention": 0.0363377359997924,
+   "head_coverage": 0.022358993929535453
+  }
+ },
+ "arm_score": {
+  "original": 1.0,
+  "wide": 0.7908560420422566,
+  "hires": 1.1957132749039114,
+  "long": 0.9319732728653906
+ },
+ "chosen": "wide",
+ "parameters": {
+  "original": 613583,
+  "wide": 2443663,
+  "hires": 428495,
+  "long": 613583
+ },
+ "recorded_cost_usd": 1.4632880169057847,
+ "estimated_cost_per_seed_usd": {
+  "original": 0.2207509177672863,
+  "wide": 0.42095924333333967,
+  "hires": 0.21876018638041284,
+  "long": 0.6028176694247458
+ }
+}

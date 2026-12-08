@@ -1,0 +1,21 @@
+{
+ "checkpoints/trunk_hires_seed930601.pt": "d4ba1edd733de197f7833a64c34464c4dc9d55a1c960e84aaf7fa2a9175baf48",
+ "checkpoints/trunk_long_seed930601.pt": "9e7ac1f8ede13074ab81ce1cbefd20ee22d29f0510f2449c28a07bae4bab5463",
+ "checkpoints/trunk_original_seed930601.pt": "529bbbea3aced441d9f5d1f5f815827a3852350c4c7dd9818bc12d8a8fa508fc",
+ "checkpoints/trunk_wide_seed930601.pt": "33c19d8f04d4ffa92d019f7ad2afca4f2fdbc6afcd6667c5a352f3750599169f",
+ "compute_cost.json": "614d48f9dc1e76e98e83cb073b12a4137adc26d0a5a09640a09eae5facbdedc6",
+ "dataset_sha256.json": "3b5dcf857fc8831b035ee2d2962ad1939303200ac8dfb075298ffb6c6f49a528",
+ "modal/code_sha256.json": "787339b3cfa1aabd23a89df25cfd5a1a8dc1271e6d5c5f538bc332dd20df5ee3",
+ "modal/trunk_hires_seed930601.attempts": "e037cf4ec5c5e3f20924423670fecd072c5d9e3caf79ad437ff6db5dbc737037",
+ "modal/trunk_hires_seed930601.json": "e8ae81929f98129c2d9f4a094332001575f9ab6a1799f96379579771bf1c0b65",
+ "modal/trunk_long_seed930601.attempts": "e037cf4ec5c5e3f20924423670fecd072c5d9e3caf79ad437ff6db5dbc737037",
+ "modal/trunk_long_seed930601.json": "0bc06c5273610f60050f612105c88a42e1a2dfdde950a951d0faa8bbcabc22c1",
+ "modal/trunk_original_seed930601.attempts": "5b557612fbf632cc8bb63b6ede298653174e95e526b32de26f545a51f3c4971e",
+ "modal/trunk_original_seed930601.json": "e66f2e71c0dc44b0319a52d81dca317859ed9511abab866c7ff2764c8f82f035",
+ "modal/trunk_wide_seed930601.attempts": "a67edb25b90dd4a718e1c4682c7ea659f7c142e33f6223bccdb390f1e4c5d539",
+ "modal/trunk_wide_seed930601.json": "5bb98a95f94665673ac0185e7636f07994f8d2eeb515b331b8a040e19bed8977",
+ "staged_inputs.json": "6463d81aef726e247c3ae662c6edc686cc6cd99ef0d3524e731f31c20e2e84f5",
+ "training_environment.json": "c566a626fddb8038b2aeeababa2f8d36318ef4ce8566b75451702f73fc08a43a",
+ "training_history.json": "ba02c9287287876e95323c23fef1f4f635cf162cdcf0af3affeccdc707ff8fad",
+ "training_protocol_used.json": "b3ecf5b8538b3432cb6dc7aad47fea711f9a55e1b7420ab0c58ac0d347bac402"
+}

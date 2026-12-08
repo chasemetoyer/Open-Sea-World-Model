@@ -1,0 +1,23 @@
+{
+ "original_s930601": {
+  "seconds": 717.5961878299713,
+  "billed_seconds": 777.5961878299713,
+  "estimated_cost_usd": 0.2207509177672863
+ },
+ "wide_s930601": {
+  "seconds": 1422.830994129181,
+  "billed_seconds": 1482.830994129181,
+  "estimated_cost_usd": 0.42095924333333967
+ },
+ "hires_s930601": {
+  "seconds": 710.5838267803192,
+  "billed_seconds": 770.5838267803192,
+  "estimated_cost_usd": 0.21876018638041284
+ },
+ "long_s930601": {
+  "seconds": 2063.428189754486,
+  "billed_seconds": 2123.428189754486,
+  "estimated_cost_usd": 0.6028176694247458
+ },
+ "total_estimated_cost_usd": 1.4632880169057847
+}

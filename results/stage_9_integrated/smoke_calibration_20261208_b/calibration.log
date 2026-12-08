@@ -1,0 +1,7 @@
+[01:16:26] calibration -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/smoke_calibration_20261208_b (smoke=True, trunk=/Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/20261208_sweep_v1/training/checkpoints/trunk_wide_seed930601.pt)
+[01:16:30] sonar tables fitted (5 s)
+[01:17:04] camera_only search (38 s): first {'tau_camera': 100.0, 'tau_sonar': 6.0, 'floor': 0.005, 'beta': 0.0, 'gamma': 0.0}, edge rule {'tau_camera': 'high', 'floor': 'low'}, chosen {'tau_camera': 300.0, 'tau_sonar': 6.0, 'floor': 0.005, 'beta': 0.0, 'gamma': 0.0} (log score -0.01725), on an edge: ['prior', 'tau_camera']
+[01:17:16] sonar_only search (50 s): first {'tau_camera': 300.0, 'tau_sonar': 20.0, 'floor': 0.005, 'beta': 0.0, 'gamma': 0.0}, edge rule {'tau_sonar': 'high'}, chosen {'tau_camera': 300.0, 'tau_sonar': 60.0, 'floor': 0.005, 'beta': 0.0, 'gamma': 0.0} (log score -0.17138), on an edge: ['prior', 'tau_sonar']
+[01:17:19] joint search (54 s): first {'tau_camera': 300.0, 'tau_sonar': 60.0, 'floor': 0.005, 'beta': 0.0, 'gamma': 0.0}, edge rule nothing, chosen {'tau_camera': 300.0, 'tau_sonar': 60.0, 'floor': 0.005, 'beta': 0.0, 'gamma': 0.0} (log score -0.01171), on an edge: ['prior']
+[01:17:27] reliability model fitted (61 s): validation check {'camera': {'auroc_learned': 1.0, 'auroc_trivial': 1.0, 'fault_share': 0.16666666666666666}, 'sonar': {'auroc_learned': 0.8888888888888888, 'auroc_trivial': 0.6666666666666666, 'fault_share': 0.25}}
+[01:17:27] calibration written (61 s)

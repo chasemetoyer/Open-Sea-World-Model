@@ -1,0 +1,788 @@
+{
+ "smoke": true,
+ "trunk_checkpoint": "results/stage_9_integrated/20261208_sweep_v1/training/checkpoints/trunk_wide_seed930601.pt",
+ "trunk_checkpoint_sha256": "33c19d8f04d4ffa92d019f7ad2afca4f2fdbc6afcd6667c5a352f3750599169f",
+ "seeds": {
+  "episodes": "smoke",
+  "faults": "smoke"
+ },
+ "counts": {
+  "table_episodes": 16,
+  "validation_sequences": 4,
+  "fault_episodes": 8,
+  "fault_check_episodes": 4,
+  "validation_metamers": 2
+ },
+ "fixed": {
+  "keep_nats": 25.0,
+  "tie_band": 1e-09,
+  "tie_cap": 256,
+  "max_hypotheses": 128,
+  "track_slack": 1,
+  "max_paths": 3,
+  "memory_levels": [
+   0.35,
+   0.5,
+   0.65
+  ]
+ },
+ "grid": {
+  "tau_camera": [
+   10.0,
+   30.0,
+   100.0
+  ],
+  "tau_sonar": [
+   2.0,
+   6.0,
+   20.0
+  ],
+  "floor": [
+   0.005,
+   0.02
+  ],
+  "prior": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.02,
+    0.05
+   ],
+   [
+    0.05,
+    0.1
+   ]
+  ]
+ },
+ "grid_extension_rule": {
+  "tau_camera": [
+   3.0,
+   300.0
+  ],
+  "tau_sonar": [
+   0.6,
+   60.0
+  ],
+  "floor": [
+   0.00125,
+   0.08
+  ],
+  "prior": [
+   null,
+   [
+    0.1,
+    0.2
+   ]
+  ]
+ },
+ "searches_order": [
+  [
+   "camera_only",
+   [
+    "tau_camera",
+    "floor",
+    "prior"
+   ]
+  ],
+  [
+   "sonar_only",
+   [
+    "tau_sonar",
+    "prior"
+   ]
+  ],
+  [
+   "joint",
+   [
+    "prior"
+   ]
+  ]
+ ],
+ "start": {
+  "tau_camera": 30.0,
+  "tau_sonar": 6.0,
+  "floor": 0.02,
+  "beta": 0.02,
+  "gamma": 0.05
+ },
+ "searches": {
+  "camera_only": {
+   "dimensions": [
+    "tau_camera",
+    "floor",
+    "prior"
+   ],
+   "first_choice": {
+    "tau_camera": 100.0,
+    "tau_sonar": 6.0,
+    "floor": 0.005,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "extended": {
+    "tau_camera": "high",
+    "floor": "low"
+   },
+   "final_grid": {
+    "tau_camera": [
+     10.0,
+     30.0,
+     100.0,
+     300.0
+    ],
+    "floor": [
+     0.00125,
+     0.005,
+     0.02
+    ],
+    "prior": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.02,
+      0.05
+     ],
+     [
+      0.05,
+      0.1
+     ]
+    ]
+   },
+   "choice": {
+    "tau_camera": 300.0,
+    "tau_sonar": 6.0,
+    "floor": 0.005,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "kept": {
+    "tau_camera": 300.0,
+    "floor": 0.005
+   },
+   "on_final_grid_edge": [
+    "prior",
+    "tau_camera"
+   ],
+   "points": [
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 10.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 30.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 100.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.00125,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.02,
+     "beta": 0.05,
+     "gamma": 0.1
+    }
+   ],
+   "mean_log_score": [
+    -0.02744591600677508,
+    -0.02752426821162548,
+    -0.02762256992246539,
+    -0.020339751642000164,
+    -0.020832165388839773,
+    -0.02172165353292428,
+    -0.03438699444190303,
+    -0.041775523570839426,
+    -0.06898757521781035,
+    -0.026557620238847328,
+    -0.026633985260510383,
+    -0.0267394496567048,
+    -0.019451455874074167,
+    -0.019941882437724785,
+    -0.020838533267161827,
+    -0.03349869867399258,
+    -0.040885588597391706,
+    -0.06810578475359848,
+    -0.02353462989583071,
+    -0.02367325311890625,
+    -0.023871470966194578,
+    -0.017500256706793935,
+    -0.018044271070986714,
+    -0.01902066937486635,
+    -0.03403651727030659,
+    -0.04166776261748096,
+    -0.06955236112972468,
+    -0.02047164259844794,
+    -0.02064512796522547,
+    -0.02090403618244044,
+    -0.01724826535286078,
+    -0.017837434126610624,
+    -0.018889905919049935,
+    -0.0347141713225479,
+    -0.043628863828264516,
+    -0.07591557806383674
+   ]
+  },
+  "sonar_only": {
+   "dimensions": [
+    "tau_sonar",
+    "prior"
+   ],
+   "first_choice": {
+    "tau_camera": 300.0,
+    "tau_sonar": 20.0,
+    "floor": 0.005,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "extended": {
+    "tau_sonar": "high"
+   },
+   "final_grid": {
+    "tau_sonar": [
+     2.0,
+     6.0,
+     20.0,
+     60.0
+    ],
+    "prior": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.02,
+      0.05
+     ],
+     [
+      0.05,
+      0.1
+     ]
+    ]
+   },
+   "choice": {
+    "tau_camera": 300.0,
+    "tau_sonar": 60.0,
+    "floor": 0.005,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "kept": {
+    "tau_sonar": 60.0
+   },
+   "on_final_grid_edge": [
+    "prior",
+    "tau_sonar"
+   ],
+   "points": [
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 2.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 2.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 2.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 6.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 20.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 20.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 20.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 60.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 60.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 60.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    }
+   ],
+   "mean_log_score": [
+    -0.19488211277776327,
+    -0.23271239350330403,
+    -0.3999719778992712,
+    -0.18570872883336553,
+    -0.2340058125791758,
+    -0.40840715446171266,
+    -0.1788117629548165,
+    -0.23575720192666988,
+    -0.41160557544875087,
+    -0.17137540909131072,
+    -0.23723320688886132,
+    -0.42161993855223
+   ]
+  },
+  "joint": {
+   "dimensions": [
+    "prior"
+   ],
+   "first_choice": {
+    "tau_camera": 300.0,
+    "tau_sonar": 60.0,
+    "floor": 0.005,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "extended": {},
+   "final_grid": {
+    "prior": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.02,
+      0.05
+     ],
+     [
+      0.05,
+      0.1
+     ]
+    ]
+   },
+   "choice": {
+    "tau_camera": 300.0,
+    "tau_sonar": 60.0,
+    "floor": 0.005,
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "kept": {
+    "beta": 0.0,
+    "gamma": 0.0
+   },
+   "on_final_grid_edge": [
+    "prior"
+   ],
+   "points": [
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 60.0,
+     "floor": 0.005,
+     "beta": 0.0,
+     "gamma": 0.0
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 60.0,
+     "floor": 0.005,
+     "beta": 0.02,
+     "gamma": 0.05
+    },
+    {
+     "tau_camera": 300.0,
+     "tau_sonar": 60.0,
+     "floor": 0.005,
+     "beta": 0.05,
+     "gamma": 0.1
+    }
+   ],
+   "mean_log_score": [
+    -0.011711034884525988,
+    -0.011906102861364194,
+    -0.01196985827982524
+   ]
+  }
+ },
+ "chosen": {
+  "tau_camera": 300.0,
+  "tau_sonar": 60.0,
+  "floor": 0.005,
+  "beta": 0.0,
+  "gamma": 0.0
+ },
+ "margin_log_prior": [
+  -2.5810589040741414,
+  -2.0399159039930135,
+  -1.8330390249551034,
+  -1.805207217246551,
+  -1.8538490244688968,
+  -1.9931827096496026,
+  -2.1959445186444717,
+  -2.8556654066452913,
+  -4.814382561056995,
+  -9.704731689278749,
+  -9.704731689278749
+ ],
+ "sonar_table_counts_total": {
+  "south": 786432.0,
+  "west": 786432.0,
+  "northeast": 786432.0
+ },
+ "reliability": {
+  "camera": [
+   -8.805226741461816,
+   -7.784334572170933,
+   0.48991948231901006
+  ],
+  "sonar": [
+   0.8030688497974783,
+   0.9116687135522673,
+   0.9736263302913016,
+   1.173309811738039,
+   -10.840014935187439
+  ],
+  "camera_scale": [
+   [
+    -5.53101219186748,
+    0.15893611422386625
+   ],
+   [
+    3.8077648621364553,
+    1.0470904530144975
+   ]
+  ],
+  "sonar_scale": [
+   [
+    -2.1123352295808338,
+    0.01255035400390625,
+    -3.205321115852513,
+    -58.835038233696146
+   ],
+   [
+    1.3977933144402988,
+    0.006105405197109731,
+    1.136715262912739,
+    134.6090379188312
+   ]
+  ],
+  "camera_features": [
+   "log_change",
+   "fit_log_ratio"
+  ],
+  "sonar_features": [
+   "log_energy",
+   "bright_share",
+   "log_change",
+   "fit_z"
+  ]
+ },
+ "reliability_validation_check": {
+  "camera": {
+   "auroc_learned": 1.0,
+   "auroc_trivial": 1.0,
+   "fault_share": 0.16666666666666666
+  },
+  "sonar": {
+   "auroc_learned": 0.8888888888888888,
+   "auroc_trivial": 0.6666666666666666,
+   "fault_share": 0.25
+  }
+ },
+ "faults_per_sequence": {
+  "camera": 2,
+  "sonar": 3
+ },
+ "training_fault_ranges": {
+  "gain_db": [
+   6.0,
+   12.0
+  ],
+  "burst_rate": [
+   20.0,
+   40.0
+  ]
+ },
+ "objective": "per search, the mean over validation episodes of the mean per-pixel log score (p clipped to [0.0001, 1 - 0.0001]) of that protocol's final occupancy maps on the 7.7A dilated box pixels, all frames; arbitration off",
+ "seconds": 61.4
+}

@@ -1,0 +1,24 @@
+{
+ "phase": "final",
+ "jobs": [
+  [
+   "wide",
+   930611
+  ],
+  [
+   "wide",
+   930612
+  ],
+  [
+   "wide",
+   930613
+  ]
+ ],
+ "budget": {
+  "spent_usd": 1.4632880169057847,
+  "per_seed_usd": 0.42095924333333967,
+  "seeds_that_fit": 3,
+  "seeds": 3,
+  "projected_total_usd": 2.726165746905804
+ }
+}

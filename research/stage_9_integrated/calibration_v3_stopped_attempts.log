@@ -1,0 +1,6 @@
+# first attempt (stopped at about 05:40 to add the restricted cross-modal estimate)
+[05:34:48] calibration -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/20261208_calibration_v3 (smoke=False, trunk=/Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/20261208_final_v1/training/checkpoints/trunk_wide_seed930612.pt)
+[05:35:29] sonar tables fitted (41 s)
+# second attempt (stopped at 05:46 to add the forecast-frame, commit and injected support records)
+[05:44:54] calibration -> /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/20261208_calibration_v3 (smoke=False, trunk=/Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/20261208_final_v1/training/checkpoints/trunk_wide_seed930612.pt)
+[05:45:36] sonar tables fitted (42 s)

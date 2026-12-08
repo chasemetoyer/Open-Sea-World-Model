@@ -1,0 +1,30 @@
+{
+ "note": "post hoc, written after the test outcome was seen; descriptive only, no verdict",
+ "run": "results/stage_9_integrated/20261208_integrated_test_v2",
+ "inputs_sha256": {
+  "settings_used.json": "8e2cd13492233e0bcbce76ea10375af149f456de1af058042928117fd83524c3",
+  "metamers.json": "eb62dd53279413c6b44c2a86f37305ef41d0dc60c90b55aca61853e812dd460f",
+  "raw.npz": "34dfec74abcbadfa8a4e8ea9e4a97ee93d29037ac8e472319d99be00871303be"
+ },
+ "R4_by_kind": {
+  "camera": {
+   "estimate": 0.828125,
+   "low": 0.734375,
+   "high": 0.90625,
+   "null": 0.5,
+   "pairs": 64
+  },
+  "sonar": {
+   "estimate": 0.5625,
+   "low": 0.4375,
+   "high": 0.6875,
+   "null": 0.5,
+   "pairs": 64
+  }
+ },
+ "R5_region": {
+  "share_of_sequences_with_camera_unseen_now_pixels": 0.578125,
+  "share_of_last_frame_box_pixels": 0.2738389241613758,
+  "sequences": 512
+ }
+}

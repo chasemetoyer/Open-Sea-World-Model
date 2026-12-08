@@ -1,0 +1,22 @@
+{
+ "phase": "sweep",
+ "jobs": [
+  [
+   "original",
+   930601
+  ],
+  [
+   "wide",
+   930601
+  ],
+  [
+   "hires",
+   930601
+  ],
+  [
+   "long",
+   930601
+  ]
+ ],
+ "budget": null
+}

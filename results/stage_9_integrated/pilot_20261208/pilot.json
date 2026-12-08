@@ -1,0 +1,301 @@
+{
+ "settings": {
+  "stage": "9.3-9.8 integrated",
+  "version": 1,
+  "mode": "pilot",
+  "smoke": false,
+  "test_seed": 939931,
+  "test_shapes_seed": 939932,
+  "metamer_seed": 939933,
+  "metamer_shapes_seed": 939934,
+  "fault_seed": 939935,
+  "active_seed": 939936,
+  "test_scenes": 6,
+  "metamer_pairs": 8,
+  "scenes": "Stage 9.1's test scenes (experiments/stage_9_1.py scene_data: 8 families x 2 shapes x 12 frames, every optical and acoustic condition) with this campaign's seeds, plus the sonar at west and northeast and the faulted nominal sequence",
+  "nominal_pair": [
+   "low",
+   "standard"
+  ],
+  "calibration_run": "results/stage_9_integrated/20261208_calibration_v2",
+  "calibration_sha256": {
+   "calibration.json": "5c058ac31d9e82d4388143dcb1c190dc500d57f120ddf1c171448a4b805d6002",
+   "sonar_tables.npz": "c43f3698fa125c9fbea6597f9dee4be6d1b0c2b843a7705750090e2cc08e9a71"
+  },
+  "engine_trunk": "results/stage_9_integrated/20261208_final_v1/training/checkpoints/trunk_wide_seed930612.pt",
+  "engine_trunk_sha256": "5a001057cbf67030943d7bb66ac924d68482a6706a8926158acd2d89e4140227",
+  "engine_trunk_selection": {
+   "values": {
+    "wide_s930611": 1.3937538468680977,
+    "wide_s930612": 1.393193995285378,
+    "wide_s930613": 1.4268548834868284
+   },
+   "chosen": "wide_s930612"
+  },
+  "trunks": [
+   "results/stage_9_integrated/20261208_final_v1/training/checkpoints/trunk_wide_seed930611.pt",
+   "results/stage_9_integrated/20261208_final_v1/training/checkpoints/trunk_wide_seed930612.pt",
+   "results/stage_9_integrated/20261208_final_v1/training/checkpoints/trunk_wide_seed930613.pt"
+  ],
+  "trunks_sha256": [
+   "7edfd2a3a075d8d6f1685bcc853c6c41e0e1a67fda1457e8ff38ec8d0c75d72e",
+   "5a001057cbf67030943d7bb66ac924d68482a6706a8926158acd2d89e4140227",
+   "96957138e54f41acf429e194681376e24ebbefb30c1c2b26143fd5606f9310bf"
+  ],
+  "arms": {
+   "original": "results/stage_9_integrated/20261208_sweep_v1/training/checkpoints/trunk_original_seed930601.pt",
+   "wide": "results/stage_9_integrated/20261208_sweep_v1/training/checkpoints/trunk_wide_seed930601.pt",
+   "hires": "results/stage_9_integrated/20261208_sweep_v1/training/checkpoints/trunk_hires_seed930601.pt",
+   "long": "results/stage_9_integrated/20261208_sweep_v1/training/checkpoints/trunk_long_seed930601.pt"
+  },
+  "arms_sha256": {
+   "original": "529bbbea3aced441d9f5d1f5f815827a3852350c4c7dd9818bc12d8a8fa508fc",
+   "wide": "33c19d8f04d4ffa92d019f7ad2afca4f2fdbc6afcd6667c5a352f3750599169f",
+   "hires": "d4ba1edd733de197f7833a64c34464c4dc9d55a1c960e84aaf7fa2a9175baf48",
+   "long": "9e7ac1f8ede13074ab81ce1cbefd20ee22d29f0510f2449c28a07bae4bab5463"
+  },
+  "chosen_arm": "wide",
+  "shared_run": "results/stage_9_2/20261207_shared_v1",
+  "protocols": {
+   "engine": "joint: at frame t the camera frame and the ping arrive together; the trunk's causal pass of both sensors proposes",
+   "single_sensor_and_reveals": "camera only, sonar only, sonar for frames 0-2 (sonar_first3), camera for frames 0-2 (camera_first3)",
+   "ablations": {
+    "engine_current": "{'evidence': 'current'}",
+    "engine_no_imagination": "{'sources': ('memory', 'evidence', 'edits')}",
+    "engine_persistent": "{'regenerate': False}",
+    "engine_belief_state": "{'evidence': 'belief_state'}",
+    "engine_arbitration_off": "{'arbitration': 'off'}"
+   },
+   "robustness": "partner-mismatched sonar or camera (conflicting), optical high or acoustic degraded (degraded), test-range faults with arbitration learned, off and trivial",
+   "imagination": "forecasts of frames 9-11 from the joint run after frame 8; controls: positions frozen at frame 8 (persistence), the camera's last frame",
+   "cross_modal": "the camera-only belief's predictive of the sonar bins, matched against the partner's",
+   "injection": "R6 = wrong - right: wrong (the partner's frames 0-5 belief) and right (own) injected after frame 5, then frames 6-11 in belief-state mode (proposals read each step's own frames); fresh proposals inherit the best held term (0) or, in the _worst cells (a secondary), the worst; the lineage trace after each step; batch and sequential from scratch on frames 6-11 (secondaries)",
+   "active": "one ping per frame from a pose chosen before it arrives: eig (pairwise Bhattacharyya bound, top 32 hypotheses, ties to ['south', 'west', 'northeast']), south, round robin, random (active_seed), and the PRIVILEGED oracle (one-step lookahead on the true box Brier); two protocols: the camera sees every frame (camera_all, as designed) or frames 0-2 only (camera_first3, sonar-led); the trunk reads the camera only",
+   "metamers": "commit with one sensor (all frames), then the other sensor's frames one per step; camera pairs camera first, sonar pairs sonar first, double pairs both ways; the committed support is marked and its lineage traced through the reveal; R4 reads the unweighted surprise"
+  },
+  "faults": {
+   "per_sequence": {
+    "camera": 2,
+    "sonar": 3
+   },
+   "test_ranges": {
+    "gain_db": [
+     3.0,
+     20.0
+    ],
+    "burst_rate": [
+     10.0,
+     64.0
+    ]
+   },
+   "training_ranges": {
+    "gain_db": [
+     6.0,
+     12.0
+    ],
+    "burst_rate": [
+     20.0,
+     40.0
+    ]
+   }
+  },
+  "regions": "the Stage 8.5 bins and Stage 9.2 regions (experiments/stage_9_2.py regions_with_classes), evaluator-only; box = the 7.7A dilated object box",
+  "bootstrap": {
+   "replicates": 2000,
+   "seed": 930900
+  },
+  "primary": {
+   "R1_camera_wrong": {
+    "negative": "revision lowers the error on the difference pixels",
+    "positive": "revision raises the error on the difference pixels"
+   },
+   "R2_sonar_wrong": {
+    "negative": "revision lowers the error on the difference pixels",
+    "positive": "revision raises the error on the difference pixels"
+   },
+   "R3_doubly_ambiguous": {
+    "negative": "revision lowers the error on the difference pixels",
+    "positive": "revision raises the error on the difference pixels (harm)"
+   },
+   "R4_detection": {
+    "negative": "the discrepancy is larger for the member the committed belief favours",
+    "positive": "the discrepancy flags the member the committed belief disfavours"
+   },
+   "R5_acoustic_retention": {
+    "negative": "three early pings lower the last-frame error",
+    "positive": "three early pings raise the last-frame error"
+   },
+   "R6_recovery_cost": {
+    "negative": "the injected wrong belief ends with a lower last-frame box error than the injected right one",
+    "positive": "the injected wrong belief costs: a higher last-frame box error than the injected right one"
+   }
+  },
+  "effect_floors": {
+   "R1_camera_wrong": 0.002,
+   "R2_sonar_wrong": 0.002,
+   "R3_doubly_ambiguous": 0.002,
+   "R4_detection": 0.05,
+   "R5_acoustic_retention": 0.002,
+   "R6_recovery_cost": 0.002
+  },
+  "defined_share": 0.99,
+  "k1_gate": {
+   "R1_camera_wrong": [
+    "camera"
+   ],
+   "R2_sonar_wrong": [
+    "sonar"
+   ],
+   "R3_doubly_ambiguous": [
+    "double"
+   ],
+   "R4_detection": [
+    "camera",
+    "sonar"
+   ]
+  },
+  "verdict_rule": "Two-sided. The 95% bootstrap percentile interval (2,000 replicates; scene bootstrap for R5 and R6, pair bootstrap for R1-R4) decides: wholly below the null (0; 0.5 for R4's within-pair share) gives the negative label and wholly above the positive label when the estimate is at least the primary's effect floor (EFFECT_FLOOR) from the null; an interval that excludes the null with a smaller estimate is 'a difference smaller than the effect floor'; otherwise 'no difference detected at this precision', with the interval reported. A primary whose estimate or interval is undefined, or with fewer than 99% of its bootstrap replicates defined, is 'undefined'. R1-R4 are 'not interpretable' unless K1 (the target sensor bit-identical on every pair) holds for their kinds (R4: camera and sonar).",
+  "wording_rule": "Every claim names its contrast, region, condition pair (optical low, acoustic standard unless stated) and system (the integrated engine with the final trunk unless stated). R1-R3 are pair-level: both members, the error summed over the pixels where they differ. Oracle gaps are upper bounds, never identifiability. Revision versus re-reconstruction is reported from the mechanism, never assumed from an error contrast: the lineage trace after an injection (R6) or a metamer commit (R1-R3) gives the posterior mass on the held hypotheses and their local edits and whether the top hypothesis is one of them. R6 is never read as 'a wrong belief helps': a negative R6 whose trace shows the injected wrong support losing its mass at the first step after the injection while the injected right support keeps mass reads as 'the engine discards a contradicted belief at once, and keeping an agreeing belief cost more than rebuilding would have'.",
+  "pilot_rule": {
+   "candidates": [
+    12,
+    18,
+    24,
+    32,
+    48
+   ],
+   "contrasts": [
+    "R5_acoustic_retention",
+    "R6_recovery_cost"
+   ],
+   "time_cap_minutes": 120,
+   "floors": {
+    "R5_acoustic_retention": 0.002,
+    "R6_recovery_cost": 0.002
+   },
+   "rule": "the smallest candidate n within the time cap at which both listed primaries meet the precision rule: pilot half-width x sqrt(pilot scenes / n) <= max(0.25 |estimate|, floor); else the largest candidate within the cap; if none is, the smallest, flagged. Within the cap: the pilot's context seconds + n x its seconds per scene (the scene phase only) + its metamer seconds x (test pairs / pilot pairs) <= the cap. R1-R4 are fixed by the 64 pairs per kind."
+  },
+  "power_pilot": null,
+  "replay": {
+   "scenes": 1
+  },
+  "protected_manifest_sha256": "f6016c6bde166c0e0f8ac7235ae28b77a655606b539fdcebffa6af2a2c5bee97",
+  "training_protocol_sha256": "b3ecf5b8538b3432cb6dc7aad47fea711f9a55e1b7420ab0c58ac0d347bac402",
+  "analysis_code_sha256": {
+   "src/underwater_world_belief.py": "1a69fd1fca305cb7cbbae3eb69797cfc81d125373d1f52172690329e74395954",
+   "src/underwater_world_sensors.py": "6f69cfe665fe31950736a6e864cec2a21747f599b515709b185989bc366cc0f4",
+   "src/underwater_world_arbitration.py": "bc70b6f878b6c5e2197088f61995052c7627263bbee8baed02df80ac343fd8c0",
+   "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17",
+   "experiments/stage_9_integrated.py": "ca47c9eb0e2e51488ec47cfe0900c99ff7b3cd98d52de3262d45bacf67c4d7ee",
+   "experiments/stage_9_integrated_train.py": "c84d655dfbf0a0530819490dc437f2d15a4827faa172183f22c2a0d611b82594"
+  }
+ },
+ "seconds": 1012.288675069809,
+ "timing": {
+  "context_seconds": 3.7002110481262207,
+  "scene_seconds": 906.1915209293365,
+  "scenes": 6,
+  "metamer_seconds": 102.14398384094238,
+  "metamer_pairs": 8
+ },
+ "projected_test_minutes": {
+  "12": 43.9,
+  "18": 59.0,
+  "24": 74.1,
+  "32": 94.2,
+  "48": 134.5
+ },
+ "primaries": {
+  "R1_camera_wrong": {
+   "estimate": -0.27859745384578904,
+   "low": -0.3443614042969365,
+   "high": -0.21535772997827551,
+   "half_width": 0.0645018371593305,
+   "bootstrap_replicates_defined": 1.0,
+   "null": 0.0,
+   "terms": [
+    0.11394265000298619,
+    0.39254010384877525
+   ],
+   "pairs": 8
+  },
+  "R2_sonar_wrong": {
+   "estimate": -0.36024359529536043,
+   "low": -0.3971003831692315,
+   "high": -0.33014601228217516,
+   "half_width": 0.03347718544352818,
+   "bootstrap_replicates_defined": 1.0,
+   "null": 0.0,
+   "terms": [
+    0.009095189787386966,
+    0.3693387850827474
+   ],
+   "pairs": 8
+  },
+  "R3_doubly_ambiguous": {
+   "estimate": -0.012859416053845385,
+   "low": -0.020520390570308966,
+   "high": -0.006400918280138329,
+   "half_width": 0.007059736145085318,
+   "bootstrap_replicates_defined": 1.0,
+   "null": 0.0,
+   "terms": [
+    0.39582406514730206,
+    0.40868348120114745
+   ],
+   "pairs": 8
+  },
+  "R4_detection": {
+   "estimate": 0.4375,
+   "low": 0.1875,
+   "high": 0.6875,
+   "half_width": 0.25,
+   "bootstrap_replicates_defined": 1.0,
+   "null": 0.5,
+   "pairs": 16,
+   "pooled_auroc": {
+    "estimate": 0.5078125,
+    "low": 0.37890625,
+    "high": 0.625,
+    "half_width": 0.123046875,
+    "bootstrap_replicates_defined": 1.0,
+    "null": 0.5
+   },
+   "by_kind": {
+    "camera": 0.5,
+    "sonar": 0.375
+   },
+   "pairs_by_kind": {
+    "camera": 8,
+    "sonar": 8
+   },
+   "surprise": "max_surprise_unweighted"
+  },
+  "R5_acoustic_retention": {
+   "estimate": -0.03610509680980424,
+   "low": -0.06007771240821892,
+   "high": 3.93441997860662e-06,
+   "half_width": 0.030040823414098763,
+   "bootstrap_replicates_defined": 1.0,
+   "null": 0.0,
+   "terms": [
+    0.04141536003361268,
+    0.07752045684341692
+   ]
+  },
+  "R6_recovery_cost": {
+   "estimate": 0.00034467525630096744,
+   "low": 3.925980164261839e-05,
+   "high": 0.0007278195967618563,
+   "half_width": 0.00034427989755961893,
+   "bootstrap_replicates_defined": 1.0,
+   "null": 0.0,
+   "terms": [
+    0.013185534940091401,
+    0.012840859683790434
+   ]
+  }
+ },
+ "recommended_test_scenes": 32,
+ "reason": "largest candidate within the cap (precision rule not met)"
+}

@@ -1,0 +1,252 @@
+start Tue Dec  8 08:27:11 EST 2026
+unittest (all tests) exit=1 (606 s)
+verify 7.1 exit=0 (2 s)
+verify 7.2 exit=0 (21 s)
+verify 7.3 exit=0 (38 s)
+verify 7.4 exit=0 (43 s)
+verify 7.5 exit=0 (1 s)
+verify 7.6 exit=0 (5 s)
+verify 7.1-v2 exit=0 (76 s)
+verify 7.4/7.6-v2 exit=0 (195 s)
+verify 7.7A exit=0 (133 s)
+verify 7.7B exit=0 (115 s)
+verify 7.7C training exit=0 (26 s)
+verify 7.7C exit=0 (241 s)
+verify 7.7D exit=0 (259 s)
+verify 7.7E (results/stage_7_7e/20261130_arbitration_v1) exit=0 (430 s)
+end Tue Dec  8 09:03:42 EST 2026
+
+Ran 428 tests in 605.500s
+FAILED (failures=1)
+  "replayed_arrays_exact": 1088,
+    "verified_files": 525,
+    "changed_files": []
+ "artifacts_verified": 25,
+ "replay_max_brier_difference": 0.0,
+  "verified_files": 792,
+  "changed_files": []
+ "artifacts_verified": 21,
+ "scene_0_replay_max_difference": 0.0,
+  "verified_files": 883,
+  "changed_files": []
+ "artifacts_verified": 22,
+ "scene_0_replay_max_difference": 0.0,
+  "verified_files": 966,
+  "changed_files": []
+ "artifacts_verified": 8,
+  "verified_files": 970,
+  "changed_files": []
+ "artifacts_verified": 9,
+  "verified_files": 1104,
+  "changed_files": []
+ "validation_replay_max_difference": 0.0
+ "artifacts_verified": 25,
+ "replay_max_metric_difference": 0.0,
+  "validation_replay_max_difference": 0.0
+  "verified_files": 1173,
+  "changed_files": []
+ "artifacts_verified": 28,
+ "replay_max_difference": {
+  "verified_files": 1318,
+  "changed_files": []
+ "artifacts_verified": 12,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1447,
+  "changed_files": []
+ "artifacts_verified": 12,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1511,
+  "changed_files": []
+ "validation_replay_max_difference": 0.0
+ "artifacts_verified": 13,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1589,
+  "changed_files": []
+ "artifacts_verified": 9,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1674,
+  "changed_files": []
+ "artifacts_verified": 9,
+ "replay_max_relative_difference": 0.0,
+  "verified_files": 1723,
+  "changed_files": []
+verify 8.1 (results/stage_8_1/20261130_acoustic_v1) exit=0 (1161 s)
+end Tue Dec  8 09:23:03 EST 2026
+ "artifacts_verified": 13,
+ "all_checks_regenerated_bit_for_bit": true,
+ "examples_regenerated_bit_for_bit": true,
+ "sonar_sequences_regenerated": 6048,
+ "optical_sequences_regenerated": 2016,
+ "verdict": "environment validated",
+  "verified_files": 1819,
+  "changed_files": []
+verify 8.2 training (results/stage_8_2/20261130_sonar_perception_v1) exit=0 (323 s)
+verify 8.2 (results/stage_8_2/20261130_sonar_perception_v1) exit=0 (146 s)
+end Tue Dec  8 09:30:52 EST 2026
+ "training_artifacts_verified": 13,
+ "data_regenerated": true,
+ "baselines_refit_exactly": true,
+ "validation_replay_max_difference": 0.0,
+  "verified_files": 1895,
+  "changed_files": []
+ "artifacts_verified": 28,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 48,
+ "replay_max_relative_difference": 0.0,
+  "P1": "supported",
+  "P2": "descriptive (gap reported)",
+  "P3": "supported"
+  "verified_files": 1895,
+  "changed_files": []
+verify 8.3 training (results/stage_8_3/20261130_acoustic_memory_v1) exit=0 (280 s)
+verify 8.3 (results/stage_8_3/20261130_acoustic_memory_v1) exit=0 (76 s)
+end Tue Dec  8 09:36:48 EST 2026
+ "training_artifacts_verified": 8,
+ "data_regenerated": true,
+ "identical_to_stage_8_2_episodes": true,
+ "reader_and_alpha_refit_exactly": true,
+ "validation_replay_max_difference": 0.0,
+  "verified_files": 2051,
+  "changed_files": []
+ "artifacts_verified": 23,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 48,
+ "replay_max_relative_difference": 0.0,
+  "M1": "supported",
+  "M2": "supported",
+  "F1": "supported",
+  "F2": "descriptive (gap reported)"
+  "verified_files": 2051,
+  "changed_files": []
+verify 8.4 training (results/stage_8_4/20261130_imagination_v1) exit=0 (1170 s)
+verify 8.4 (results/stage_8_4/20261130_imagination_v1) exit=0 (321 s)
+end Tue Dec  8 10:01:40 EST 2026
+ "training_artifacts_verified": 8,
+ "data_regenerated": true,
+ "familiar_validation_identical_to_stage_8_2": true,
+ "experience_identical_to_stage_7_7c": true,
+ "validation_replay_max_difference": 0.0,
+ "calibration_refit_max_difference": 0.0,
+  "verified_files": 2210,
+  "changed_files": []
+ "artifacts_verified": 23,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 192,
+ "replay_max_relative_difference": 0.0,
+  "R1": "supported",
+  "R2": "contradicted",
+  "R3": "contradicted",
+  "R4": "contradicted",
+  "R5": "supported"
+  "verified_files": 2210,
+  "changed_files": []
+verify 8.5 pilot (results/stage_8_5/pilot_20261201) exit=0 (143 s)
+verify 8.5 (results/stage_8_5/20261201_modalities_v1) exit=0 (320 s)
+end Tue Dec  8 10:09:22 EST 2026
+ "artifacts_verified": 13,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 24,
+ "replay_max_relative_difference": 0.0,
+  "P1_new_information": "acoustic better",
+  "P2_sensing_vs_camera_memory": "inconclusive",
+  "P3_camera_advantage": "optical better",
+  "P4_prior_only": "inconclusive"
+  "verified_files": 2343,
+  "changed_files": []
+ "artifacts_verified": 12,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 144,
+ "replay_max_relative_difference": 0.0,
+  "P1_new_information": "acoustic better",
+  "P2_sensing_vs_camera_memory": "acoustic better",
+  "P3_camera_advantage": "optical better",
+  "P4_prior_only": "acoustic better"
+  "verified_files": 2343,
+  "changed_files": []
+verify 9.1 training (results/stage_9_1/20261201_fusion_v1) exit=0 (277 s)
+verify 9.1 pilot (results/stage_9_1/pilot_20261201) exit=0 (135 s)
+verify 9.1 (results/stage_9_1/20261201_fusion_test_v1) exit=0 (263 s)
+end Tue Dec  8 10:20:38 EST 2026
+ "training_artifacts_verified": 8,
+ "sonar_experience_identical_to_stage_8_4": true,
+ "validation_replay_max_difference": 0.0,
+  "verified_files": 2448,
+  "changed_files": []
+ "artifacts_verified": 16,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 24,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+  "U1_fusion_vs_camera_only": "both sensors better",
+  "U2_fusion_vs_sonar_only": "both sensors better",
+  "U3_sonar_shape_evidence": "matched sonar better",
+  "U4_camera_evidence": "matched camera better"
+  "verified_files": 2448,
+  "changed_files": []
+ "artifacts_verified": 14,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 96,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+  "U1_fusion_vs_camera_only": "both sensors better",
+  "U2_fusion_vs_sonar_only": "both sensors better",
+  "U3_sonar_shape_evidence": "matched sonar better",
+  "U4_camera_evidence": "matched camera better"
+  "verified_files": 2448,
+  "changed_files": []
+unit tests 9.2 exit=0 (86 s)
+verify 9.2 training (results/stage_9_2/20261207_shared_v1) exit=0 (301 s)
+verify 9.2 pilot (results/stage_9_2/pilot_20261207) exit=0 (156 s)
+verify 9.2 (results/stage_9_2/20261207_shared_test_v1) exit=0 (248 s)
+end Tue Dec  8 10:33:49 EST 2026
+Ran 46 tests in 85.853s
+OK
+ "training_artifacts_verified": 14,
+ "experience_identical_to_stage_9_1": true,
+ "selection_replayed": true,
+ "modal_reports_agree": true,
+ "validation_replay_max_difference": 9.552817870073227e-09,
+  "verified_files": 2596,
+  "changed_files": []
+ "artifacts_verified": 14,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 24,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+  "L1_camera_to_sonar": "matched camera predicts the sonar better",
+  "L2_sonar_to_camera": "matched sonar predicts the camera better",
+  "L3_encoding_agreement": "the trained encodings agree more than the untrained ones",
+  "L4_camera_metamers": "undefined",
+  "L5_sonar_metamers": "undefined"
+  "verified_files": 2596,
+  "changed_files": []
+ "artifacts_verified": 13,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 48,
+ "metamers_regenerated": true,
+ "kit_accepted": true,
+ "replay_max_relative_difference": 0.0,
+  "L1_camera_to_sonar": "matched camera predicts the sonar better",
+  "L2_sonar_to_camera": "matched sonar predicts the camera better",
+  "L3_encoding_agreement": "the trained encodings agree more than the untrained ones",
+  "L4_camera_metamers": "flags the member its own belief disfavours",
+  "L5_sonar_metamers": "flags the member its own belief disfavours"
+  "verified_files": 2596,
+  "changed_files": []
+unit tests 9.3-9.8 exit=0 (123 s)
+verify 9.3-9.8 training sweep (results/stage_9_integrated/20261208_sweep_v1; expected exit=1, see the header) exit=1 (317 s)
+verify 9.3-9.8 training final (results/stage_9_integrated/20261208_final_v1; expected exit=1, see the header) exit=1 (339 s)
+verify 9.3-9.8 pilot (results/stage_9_integrated/pilot_20261208_c) exit=0 (235 s)
+verify 9.3-9.8 (results/stage_9_integrated/20261208_integrated_test_v2) exit=0 (236 s)
+end Tue Dec  8 10:54:40 EST 2026
+Ran 56 tests in 122.009s
+OK
+    raise AssertionError(f"the validation scores do not replay: difference {largest}")
+AssertionError: the validation scores do not replay: difference 0.000282322367032517
+    raise AssertionError(f"the validation scores do not replay: difference {largest}")
+AssertionError: the validation scores do not replay: difference 0.00037001073360443115
+verified /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/pilot_20261208_c: artifacts, settings, code, inputs, summary recomputation, the metamer pair set and the first pair of each kind re-run, and 1 replayed scene(s) (engine and records bit for bit, networks within 1e-6)
+verified /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/20261208_integrated_test_v2: artifacts, settings, code, inputs, summary recomputation, the metamer pair set and the first pair of each kind re-run, and 1 replayed scene(s) (engine and records bit for bit, networks within 1e-6)

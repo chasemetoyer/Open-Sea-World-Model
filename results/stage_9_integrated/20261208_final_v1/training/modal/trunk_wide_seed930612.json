@@ -1,0 +1,114 @@
+{
+ "arm": "wide",
+ "seed": 930612,
+ "attempts": 1,
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "machine": "x86_64",
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "cudnn": 92600,
+  "gpu": "NVIDIA L4"
+ },
+ "code_sha256": {
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_fusion.py": "5f55d5039e143f751b80ce7846feb07be7b3bb0ca35c1a4e93a1b655a100bd65",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_shared_latent.py": "f377452a8ee29fb1012625cfd3f490825b49f8ff71db1ff6f002035994ed0213",
+  "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17",
+  "experiments/stage_9_integrated_modal.py": "480c23ba3d547b5bc875b37f4869992a09e96b21b629fde603b4478e15e05f31"
+ },
+ "data_digests": {
+  "train": {
+   "sonar": {
+    "arrays": "4e54f3ed47748e3385b0848d76e65bdd471efb8c3e1d5ecd5759a10a906c4661",
+    "conditions": "1d0832b4a41e8f4944a8fcd755f266146d57a27b9d4399b31f86a421aa35f16b",
+    "positions": "a7228e56b73bab8ceec7eecc2f249c4bfc5bd0e581f5ad5cdbffcdae2ffcda5a"
+   },
+   "camera": {
+    "frames_masks": "d39a6d2978bcff5487c7ddc6405099fe029ef74f82197444deccc384fad8d6b1"
+   }
+  },
+  "validation": {
+   "sonar": {
+    "arrays": "fd68bea7baae4aa23d799989b579cf4a6d03e5694bd99a6fcfa86df061ce7d56",
+    "conditions": "ce318907563c546c286415821136f2ee43d9bc93045906a4a310c829e6d22080",
+    "positions": "3adef73ea27b659917122502cad2d5286e1341454fdd991891c8f961d61bed1c"
+   },
+   "camera": {
+    "frames_masks": "436f8b19b464bf183f5a05c39059e57424dd55d6d313ae9f0bf56c601a901ac7"
+   }
+  }
+ },
+ "data_identical": true,
+ "initial_sha256": "f7fb32b9400449dbdc6f9363b5d3ffa07fba4c44c299b63fb000e693260f4440",
+ "selected_sha256": "195ea31ece575264062daa3dadbc40c9c746591f1270c9a74b0c89df05c9a620",
+ "checkpoint_sha256": "5a001057cbf67030943d7bb66ac924d68482a6706a8926158acd2d89e4140227",
+ "selected_epoch": 10,
+ "selected_validation": {
+  "both": {
+   "objective": 0.8645416829950501,
+   "occupancy_loss": 0.005487593298312277,
+   "camera_loss": 0.0,
+   "sonar_loss": 0.0,
+   "heads_loss": 0.00412277173018083,
+   "head_scores_loss": 1.0895457019408543,
+   "box_brier": 0.011746377802191508,
+   "head_coverage": 0.008203131835566905,
+   "last_box_brier": 0.012161008034951837
+  },
+  "camera_only": {
+   "objective": 1.52589777907019,
+   "occupancy_loss": 0.01585935044568032,
+   "camera_loss": 0.0,
+   "sonar_loss": 0.005526954618593057,
+   "heads_loss": 0.01299655728507787,
+   "head_scores_loss": 1.0957409888505936,
+   "box_brier": 0.03181993996243905,
+   "head_coverage": 0.025579298201573317,
+   "last_box_brier": 0.03292141965323437
+  },
+  "sonar_only": {
+   "objective": 1.7891425237908942,
+   "occupancy_loss": 0.019408162295197446,
+   "camera_loss": 0.002617978259344786,
+   "sonar_loss": 0.0,
+   "heads_loss": 0.013693515366564194,
+   "head_scores_loss": 1.3617522964874904,
+   "box_brier": 0.04315439285972418,
+   "head_coverage": 0.027621897152694082,
+   "last_box_brier": 0.04279588362808993
+  },
+  "sonar_first3": {
+   "objective": 1.3001370120882738,
+   "occupancy_loss": 0.012112671392969787,
+   "camera_loss": 0.0,
+   "sonar_loss": 0.0036906790402200487,
+   "heads_loss": 0.010004051572953662,
+   "head_scores_loss": 1.0892329861720402,
+   "box_brier": 0.025229473169031676,
+   "head_coverage": 0.02022370148920401,
+   "last_box_brier": 0.03284983544400222
+  },
+  "objective_mean": 1.393193995285378,
+  "arm_measures": {
+   "box_brier": 0.011746377802191508,
+   "retention": 0.03284983544400222,
+   "head_coverage": 0.020468109063278103
+  }
+ },
+ "seconds": 1433.721929550171,
+ "billed_seconds": 1493.721929550171,
+ "backends": {
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": true
+ }
+}

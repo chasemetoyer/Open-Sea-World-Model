@@ -1,0 +1,30 @@
+{
+ "training_artifacts_verified": 8,
+ "data_regenerated": true,
+ "identical_to_stage_8_2_episodes": true,
+ "reader_and_alpha_refit_exactly": true,
+ "training_code_unchanged": true,
+ "selection_rechecked": true,
+ "validation_replay_max_difference": 0.0,
+ "protected": {
+  "verified_files": 2051,
+  "changed_files": []
+ }
+}
+{
+ "artifacts_verified": 23,
+ "summary_reconstructed": true,
+ "test_data_regenerated_scenes": 48,
+ "replay_scenes": 3,
+ "replay_max_relative_difference": 0.0,
+ "verdicts": {
+  "M1": "supported",
+  "M2": "supported",
+  "F1": "supported",
+  "F2": "descriptive (gap reported)"
+ },
+ "protected": {
+  "verified_files": 2051,
+  "changed_files": []
+ }
+}

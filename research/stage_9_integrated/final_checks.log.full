@@ -1,0 +1,23 @@
+........................................................
+----------------------------------------------------------------------
+Ran 56 tests in 122.009s
+
+OK
+Traceback (most recent call last):
+  File "/Users/chasemetoyer/Desktop/Open-Sea-World-Model/experiments/stage_9_integrated_train.py", line 584, in <module>
+    main()
+  File "/Users/chasemetoyer/Desktop/Open-Sea-World-Model/experiments/stage_9_integrated_train.py", line 576, in main
+    verify_training(args.verify)
+  File "/Users/chasemetoyer/Desktop/Open-Sea-World-Model/experiments/stage_9_integrated_train.py", line 537, in verify_training
+    raise AssertionError(f"the validation scores do not replay: difference {largest}")
+AssertionError: the validation scores do not replay: difference 0.000282322367032517
+Traceback (most recent call last):
+  File "/Users/chasemetoyer/Desktop/Open-Sea-World-Model/experiments/stage_9_integrated_train.py", line 584, in <module>
+    main()
+  File "/Users/chasemetoyer/Desktop/Open-Sea-World-Model/experiments/stage_9_integrated_train.py", line 576, in main
+    verify_training(args.verify)
+  File "/Users/chasemetoyer/Desktop/Open-Sea-World-Model/experiments/stage_9_integrated_train.py", line 537, in verify_training
+    raise AssertionError(f"the validation scores do not replay: difference {largest}")
+AssertionError: the validation scores do not replay: difference 0.00037001073360443115
+verified /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/pilot_20261208_c: artifacts, settings, code, inputs, summary recomputation, the metamer pair set and the first pair of each kind re-run, and 1 replayed scene(s) (engine and records bit for bit, networks within 1e-6)
+verified /Users/chasemetoyer/Desktop/Open-Sea-World-Model/results/stage_9_integrated/20261208_integrated_test_v2: artifacts, settings, code, inputs, summary recomputation, the metamer pair set and the first pair of each kind re-run, and 1 replayed scene(s) (engine and records bit for bit, networks within 1e-6)

@@ -1,0 +1,1773 @@
+[
+ {
+  "camera": [
+   {
+    "direction": 0,
+    "index": 2,
+    "runs": [
+     {
+      "first": "camera",
+      "difference_pixels": 648,
+      "A": {
+       "sse_commit": 44.58283233642578,
+       "sse_revised": 40.500518798828125,
+       "trunk_commit": 137.29638671875,
+       "trunk_both": 40.03499221801758,
+       "p_commit": 0.9086900949478149,
+       "p_revised": 0.7678399682044983,
+       "change_on_difference": 140.64590337965637,
+       "change_in_box": 171.75383326998605,
+       "max_surprise": 0.03019141885853216,
+       "first_surprise": 0.03019141885853216,
+       "max_surprise_unweighted": 0.030625767000845627,
+       "first_surprise_unweighted": 0.030625767000845627,
+       "evaluations": 6393,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.4124482634120416,
+         "mass_lineage": 0.999999999983804,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 32
+        },
+        {
+         "mass_held": 0.27505603534176976,
+         "mass_lineage": 0.9999999999582512,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 36
+        },
+        {
+         "mass_held": 0.25280007212206834,
+         "mass_lineage": 0.9999999989880972,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 42
+        },
+        {
+         "mass_held": 0.24899911210710202,
+         "mass_lineage": 0.9999952141887746,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 50
+        },
+        {
+         "mass_held": 0.23211538535162157,
+         "mass_lineage": 0.9447401940774341,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 56
+        },
+        {
+         "mass_held": 0.22905394706379031,
+         "mass_lineage": 0.9443903669169132,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 63
+        },
+        {
+         "mass_held": 0.22597076766346488,
+         "mass_lineage": 0.9440507029082873,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 64
+        },
+        {
+         "mass_held": 0.22290289457517717,
+         "mass_lineage": 0.943713534269907,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 65
+        },
+        {
+         "mass_held": 0.21992576070868375,
+         "mass_lineage": 0.943379059544117,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 68
+        },
+        {
+         "mass_held": 0.21695325109891483,
+         "mass_lineage": 0.9430503832073309,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 69
+        },
+        {
+         "mass_held": 0.21322667971521678,
+         "mass_lineage": 0.9426174770051226,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 75
+        },
+        {
+         "mass_held": 0.20883338738006363,
+         "mass_lineage": 0.9421265327294553,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 78
+        }
+       ]
+      },
+      "B": {
+       "sse_commit": 574.2453002929688,
+       "sse_revised": 529.2830810546875,
+       "trunk_commit": 307.71209716796875,
+       "trunk_both": 415.09820556640625,
+       "p_commit": 0.9086900949478149,
+       "p_revised": 0.849877655506134,
+       "change_on_difference": 38.11050331496517,
+       "change_in_box": 57.552740524411085,
+       "max_surprise": 0.05793363107918381,
+       "first_surprise": 0.0042298813783183675,
+       "max_surprise_unweighted": 0.06342036048766708,
+       "first_surprise_unweighted": 0.004434015926626955,
+       "evaluations": 8232,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.3015045197804669,
+         "mass_lineage": 1.0,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 40
+        },
+        {
+         "mass_held": 0.2217091905996371,
+         "mass_lineage": 1.0,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 45
+        },
+        {
+         "mass_held": 0.14136580174294378,
+         "mass_lineage": 1.0,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 53
+        },
+        {
+         "mass_held": 0.12204437146946567,
+         "mass_lineage": 0.9999999994530941,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 61
+        },
+        {
+         "mass_held": 0.09343173733941536,
+         "mass_lineage": 0.9999990545831998,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 76
+        },
+        {
+         "mass_held": 0.09337655797435979,
+         "mass_lineage": 0.9999978888973272,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 78
+        },
+        {
+         "mass_held": 0.07880507820204487,
+         "mass_lineage": 0.9999913811520763,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 85
+        },
+        {
+         "mass_held": 0.06163282786357459,
+         "mass_lineage": 0.9999875494267583,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 97
+        },
+        {
+         "mass_held": 0.05415001391888646,
+         "mass_lineage": 0.9999876698085463,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 106
+        },
+        {
+         "mass_held": 0.05400791728581234,
+         "mass_lineage": 0.999984648231414,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 109
+        },
+        {
+         "mass_held": 0.05398237074000247,
+         "mass_lineage": 0.9999802568715507,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 116
+        },
+        {
+         "mass_held": 0.05398112785808797,
+         "mass_lineage": 0.9999767420997437,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 121
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "direction": 1,
+    "index": 1,
+    "runs": [
+     {
+      "first": "camera",
+      "difference_pixels": 612,
+      "A": {
+       "sse_commit": 3.686313721118495e-05,
+       "sse_revised": 11.632147789001465,
+       "trunk_commit": 3.7335152626037598,
+       "trunk_both": 0.1511000543832779,
+       "p_commit": 9.228014096152037e-05,
+       "p_revised": 0.019662747159600258,
+       "change_on_difference": 12.035875105723356,
+       "change_in_box": 393.8672529053084,
+       "max_surprise": 2.14385653564889,
+       "first_surprise": 1.3530470997150061,
+       "max_surprise_unweighted": 2.672220717777485,
+       "first_surprise_unweighted": 2.4042596791896997,
+       "evaluations": 9647,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.49713883802250436,
+         "mass_lineage": 0.999999998922261,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 68
+        },
+        {
+         "mass_held": 0.3460191369812223,
+         "mass_lineage": 0.9999999991891865,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 72
+        },
+        {
+         "mass_held": 0.22268131271265684,
+         "mass_lineage": 0.9999999994414536,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 73
+        },
+        {
+         "mass_held": 0.053302299736582424,
+         "mass_lineage": 0.9999999998737965,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 68
+        },
+        {
+         "mass_held": 0.0027831987331196,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 57
+        },
+        {
+         "mass_held": 0.00014220395506031017,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 53
+        },
+        {
+         "mass_held": 1.7816414091955343e-05,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 52
+        },
+        {
+         "mass_held": 1.9033180197900421e-06,
+         "mass_lineage": 0.9999999994044013,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 44
+        },
+        {
+         "mass_held": 1.6604564341140857e-07,
+         "mass_lineage": 0.9999964343708447,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 36
+        },
+        {
+         "mass_held": 9.167584174865248e-09,
+         "mass_lineage": 0.9998970906565761,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 34
+        },
+        {
+         "mass_held": 2.1083046340602664e-10,
+         "mass_lineage": 0.7612890247876987,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 37
+        },
+        {
+         "mass_held": 2.7420110944454473e-11,
+         "mass_lineage": 0.736505294112937,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 42
+        }
+       ]
+      },
+      "B": {
+       "sse_commit": 611.8870849609375,
+       "sse_revised": 383.94122314453125,
+       "trunk_commit": 548.4857177734375,
+       "trunk_both": 75.46382141113281,
+       "p_commit": 9.228014096152037e-05,
+       "p_revised": 0.3451273739337921,
+       "change_on_difference": 211.1614896953314,
+       "change_in_box": 288.28970242106095,
+       "max_surprise": 2.7001635654629403,
+       "first_surprise": 1.326853109198857,
+       "max_surprise_unweighted": 3.820564350954836,
+       "first_surprise_unweighted": 3.4215331648200973,
+       "evaluations": 10430,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.5038252626509456,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 62
+        },
+        {
+         "mass_held": 0.4139554047504932,
+         "mass_lineage": 1.0000000000000002,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 65
+        },
+        {
+         "mass_held": 0.32982690521869684,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 67
+        },
+        {
+         "mass_held": 0.08592566107805447,
+         "mass_lineage": 0.9999999999999998,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 60
+        },
+        {
+         "mass_held": 0.000856213394586701,
+         "mass_lineage": 1.0000000000000002,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 47
+        },
+        {
+         "mass_held": 3.522213896009492e-06,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 45
+        },
+        {
+         "mass_held": 4.00059984373174e-08,
+         "mass_lineage": 0.9999999999874806,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 38
+        },
+        {
+         "mass_held": 3.655792155124987e-10,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 20
+        },
+        {
+         "mass_held": 1.4331812996768766e-11,
+         "mass_lineage": 0.9999999998007163,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 19
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9999999991680524,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 25
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9999999918895177,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 30
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9999999833169188,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 34
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "sonar": [
+   {
+    "direction": 0,
+    "index": 0,
+    "runs": [
+     {
+      "first": "sonar",
+      "difference_pixels": 468,
+      "A": {
+       "sse_commit": 4.553650398975151e-07,
+       "sse_revised": 1.933714699475786e-08,
+       "trunk_commit": 7.354632377624512,
+       "trunk_both": 1.950141813722439e-05,
+       "p_commit": 2.01655643650156e-06,
+       "p_revised": 2.0763072825502604e-06,
+       "change_on_difference": 0.0018753206009023415,
+       "change_in_box": 2433.6483448070403,
+       "max_surprise": 12.815795605320005,
+       "first_surprise": 12.815795605320005,
+       "max_surprise_unweighted": 12.815552844487982,
+       "first_surprise_unweighted": 12.815552844487982,
+       "evaluations": 6850,
+       "mass_on_A": 0.8891830628097396,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.8593883616268468,
+         "mass_lineage": 0.8942426103694718,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 0.0003253304259915851,
+         "mass_lineage": 0.00032656952518366557,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 8.551786885013201e-07,
+         "mass_lineage": 8.551786885013201e-07,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 79
+        },
+        {
+         "mass_held": 3.256216376324163e-09,
+         "mass_lineage": 3.256216376324163e-09,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 30
+        },
+        {
+         "mass_held": 9.638555035816001e-12,
+         "mass_lineage": 9.638555035816001e-12,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 26
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 22
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 17
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 16
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 14
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 12
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 11
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 10
+        }
+       ]
+      },
+      "B": {
+       "sse_commit": 467.99810791015625,
+       "sse_revised": 0.06821662187576294,
+       "trunk_commit": 405.1456604003906,
+       "trunk_both": 0.002978147938847542,
+       "p_commit": 2.01655643650156e-06,
+       "p_revised": 0.998019278049469,
+       "change_on_difference": 467.07208052448414,
+       "change_in_box": 2901.854958825732,
+       "max_surprise": 13.518118328095735,
+       "first_surprise": 13.518118328095735,
+       "max_surprise_unweighted": 13.518195594797,
+       "first_surprise_unweighted": 13.518195594797,
+       "evaluations": 6820,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.8573068199858355,
+       "lineage": [
+        {
+         "mass_held": 0.9585340023959216,
+         "mass_lineage": 0.9954572401589811,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 0.00029953904468447436,
+         "mass_lineage": 0.006884991723036335,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 7.193225005687521e-09,
+         "mass_lineage": 6.969281839676673e-05,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 51
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 1.432036875613269e-06,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 25
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 3.5299254598282736e-08,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 23
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 6.644818940950386e-10,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 24
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 1.497958627854709e-11,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 16
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 12
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 12
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 11
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 10
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 10
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "direction": 1,
+    "index": 3,
+    "runs": [
+     {
+      "first": "sonar",
+      "difference_pixels": 2160,
+      "A": {
+       "sse_commit": 1831.75,
+       "sse_revised": 3.069544618483633e-12,
+       "trunk_commit": 139.35350036621094,
+       "trunk_both": 0.009543756023049355,
+       "p_commit": 0.1057952418923378,
+       "p_revised": 1.0,
+       "change_on_difference": 1931.4822758423688,
+       "change_in_box": 1946.2849833789796,
+       "max_surprise": 10.03799033082506,
+       "first_surprise": 10.03799033082506,
+       "max_surprise_unweighted": 10.026993951655264,
+       "first_surprise_unweighted": 10.026993951655264,
+       "evaluations": 6090,
+       "mass_on_A": 0.9990505434017547,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.33872846714731797,
+         "mass_lineage": 0.9279505628688157,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 0.0003906148336583313,
+         "mass_lineage": 0.9869743112988648,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 2.8562877498968952e-06,
+         "mass_lineage": 0.991391629177419,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 71
+        },
+        {
+         "mass_held": 2.2206190556363147e-08,
+         "mass_lineage": 0.98938225177762,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 33
+        },
+        {
+         "mass_held": 1.515869211457313e-10,
+         "mass_lineage": 0.9945330725834386,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 19
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9984105902669117,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 13
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9995195280827991,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 10
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9998619149709592,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 10
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9999597704994752,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 9
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9999878590630906,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 9
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9999964806545932,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 9
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.9999989095223479,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 7
+        }
+       ]
+      },
+      "B": {
+       "sse_commit": 128.78543090820312,
+       "sse_revised": 12.00039291381836,
+       "trunk_commit": 1656.3631591796875,
+       "trunk_both": 30.705482482910156,
+       "p_commit": 0.1057952418923378,
+       "p_revised": 0.005597022827714682,
+       "change_on_difference": 216.4643161107704,
+       "change_in_box": 231.2784223527955,
+       "max_surprise": 0.7412422450514669,
+       "first_surprise": 0.7412422450514669,
+       "max_surprise_unweighted": 0.7412792170114315,
+       "first_surprise_unweighted": 0.7412792170114315,
+       "evaluations": 6349,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.999909213511658,
+         "mass_lineage": 0.999909213511658,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 0.8215335896371734,
+         "mass_lineage": 0.9999976767349477,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 0.8652207894375196,
+         "mass_lineage": 0.9999999454168613,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 102
+        },
+        {
+         "mass_held": 0.9062288580025443,
+         "mass_lineage": 0.9999999908783059,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 30
+        },
+        {
+         "mass_held": 0.2245936775878323,
+         "mass_lineage": 0.881942476992598,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 15
+        },
+        {
+         "mass_held": 0.07025848593727023,
+         "mass_lineage": 0.33384432363543404,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 16
+        },
+        {
+         "mass_held": 0.006343812295744677,
+         "mass_lineage": 0.2229465262244254,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 15
+        },
+        {
+         "mass_held": 0.00013370410325621302,
+         "mass_lineage": 0.9675759913133242,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 15
+        },
+        {
+         "mass_held": 9.9904380092897e-07,
+         "mass_lineage": 0.6725460304942956,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 17
+        },
+        {
+         "mass_held": 2.3089260252042802e-07,
+         "mass_lineage": 0.689219934563797,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 17
+        },
+        {
+         "mass_held": 5.323558787767109e-08,
+         "mass_lineage": 0.697720479872008,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 15
+        },
+        {
+         "mass_held": 8.444976582114733e-11,
+         "mass_lineage": 0.0053277843004844805,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 12
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "double": [
+   {
+    "direction": 0,
+    "index": 3,
+    "runs": [
+     {
+      "first": "camera",
+      "difference_pixels": 588,
+      "A": {
+       "sse_commit": 7.918750952740083e-07,
+       "sse_revised": 0.9835799336433411,
+       "trunk_commit": 26.863431930541992,
+       "trunk_both": 69.86009979248047,
+       "p_commit": 7.832593837520108e-06,
+       "p_revised": 0.01162980031222105,
+       "change_on_difference": 6.833718483473039,
+       "change_in_box": 343.2445259695509,
+       "max_surprise": 2.081833225437169,
+       "first_surprise": 1.3660626944041923,
+       "max_surprise_unweighted": 2.967478656807881,
+       "first_surprise_unweighted": 2.5736274473063467,
+       "evaluations": 9063,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.6260217951920695,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 62
+        },
+        {
+         "mass_held": 0.42134632359012975,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 64
+        },
+        {
+         "mass_held": 0.24102134092346902,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 65
+        },
+        {
+         "mass_held": 0.015248708738615276,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 59
+        },
+        {
+         "mass_held": 0.00013212829255366493,
+         "mass_lineage": 1.0000000000000002,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 62
+        },
+        {
+         "mass_held": 3.810481340763674e-05,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 55
+        },
+        {
+         "mass_held": 1.6921905882360288e-05,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 44
+        },
+        {
+         "mass_held": 5.634177634933734e-06,
+         "mass_lineage": 0.9999999951467898,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 39
+        },
+        {
+         "mass_held": 1.4370674536643673e-06,
+         "mass_lineage": 0.9999999895439458,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 40
+        },
+        {
+         "mass_held": 2.526605316690005e-07,
+         "mass_lineage": 0.9904337267302805,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 47
+        },
+        {
+         "mass_held": 1.257197165588148e-08,
+         "mass_lineage": 0.7161173559612947,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 55
+        },
+        {
+         "mass_held": 2.073519078129985e-09,
+         "mass_lineage": 0.7065493572982611,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 59
+        }
+       ]
+      },
+      "B": {
+       "sse_commit": 587.9908447265625,
+       "sse_revised": 575.306884765625,
+       "trunk_commit": 422.1730651855469,
+       "trunk_both": 368.3421630859375,
+       "p_commit": 7.832593837520108e-06,
+       "p_revised": 0.01162980031222105,
+       "change_on_difference": 6.833718483473039,
+       "change_in_box": 343.2445259695509,
+       "max_surprise": 2.081833225437169,
+       "first_surprise": 1.3660626944041923,
+       "max_surprise_unweighted": 2.967478656807881,
+       "first_surprise_unweighted": 2.5736274473063467,
+       "evaluations": 9063,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.6260217951920695,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 62
+        },
+        {
+         "mass_held": 0.42134632359012975,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 64
+        },
+        {
+         "mass_held": 0.24102134092346902,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 65
+        },
+        {
+         "mass_held": 0.015248708738615276,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 59
+        },
+        {
+         "mass_held": 0.00013212829255366493,
+         "mass_lineage": 1.0000000000000002,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 62
+        },
+        {
+         "mass_held": 3.810481340763674e-05,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 55
+        },
+        {
+         "mass_held": 1.6921905882360288e-05,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 44
+        },
+        {
+         "mass_held": 5.634177634933734e-06,
+         "mass_lineage": 0.9999999951467898,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 39
+        },
+        {
+         "mass_held": 1.4370674536643673e-06,
+         "mass_lineage": 0.9999999895439458,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 40
+        },
+        {
+         "mass_held": 2.526605316690005e-07,
+         "mass_lineage": 0.9904337267302805,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 47
+        },
+        {
+         "mass_held": 1.257197165588148e-08,
+         "mass_lineage": 0.7161173559612947,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 55
+        },
+        {
+         "mass_held": 2.073519078129985e-09,
+         "mass_lineage": 0.7065493572982611,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 59
+        }
+       ]
+      }
+     },
+     {
+      "first": "sonar",
+      "difference_pixels": 588,
+      "A": {
+       "sse_commit": 0.0013145061675459146,
+       "sse_revised": 0.006645537912845612,
+       "trunk_commit": 26.54977798461914,
+       "trunk_both": 69.86009979248047,
+       "p_commit": 0.00026883467216975987,
+       "p_revised": 0.002015278674662113,
+       "change_on_difference": 1.0564045915812341,
+       "change_in_box": 982.1204981778883,
+       "max_surprise": 5.596937001824237,
+       "first_surprise": 4.263256414560601e-14,
+       "max_surprise_unweighted": 5.596311476406818,
+       "first_surprise_unweighted": 4.263256414560601e-14,
+       "evaluations": 8259,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.9970003667207401,
+         "mass_lineage": 0.9970003667207401,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 152
+        },
+        {
+         "mass_held": 0.9941265639244072,
+         "mass_lineage": 0.9941265639244072,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 155
+        },
+        {
+         "mass_held": 0.993087955306321,
+         "mass_lineage": 0.993087955306321,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 161
+        },
+        {
+         "mass_held": 0.9918871531315326,
+         "mass_lineage": 0.9918871531315326,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 166
+        },
+        {
+         "mass_held": 0.9899855028696742,
+         "mass_lineage": 0.9899855028696742,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 168
+        },
+        {
+         "mass_held": 0.9883138680896548,
+         "mass_lineage": 0.9883138680896548,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 174
+        },
+        {
+         "mass_held": 0.9867669622621931,
+         "mass_lineage": 0.9867669622621931,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 149
+        },
+        {
+         "mass_held": 0.9759638432172875,
+         "mass_lineage": 0.9798039103727625,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 141
+        },
+        {
+         "mass_held": 0.31904805364284655,
+         "mass_lineage": 0.7975729405459134,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 136
+        },
+        {
+         "mass_held": 0.00020279657143251392,
+         "mass_lineage": 0.12498637408301784,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 129
+        },
+        {
+         "mass_held": 0.00012505668044844836,
+         "mass_lineage": 0.0018320307082193084,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 116
+        },
+        {
+         "mass_held": 1.1681532825670428e-05,
+         "mass_lineage": 3.156387092543714e-05,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 94
+        }
+       ]
+      },
+      "B": {
+       "sse_commit": 587.6851806640625,
+       "sse_revised": 585.63671875,
+       "trunk_commit": 433.884033203125,
+       "trunk_both": 368.3421630859375,
+       "p_commit": 0.00026883467216975987,
+       "p_revised": 0.002015278674662113,
+       "change_on_difference": 1.0564045915812341,
+       "change_in_box": 982.1204981778883,
+       "max_surprise": 5.596937001824237,
+       "first_surprise": 4.263256414560601e-14,
+       "max_surprise_unweighted": 5.596311476406818,
+       "first_surprise_unweighted": 4.263256414560601e-14,
+       "evaluations": 8259,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0,
+       "lineage": [
+        {
+         "mass_held": 0.9970003667207401,
+         "mass_lineage": 0.9970003667207401,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 152
+        },
+        {
+         "mass_held": 0.9941265639244072,
+         "mass_lineage": 0.9941265639244072,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 155
+        },
+        {
+         "mass_held": 0.993087955306321,
+         "mass_lineage": 0.993087955306321,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 161
+        },
+        {
+         "mass_held": 0.9918871531315326,
+         "mass_lineage": 0.9918871531315326,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 166
+        },
+        {
+         "mass_held": 0.9899855028696742,
+         "mass_lineage": 0.9899855028696742,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 168
+        },
+        {
+         "mass_held": 0.9883138680896548,
+         "mass_lineage": 0.9883138680896548,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 174
+        },
+        {
+         "mass_held": 0.9867669622621931,
+         "mass_lineage": 0.9867669622621931,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 149
+        },
+        {
+         "mass_held": 0.9759638432172875,
+         "mass_lineage": 0.9798039103727625,
+         "top_held": true,
+         "top_lineage": true,
+         "hypotheses": 141
+        },
+        {
+         "mass_held": 0.31904805364284655,
+         "mass_lineage": 0.7975729405459134,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 136
+        },
+        {
+         "mass_held": 0.00020279657143251392,
+         "mass_lineage": 0.12498637408301784,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 129
+        },
+        {
+         "mass_held": 0.00012505668044844836,
+         "mass_lineage": 0.0018320307082193084,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 116
+        },
+        {
+         "mass_held": 1.1681532825670428e-05,
+         "mass_lineage": 3.156387092543714e-05,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 94
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "direction": 0,
+    "index": 4,
+    "runs": [
+     {
+      "first": "camera",
+      "difference_pixels": 96,
+      "A": {
+       "sse_commit": 9.418865203857422,
+       "sse_revised": 10.187535285949707,
+       "trunk_commit": 8.445356369018555,
+       "trunk_both": 5.827969074249268,
+       "p_commit": 0.22156547009944916,
+       "p_revised": 0.3104795813560486,
+       "change_on_difference": 11.789341922616586,
+       "change_in_box": 140.25860602892516,
+       "max_surprise": 0.03651003890594495,
+       "first_surprise": 0.035928240128198397,
+       "max_surprise_unweighted": 0.03692373239047342,
+       "first_surprise_unweighted": 0.03644502406806538,
+       "evaluations": 5670,
+       "mass_on_A": 0.1394334703688436,
+       "mass_on_B": 0.06265149680410109,
+       "lineage": [
+        {
+         "mass_held": 0.2849475317465516,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 30
+        },
+        {
+         "mass_held": 0.17754594056599338,
+         "mass_lineage": 1.0000000000000002,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 33
+        },
+        {
+         "mass_held": 0.16351768138260747,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 34
+        },
+        {
+         "mass_held": 0.16014397096687294,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 34
+        },
+        {
+         "mass_held": 0.1567497257650136,
+         "mass_lineage": 0.9999999997418061,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 36
+        },
+        {
+         "mass_held": 0.1534623613484031,
+         "mass_lineage": 0.9999999991371311,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 36
+        },
+        {
+         "mass_held": 0.14550203364872633,
+         "mass_lineage": 0.9674288298040205,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 41
+        },
+        {
+         "mass_held": 0.14258429782612198,
+         "mass_lineage": 0.9670950541798871,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 42
+        },
+        {
+         "mass_held": 0.13964911250735776,
+         "mass_lineage": 0.9667649122685953,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 45
+        },
+        {
+         "mass_held": 0.13646741270477827,
+         "mass_lineage": 0.9664166031065463,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 46
+        },
+        {
+         "mass_held": 0.1334449329204614,
+         "mass_lineage": 0.9660281215731946,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 49
+        },
+        {
+         "mass_held": 0.1307021928393951,
+         "mass_lineage": 0.9656158820149423,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 50
+        }
+       ]
+      },
+      "B": {
+       "sse_commit": 62.878299713134766,
+       "sse_revised": 46.57545852661133,
+       "trunk_commit": 56.630409240722656,
+       "trunk_both": 64.17759704589844,
+       "p_commit": 0.22156547009944916,
+       "p_revised": 0.3104795813560486,
+       "change_on_difference": 11.789341922616586,
+       "change_in_box": 140.25860602892516,
+       "max_surprise": 0.03651003890594495,
+       "first_surprise": 0.035928240128198397,
+       "max_surprise_unweighted": 0.03692373239047342,
+       "first_surprise_unweighted": 0.03644502406806538,
+       "evaluations": 5670,
+       "mass_on_A": 0.1394334703688436,
+       "mass_on_B": 0.06265149680410109,
+       "lineage": [
+        {
+         "mass_held": 0.2849475317465516,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 30
+        },
+        {
+         "mass_held": 0.17754594056599338,
+         "mass_lineage": 1.0000000000000002,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 33
+        },
+        {
+         "mass_held": 0.16351768138260747,
+         "mass_lineage": 0.9999999999999999,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 34
+        },
+        {
+         "mass_held": 0.16014397096687294,
+         "mass_lineage": 1.0,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 34
+        },
+        {
+         "mass_held": 0.1567497257650136,
+         "mass_lineage": 0.9999999997418061,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 36
+        },
+        {
+         "mass_held": 0.1534623613484031,
+         "mass_lineage": 0.9999999991371311,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 36
+        },
+        {
+         "mass_held": 0.14550203364872633,
+         "mass_lineage": 0.9674288298040205,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 41
+        },
+        {
+         "mass_held": 0.14258429782612198,
+         "mass_lineage": 0.9670950541798871,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 42
+        },
+        {
+         "mass_held": 0.13964911250735776,
+         "mass_lineage": 0.9667649122685953,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 45
+        },
+        {
+         "mass_held": 0.13646741270477827,
+         "mass_lineage": 0.9664166031065463,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 46
+        },
+        {
+         "mass_held": 0.1334449329204614,
+         "mass_lineage": 0.9660281215731946,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 49
+        },
+        {
+         "mass_held": 0.1307021928393951,
+         "mass_lineage": 0.9656158820149423,
+         "top_held": false,
+         "top_lineage": true,
+         "hypotheses": 50
+        }
+       ]
+      }
+     },
+     {
+      "first": "sonar",
+      "difference_pixels": 96,
+      "A": {
+       "sse_commit": 1.4091021682816063e-08,
+       "sse_revised": 3.8676273822784424,
+       "trunk_commit": 0.02244315668940544,
+       "trunk_both": 5.827969074249268,
+       "p_commit": 8.117651304928586e-06,
+       "p_revised": 0.20071816444396973,
+       "change_on_difference": 19.268164492070028,
+       "change_in_box": 2075.0508665500956,
+       "max_surprise": 10.662674409556026,
+       "first_surprise": 10.662674409556026,
+       "max_surprise_unweighted": 10.66443039789262,
+       "first_surprise_unweighted": 10.66443039789262,
+       "evaluations": 5619,
+       "mass_on_A": 0.3928951574105069,
+       "mass_on_B": 0.17653917408593378,
+       "lineage": [
+        {
+         "mass_held": 0.31533752447632,
+         "mass_lineage": 0.4098228775867667,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 1.5025754293672049e-05,
+         "mass_lineage": 1.6369594003742602e-05,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 9.18622364657021e-08,
+         "mass_lineage": 9.227005081773908e-08,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 108
+        },
+        {
+         "mass_held": 4.119210955517328e-09,
+         "mass_lineage": 4.119210955517328e-09,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 38
+        },
+        {
+         "mass_held": 9.364341365617066e-10,
+         "mass_lineage": 9.364341365617066e-10,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 34
+        },
+        {
+         "mass_held": 2.9228709880451095e-10,
+         "mass_lineage": 2.9228709880451095e-10,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 31
+        },
+        {
+         "mass_held": 1.1158424222103897e-10,
+         "mass_lineage": 1.1158424222103897e-10,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 27
+        },
+        {
+         "mass_held": 5.4515809950239937e-11,
+         "mass_lineage": 5.4515809950239937e-11,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 31
+        },
+        {
+         "mass_held": 2.981048609136878e-11,
+         "mass_lineage": 2.981048609136878e-11,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 31
+        },
+        {
+         "mass_held": 1.7430389875172255e-11,
+         "mass_lineage": 1.7430389875172255e-11,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 36
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 47
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 28
+        }
+       ]
+      },
+      "B": {
+       "sse_commit": 95.99844360351562,
+       "sse_revised": 61.32974624633789,
+       "trunk_commit": 93.29576873779297,
+       "trunk_both": 64.17759704589844,
+       "p_commit": 8.117651304928586e-06,
+       "p_revised": 0.20071816444396973,
+       "change_on_difference": 19.268164492070028,
+       "change_in_box": 2075.0508665500956,
+       "max_surprise": 10.662674409556026,
+       "first_surprise": 10.662674409556026,
+       "max_surprise_unweighted": 10.66443039789262,
+       "first_surprise_unweighted": 10.66443039789262,
+       "evaluations": 5619,
+       "mass_on_A": 0.3928951574105069,
+       "mass_on_B": 0.17653917408593378,
+       "lineage": [
+        {
+         "mass_held": 0.31533752447632,
+         "mass_lineage": 0.4098228775867667,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 1.5025754293672049e-05,
+         "mass_lineage": 1.6369594003742602e-05,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 128
+        },
+        {
+         "mass_held": 9.18622364657021e-08,
+         "mass_lineage": 9.227005081773908e-08,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 108
+        },
+        {
+         "mass_held": 4.119210955517328e-09,
+         "mass_lineage": 4.119210955517328e-09,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 38
+        },
+        {
+         "mass_held": 9.364341365617066e-10,
+         "mass_lineage": 9.364341365617066e-10,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 34
+        },
+        {
+         "mass_held": 2.9228709880451095e-10,
+         "mass_lineage": 2.9228709880451095e-10,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 31
+        },
+        {
+         "mass_held": 1.1158424222103897e-10,
+         "mass_lineage": 1.1158424222103897e-10,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 27
+        },
+        {
+         "mass_held": 5.4515809950239937e-11,
+         "mass_lineage": 5.4515809950239937e-11,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 31
+        },
+        {
+         "mass_held": 2.981048609136878e-11,
+         "mass_lineage": 2.981048609136878e-11,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 31
+        },
+        {
+         "mass_held": 1.7430389875172255e-11,
+         "mass_lineage": 1.7430389875172255e-11,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 36
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 47
+        },
+        {
+         "mass_held": 0.0,
+         "mass_lineage": 0.0,
+         "top_held": false,
+         "top_lineage": false,
+         "hypotheses": 28
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "camera": {
+   "pairs": 2,
+   "k1_all_identical": true
+  },
+  "sonar": {
+   "pairs": 2,
+   "k1_all_identical": true
+  },
+  "double": {
+   "pairs": 2,
+   "k1_all_identical": true
+  }
+ },
+ {
+  "search": {
+   "camera_0": {
+    "acceptance_share": 0.3333333333333333,
+    "rejection_shares": {
+     "edit too small": 0.6666666666666666
+    }
+   },
+   "camera_1": {
+    "acceptance_share": 0.5,
+    "rejection_shares": {
+     "edit too small": 0.5
+    }
+   },
+   "sonar_0": {
+    "acceptance_share": 1.0,
+    "rejection_shares": {}
+   },
+   "sonar_1": {
+    "acceptance_share": 0.25,
+    "rejection_shares": {
+     "edited shape too small": 0.75
+    }
+   },
+   "double_0": {
+    "acceptance_share": 0.4,
+    "rejection_shares": {
+     "edit too small": 0.6
+    }
+   }
+  },
+  "pairs_sha256": "319b7cfd9151e0ad07b3c0a5b3100be20f7bdda3f35d217268ad7afe0a329783"
+ }
+]

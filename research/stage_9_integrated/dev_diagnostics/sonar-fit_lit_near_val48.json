@@ -1,0 +1,76 @@
+{
+ "diagnostic": "sonar-fit",
+ "label": "PRIVILEGED development diagnostic (validation episodes; reads the truth)",
+ "episodes": {
+  "draws": "Stage 8.2's validation draws (VALIDATION_SEED_8_2, by name)",
+  "first": 48,
+  "count": 16
+ },
+ "calibration_run": "research/stage_9_integrated/dev_diagnostics/lit_near_variant_calibration",
+ "calibration_chosen": {
+  "tau_camera": 2700.0,
+  "tau_sonar": 540.0,
+  "floor": 0.005,
+  "beta": 0.0,
+  "gamma": 0.0
+ },
+ "code_sha256": {
+  "src/underwater_world_belief.py": "d640e306c3a7453bfdb857b0f9789d5c8d2c56f0d15f3f9e678d74fd07aac135",
+  "src/underwater_world_sensors.py": "9e92154ede77a80f565b0b2179c7dc2213eb752449a54bdc4e94772f540980ce",
+  "src/underwater_world_arbitration.py": "bc70b6f878b6c5e2197088f61995052c7627263bbee8baed02df80ac343fd8c0",
+  "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17",
+  "experiments/stage_9_integrated.py": "2c6864413742f7bf7985bd7582ff2e5ba348209ed2741d1a7848eb7c2a516c1f"
+ },
+ "script_sha256": "ba66f459e737fff0f3dcbe6c5a8ab7ff91521ff316a2d1cab6e463e02d7d040c",
+ "seconds": 5.4749791622161865,
+ "result": {
+  "pings": 192,
+  "fit_z": {
+   "mean": -8.611182247610548,
+   "median": -7.3869905910261675,
+   "share_below_minus_3": 0.65625,
+   "share_above_3": 0.2916666666666667
+  },
+  "by_region": {
+   "observed": {
+    "pixel_pings": 2828,
+    "mean_excess_nats_per_pixel": -0.1263705484108561,
+    "z_independent": -8.79623248617546
+   },
+   "lit": {
+    "pixel_pings": 669820,
+    "mean_excess_nats_per_pixel": -0.11026462844495251,
+    "z_independent": -130.43774372080625
+   },
+   "mixed": {
+    "pixel_pings": 10406,
+    "mean_excess_nats_per_pixel": -0.041978116405708914,
+    "z_independent": -4.546036350900796
+   },
+   "shadow": {
+    "pixel_pings": 103378,
+    "mean_excess_nats_per_pixel": -0.006690034824949466,
+    "z_independent": -2.212028736984632
+   },
+   "lit_near": {
+    "pixel_pings": 11779,
+    "mean_excess_nats_per_pixel": -0.02256691409957748,
+    "z_independent": -4.260512975620312
+   },
+   "lit_far": {
+    "pixel_pings": 658041,
+    "mean_excess_nats_per_pixel": -0.111834426340941,
+    "z_independent": -130.7645252507414
+   }
+  },
+  "lit_near_distance": 2,
+  "table_codes": [
+   "outside",
+   "observed",
+   "lit",
+   "mixed",
+   "shadow",
+   "lit_near"
+  ]
+ }
+}

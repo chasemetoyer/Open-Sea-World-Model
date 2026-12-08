@@ -1,0 +1,5 @@
+[00:16:46] trunk seed 930601 epoch 1: train 39.73841 validation objective 11.08797; box Brier both 0.14299, retention 0.14001, head coverage 0.14113 (4 s)
+[00:16:48] trunk seed 930601 epoch 2: train 22.63912 validation objective 9.95510; box Brier both 0.13972, retention 0.13392, head coverage 0.13653 (2 s)
+[00:16:49] trunk seed 930601 epoch 1: train 36.39630 validation objective 10.93511; box Brier both 0.14777, retention 0.14564, head coverage 0.14384 (2 s)
+[00:16:51] trunk seed 930601 epoch 2: train 22.81289 validation objective 9.87243; box Brier both 0.14719, retention 0.14451, head coverage 0.14246 (2 s)
+[00:16:51] smoke training done (23 s)

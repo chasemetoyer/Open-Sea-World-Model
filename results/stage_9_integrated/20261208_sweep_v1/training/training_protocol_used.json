@@ -1,0 +1,187 @@
+{
+ "stage": "9.3-9.8 integrated",
+ "version": 1,
+ "smoke": false,
+ "part": "training: the learned trunk (WorldTrunk: SharedLatentNet generalized, with K multiple-choice hypothesis heads) on Stage 9.1's training episodes; the 9.8 arms; training and validation episodes only",
+ "experience": "Stage 9.1's training episodes: the Stage 7.7C grammar library seen by the camera and the sonar",
+ "data": {
+  "function": "experiments/stage_9_1_train.py datasets (imported unchanged), with its frozen settings",
+  "train_episodes": 4096,
+  "validation_episodes": 512,
+  "check": "every array hashes to results/stage_9_1/20261201_fusion_v1/training/dataset_sha256.json",
+  "arrays": [
+   "frames",
+   "masks",
+   "features",
+   "occupancy",
+   "regions",
+   "positions"
+  ],
+  "modal_source": {
+   "volume": "open-sea-stage-9-2",
+   "folder": "/arrays/full_v1",
+   "written_by": "Stage 9.2 (read only here)"
+  }
+ },
+ "network": {
+  "architecture": "src/underwater_world_trunk.py WorldTrunk: SharedLatentNet's design (two PerceptionNet-design encoders, the mean over present sensors, one ConvGRU shared state, an occupancy decoder with fused skips, a skip-free sensor decoder) with a width and a state resolution, plus K hypothesis heads and head scores",
+  "heads": 4,
+  "head_epsilon": 0.05,
+  "inputs": "FusionNet's packed public inputs (src/underwater_fusion.py pack_tensors, unchanged); presence read from the inputs (all-false mask, zero coverage)"
+ },
+ "arms": {
+  "original": {
+   "width": 32,
+   "state": 8,
+   "heads": 4,
+   "epochs": 15
+  },
+  "wide": {
+   "width": 64,
+   "state": 8,
+   "heads": 4,
+   "epochs": 15
+  },
+  "hires": {
+   "width": 32,
+   "state": 16,
+   "heads": 4,
+   "epochs": 15
+  },
+  "long": {
+   "width": 32,
+   "state": 8,
+   "heads": 4,
+   "epochs": 45
+  }
+ },
+ "reference_arm": "original",
+ "presence": {
+  "patterns": [
+   [
+    "both",
+    0.25
+   ],
+   [
+    "camera_only",
+    0.2
+   ],
+   [
+    "sonar_only",
+    0.2
+   ],
+   [
+    "none",
+    0.05
+   ],
+   [
+    "sonar_first",
+    0.1
+   ],
+   [
+    "camera_first",
+    0.1
+   ],
+   [
+    "random_dropout",
+    0.1
+   ]
+  ],
+  "first_counts": [
+   1,
+   3,
+   6
+  ],
+  "random_dropout": 0.25,
+  "seed": 930650,
+  "draw": "one pattern per episode and epoch (training_presence), from SeedSequence([seed, network seed, epoch]), in the order of the batch's sorted episode indices"
+ },
+ "loss": {
+  "terms": [
+   "occupancy",
+   "camera",
+   "sonar",
+   "heads",
+   "head_scores"
+  ],
+  "scales": {
+   "occupancy": 0.12226835350928424,
+   "camera": 0.004883229550870182,
+   "sonar": 0.011065350360435024
+  },
+  "rule": "9.2's shared loss (each term divided by its scale, equal weights) plus heads (relaxed winner-take-all BCE per frame, winner weight 1 - head_epsilon, others head_epsilon / (K - 1), divided by the occupancy scale) plus head scores (cross-entropy against the winner, divided by log K); all weights fixed in advance",
+  "scales_from": "Stage 9.2's pinned LOSS_SCALES (the same training arrays)"
+ },
+ "training": {
+  "batch_size": 16,
+  "learning_rate": 0.002,
+  "schedule": "cosine decay to 0 over all steps",
+  "weight_decay": 0.0001,
+  "gradient_clip": 1.0,
+  "epochs": "per arm (arms)",
+  "selection_seed": 930601,
+  "final_seeds": [
+   930611,
+   930612,
+   930613
+  ],
+  "function": "src/underwater_world_trunk.py train_trunk",
+  "initial_weights": "torch.manual_seed(seed), then the model is built on the CPU; saved in the checkpoint"
+ },
+ "selection": {
+  "epoch": "the epoch with the lowest validation objective, averaged over both, camera only and sonar only; non-finite never wins, ties to the earliest epoch",
+  "encodings": [
+   "both",
+   "camera_only",
+   "sonar_only"
+  ],
+  "retention_encoding": "sonar_first3",
+  "arm": "the arm with the lowest arm_score at its selected epoch: the mean over (box Brier with both sensors, acoustic retention = last-frame box Brier under sonar_first3, head coverage = per frame the lowest box Brier over the heads, averaged over the selection encodings), each divided by the reference arm's; ties go to the reference arm",
+  "box": "Stage 7.7A pixel_categories != 0 at dilation 2 on the true positions",
+  "dilation": 2,
+  "canvas": 20
+ },
+ "compute": {
+  "platform": "Modal",
+  "gpu": "L4",
+  "gpu_name": "NVIDIA L4",
+  "cpu": 2,
+  "memory_gib": 16,
+  "python": "3.12",
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "approved": "by the user on 2026-12-07 (\"Approve, train on Modal\")",
+  "backends": {
+   "tf32_matmul": true,
+   "tf32_cudnn": true,
+   "cudnn_deterministic": false,
+   "cudnn_benchmark": true
+  },
+  "cost_per_hour_usd": 1.022,
+  "budget_usd": 3.0,
+  "budget_rule": "the final phase trains up to three seeds of the chosen arm, as many as fit under the budget after the sweep's recorded cost (at least one); variants are dropped, never added",
+  "reproducibility": "training is not claimed to be bit-reproducible (TF32 and cuDNN autotuning are on for speed); the verify re-scores the selected weights on the Mac and regenerates the initial weights, it does not retrain",
+  "code": "the staged inputs pin the SHA-256 of every src/*.py file and of the Modal script; every Modal call refuses on any difference"
+ },
+ "recipe_copied_from": {
+  "path": "research/stage_7_2/protocol.json",
+  "sha256": "76d74ceda2823683b534a5ef082769b56020c75659253661c08f6d5b56297247",
+  "keys": [
+   "batch_size",
+   "learning_rate",
+   "schedule",
+   "weight_decay",
+   "gradient_clip"
+  ]
+ },
+ "frozen_inputs_sha256": {
+  "results/stage_9_1/20261201_fusion_v1/training/dataset_sha256.json": "3b5dcf857fc8831b035ee2d2962ad1939303200ac8dfb075298ffb6c6f49a528"
+ },
+ "checkpoints": "<run>/training/checkpoints/trunk_{arm}_seed{seed}.pt",
+ "test_data": "none generated by this script",
+ "code_sha256": {
+  "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17",
+  "experiments/stage_9_integrated_train.py": "c84d655dfbf0a0530819490dc437f2d15a4827faa172183f22c2a0d611b82594",
+  "experiments/stage_9_integrated_modal.py": "480c23ba3d547b5bc875b37f4869992a09e96b21b629fde603b4478e15e05f31"
+ }
+}

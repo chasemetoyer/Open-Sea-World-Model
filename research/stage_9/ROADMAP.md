@@ -1,8 +1,12 @@
 # Stage 9 roadmap: multimodal fusion and cross-modal belief revision
 
 **Status:** Stages 9.1 and 9.2 are complete. Their runs are verified, and their results are in
-`research/stage_9_1/README.md` and `research/stage_9_2/README.md`. The chained final checks across Stages 7–9.1 are
-deferred; 9.2's own final checks have run. Stages 9.3–9.7 are designs only.
+`research/stage_9_1/README.md` and `research/stage_9_2/README.md`. Stages 9.3–9.8 were built as one integrated campaign
+(design at the end of this file, 2026-12-07). Its single test run, under `protocol_v2.json`, is verified, and its
+results are in `research/stage_9_integrated/README.md`. The chained final checks across Stages 7–9.8 ran on 2026-12-08
+(`research/stage_9_integrated/final_checks.log`). Every verify gives its recorded result, and 427 of 428 unit tests
+pass. The one failure, Stage 9.1's strict seed scan on the later protected snapshots, predates the campaign (disclosure
+17 of the integrated README).
 - The overall status is in `research/stage_9/PROGRESS.md`.
 - Stage 8 is complete and frozen: `research/stage_8/`, `research/stage_8_1/` … `research/stage_8_5/`.
 
@@ -17,6 +21,7 @@ This roadmap follows the user's Stage 9 outline. The plan was approved on 2026-1
 | 9.5 | Multimodal future prediction | Can one world state predict future camera frames and sonar returns? |
 | 9.6 | Cross-modal belief revision | Can one sense correct an incorrect imagination formed by another? |
 | 9.7 | Active multimodal perception | Can it decide what additional evidence to acquire? |
+| 9.8 | Integration and scaling | Where do 9.2's limits come from, and does the integrated system work end to end? |
 
 ## Goal of Stage 9
 
@@ -496,3 +501,258 @@ Each later study gets its own protocol after the one before it.
 **Order:** 9.1 through 9.7 as listed. 9.6 needs 9.4's joint scoring. A hypothesis-conditioned learned forward model
 from 9.4 or 9.5 adds a secondary variant to 9.6. 9.2's cross-modal decoders add a learned discrepancy to its detection
 step.
+
+## Integrated Stages 9.3–9.8: one campaign (design of 2026-12-07)
+
+On 2026-12-07 the user asked for Stages 9.3–9.8 to be built as one system: components implemented and connected
+first, then the integrated model trained, then one comprehensive confirmatory evaluation. "Do not stop for approval
+between stages." This section supersedes the separate 9.3–9.7 protocols planned above. Those designs stay as the
+record of what was planned.
+
+### Interpretations, stated before any code
+
+- **9.3 is folded in** as the arbitration component. It was designed but never run.
+- **One campaign, one stage directory:** `stage_9_integrated` (under `research/`, `results/` and `experiments/`), plus
+  new modules `src/underwater_world_*.py`. No intermediate research stages. No earlier file is edited.
+- **Development checks, not per-component campaigns:**
+  - unit tests, integration tests and smoke runs (smoke seeds only) during implementation
+  - one power pilot (smoke seeds), one frozen protocol, one test run and one `--verify`
+- **Compute:**
+  - **Modal:** only for training the learned trunk. Hard cap for the whole campaign: **$3.00** of Modal time (L4 at
+    about $0.80 an hour, so about 3.75 GPU-hours). That is the order of magnitude authorized for 9.2's training.
+  - **Tracking:** every Modal run records its wall time and its estimated cost.
+  - **Over the cap:** if a planned run would push the projected total past the cap, variants are dropped, never
+    added.
+  - **The Mac:** data generation, calibration fits, the evaluation, every verify and the demo.
+- **Deferred:** the historical Stage 7–9.2 regression chain runs once, after the campaign.
+
+### The integrated model
+
+1. **The learned trunk (9.2 generalized).**
+   - **Architecture:** SharedLatentNet's encoders, mean fusion, ConvGRU shared state, occupancy decoder and skip-free
+     sensor decoder.
+   - **Added: K multiple-choice hypothesis heads** with head scores, trained by relaxed winner-take-all. Each head is
+     an alternative completion of the object at the current frame. This is the collapse-resistant generator Stage 7
+     recommended after the CVAE collapsed (7.3).
+   - **Training data:** 9.1's joint grammar episodes, the same experience 9.2 had.
+2. **Explicit world hypotheses (9.4).**
+   - **A hypothesis** is one rigid moving object: a shape mask on a canvas of side S, at an offset in it, plus a start
+     position and a velocity. The whole trajectory follows from the simulator's own transition rule (constant velocity,
+     reflection at the canvas limits). So a hypothesis covers geometry, position and motion together.
+   - **Proposal sources:**
+     - evidence construction in object coordinates: visible parts from the trunk and sonar-observed surfaces, with
+       motion from 7.7A's `estimate_offsets`
+     - 7.7B closure completions
+     - 7.7C broad-library alignment
+     - the learned heads
+     - local edits that add or erase blobs in unobserved or discrepant pixels
+     - motion alternatives
+   - **Proposals define the support only.**
+     - A hypothesis's weight is structural prior × camera likelihood × sonar likelihood.
+     - No network posterior is ever used as a weight, so neither the evidence nor the shared prior is counted twice.
+   - **Shapes are not restricted to a catalog.** The library is one proposal source among several.
+3. **Known sensor models: prior-free, and exactly invariant on metamers.**
+   - **Camera:** linear image formation.
+     - The object, background and occluder radiances are profiled by least squares.
+     - The strip is composited before the blur, from the public validity mask.
+     - The blur σ is on a grid derived from the training-optics range (scattering × turbidity, 0 to 2.4). The test
+       conditions' values are never used.
+     - Gaussian concentrated likelihood on valid pixels, with a noise floor fitted on validation.
+   - **Sonar:**
+     - exact per-ray first hits, from per-pose crossing tables. A unit test checks them against `first_hits`.
+     - per-pixel acoustic region codes (outside, observed, lit, mixed, shadow). For the true occupancy they must equal
+       `acoustic_regions(truth)` bit for bit.
+     - a table of P(EvidenceReader class | region), fitted on training episodes only, at each of the three poses
+4. **Arbitration (9.3).**
+   - **Fault probability:** per frame and per ping, from public signals only:
+     - self-consistency: frame-to-frame change and echo-energy statistics
+     - cross-consistency: surprise under the belief's own predictive distribution
+   - **The model:** logistic, trained on training episodes with injected faults:
+     - frozen camera frames
+     - ping dropouts
+     - bursts of false returns
+     - sonar gain drift
+   - **Use:** the likelihood becomes the robust mixture (1 − ε)·L + ε·L_null.
+   - **References:** trivial detectors (exact frame equality, near-zero echo energy) are reported alongside, so the
+     learned detector's AUROC can be read.
+   - **Test faults:** each fault type is tested on parameter ranges wider than the training ranges. The remaining
+     in-distribution share is disclosed.
+5. **Revision (9.6).** For each new observation:
+   1. predict it under each hypothesis
+   2. compare with what arrived
+   3. reweight
+   4. reject, modify or regenerate:
+      - **reject:** weight falls
+      - **modify:** local edits at the discrepant pixels
+      - **regenerate:** new proposals from all the evidence so far, when the best hypothesis's surprise exceeds a
+        validation threshold or the effective sample size collapses
+
+   Hypotheses within a likelihood tie band of the best are never pruned, so indistinguishable alternatives survive.
+6. **Imagination (9.5).**
+   - **Per-hypothesis roll-forwards** predict, per hypothesis:
+     - future positions, including canvas-margin alternatives where a wall bounce is ambiguous
+     - future camera frames, from the fitted radiances and the strip extrapolated from past masks
+     - future sonar region and reader-class distributions
+     - future occupancy
+   - **The predictive** is their mixture.
+   - **No future observation is read.**
+7. **Active perception (9.7).**
+   - **Actions:** for each ping, a pose from the 8.1 `SONAR_POSES`.
+   - **Selection:** expected information gain, the mutual information between the hypothesis and the predicted reader
+     classes.
+   - **Comparisons,** under equal ping budgets: fixed south, random, round robin, and a PRIVILEGED oracle that chooses
+     using the truth.
+   - **The simulator extension:** per-pose renders, composed per ping. The frozen renderers are called unchanged.
+   - **The support is the same under every policy.** The trunk reads the camera only, and sonar from any pose enters
+     through pose-aware evidence construction and the likelihood. So no policy gets better proposals than another.
+
+**Determinism.** Inference makes no random draws. Any tie-break is keyed on the public inputs only, never on a sequence
+index, member or label. Otherwise the two members of a double metamer could be told apart artificially.
+
+**Calibration artifacts:**
+- **What:**
+  - the reader tables
+  - the temperatures
+  - the noise floor
+  - the prior parameters
+  - the reliability model
+  - the regeneration threshold
+  - the tie band
+- **Where they come from:** training and validation episodes only. Validation metamers come from validation shapes and
+  draws.
+- **When they are fixed:** they are hashed and pinned before the pilot.
+- **Disclosed:** validation covers only 20 px canvases with cardinal motion.
+
+### 9.8: bounded scaling arms
+
+- **Trunk arms.** Each is retrained here with the same heads and loss:
+
+  | arm | width | shared state | schedule |
+  |---|---|---|---|
+  | original | 32 | 8 × 8 | short |
+  | wide | 64 | 8 × 8 | short |
+  | hires | 32 | 16 × 16 | short |
+  | long | 32 | 8 × 8 | 3 × short |
+
+- **Selection:** one seed per arm, on validation:
+  - acoustic retention (9.2's first-k reveals)
+  - box Brier
+  - head coverage of the true shape
+
+  Three seeds are trained for the chosen arm only.
+- **The non-parametric arm:** the engine's explicit object-centric evidence memory, at inference only.
+- **The frozen 9.2 checkpoints** are an external anchor, not an arm, because they lack the heads.
+- **The question:** does 9.2's acoustic memory limitation come from capacity (wide), latent resolution (hires),
+  training duration (long) or the memory architecture (explicit memory)? Size is not assumed to fix it.
+
+### Telling revision from re-reconstruction
+
+With stored evidence and a fixed support, sequential Bayes equals batch inference. So revision is shown only where the
+two can differ:
+- **Injected wrong belief:** the engine is committed to a wrong hypothesis mid-sequence, then evidence streams in. Its
+  recovery is compared with batch inference from scratch on the same evidence. Batch never starts wrong.
+- **Agreeing-evidence counterfactual:** when sensor 2 agrees with the committed belief, the belief should barely
+  change.
+- **Locality:** a revision should be concentrated on the pixels where the hypotheses disagree.
+- **Equal compute:** revision and batch, at the same number of hypothesis evaluations.
+- **Belief-state-only variant:** raw past observations are discarded after each step, the 7.5 decoy lesson.
+
+### Primaries
+
+All six are for the integrated engine at the nominal pair (optical low, acoustic standard). They are two-sided, with
+scene-bootstrap intervals.
+
+| rule | contrast | pixels |
+|---|---|---|
+| R1 | camera wrong: revised − camera-committed Brier after the sonar arrives (camera metamers, pair-level, both members) | difference pixels |
+| R2 | sonar wrong: revised − sonar-committed Brier after the camera arrives (sonar metamers, pair-level) | difference pixels |
+| R3 | doubly ambiguous: revised − committed Brier (harm if positive) | difference pixels |
+| R4 | detection AUROC of the discrepancy score; positive = the member the committed belief disfavours | one score per trial |
+| R5 | acoustic retention: last-frame Brier, sonar for the first 3 frames − sonar never (9.2's reveal cells and scoring, imported by name) | 9.2's reveal region |
+| R6 | recovery cost: revised after an injected wrong belief − batch from scratch, last-frame Brier | box |
+
+**Pre-freeze amendments (2026-12-08).** These were adopted during development and after the independent code review,
+before the power pilot. No test data existed. The table above stays as designed; where they differ, these amendments
+apply. The reasons are in `research/stage_9_integrated/PROTOCOL.md` (deviations, the code review and the pre-freeze
+changes).
+- **R4** is the within-pair share of pairs where the unweighted surprise is larger for the disfavoured member (null
+  0.5), not a pooled AUROC. The two kinds' surprises are in different units. The arbitration-weighted surprise is a
+  secondary.
+- **R5's region** is `camera_unseen_now`: the box pixels the camera does not see at the last frame.
+- **R6 = injected wrong − injected right.** Batch from scratch is a secondary: wrong − batch mixes the cost of the wrong
+  belief with the cost of the belief-state pipeline. R6 is read with the lineage trace and is never read as "a wrong
+  belief helps".
+- **Intervals:** a scene bootstrap for R5 and R6, a pair bootstrap for R1–R4.
+- **Verdict gates:** an effect floor per primary, at least 99% of bootstrap replicates defined, and K1 for R1–R4.
+
+**Amendment 1 (2026-12-08), after the first test run failed and before any outcome existed.** The first test run, under
+`protocol.json`, stopped on a camera-only belief with no hypothesis. The re-freeze is `protocol_v2.json`, with the same
+seeds; the reasons are in `research/stage_9_integrated/AMENDMENT_1.md`. The primaries, seeds and checkpoints are
+unchanged. What changed:
+- **The engine** now predicts the empty scene from an empty support.
+- **The runner** records support sizes and reports the empty shares.
+- **The cross-modal secondary** gains an estimate restricted to sequences where both camera-only beliefs hold a
+  hypothesis.
+- **R1–R4 and the active contrasts gain restricted estimates.** R1–R4 are recomputed over pairs whose every commit
+  holds a hypothesis, and the active contrasts over sequences where every policy's belief holds one. They were added
+  after the new pilot showed how often supports are empty, on pilot data only. R1–R4 are read with them; the verdicts
+  stay the frozen ones, over every pair.
+- **The re-freeze:** `protocol_v2.json` was frozen at 06:47 EST, after calibration v3 and the third pilot
+  (`pilot_20261208_c`) and its verify.
+
+### Secondaries
+
+**The measures the user listed:**
+- multimodal reconstruction
+- cross-modal prediction
+- optical and acoustic retention
+- unfamiliar-object generalization (by family)
+- hypothesis coverage and structural coherence
+- double-metamer calibration:
+  - the level of p on the difference pixels, against the pair-level optimum of 0.5
+  - whether both completions are in the support with non-negligible mass
+- future world-state prediction
+- recovery from injected wrong beliefs
+- robustness to conflicting, missing and degraded inputs
+- active-perception efficiency
+- end-to-end compute
+
+**Further:**
+- the revision tests above
+- the current-ping-only likelihood ablation, which separates explicit memory from a stronger sonar model
+- the 9.8 arms
+
+### Systems
+
+- **Baselines:** frozen late fusion (9.1), FusionNet (9.1), SharedLatentNet (9.2), and the selected trunk alone.
+- **Inference-time ablations:**
+  - memory: current-frame likelihood only
+  - imagination: no learned heads, closure or library
+  - arbitration: ε = 0
+  - regeneration: persistent support
+  - active perception: fixed and random policies
+  - belief state only
+- **Independently trained controls** only where a causal claim needs one.
+
+### Order of work (risk first)
+
+1. This section, a PROGRESS entry, and the protected snapshot of every Stage 7–9.2 file.
+2. **The sonar geometry engine,** with two exact gates:
+   - per-ray ranges equal to `first_hits`
+   - region codes for the true occupancy equal to `acoustic_regions(truth)`
+3. **The camera model,** with its gate: bit-identical log-likelihoods across metamer members, for both sensors.
+4. **The belief engine,** with the frozen 9.2 SharedLatentNet as a stand-in trunk plus evidence construction. A smoke run
+   on validation metamers measures:
+   - R1 and R2's direction
+   - the double split
+   - seconds per sequence, which sets the counts
+5. **The trunk training script and a new Modal script,** written in parallel with step 4. 9.2's Modal script is pinned
+   and never edited. Then the one-seed sweep of the arms runs in the background.
+6. **Arbitration, imagination and active perception.** Trunk outputs are cached per sequence and encoding, so the
+   ablations cost no new network passes.
+7. **The closing steps:**
+   - the full-engine leakage test, with its positive control
+   - an independent code review
+   - the pilot and the freeze
+   - one test run and its `--verify`
+   - the report, the figures, the demo and the Stage 10 snapshot

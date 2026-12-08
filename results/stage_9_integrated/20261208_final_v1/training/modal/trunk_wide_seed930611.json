@@ -1,0 +1,114 @@
+{
+ "arm": "wide",
+ "seed": 930611,
+ "attempts": 1,
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "machine": "x86_64",
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "cudnn": 92600,
+  "gpu": "NVIDIA L4"
+ },
+ "code_sha256": {
+  "src/underwater_benchmark.py": "651e7137a3f274c20a1c84de97c2b9c8e06665f1605eaa8f9964b4d1e1960a34",
+  "src/underwater_environment.py": "1b4b3184036904a9a2279d4f343190df64ed35b3a16358f1e68bb08b06ab2531",
+  "src/underwater_environment_v2.py": "e8fbde6b68de69228918565835bf2a81b4bca9dce12a4851df75b4fc39ca9d7d",
+  "src/underwater_fusion.py": "5f55d5039e143f751b80ce7846feb07be7b3bb0ca35c1a4e93a1b655a100bd65",
+  "src/underwater_grammar.py": "fee57e179424e2e151dfa25ffddea612c537ded602c8d4316439ff46d5c4cba2",
+  "src/underwater_memory.py": "594d6a7dcca991191e96be4cd95f61550d1eaf634197e25b71a5236b08f49e71",
+  "src/underwater_models.py": "dde26c9ecd3da0964a7b90b452f46750b992bc2b289caa6e6524f205c65ef5b7",
+  "src/underwater_shared_latent.py": "f377452a8ee29fb1012625cfd3f490825b49f8ff71db1ff6f002035994ed0213",
+  "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17",
+  "experiments/stage_9_integrated_modal.py": "480c23ba3d547b5bc875b37f4869992a09e96b21b629fde603b4478e15e05f31"
+ },
+ "data_digests": {
+  "train": {
+   "sonar": {
+    "arrays": "4e54f3ed47748e3385b0848d76e65bdd471efb8c3e1d5ecd5759a10a906c4661",
+    "conditions": "1d0832b4a41e8f4944a8fcd755f266146d57a27b9d4399b31f86a421aa35f16b",
+    "positions": "a7228e56b73bab8ceec7eecc2f249c4bfc5bd0e581f5ad5cdbffcdae2ffcda5a"
+   },
+   "camera": {
+    "frames_masks": "d39a6d2978bcff5487c7ddc6405099fe029ef74f82197444deccc384fad8d6b1"
+   }
+  },
+  "validation": {
+   "sonar": {
+    "arrays": "fd68bea7baae4aa23d799989b579cf4a6d03e5694bd99a6fcfa86df061ce7d56",
+    "conditions": "ce318907563c546c286415821136f2ee43d9bc93045906a4a310c829e6d22080",
+    "positions": "3adef73ea27b659917122502cad2d5286e1341454fdd991891c8f961d61bed1c"
+   },
+   "camera": {
+    "frames_masks": "436f8b19b464bf183f5a05c39059e57424dd55d6d313ae9f0bf56c601a901ac7"
+   }
+  }
+ },
+ "data_identical": true,
+ "initial_sha256": "eedec4e0d997c9414f6425384900cc209213aefccb2e141c48d407b32cca4b2d",
+ "selected_sha256": "068a0e8f7ae1c26928a4ea9636751d73f47f6d9e9ee671dc1e5e1e130bb2e3b5",
+ "checkpoint_sha256": "7edfd2a3a075d8d6f1685bcc853c6c41e0e1a67fda1457e8ff38ec8d0c75d72e",
+ "selected_epoch": 10,
+ "selected_validation": {
+  "both": {
+   "objective": 0.8701870600692372,
+   "occupancy_loss": 0.005538047679389517,
+   "camera_loss": 0.0,
+   "sonar_loss": 0.0,
+   "heads_loss": 0.00417557069643711,
+   "head_scores_loss": 1.0962011565764744,
+   "box_brier": 0.011799615278535269,
+   "head_coverage": 0.008347033048441829,
+   "last_box_brier": 0.012416926601866038
+  },
+  "camera_only": {
+   "objective": 1.5492908323596786,
+   "occupancy_loss": 0.016315797770706315,
+   "camera_loss": 0.0,
+   "sonar_loss": 0.005489833549492889,
+   "heads_loss": 0.013301358480627338,
+   "head_scores_loss": 1.124190131823222,
+   "box_brier": 0.03281361950158247,
+   "head_coverage": 0.02656356011150424,
+   "last_box_brier": 0.0340568605145061
+  },
+  "sonar_only": {
+   "objective": 1.7617836481753768,
+   "occupancy_loss": 0.019839761235440772,
+   "camera_loss": 0.002632431375662866,
+   "sonar_loss": 0.0,
+   "heads_loss": 0.013944585885231694,
+   "head_scores_loss": 1.3119815687338512,
+   "box_brier": 0.043721582028549186,
+   "head_coverage": 0.028140479315274955,
+   "last_box_brier": 0.043465452577776766
+  },
+  "sonar_first3": {
+   "objective": 1.3112089281254184,
+   "occupancy_loss": 0.012410479093280932,
+   "camera_loss": 0.0,
+   "sonar_loss": 0.0035305089248275317,
+   "heads_loss": 0.010081837070174515,
+   "head_scores_loss": 1.1203899035851161,
+   "box_brier": 0.026083153893994203,
+   "head_coverage": 0.02062772198678098,
+   "last_box_brier": 0.034113444579452576
+  },
+  "objective_mean": 1.3937538468680977,
+  "arm_measures": {
+   "box_brier": 0.011799615278535269,
+   "retention": 0.034113444579452576,
+   "head_coverage": 0.021017024158407005
+  }
+ },
+ "seconds": 1422.9698944091797,
+ "billed_seconds": 1482.9698944091797,
+ "backends": {
+  "tf32_matmul": true,
+  "tf32_cudnn": true,
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": true
+ }
+}

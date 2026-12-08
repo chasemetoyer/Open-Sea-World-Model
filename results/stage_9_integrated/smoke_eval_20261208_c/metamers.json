@@ -1,0 +1,365 @@
+[
+ {
+  "camera": [
+   {
+    "direction": 0,
+    "index": 2,
+    "runs": [
+     {
+      "first": "camera",
+      "difference_pixels": 648,
+      "A": {
+       "sse_commit": 5.9912543296813965,
+       "sse_revised": 22.61764144897461,
+       "trunk_commit": 137.29638671875,
+       "trunk_both": 40.03499221801758,
+       "p_commit": 0.9814950227737427,
+       "p_revised": 0.8191134333610535,
+       "change_on_difference": 127.62877249717712,
+       "change_in_box": 238.57124689983112,
+       "max_surprise": 0.27191190811976185,
+       "first_surprise": 0.27191190811976185,
+       "evaluations": 5768,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      },
+      "B": {
+       "sse_commit": 630.0087890625,
+       "sse_revised": 530.0474243164062,
+       "trunk_commit": 307.71209716796875,
+       "trunk_both": 415.09820556640625,
+       "p_commit": 0.9814950227737427,
+       "p_revised": 0.8694540858268738,
+       "change_on_difference": 72.60243981331587,
+       "change_in_box": 135.59196687406225,
+       "max_surprise": 0.37170791230239786,
+       "first_surprise": 0.08398236968989181,
+       "evaluations": 7717,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "direction": 1,
+    "index": 1,
+    "runs": [
+     {
+      "first": "camera",
+      "difference_pixels": 612,
+      "A": {
+       "sse_commit": 13.780208587646484,
+       "sse_revised": 99.9176025390625,
+       "trunk_commit": 3.7335152626037598,
+       "trunk_both": 0.1511000543832779,
+       "p_commit": 0.07782652974128723,
+       "p_revised": 0.18428172171115875,
+       "change_on_difference": 89.18629230753908,
+       "change_in_box": 804.5260350005786,
+       "max_surprise": 2.6270249400418777,
+       "first_surprise": 2.6270249400418777,
+       "evaluations": 9150,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      },
+      "B": {
+       "sse_commit": 530.5205078125,
+       "sse_revised": 235.69033813476562,
+       "trunk_commit": 548.4857177734375,
+       "trunk_both": 75.46382141113281,
+       "p_commit": 0.07782652974128723,
+       "p_revised": 0.48361337184906006,
+       "change_on_difference": 248.3415472851151,
+       "change_in_box": 954.6995902092251,
+       "max_surprise": 6.854990495673221,
+       "first_surprise": 6.854990495673221,
+       "evaluations": 9611,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      }
+     }
+    ]
+   }
+  ],
+  "sonar": [
+   {
+    "direction": 0,
+    "index": 0,
+    "runs": [
+     {
+      "first": "sonar",
+      "difference_pixels": 468,
+      "A": {
+       "sse_commit": 3.8732194900512695,
+       "sse_revised": 0.0,
+       "trunk_commit": 7.354632377624512,
+       "trunk_both": 1.950141813722439e-05,
+       "p_commit": 0.06087775528430939,
+       "p_revised": 0.0,
+       "change_on_difference": 28.490791382209864,
+       "change_in_box": 720.334589566829,
+       "max_surprise": 9.885628709447033,
+       "first_surprise": 9.885628709447033,
+       "evaluations": 6312,
+       "mass_on_A": 0.9994386239316532,
+       "mass_on_B": 0.0
+      },
+      "B": {
+       "sse_commit": 414.89166259765625,
+       "sse_revised": 1.9257918211224023e-06,
+       "trunk_commit": 405.1456604003906,
+       "trunk_both": 0.002978147938847542,
+       "p_commit": 0.06087775528430939,
+       "p_revised": 0.9999896883964539,
+       "change_on_difference": 439.5043992382125,
+       "change_in_box": 1131.3494584047812,
+       "max_surprise": 12.266675871741825,
+       "first_surprise": 12.266675871741825,
+       "evaluations": 6578,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.9991430899634328
+      }
+     }
+    ]
+   },
+   {
+    "direction": 1,
+    "index": 3,
+    "runs": [
+     {
+      "first": "sonar",
+      "difference_pixels": 2160,
+      "A": {
+       "sse_commit": 225.0038604736328,
+       "sse_revised": 0.0,
+       "trunk_commit": 139.35350036621094,
+       "trunk_both": 0.009543756023049355,
+       "p_commit": 0.7633563876152039,
+       "p_revised": 1.0,
+       "change_on_difference": 511.1501841545105,
+       "change_in_box": 633.5818094661932,
+       "max_surprise": 12.112510260266504,
+       "first_surprise": 12.112510260266504,
+       "evaluations": 5464,
+       "mass_on_A": 0.9999999994545901,
+       "mass_on_B": 0.0
+      },
+      "B": {
+       "sse_commit": 1362.70361328125,
+       "sse_revised": 12.0,
+       "trunk_commit": 1656.3631591796875,
+       "trunk_both": 30.705482482910156,
+       "p_commit": 0.7633563876152039,
+       "p_revised": 0.005555557552725077,
+       "change_on_difference": 1636.8498135375044,
+       "change_in_box": 1759.2814388557322,
+       "max_surprise": 3.789920782141195,
+       "first_surprise": 3.789920782141195,
+       "evaluations": 5684,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      }
+     }
+    ]
+   }
+  ],
+  "double": [
+   {
+    "direction": 0,
+    "index": 3,
+    "runs": [
+     {
+      "first": "camera",
+      "difference_pixels": 588,
+      "A": {
+       "sse_commit": 103.9200439453125,
+       "sse_revised": 173.49319458007812,
+       "trunk_commit": 26.863431930541992,
+       "trunk_both": 69.86009979248047,
+       "p_commit": 0.3823299705982208,
+       "p_revised": 0.4255307912826538,
+       "change_on_difference": 146.8276405253385,
+       "change_in_box": 839.7451821160566,
+       "max_surprise": 4.189376924519365,
+       "first_surprise": 4.189376924519365,
+       "evaluations": 9011,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      },
+      "B": {
+       "sse_commit": 242.29995727539062,
+       "sse_revised": 261.0689697265625,
+       "trunk_commit": 422.1730651855469,
+       "trunk_both": 368.3421630859375,
+       "p_commit": 0.3823299705982208,
+       "p_revised": 0.4255307912826538,
+       "change_on_difference": 146.8276405253385,
+       "change_in_box": 839.7451821160566,
+       "max_surprise": 4.189376924519365,
+       "first_surprise": 4.189376924519365,
+       "evaluations": 9011,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      }
+     },
+     {
+      "first": "sonar",
+      "difference_pixels": 588,
+      "A": {
+       "sse_commit": 10.253120422363281,
+       "sse_revised": 80.43267822265625,
+       "trunk_commit": 26.54977798461914,
+       "trunk_both": 69.86009979248047,
+       "p_commit": 0.057981062680482864,
+       "p_revised": 0.28646647930145264,
+       "change_on_difference": 136.87211890391444,
+       "change_in_box": 721.4279233024142,
+       "max_surprise": 2.8918729080115213,
+       "first_surprise": 1.1368683772161603e-13,
+       "evaluations": 8894,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      },
+      "B": {
+       "sse_commit": 530.0673828125,
+       "sse_revised": 331.548095703125,
+       "trunk_commit": 433.884033203125,
+       "trunk_both": 368.3421630859375,
+       "p_commit": 0.057981062680482864,
+       "p_revised": 0.28646647930145264,
+       "change_on_difference": 136.87211890391444,
+       "change_in_box": 721.4279233024142,
+       "max_surprise": 2.8918729080115213,
+       "first_surprise": 1.1368683772161603e-13,
+       "evaluations": 8894,
+       "mass_on_A": 0.0,
+       "mass_on_B": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "direction": 0,
+    "index": 4,
+    "runs": [
+     {
+      "first": "camera",
+      "difference_pixels": 96,
+      "A": {
+       "sse_commit": 96.0,
+       "sse_revised": 22.915870666503906,
+       "trunk_commit": 8.445356369018555,
+       "trunk_both": 5.827969074249268,
+       "p_commit": 1.0,
+       "p_revised": 0.4885764420032501,
+       "change_on_difference": 49.09665870666504,
+       "change_in_box": 350.743719924699,
+       "max_surprise": 0.31419227870827626,
+       "first_surprise": 0.2484014353191384,
+       "evaluations": 5089,
+       "mass_on_A": 0.13001332498809837,
+       "mass_on_B": 0.13001332498809837
+      },
+      "B": {
+       "sse_commit": 0.0,
+       "sse_revised": 25.10918617248535,
+       "trunk_commit": 56.630409240722656,
+       "trunk_both": 64.17759704589844,
+       "p_commit": 1.0,
+       "p_revised": 0.4885764420032501,
+       "change_on_difference": 49.09665870666504,
+       "change_in_box": 350.743719924699,
+       "max_surprise": 0.31419227870827626,
+       "first_surprise": 0.2484014353191384,
+       "evaluations": 5089,
+       "mass_on_A": 0.13001332498809837,
+       "mass_on_B": 0.13001332498809837
+      }
+     },
+     {
+      "first": "sonar",
+      "difference_pixels": 96,
+      "A": {
+       "sse_commit": 1.3508799981409858e-11,
+       "sse_revised": 13.17170238494873,
+       "trunk_commit": 0.02244315668940544,
+       "trunk_both": 5.827969074249268,
+       "p_commit": 2.4633735051793337e-07,
+       "p_revised": 0.37041226029396057,
+       "change_on_difference": 35.55955047881042,
+       "change_in_box": 1359.0000901225553,
+       "max_surprise": 18.204881440107684,
+       "first_surprise": 18.204881440107684,
+       "evaluations": 4527,
+       "mass_on_A": 0.2962580065274803,
+       "mass_on_B": 0.2962580065274803
+      },
+      "B": {
+       "sse_commit": 95.99994659423828,
+       "sse_revised": 38.05255126953125,
+       "trunk_commit": 93.29576873779297,
+       "trunk_both": 64.17759704589844,
+       "p_commit": 2.4633735051793337e-07,
+       "p_revised": 0.37041226029396057,
+       "change_on_difference": 35.55955047881042,
+       "change_in_box": 1359.0000901225553,
+       "max_surprise": 18.204881440107684,
+       "first_surprise": 18.204881440107684,
+       "evaluations": 4527,
+       "mass_on_A": 0.2962580065274803,
+       "mass_on_B": 0.2962580065274803
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "camera": {
+   "pairs": 2,
+   "k1_all_identical": true
+  },
+  "sonar": {
+   "pairs": 2,
+   "k1_all_identical": true
+  },
+  "double": {
+   "pairs": 2,
+   "k1_all_identical": true
+  }
+ },
+ {
+  "search": {
+   "camera_0": {
+    "acceptance_share": 0.3333333333333333,
+    "rejection_shares": {
+     "edit too small": 0.6666666666666666
+    }
+   },
+   "camera_1": {
+    "acceptance_share": 0.5,
+    "rejection_shares": {
+     "edit too small": 0.5
+    }
+   },
+   "sonar_0": {
+    "acceptance_share": 1.0,
+    "rejection_shares": {}
+   },
+   "sonar_1": {
+    "acceptance_share": 0.25,
+    "rejection_shares": {
+     "edited shape too small": 0.75
+    }
+   },
+   "double_0": {
+    "acceptance_share": 0.4,
+    "rejection_shares": {
+     "edit too small": 0.6
+    }
+   }
+  },
+  "pairs_sha256": "319b7cfd9151e0ad07b3c0a5b3100be20f7bdda3f35d217268ad7afe0a329783"
+ }
+]

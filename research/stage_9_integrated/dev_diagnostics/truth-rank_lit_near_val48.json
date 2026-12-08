@@ -1,0 +1,772 @@
+{
+ "diagnostic": "truth-rank",
+ "label": "PRIVILEGED development diagnostic (validation episodes; reads the truth)",
+ "episodes": {
+  "draws": "Stage 8.2's validation draws (VALIDATION_SEED_8_2, by name)",
+  "first": 48,
+  "count": 16
+ },
+ "calibration_run": "research/stage_9_integrated/dev_diagnostics/lit_near_variant_calibration",
+ "calibration_chosen": {
+  "tau_camera": 2700.0,
+  "tau_sonar": 540.0,
+  "floor": 0.005,
+  "beta": 0.0,
+  "gamma": 0.0
+ },
+ "code_sha256": {
+  "src/underwater_world_belief.py": "d640e306c3a7453bfdb857b0f9789d5c8d2c56f0d15f3f9e678d74fd07aac135",
+  "src/underwater_world_sensors.py": "9e92154ede77a80f565b0b2179c7dc2213eb752449a54bdc4e94772f540980ce",
+  "src/underwater_world_arbitration.py": "bc70b6f878b6c5e2197088f61995052c7627263bbee8baed02df80ac343fd8c0",
+  "src/underwater_world_trunk.py": "3b1a632ef15a3f589a89dbe50c0a1c273e415359a8555e20772f5fbb41555b17",
+  "experiments/stage_9_integrated.py": "2c6864413742f7bf7985bd7582ff2e5ba348209ed2741d1a7848eb7c2a516c1f"
+ },
+ "script_sha256": "ba66f459e737fff0f3dcbe6c5a8ab7ff91521ff316a2d1cab6e463e02d7d040c",
+ "seconds": 44.827537059783936,
+ "result": {
+  "summary": {
+   "joint": {
+    "episodes": 16,
+    "truth_in_support_share": 0.4375,
+    "mean_log_score": -0.01914459972010472,
+    "mean_box_brier": 0.005707988822338708,
+    "camera": {
+     "truth_ranked_first_share": 1.0,
+     "median_truth_rank": 0.0,
+     "median_best_minus_truth_nats": -49.26989612879697,
+     "share_best_beats_truth_by_over_10_nats": 0.0,
+     "mean_best_box_error": 0.009797576609194066
+    },
+    "sonar": {
+     "truth_ranked_first_share": 0.06666666666666667,
+     "median_truth_rank": 6.0,
+     "median_best_minus_truth_nats": 34.96564070552995,
+     "share_best_beats_truth_by_over_10_nats": 0.7333333333333333,
+     "mean_best_box_error": 0.015064966026936502
+    }
+   },
+   "camera_only": {
+    "episodes": 16,
+    "truth_in_support_share": 0.3125,
+    "mean_log_score": -0.05114630694447703,
+    "mean_box_brier": 0.015209161650915324,
+    "camera": {
+     "truth_ranked_first_share": 1.0,
+     "median_truth_rank": 0.0,
+     "median_best_minus_truth_nats": -152.13694130530348,
+     "share_best_beats_truth_by_over_10_nats": 0.0,
+     "mean_best_box_error": 0.017367285598040173
+    }
+   },
+   "sonar_only": {
+    "episodes": 16,
+    "truth_in_support_share": 0.0,
+    "mean_log_score": -0.15055351636494038,
+    "mean_box_brier": 0.046632139462342105,
+    "sonar": {
+     "truth_ranked_first_share": 0.1875,
+     "median_truth_rank": 16.5,
+     "median_best_minus_truth_nats": 35.7782374021408,
+     "share_best_beats_truth_by_over_10_nats": 0.6875,
+     "mean_best_box_error": 0.08515064452890392
+    }
+   }
+  },
+  "episodes": [
+   {
+    "episode": 48,
+    "protocol": "joint",
+    "support": 124,
+    "log_score": -0.019792937669959976,
+    "box_brier": 0.005980747977741545,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -13.617024987062905,
+     "best_box_error": 0.010416666666666666
+    },
+    "sonar": {
+     "truth_rank": 2,
+     "best_minus_truth_nats": 8.448667438875418,
+     "best_box_error": 0.005208333333333333
+    }
+   },
+   {
+    "episode": 48,
+    "protocol": "camera_only",
+    "support": 128,
+    "log_score": -0.03895315266586787,
+    "box_brier": 0.012682686884161368,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -9.8249336288427,
+     "best_box_error": 0.017361111111111112
+    }
+   },
+   {
+    "episode": 48,
+    "protocol": "sonar_only",
+    "support": 128,
+    "log_score": -0.16475973421015555,
+    "box_brier": 0.05182755555570639,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 16,
+     "best_minus_truth_nats": 145.5033041322895,
+     "best_box_error": 0.06770833333333333
+    }
+   },
+   {
+    "episode": 49,
+    "protocol": "joint",
+    "support": 44,
+    "log_score": -0.017577498199542522,
+    "box_brier": 0.005968858806164589,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -1666.7771029249998,
+     "best_box_error": 0.007575757575757576
+    },
+    "sonar": {
+     "truth_rank": 1,
+     "best_minus_truth_nats": 57.22768294886919,
+     "best_box_error": 0.015151515151515152
+    }
+   },
+   {
+    "episode": 49,
+    "protocol": "camera_only",
+    "support": 49,
+    "log_score": -0.05305875895481732,
+    "box_brier": 0.009632542738950728,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -3610.2388682785677,
+     "best_box_error": 0.00946969696969697
+    }
+   },
+   {
+    "episode": 49,
+    "protocol": "sonar_only",
+    "support": 131,
+    "log_score": -0.14989814280261288,
+    "box_brier": 0.04953948740577249,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -129.8856587234186,
+     "best_box_error": 0.03598484848484849
+    }
+   },
+   {
+    "episode": 50,
+    "protocol": "joint",
+    "support": 128,
+    "log_score": -0.0612654127554431,
+    "box_brier": 0.019759706502849424,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.03859649122807018
+    },
+    "sonar": {
+     "truth_rank": 15,
+     "best_minus_truth_nats": 2.274627753518871,
+     "best_box_error": 0.02982456140350877
+    }
+   },
+   {
+    "episode": 50,
+    "protocol": "camera_only",
+    "support": 130,
+    "log_score": -0.17315054350572784,
+    "box_brier": 0.055252226309040406,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -485.89617947948864,
+     "best_box_error": 0.06666666666666667
+    }
+   },
+   {
+    "episode": 50,
+    "protocol": "sonar_only",
+    "support": 157,
+    "log_score": -0.16226104985634865,
+    "box_brier": 0.05222449921270876,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 53,
+     "best_minus_truth_nats": 2.274627753518871,
+     "best_box_error": 0.10350877192982456
+    }
+   },
+   {
+    "episode": 51,
+    "protocol": "joint",
+    "support": 78,
+    "log_score": -0.004013103666470598,
+    "box_brier": 0.0006902020989731935,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -682.6802365212352,
+     "best_box_error": 0.001736111111111111
+    },
+    "sonar": {
+     "truth_rank": 12,
+     "best_minus_truth_nats": 34.96564070552995,
+     "best_box_error": 0.003472222222222222
+    }
+   },
+   {
+    "episode": 51,
+    "protocol": "camera_only",
+    "support": 80,
+    "log_score": -0.003657816300462601,
+    "box_brier": 0.0008064665237282125,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -682.6802365212352,
+     "best_box_error": 0.001736111111111111
+    }
+   },
+   {
+    "episode": 51,
+    "protocol": "sonar_only",
+    "support": 167,
+    "log_score": -0.13293677985430113,
+    "box_brier": 0.040292595896006325,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 41,
+     "best_minus_truth_nats": 30.973257750621997,
+     "best_box_error": 0.10590277777777778
+    }
+   },
+   {
+    "episode": 52,
+    "protocol": "joint",
+    "support": 91,
+    "log_score": -0.0033512105027697354,
+    "box_brier": 0.0004636807494583832,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.005226480836236934
+    },
+    "sonar": {
+     "truth_rank": 11,
+     "best_minus_truth_nats": 7.906208455839078,
+     "best_box_error": 0.012195121951219513
+    }
+   },
+   {
+    "episode": 52,
+    "protocol": "camera_only",
+    "support": 128,
+    "log_score": -0.027539430917144555,
+    "box_brier": 0.007220426692738514,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.05226480836236934
+    }
+   },
+   {
+    "episode": 52,
+    "protocol": "sonar_only",
+    "support": 131,
+    "log_score": -0.10012810762276148,
+    "box_brier": 0.032304847102064264,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.06794425087108014
+    }
+   },
+   {
+    "episode": 53,
+    "protocol": "joint",
+    "support": 91,
+    "log_score": -0.016879113360280067,
+    "box_brier": 0.004614443121348122,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -78.07416429789737,
+     "best_box_error": 0.003472222222222222
+    },
+    "sonar": {
+     "truth_rank": 44,
+     "best_minus_truth_nats": 125.13424191968807,
+     "best_box_error": 0.012152777777777778
+    }
+   },
+   {
+    "episode": 53,
+    "protocol": "camera_only",
+    "support": 128,
+    "log_score": -0.03716851615854506,
+    "box_brier": 0.011756170144977464,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -164.78197772492422,
+     "best_box_error": 0.008680555555555556
+    }
+   },
+   {
+    "episode": 53,
+    "protocol": "sonar_only",
+    "support": 128,
+    "log_score": -0.08329966117984745,
+    "box_brier": 0.025733627851007166,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 39,
+     "best_minus_truth_nats": 124.0796932047233,
+     "best_box_error": 0.052083333333333336
+    }
+   },
+   {
+    "episode": 54,
+    "protocol": "joint",
+    "support": 10,
+    "log_score": -0.0001143935075398475,
+    "box_brier": 1.60227619132653e-08,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -18980.034622158215,
+     "best_box_error": 0.008710801393728223
+    },
+    "sonar": {
+     "truth_rank": 3,
+     "best_minus_truth_nats": 69.2521910090436,
+     "best_box_error": 0.010452961672473868
+    }
+   },
+   {
+    "episode": 54,
+    "protocol": "camera_only",
+    "support": 10,
+    "log_score": -0.00015432758235151532,
+    "box_brier": 4.672900534085234e-07,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -12652.662433381716,
+     "best_box_error": 0.005226480836236934
+    }
+   },
+   {
+    "episode": 54,
+    "protocol": "sonar_only",
+    "support": 135,
+    "log_score": -0.03751162627673482,
+    "box_brier": 0.009531962706092615,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 25,
+     "best_minus_truth_nats": 58.25467621104326,
+     "best_box_error": 0.04006968641114982
+    }
+   },
+   {
+    "episode": 55,
+    "protocol": "joint",
+    "support": 65,
+    "log_score": -0.011428260747050422,
+    "box_brier": 0.00357717307564265,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -26.30059920117492,
+     "best_box_error": 0.005208333333333333
+    },
+    "sonar": {
+     "truth_rank": 6,
+     "best_minus_truth_nats": 1482.681712339996,
+     "best_box_error": 0.008680555555555556
+    }
+   },
+   {
+    "episode": 55,
+    "protocol": "camera_only",
+    "support": 128,
+    "log_score": -0.016901237225576574,
+    "box_brier": 0.005433112414306216,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -56.470739542273805,
+     "best_box_error": 0.008680555555555556
+    }
+   },
+   {
+    "episode": 55,
+    "protocol": "sonar_only",
+    "support": 131,
+    "log_score": -0.04855914704089254,
+    "box_brier": 0.014025389859818934,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 2,
+     "best_minus_truth_nats": 654.7232111339545,
+     "best_box_error": 0.015625
+    }
+   },
+   {
+    "episode": 56,
+    "protocol": "joint",
+    "support": 76,
+    "log_score": -0.011838019128684605,
+    "box_brier": 0.0022299182578025363,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.0017482517482517483
+    },
+    "sonar": {
+     "truth_rank": 1,
+     "best_minus_truth_nats": 20.78631973749725,
+     "best_box_error": 0.027972027972027972
+    }
+   },
+   {
+    "episode": 56,
+    "protocol": "camera_only",
+    "support": 87,
+    "log_score": -0.04214185254972031,
+    "box_brier": 0.012568935868235931,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.012237762237762238
+    }
+   },
+   {
+    "episode": 56,
+    "protocol": "sonar_only",
+    "support": 129,
+    "log_score": -0.3072901019364538,
+    "box_brier": 0.08940081911557159,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 17,
+     "best_minus_truth_nats": 58.95688731194241,
+     "best_box_error": 0.19055944055944055
+    }
+   },
+   {
+    "episode": 57,
+    "protocol": "joint",
+    "support": 128,
+    "log_score": -0.050507958222970904,
+    "box_brier": 0.015254935952535935,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -69.81391560198972,
+     "best_box_error": 0.017361111111111112
+    },
+    "sonar": {
+     "truth_rank": 18,
+     "best_minus_truth_nats": 36.737999312521424,
+     "best_box_error": 0.017361111111111112
+    }
+   },
+   {
+    "episode": 57,
+    "protocol": "camera_only",
+    "support": 128,
+    "log_score": -0.08855148098246567,
+    "box_brier": 0.02655334262405742,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -200.6871830150485,
+     "best_box_error": 0.03125
+    }
+   },
+   {
+    "episode": 57,
+    "protocol": "sonar_only",
+    "support": 140,
+    "log_score": -0.15267769957987715,
+    "box_brier": 0.044985412655596684,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 26,
+     "best_minus_truth_nats": 33.87912150588818,
+     "best_box_error": 0.1284722222222222
+    }
+   },
+   {
+    "episode": 58,
+    "protocol": "joint",
+    "support": 128,
+    "log_score": -0.05606386108518377,
+    "box_brier": 0.016772402977866977,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.03125
+    },
+    "sonar": {
+     "truth_rank": 5,
+     "best_minus_truth_nats": 249.1363224696688,
+     "best_box_error": 0.020833333333333332
+    }
+   },
+   {
+    "episode": 58,
+    "protocol": "camera_only",
+    "support": 160,
+    "log_score": -0.2355412506036288,
+    "box_brier": 0.07226407654186079,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -79.5850180790876,
+     "best_box_error": 0.03298611111111111
+    }
+   },
+   {
+    "episode": 58,
+    "protocol": "sonar_only",
+    "support": 130,
+    "log_score": -0.09047413487877952,
+    "box_brier": 0.029442346257584885,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 2,
+     "best_minus_truth_nats": 37.67735329839343,
+     "best_box_error": 0.041666666666666664
+    }
+   },
+   {
+    "episode": 59,
+    "protocol": "joint",
+    "support": 34,
+    "log_score": -0.011452566945610707,
+    "box_brier": 0.003812253667542581,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -259.06366267876,
+     "best_box_error": 0.0034965034965034965
+    },
+    "sonar": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -44.378314543762826,
+     "best_box_error": 0.006993006993006993
+    }
+   },
+   {
+    "episode": 59,
+    "protocol": "camera_only",
+    "support": 40,
+    "log_score": -0.025917324453770364,
+    "box_brier": 0.006379067186901166,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -842.6842832392431,
+     "best_box_error": 0.0034965034965034965
+    }
+   },
+   {
+    "episode": 59,
+    "protocol": "sonar_only",
+    "support": 129,
+    "log_score": -0.16090124134368547,
+    "box_brier": 0.05423120066318728,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 4,
+     "best_minus_truth_nats": 16.687898777105147,
+     "best_box_error": 0.14335664335664336
+    }
+   },
+   {
+    "episode": 60,
+    "protocol": "joint",
+    "support": 1,
+    "log_score": -0.00010000500033335477,
+    "box_brier": 0.0,
+    "truth_in_support": true
+   },
+   {
+    "episode": 60,
+    "protocol": "camera_only",
+    "support": 4,
+    "log_score": -0.0001178493811269181,
+    "box_brier": 6.431968779621997e-08,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -13844.164828990353,
+     "best_box_error": 0.005226480836236934
+    }
+   },
+   {
+    "episode": 60,
+    "protocol": "sonar_only",
+    "support": 131,
+    "log_score": -0.27527875018059855,
+    "box_brier": 0.0909784795562562,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 71,
+     "best_minus_truth_nats": 224.1751273580594,
+     "best_box_error": 0.18989547038327526
+    }
+   },
+   {
+    "episode": 61,
+    "protocol": "joint",
+    "support": 46,
+    "log_score": -0.006017942784840512,
+    "box_brier": 0.001216307486349332,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -124.21448795084143,
+     "best_box_error": 0.003472222222222222
+    },
+    "sonar": {
+     "truth_rank": 4,
+     "best_minus_truth_nats": 19.81572367454646,
+     "best_box_error": 0.010416666666666666
+    }
+   },
+   {
+    "episode": 61,
+    "protocol": "camera_only",
+    "support": 52,
+    "log_score": -0.008489153326829627,
+    "box_brier": 0.0021966170767987953,
+    "truth_in_support": true,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -139.49190488568274,
+     "best_box_error": 0.001736111111111111
+    }
+   },
+   {
+    "episode": 61,
+    "protocol": "sonar_only",
+    "support": 128,
+    "log_score": -0.10205236207918021,
+    "box_brier": 0.03616143604736197,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -7.076619830913842,
+     "best_box_error": 0.020833333333333332
+    }
+   },
+   {
+    "episode": 62,
+    "protocol": "joint",
+    "support": 63,
+    "log_score": -0.017126563430303447,
+    "box_brier": 0.005278165710763544,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -49.26989612879697,
+     "best_box_error": 0.0017482517482517483
+    },
+    "sonar": {
+     "truth_rank": 10,
+     "best_minus_truth_nats": 195.724677641796,
+     "best_box_error": 0.017482517482517484
+    }
+   },
+   {
+    "episode": 62,
+    "protocol": "camera_only",
+    "support": 120,
+    "log_score": -0.026250396701770713,
+    "box_brier": 0.007845560673611989,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": -68.82516806246713,
+     "best_box_error": 0.0034965034965034965
+    }
+   },
+   {
+    "episode": 62,
+    "protocol": "sonar_only",
+    "support": 145,
+    "log_score": -0.3479371028670735,
+    "box_brier": 0.09714081155865889,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 62,
+     "best_minus_truth_nats": 7.275957614183426e-12,
+     "best_box_error": 0.11713286713286714
+    }
+   },
+   {
+    "episode": 63,
+    "protocol": "joint",
+    "support": 111,
+    "log_score": -0.018784748514691932,
+    "box_brier": 0.005709008749618594,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.006944444444444444
+    },
+    "sonar": {
+     "truth_rank": 40,
+     "best_minus_truth_nats": 11.115224665336427,
+     "best_box_error": 0.027777777777777776
+    }
+   },
+   {
+    "episode": 63,
+    "protocol": "camera_only",
+    "support": 128,
+    "log_score": -0.040747819801826686,
+    "box_brier": 0.012754823125534949,
+    "truth_in_support": false,
+    "camera": {
+     "truth_rank": 0,
+     "best_minus_truth_nats": 0.0,
+     "best_box_error": 0.017361111111111112
+    }
+   },
+   {
+    "episode": 63,
+    "protocol": "sonar_only",
+    "support": 129,
+    "log_score": -0.09289062012974346,
+    "box_brier": 0.028293759954079314,
+    "truth_in_support": false,
+    "sonar": {
+     "truth_rank": 14,
+     "best_minus_truth_nats": 49.24987739921198,
+     "best_box_error": 0.041666666666666664
+    }
+   }
+  ]
+ }
+}

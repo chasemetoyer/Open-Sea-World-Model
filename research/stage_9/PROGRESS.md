@@ -8,13 +8,14 @@ This is a living document, excluded from every Stage 9 protected snapshot.
 
 | Study | Question | Status |
 |---|---|---|
-| 9.1 | Multimodal fusion baselines | complete: run verified, README written; final checks deferred |
-| 9.2 | Shared latent world representation | complete: run verified, 9.2 final checks run, README written; the chained Stage 7–9.1 checks deferred |
-| 9.3 | Adaptive sensory arbitration | designed |
-| 9.4 | Joint generative imagination | designed |
-| 9.5 | Multimodal future prediction | designed |
-| 9.6 | Cross-modal belief revision | designed (the central experiment) |
-| 9.7 | Active multimodal perception | designed |
+| 9.1 | Multimodal fusion baselines | complete: run verified, README written; its deferred final checks ran on 2026-12-08 in the 9.3–9.8 chain: its verifies give their recorded results, and its strict seed scan fails on the later protected snapshots (since 9.2) |
+| 9.2 | Shared latent world representation | complete: run verified, 9.2 final checks run, README written; the chained Stage 7–9.1 checks ran on 2026-12-08 in the 9.3–9.8 chain, as recorded apart from that 9.1 seed-scan failure, which 9.2's snapshot started |
+| 9.3 | Adaptive sensory arbitration | integrated campaign complete: test run verified, README written; supported in part; final checks run: every verify as recorded, 427 of 428 unit tests pass (one seed-scan failure, since 9.2) |
+| 9.4 | Joint generative imagination | integrated campaign complete: coverage supported; indistinguishable alternatives not kept open (negative) |
+| 9.5 | Multimodal future prediction | integrated campaign complete: supported, under the simulator's motion rule |
+| 9.6 | Cross-modal belief revision | integrated campaign complete (the central experiment): R1, R2 and R4 supported (R4 on camera pairs only, by kind); R3 no difference detected |
+| 9.7 | Active multimodal perception | integrated campaign complete: not supported (no advantage over round robin or random) |
+| 9.8 | Integration and scaling | integrated campaign complete: training executed, not verified; no arm keeps early pings |
 
 ## Log
 
@@ -481,3 +482,290 @@ This is a living document, excluded from every Stage 9 protected snapshot.
     stay deferred.
   - **Written:** `research/stage_9_2/README.md`, with the claims table. ROADMAP and this log are updated. The seed
     checks were rerun after these documents were written.
+- **2026-12-07: Stage 9.2 committed and pushed** at the user's request (`a0db880` on main).
+- **2026-12-07: the integrated Stage 9.3–9.8 campaign started** at the user's request.
+  - **The request:** build 9.3–9.8 as one system, train it once its components are connected, and run one
+    comprehensive confirmatory evaluation at the end. No stopping for approval between stages.
+  - **The design:** in ROADMAP, "Integrated Stages 9.3–9.8", reviewed before any code.
+  - **Interpretations recorded there:**
+    - 9.3, never run, is folded in as the arbitration component.
+    - The Modal cap for the whole campaign is $3.00, the order of magnitude authorized for 9.2.
+    - Evaluation and every verify stay on the Mac.
+    - The historical regression chain is deferred to the end.
+  - **Six primaries:**
+    - R1, camera wrong
+    - R2, sonar wrong
+    - R3, doubly ambiguous
+    - R4, detection
+    - R5, acoustic retention
+    - R6, recovery cost against batch inference
+- **2026-12-08: integrated campaign, training on Modal** (details in `research/stage_9_integrated/PROTOCOL.md`,
+  "Training").
+  - **The 9.8 sweep:** four arms, one seed each. Wide was chosen (arm score 0.79 against 1.00 for the original).
+  - **The final run:** three seeds of wide.
+  - **Compute:** $2.73 of the $3.00 cap, plus small probes. No further training is possible within the cap.
+  - **The training verify fails its last check:** the Mac re-score of the selected weights misses the frozen 10⁻⁴
+    tolerance (final run 3.7 × 10⁻⁴, sweep 2.8 × 10⁻⁴). Every other check passes.
+  - **The cause:** the tolerance was copied from 9.2 without being re-derived. This campaign's head-score term takes an
+    argmin target, which flips under any arithmetic difference, while every other score replays within 7.6 × 10⁻⁶.
+    - A first reading blamed TF32. The post-hoc replay diagnostic ruled that out, and the protocol and the chained
+      verify script were corrected.
+    - Nothing in the verify or its tolerance was changed.
+  - **Status:** the training is executed, not verified.
+  - **The engine's trunk** leads the runner-up seed by 5.6 × 10⁻⁴, close to a tie. The Mac re-score keeps the order.
+- **2026-12-08: smoke runs on smoke seeds.** Three smoke evaluations (a, b, c) and two smoke calibrations exercised the
+  pipeline; their verdicts on one scene are not evidence.
+  - **Smoke a exposed two design gaps:**
+    - the camera-led active protocol left no error for any pose choice to remove, so a sonar-led active protocol was
+      added beside it
+    - a joint-only temperature search left the sonar temperature unidentified, so the searches became per sensor
+  - **Also fixed on smoke data, before the full calibration:**
+    - the grid edge rule
+    - the forecast now reads only frames that arrived
+    - the pilot rule now projects the test run's time from the pilot's own phases
+    - `--verify` now regenerates the metamer set and replays the networks within a set tolerance
+  - **Smoke c and its `--verify`** pass on the code as it then stood.
+- **2026-12-08: the full calibration** (`20261208_calibration_v1`; training and validation episodes only).
+  - **Temperatures:** both ended on the grid's upper edge after the three rounds the edge rule allows (camera 2700,
+    sonar 540).
+  - **Other parameters:** the noise floor is 0.005, and the structural prior was chosen as zero.
+  - **The reliability model on validation faults** (AUROC, learned against trivial): camera 1.0 against 1.0, sonar 0.88
+    against 0.69.
+- **2026-12-08: PRIVILEGED development diagnostics on validation episodes**
+  (`research/stage_9_integrated/dev_diagnostics/`). They read the true scenes and serve development decisions only.
+  - **Camera:** the true hypothesis ranks first by the untempered camera likelihood in every episode. The truth was
+    missing from the engine's final support in 37.5% (joint) and 56% (camera only) of episodes.
+  - **Sonar:** a wrong hypothesis beats the truth in most episodes, by a median of 34 nats (joint) to 47 nats (sonar
+    only). At the true geometry the table misfits lit pixels next to the surface by 2.9 nats per pixel.
+  - **One bounded fix was tried and failed:** a sixth "lit near the surface" code, with its acceptance criterion written
+    before the run (`sonar_lit_near_criterion.md`).
+    - On validation episodes 48–63, the median gap fell only from 44.8 to 35.8 nats (halving was required).
+    - The truth-first share rose only from 0.125 to 0.19 (+0.25 was required).
+    - The fix was reverted. The wrong hypotheses' gains moved to the acoustic shadow behind the object: returns spread
+      both in front of the surface and behind it, which an independent-pixel table over hard region codes cannot
+      represent.
+    - This is disclosed as a limitation of the sonar likelihood.
+- **2026-12-08: the independent code review** (a separately briefed agent, at pinned hashes, on smoke and unit-test
+  seeds only). It reported 13 findings, and all were adopted before the pilot. The full table is in
+  `research/stage_9_integrated/PROTOCOL.md`, "Independent code review".
+  - **Blocking: proposals read frozen raw frames.** In belief-state mode and after an injection, proposals still read
+    raw frames that no longer counted. The injected cells read frames 0–5 through a trunk pass that never saw them, so
+    their valid pixels became fabricated "free" evidence.
+    - **The fix:** proposals read only the observations that count. Camera evidence must come through a trunk pass
+      that saw the frame (asserted).
+    - **Tests:** three new unit tests fail on the unfixed engine.
+  - **Blocking for R6: wrong − batch cannot attribute a cost to the wrong belief.** R6 is now injected wrong −
+    injected right. The worst-term cells and a lineage trace are secondaries.
+  - **The others:**
+    - `--verify` re-checks the settings, the replayed records and one metamer pair per kind
+    - R4 reads the unweighted surprise. The learned arbitration had discounted fault-free revealing pings by 13–54%.
+    - verdicts need 99% of bootstrap replicates defined and an effect floor, and K1 gates R1–R4
+    - coverage is over the whole support, and the forecast and persistence share one pixel set
+    - four disclosures: the temperatures at the grid's ceiling, the camera cross-consistency feature (0 outside full
+      mode), the tie rule's scope, and the unused validation metamer seed
+  - **Pins:** a calibration now records the engine code's hashes and a copy of the runner, and the runner refuses a
+    calibration fitted with other engine code. The training script joins the pinned analysis code.
+- **2026-12-08: recalibration with the reviewed engine** (training and validation episodes only).
+  - **Smoke calibration c:** on all 36 camera-only grid points that smoke calibrations b and c share, the objectives
+    are bit-identical, and the sonar tables are identical.
+  - **The full calibration v2** (`20261208_calibration_v2`) reproduces v1 bit for bit: the tables, every grid point's
+    objective, the choices and the reliability coefficients. It ran in 782 s. The evaluation uses v2.
+- **2026-12-08: the reviewer's check of the fixes:** adopted, with no new blocking issue.
+  - **On the real pipeline:** after an injection, garbling the raw frames 0–4 leaves every map and lineage trace
+    bit-identical.
+  - **Residuals adopted:**
+    - the fault detector's one-frame sensor buffer, declared
+    - the meaning of `engine_current`
+    - a reading of R6's sign, pinned in the runner's wording rule before any test data
+    - a note on the support behind R4
+    - a diff of the runner against the calibration's copy at the freeze
+- **2026-12-08: smoke evaluation d,** made with the fixed code. Its `--verify` passed end to end
+  (`research/stage_9_integrated/smoke_d_verify.log`). Its verdicts on one scene are not evidence.
+  - **R5 was undefined there:** in all 16 sequences of the one smoke scene, the camera sees every box pixel at the last
+    frame. In 9.2's test, 75% of scenes had such pixels. The pilot shows whether the test scenes do.
+- **2026-12-08: the demonstration and figure scripts were written.**
+  - **The demo** (`experiments/stage_9_integrated_demo.py`) runs the final engine on smoke seeds in 45 s
+    (`results/stage_9_integrated/demo_20261208/`). It shows commitment, cross-modal prediction, the surprise, revision
+    with its lineage, imagination and the active policies.
+  - **On its one example, eig did worse than the fixed policies.** It took the west pose at every step. The example
+    is kept as shown.
+- **2026-12-08: the reviewer's session stopped on a usage limit** after it had written its full check of the fixes. Only
+  the unit-test line it meant to append is missing; the run cited instead is the integrated suite's 39 tests, OK, on
+  the final code.
+- **2026-12-08: the power pilot** (`results/stage_9_integrated/pilot_20261208/`). It ran on the pilot seeds, with 6
+  scenes and 8 metamer pairs per kind, the Mac otherwise idle, in 1,012 s.
+  - **Projection:** 94 minutes at 32 scenes and 134.5 at 48, against the 120-minute cap.
+  - **Precision rule:** R6 meets it at every candidate and R5 at none. So the test runs 32 scenes, the largest
+    candidate within the cap.
+  - **Its `--verify` passed** on the final code (`research/stage_9_integrated/pilot_verify.log`).
+  - **Pilot estimates are not evidence.** R4 was at chance (0.44 on 16 pairs). Nothing was changed after any pilot
+    estimate was seen.
+- **2026-12-08: the protocol was frozen** at 04:37:14 EST, before any test data existed.
+  - `protocol.json` sha256 `21042712…`
+  - `PROTOCOL.md` sha256 `ad841206…`; only its status line changed at the freeze
+  - `training_protocol.json` sha256 `b3ecf5b8…`, frozen before any training
+- **2026-12-08: the single test run started** at 04:37:26 EST (`results/stage_9_integrated/20261208_integrated_test_v1/`).
+- **2026-12-08: seed scans added to the campaign's unit tests** during the test run (`SeedTests` in
+  `tests/test_stage_9_integrated.py`). The test file is not pinned by the frozen protocol, and the scans are an
+  integrity check, not analysis code.
+  - **Both directions:** no campaign seed in any earlier file or in this log or ROADMAP, and no earlier seed in any
+    campaign file. The earlier seeds are imported by name from the Stage 9.2 tests, which chain back to Stage 7.
+  - **The strict identifier scan** (digit boundaries) skips the protected snapshot and the chained `.earlier*` logs by
+    design, as in Stages 8.5–9.2.
+  - **A dry run on the tree as it stood** passed all six, and positive controls showed that each pattern catches what
+    it should. The verbatim outputs of the earlier verifies already in the repository have no word-boundary hit, so
+    the chained final checks are not expected to trip them. The final scans run after the documents are written.
+- **2026-12-08, 04:58 EST, during the test run and before any test result existed: how R5 and the retention
+  contrasts will be read.** Nothing in the analysis changes; the frozen contrasts and verdicts stand as written.
+  - **Systems with the retention contrast:** the engine, SharedLatentNet (9.2), the trunk (the three final seeds) and
+    each 9.8 arm (one seed each).
+  - **The engine and the trunk differ in two ways at once:** the explicit memory (hypotheses and their evidence persist
+    across frames) and the known sonar model (which makes the early pings informative). `engine_current` runs with both
+    sensors at every frame, so no cell runs the early-pings pattern with current-step evidence only. An engine-over-trunk
+    retention gap is therefore not attributed to the memory architecture alone.
+  - **Size:** only wide against original speaks to capacity, with one seed each. Hires tests latent resolution (it has
+    fewer parameters than the original), and long tests training duration.
+  - **The arm selection's retention measure** was the absolute last-frame box Brier with early pings only, on
+    validation. It also tracks overall accuracy, so it cannot show that size fixes the acoustic memory.
+  - **A "no difference detected" for R5 reads as underpowered by the pre-registered precision rule** (the pilot
+    projected about ±0.013 against the ±0.009 it needed), not as "no retention". The share of sequences whose last
+    frame has box pixels the camera does not see is reported with it.
+  - **The other primaries:** R1 and R2 show whether the second sensor improves the committed belief. Revision of the
+    held belief, as against rebuilding, is read only from the mechanism secondaries and the injected lineage. R6 is read
+    only through the frozen lineage rule. R4 is not softened by the weighted or pooled secondaries.
+- **2026-12-08, 05:10 EST: the single test run failed.** A worker raised `ValueError: zero-size array to reduction
+  operation maximum which has no identity` about 33 minutes in, after scenes 0–13 had finished, and the run stopped.
+  - **Where:** the cross-modal prediction step of one test sequence (`engine_outputs`). The camera-only belief ended
+    with no hypothesis at all, and `Belief.forecast` → `Belief.top_rows` took a maximum over the empty support.
+  - **What exists of the run:** only `execution.log` (the start line and the scene timing lines) and
+    `settings_used.json` in `results/stage_9_integrated/20261208_integrated_test_v1/`. The per-scene results were held
+    in memory and were lost, so **no test outcome was written or seen.** The full output, with the traceback, is in
+    `research/stage_9_integrated/test_v1_failed_stdout.log`.
+  - **The cause is a gap in the pinned engine code.** An empty support is a legitimate state that the engine already
+    handles elsewhere: `occupancy_map` returns 0 (the empty scene), `pose_information` returns no information, and
+    `weights`, `observe`, `inject` and `lineage_trace` guard it. `top_rows` and `forecast` do not. No smoke, pilot or
+    unit-test sequence had produced an empty camera-only support.
+- **2026-12-08, 05:34 EST: the fix, before any re-run (Amendment 1,
+  `research/stage_9_integrated/AMENDMENT_1.md`).** The test seeds stay as frozen: the failed run wrote and showed no
+  outcome, and the seeds are still unused by any development step. The amendment says why.
+  - **Engine:** `top_rows` returns empty arrays on an empty support. `forecast` predicts the empty scene there: occupancy
+    0, the sonar's empty-scene bin distribution, no camera prediction, and the mask from the public masks. This is the
+    convention `occupancy_map` already applied. On a non-empty support both are unchanged: bit-identical to the pre-fix
+    code on 27 non-empty forecasts.
+  - **Recording:** every cell's final support size, the two cross-modal beliefs' support sizes, and a descriptive
+    secondary giving the share of sequences whose belief ends empty. The settings become version 2.
+  - **Blocking tests:** `EmptySupport` and `EmptySupportEndToEnd`. The end-to-end class empties the sequence's
+    camera-only trunk pass, asserts that the support is empty, and runs `engine_outputs`, the oracle cells,
+    `score_sequence`, a metamer pair with empty commits and the summary in process. With the pre-fix functions patched
+    in, it fails with the v1 run's exact error; with the fix, all 9 new tests pass.
+  - **Next, in order:** recalibrate (`20261208_calibration_v3`; it must equal v2 apart from the engine hashes), run a
+    new pilot (`pilot_20261208_b`) and compare it with the superseded one, freeze `protocol_v2.json`, then the single
+    re-run. `protocol.json`, calibration v2, the old pilot and the failed run's folder are kept.
+- **2026-12-08, 05:51 EST: the code is final for the re-freeze; calibration v3 started.** Done since 05:34, after an
+  independent review of the fix:
+  - **An audit of the failure's class** in the four engine modules and the runner's metamer, detection, lineage,
+    injection-trace and summary functions. Every other reduction over hypotheses or pairs is guarded or unreachable
+    with no hypothesis.
+  - **More recording, no change to any computation:**
+    - the joint run's support at every step, each injected source belief's support and each metamer commit's support
+    - their empty shares in `secondary.empty_support`
+    - a cross-modal estimate restricted to sequences where both camera-only beliefs hold a hypothesis, next to the
+      pooled one
+  - **Two more end-to-end cases:** an injection from an empty belief, and a metamer pair whose belief never holds a
+    hypothesis (R4 is then "undefined", not an error). The campaign suite passes: 56 tests.
+  - **The training verifies do not pin the engine or the runner,** so their expected failure at the re-score tolerance
+    is unchanged.
+  - **Two calibration attempts were stopped just after their table fits** (05:34 and 05:44), so the calibration's copy
+    of the runner equals the one that will be frozen. Both logs are kept in
+    `research/stage_9_integrated/calibration_v3_stopped_attempts.log`.
+  - **`--smoke` is now refused,** because its calibration predates the fix (`AMENDMENT_1.md`, section 8). This is a
+    known defect, left as is.
+- **2026-12-08, 06:01 EST: calibration v3** (`results/stage_9_integrated/20261208_calibration_v3/`, 577 s).
+  - **It equals v2** apart from the three fields expected to differ: the recorded hash of the belief module, the
+    runner hash and the run time. Everything else is unchanged: every grid point's objective, the choices, the margin
+    prior and the reliability coefficients.
+  - **The sonar tables are bit-identical** (sha256 `c43f3698…`, as v2). `calibration.json` is sha256 `9ea2adb2…`.
+  - **Its runner copy is byte-identical to the current runner.**
+  - **The new pilot started at 06:02,** on the pilot seeds, with the Mac otherwise idle.
+- **2026-12-08, 06:18 EST: the new pilot** (`results/stage_9_integrated/pilot_20261208_b`).
+  - **It reproduces the superseded pilot exactly:** every raw array, record, metamer entry and summary value, apart
+    from the new support records and the process times.
+  - **It recommends 32 scenes again,** projecting 92.0 minutes.
+  - **Its empty shares, on pilot data:**
+    - camera-metamer commits 25% (2 of 8 pairs)
+    - one camera-first double pair
+    - 19.8% of the sonar-led active sequences, for every policy alike, since only the camera pass proposes there
+    - nothing else
+  - **Restricted estimates added in response,** still before any test data: R1–R4 over pairs whose every commit holds
+    a hypothesis, and the active contrasts over sequences where every policy's belief does. In the two empty-commit
+    camera pairs the sonar builds the belief from none, which R1 alone cannot tell from revision.
+  - **The change** is summary-only plus the pilot constant, so `pilot_20261208_b` is superseded and kept. Calibration
+    v3 is not refitted, because calibration never calls the summary.
+  - **The suite passes (56 tests). Pilot `pilot_20261208_c` started at 06:22:57.**
+- **2026-12-08, 06:47 EST: protocol v2 frozen.** `research/stage_9_integrated/protocol_v2.json` was written by
+  `--write-protocol` at 06:47:19 (sha256 `8e2cd13492233e0bcbce76ea10375af149f456de1af058042928117fd83524c3`).
+  - **Pilot c** (`results/stage_9_integrated/pilot_20261208_c`, 06:22–06:40):
+    - it reproduces pilot b exactly, apart from the two restricted estimates
+    - it recommends 32 scenes, projecting 95.0 minutes
+    - its `--verify` passed at 06:44 (`research/stage_9_integrated/pilot_c_verify.log`)
+  - **The frozen settings:** version 2, 32 scenes, 64 metamer pairs per kind, calibration v3 and pilot c.
+  - **The other documents at the freeze:**
+    - **`AMENDMENT_1.md`:** sha256 `2bab0c6485afedd789f7c87253ab32e908011b39d163f65d7ff702d748482364`, 16,775 bytes.
+      Later notes are appended after its last line, under a fixed heading. So
+      `head -c 16775 research/stage_9_integrated/AMENDMENT_1.md | shasum -a 256` re-checks the frozen text.
+    - **`PROTOCOL.md`:** unchanged (sha256 `ad841206…`, as at the first freeze).
+    - **`protocol.json`:** unchanged (`21042712…`).
+  - **The figures, decided before any test outcome:** `experiments/stage_9_integrated_figures.py` (not pinned) now
+    draws the restricted R1–R4 next to the primaries, as the amendment's reading rule asks. It was checked on pilot c's
+    summary only.
+  - **The demo, re-run with calibration v3** (`results/stage_9_integrated/demo_20261208_b`, smoke seeds):
+    - Every number equals the superseded demo's (`demo_20261208`).
+    - Its figure differs only in the reveal-step ticks, now integers. The demo script gained that locator at 02:57,
+      after the old figure was drawn at 02:56, so only `demo_20261208_b` matches the current script.
+  - **Next:** the single test run, into `results/stage_9_integrated/20261208_integrated_test_v2`, with the Mac
+    otherwise idle.
+- **2026-12-08, 08:17 EST: the single test run finished** (`results/stage_9_integrated/20261208_integrated_test_v2`,
+  06:48:11–08:17:25, 5,351 s, exit 0; `research/stage_9_integrated/test_v2_stdout.log`).
+  - **Its artifacts:** `artifact_sha256.json` has sha256
+    `321f3983a9a4b6c8686b525a358471de298b051071bbd27507a3c3c38dd424ec`; `summary.json` is `7478b638…`; and
+    `settings_used.json` equals `protocol_v2.json` (`8e2cd134…`).
+  - **K1 held for every kind,** and every primary had all of its bootstrap replicates defined.
+  - **The frozen verdicts:**
+    - **R1, camera wrong:** revision lowers the error on the difference pixels, −0.263 [−0.287, −0.239].
+    - **R2, sonar wrong:** revision lowers the error on the difference pixels, −0.371 [−0.381, −0.361].
+    - **R3, doubly ambiguous:** no difference detected at this precision, −0.0007 [−0.0119, +0.0104].
+    - **R4, detection:** the discrepancy flags the member the committed belief disfavours, 0.695 [0.617, 0.773].
+    - **R5, acoustic retention:** three early pings lower the last-frame error, −0.042 [−0.061, −0.024].
+    - **R6, recovery cost:** a difference smaller than the effect floor (0.002) was detected, +0.0013 [+0.0005, +0.0027].
+- **2026-12-08, 08:22 EST: its `--verify` passed** (08:18–08:22; `research/stage_9_integrated/test_v2_verify.log`).
+- **2026-12-08, 08:20–08:35 EST: after the outcome.** Everything in this entry is post hoc and decides no verdict.
+  - **The figures** were drawn from the test summary into `research/stage_9_integrated/figures/`. The retention
+    figure's titles overlapped, so they were re-wrapped onto two lines; nothing else changed.
+  - **`experiments/stage_9_integrated_post_hoc.py`** writes `research/stage_9_integrated/post_hoc_test_v2.json`:
+    - **R4 by kind,** with the primary's pair bootstrap: camera 0.83 [0.73, 0.91], sonar 0.56 [0.44, 0.69].
+    - **R5's region:** 57.8% of the test sequences, and 27.4% of the last-frame box pixels.
+  - **Written:** the README results, the Stage 10 snapshot and this status table.
+  - **The full verify chain** (`research/stage_9_integrated/final_checks.log`) started at 08:27:11.
+- **2026-12-08, 10:54 EST: the final checks finished** (`research/stage_9_integrated/final_checks.log`,
+  08:27:11–10:54:40). The script's own exit code, 0, is its last `grep`'s, so the lines were read one by one. These are
+  the first recorded complete run of the full suite and of the Stage 7 chain since Stage 8.5.
+  - **Every verify gives its recorded result:**
+    - **Stages 7.1–8.5:** the same lines as Stage 8.5's recorded final checks, apart from the timings.
+    - **9.1 and 9.2:** the same lines as 9.1's recorded verify logs and 9.2's recorded final checks.
+    - **This campaign:** pilot c and test v2 pass; the two training verifies exit 1 with the recorded differences.
+  - **The unit tests:** 427 of 428 pass (the 294 of Stage 8.5, plus 32, 46 and 56).
+  - **The one failure:** Stage 9.1's strict seed scan (`test_no_earlier_seed_inside_identifiers_of_stage_9_1_files`).
+    - It exempts only 9.1's own protected snapshot, so it flags the later ones in `research/stage_9/`: Stage 9.2's and
+      this campaign's. Each lists six Stage 6 checkpoint names that carry a seed (`catalog_<seed>.pt`,
+      `structured_<seed>.pt`), and nothing else matches.
+    - Run over the committed Stage 9.2 tree (`a0db880`), the scan fails on 9.2's snapshot alone, so the failure predates
+      this campaign. This campaign's snapshot adds a second instance.
+    - It went unnoticed because 9.1's final checks were stopped during the unit tests, and 9.2's ran with
+      `--skip-earlier`.
+    - **It stays:** the test is protected by the 9.2 and 9.3–9.8 snapshots, and both verifies fail on any changed
+      protected file, so a fix in place would break them. Later stages should write their protected snapshots outside
+      `research/stage_9/`; the scan reads only 9.1's own folders.
+  - **After the chain:** the full suite was re-run from 11:00 to 11:10 with the chain's logs in place
+    (`research/stage_9_integrated/tests_after_final_checks.log`): the same 428 tests and the same single failure. The
+    campaign's `SeedTests` pass, and the privacy check finds nothing.
+  - **Written:** the README's status block and disclosure 17, the Stage 10 snapshot, ROADMAP and these status rows.
