@@ -1,0 +1,163 @@
+{
+ "dive": "2024-07-09_17-04-02",
+ "camera_only_boxes": 359,
+ "lens_refit": {
+  "hfov_deg": 75.25,
+  "cx": 936.0,
+  "k": 0.17,
+  "median_residual_deg": 0.5826783497580452,
+  "pairs": 105
+ },
+ "parts": {
+  "fit": {
+   "matched_boxes": 0,
+   "gaps_s_quantiles": null,
+   "by_lens": {
+    "released": {
+     "all": {
+      "boxes": 0
+     },
+     "paired (<= 0.1 s)": {
+      "boxes": 0
+     },
+     "near (0.1-0.5 s)": {
+      "boxes": 0
+     },
+     "far (> 0.5 s)": {
+      "boxes": 0
+     },
+     "ping not found": {
+      "boxes": 0
+     }
+    },
+    "refit_D1": {
+     "all": {
+      "boxes": 0
+     },
+     "paired (<= 0.1 s)": {
+      "boxes": 0
+     },
+     "near (0.1-0.5 s)": {
+      "boxes": 0
+     },
+     "far (> 0.5 s)": {
+      "boxes": 0
+     },
+     "ping not found": {
+      "boxes": 0
+     }
+    }
+   }
+  },
+  "heldout": {
+   "matched_boxes": 187,
+   "gaps_s_quantiles": [
+    -0.167,
+    -0.038,
+    0.02,
+    0.086,
+    0.132,
+    0.173,
+    0.218
+   ],
+   "by_lens": {
+    "released": {
+     "all": {
+      "boxes": 187,
+      "tracks": 12,
+      "abs_bearing_residual_deg_quartiles": [
+       0.668,
+       1.013,
+       1.587
+      ],
+      "bearing_residual_deg_median": -0.3458349755654666,
+      "bearing_overlap_share": 1.0,
+      "band_centre_in_beam_share": 0.9197860962566845,
+      "band_overlaps_beam_share": 0.9411764705882353
+     },
+     "paired (<= 0.1 s)": {
+      "boxes": 105,
+      "tracks": 12,
+      "abs_bearing_residual_deg_quartiles": [
+       0.471,
+       1.12,
+       1.576
+      ],
+      "bearing_residual_deg_median": 0.2889150025568483,
+      "bearing_overlap_share": 1.0,
+      "band_centre_in_beam_share": 0.8952380952380953,
+      "band_overlaps_beam_share": 0.9142857142857143
+     },
+     "near (0.1-0.5 s)": {
+      "boxes": 82,
+      "tracks": 7,
+      "abs_bearing_residual_deg_quartiles": [
+       0.794,
+       0.971,
+       1.59
+      ],
+      "bearing_residual_deg_median": -0.8440167759084618,
+      "bearing_overlap_share": 1.0,
+      "band_centre_in_beam_share": 0.9512195121951219,
+      "band_overlaps_beam_share": 0.975609756097561
+     },
+     "far (> 0.5 s)": {
+      "boxes": 0
+     },
+     "ping not found": {
+      "boxes": 0
+     }
+    },
+    "refit_D1": {
+     "all": {
+      "boxes": 187,
+      "tracks": 12,
+      "abs_bearing_residual_deg_quartiles": [
+       0.379,
+       1.578,
+       2.119
+      ],
+      "bearing_residual_deg_median": -0.3542797717167838,
+      "bearing_overlap_share": 1.0,
+      "band_centre_in_beam_share": 0.9197860962566845,
+      "band_overlaps_beam_share": 0.9411764705882353
+     },
+     "paired (<= 0.1 s)": {
+      "boxes": 105,
+      "tracks": 12,
+      "abs_bearing_residual_deg_quartiles": [
+       0.251,
+       0.655,
+       2.154
+      ],
+      "bearing_residual_deg_median": -0.05877221121648302,
+      "bearing_overlap_share": 1.0,
+      "band_centre_in_beam_share": 0.8952380952380953,
+      "band_overlaps_beam_share": 0.9142857142857143
+     },
+     "near (0.1-0.5 s)": {
+      "boxes": 82,
+      "tracks": 7,
+      "abs_bearing_residual_deg_quartiles": [
+       1.299,
+       1.79,
+       2.102
+      ],
+      "bearing_residual_deg_median": -1.7676794290584406,
+      "bearing_overlap_share": 1.0,
+      "band_centre_in_beam_share": 0.9512195121951219,
+      "band_overlaps_beam_share": 0.975609756097561
+     },
+     "far (> 0.5 s)": {
+      "boxes": 0
+     },
+     "ping not found": {
+      "boxes": 0
+     }
+    }
+   },
+   "gap_minus_released_dt_s_max_abs": 0.09862692654132843
+  }
+ },
+ "seconds": 9.584390878677368
+}

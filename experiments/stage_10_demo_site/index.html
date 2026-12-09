@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Open-Sea Stage 10: a world model on real camera and sonar data</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <div class="titlebar"><h1>Open-Sea Stage 10: one belief, two real sensors</h1>
+    <nav id="sequences" aria-label="Sequences"></nav></div>
+  <p class="lede">A probabilistic world model on real camera and sonar recordings (SOVIS) that holds competing
+    <strong>structural hypotheses</strong>, predicts each observation and revises. <span id="sequence-note"
+    class="note"></span></p>
+</header>
+
+<div class="panel sticky" id="controls-bar">
+  <div class="controls" id="controls">
+    <button id="play" type="button" aria-label="Play">Play</button>
+    <button id="prev" type="button" aria-label="Previous observation">&#8592;</button>
+    <button id="next" type="button" aria-label="Next observation">&#8594;</button>
+    <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Observation">
+    <span id="clock" class="mono"></span>
+  </div>
+  <div class="legend" id="legend" aria-label="Colour key">
+    <span><i class="sw acoustic"></i>measured by the sonar</span>
+    <span><i class="sw optical"></i>measured by the camera (bearing and band, no range)</span>
+    <span><i class="sw inferred"></i>inferred structure (a hypothesis)</span>
+    <span><i class="sw unresolved"></i>unresolved (hypotheses disagree or nothing explains it)</span>
+    <span><i class="sw ramp"></i>predicted P(event): low → high</span>
+  </div>
+</div>
+
+<main>
+  <section class="row top">
+    <figure class="panel" id="optical-panel">
+      <figcaption><span class="num">1</span><span class="title">Optical perception</span>
+        <span class="sub" id="camera-meta"></span></figcaption>
+      <div class="frame"><img id="camera-image" alt="Recorded camera frame (downsampled)"><canvas id="camera-overlay"></canvas></div>
+      <label class="toggle"><input type="checkbox" id="show-camera-events" checked> outline texture events (bearing sector × image band)</label>
+    </figure>
+    <figure class="panel" id="acoustic-panel">
+      <figcaption><span class="num">2</span><span class="title">Acoustic perception</span>
+        <span class="sub" id="sonar-meta"></span></figcaption>
+      <div class="frame fan"><img id="sonar-image" alt="Recorded sonar ping as a fan (downsampled)"><canvas id="sonar-overlay"></canvas></div>
+      <label class="toggle"><input type="checkbox" id="show-sonar-events" checked> outline strong returns (bearing sector × range bin)</label>
+    </figure>
+    <figure class="panel" id="world-panel">
+      <figcaption><span class="num">3</span><span class="title">Internal world: the belief now</span>
+        <span class="sub" id="world-meta"></span></figcaption>
+      <div class="views">
+        <div><canvas id="world-top"></canvas><span class="cap">from above (sensor-relative); rim: camera texture by
+          bearing</span></div>
+        <div><canvas id="world-side"></canvas><span class="cap">from the side; heights from uncalibrated geometry</span></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="row bottom">
+    <section class="panel" id="imagination-panel">
+      <h2><span class="num">4</span>Imagination: the three leading hypotheses</h2>
+      <p class="note">Each card: a structure the belief holds (seen from above), its weight, and what it predicts the
+        next ping and frame will register (per-cell event probabilities, not a generated image). Grey outlines mark
+        cells where a prediction differs from #1's.</p>
+      <div id="cards"></div>
+    </section>
+    <section class="panel" id="revision-panel">
+      <h2><span class="num">5</span>Belief revision at this observation</h2>
+      <p class="note" id="revision-meta"></p>
+      <div id="confront"></div>
+      <div class="chart-wrap"><canvas id="weights"></canvas><div id="weights-tip" class="tooltip" hidden></div></div>
+      <div id="lead-change"></div>
+    </section>
+  </section>
+
+  <section class="panel" id="timeline-panel">
+    <h2>How well the belief predicted each observation</h2>
+    <div class="legend inline" id="timeline-legend"></div>
+    <div class="chart-wrap"><canvas id="timeline"></canvas><div id="tooltip" class="tooltip" hidden></div></div>
+    <p class="note">Mean log<sub>2</sub> score per cell of the belief's prediction for each incoming ping or frame
+      (0 is perfect; higher is better). The shaded band is the 2 s of context before the scored clip. Ticks along the
+      top mark withheld-future probes. Triangles mark changes of the leading hypothesis. Click to jump.</p>
+    <details><summary>Table view</summary><div id="table-wrap"></div></details>
+  </section>
+
+  <section class="lower">
+  <section class="panel" id="honest-panel">
+    <h2>What is measured, what is inferred, and what this does not show</h2>
+    <ul class="note">
+      <li>Panels 1 and 2 are the recordings (downsampled). The sonar fan is a display rendering of the polar ping. The
+        model works on the coarse grids outlined on them: 30 bearing sectors from −40° to +35°, by 32 range bins for
+        the sonar or 6 image bands for the camera.</li>
+      <li>Panel 3 is the engine's own state. Blue cells are sonar returns held in its evidence memory. Orange ticks on
+        the rim are camera texture held in memory: the camera measures bearing and image band, not range. Aqua is the
+        leading hypothesis's structure, the part the engine infers. Grey hatching marks cells where the hypotheses'
+        weight is split between structure and none, and sectors the leading hypothesis marks unknown.</li>
+      <li>Heights in the side views come from uncalibrated geometry: the camera's vertical calibration and the
+        sonar's mount angle were never measured. No calibrated 3D is claimed. The frame is sensor-relative: only
+        rotation is compensated.</li>
+      <li>The leading hypotheses are drawn from the engine's hypothesis records, without retouching. They are coarse
+        (planes and compact objects), not anatomy. The engine imagines measurement events, not images.</li>
+      <li>Each hypothesis's prediction combines its structure with the evidence the belief holds in memory. Where that
+        evidence is strong it decides the prediction, so competing structures often predict the same events: their
+        maps then look identical, and only the outlined cells (a difference of at least 0.01) tell them apart.</li>
+      <li>Camera → sonar information transfer was not established on the sealed test dives (the confirmatory result
+        below). What these panels show is the loop running, not evidence that it works across the sensors.</li>
+    </ul>
+  </section>
+
+    <section class="panel" id="probe-panel">
+      <h2>Withheld-future probe</h2>
+      <p class="note" id="probe-meta"></p>
+      <div id="probe"></div>
+      <p class="note">At each probe, a copy of the belief receives only one sensor, either its true stream or a
+        <em>mismatched</em> partner stream from another place with similar settings and motion. It then predicts the
+        other sensor, which it never sees, at its first observation after 0.5, 1 and 2 s. If the true stream predicts
+        better than the mismatched one, information crossed between the sensors.</p>
+    </section>
+  </section>
+  <section class="panel" id="results-panel">
+    <h2>Confirmatory results (sealed test dives, analysed once)</h2>
+    <div id="results"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Data: SOVIS v1.0.0 (Hugging Face <span class="mono">weitung1121/SOVIS</span>), CC BY-SA 4.0. Frames and pings are
+    downsampled here for display. Open-Sea Stage 10 research prototype: results are from 6 test dives at 3 sites and
+    do not establish broad generalization.</p>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

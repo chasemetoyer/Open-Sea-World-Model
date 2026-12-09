@@ -1,0 +1,531 @@
+{
+ "dives": {
+  "2024-07-09_16-27-15": {
+   "frames": 4873,
+   "segments": 26,
+   "unique_pings": 4800,
+   "sonar_repeat": 73,
+   "sonar_dt_s_q": [
+    -0.1,
+    -0.032,
+    0.0,
+    0.031,
+    0.1
+   ],
+   "sync_lag_s": [
+    1.053,
+    1.054
+   ],
+   "sync_quality": [
+    "yaw"
+   ],
+   "gain": [
+    90.0,
+    94.0,
+    100.0
+   ],
+   "max_range_m": [
+    6.99,
+    7.0,
+    7.49,
+    7.59,
+    7.99,
+    8.5,
+    8.98,
+    8.99,
+    9.0,
+    9.99,
+    10.98,
+    11.99,
+    12.99,
+    13.98,
+    14.98,
+    18.9,
+    19.98,
+    24.99,
+    28.36,
+    29.96
+   ],
+   "range_resolution_m": [
+    0.00975,
+    0.01549,
+    0.01552,
+    0.01554,
+    0.01556,
+    0.01558,
+    0.0156,
+    0.01561,
+    0.01563,
+    0.01565,
+    0.03103,
+    0.03108,
+    0.06206,
+    0.06215,
+    0.12413,
+    0.24826
+   ],
+   "n_ranges": [
+    386,
+    402,
+    418,
+    448,
+    449,
+    450,
+    451,
+    457,
+    482,
+    483,
+    489,
+    514,
+    535,
+    547,
+    563,
+    575,
+    576,
+    577,
+    578,
+    579
+   ],
+   "modes": {
+    "1": 4835,
+    "2": 38
+   },
+   "tilt_deg": [
+    0.0,
+    0.0
+   ],
+   "depth_m_q": [
+    -0.45,
+    12.25,
+    21.49
+   ],
+   "frame_dt_s_q": [
+    0.096,
+    0.1,
+    0.107,
+    0.112,
+    3.393
+   ],
+   "turn_rate_deg_s_q": [
+    0.0,
+    0.0,
+    9.62,
+    56.07
+   ],
+   "seabed_in_camera": 186,
+   "seabed_in_sonar": 341,
+   "fish_frames": 0,
+   "raw": {
+    "pings": 7416,
+    "unique_ids": 7416,
+    "frame_pings_in_raw": 1.0,
+    "pitch_deg_q": [
+     -20.812,
+     -8.188,
+     -2.062,
+     16.438,
+     1916.562
+    ],
+    "roll_deg_q": [
+     -23.25,
+     -4.625,
+     -1.25,
+     8.641,
+     1071.875
+    ],
+    "gamma_q": [
+     146.0,
+     146.0,
+     146.0,
+     146.0,
+     146.0
+    ],
+    "gain_percent_q": [
+     90.0,
+     90.0,
+     90.0,
+     100.0,
+     100.0
+    ],
+    "frequency_hz_q": [
+     749001.332,
+     749001.332,
+     749001.332,
+     749001.332,
+     1196808.511
+    ]
+   }
+  },
+  "2024-07-09_15-51-01": {
+   "frames": 2436,
+   "segments": 9,
+   "unique_pings": 2427,
+   "sonar_repeat": 9,
+   "sonar_dt_s_q": [
+    -0.098,
+    -0.031,
+    0.0,
+    0.03,
+    0.086
+   ],
+   "sync_lag_s": [
+    1.259,
+    1.26,
+    1.261,
+    1.262,
+    1.263
+   ],
+   "sync_quality": [
+    "yaw"
+   ],
+   "gain": [
+    90.0
+   ],
+   "max_range_m": [
+    8.98,
+    9.0
+   ],
+   "range_resolution_m": [
+    0.01557,
+    0.01559
+   ],
+   "n_ranges": [
+    577
+   ],
+   "modes": {
+    "1": 2436
+   },
+   "tilt_deg": [
+    -4.0,
+    -4.0
+   ],
+   "depth_m_q": [
+    -0.45,
+    6.43,
+    10.24
+   ],
+   "frame_dt_s_q": [
+    0.1,
+    0.103,
+    0.105,
+    0.111,
+    2.428
+   ],
+   "turn_rate_deg_s_q": [
+    0.0,
+    0.0,
+    19.23,
+    87.38
+   ],
+   "seabed_in_camera": 0,
+   "seabed_in_sonar": 0,
+   "fish_frames": 0,
+   "raw": {
+    "pings": 3830,
+    "unique_ids": 3830,
+    "frame_pings_in_raw": 1.0,
+    "pitch_deg_q": [
+     -17.938,
+     -10.312,
+     -3.938,
+     9.159,
+     33.938
+    ],
+    "roll_deg_q": [
+     -38.438,
+     -4.5,
+     1.25,
+     17.5,
+     53.625
+    ],
+    "gamma_q": [
+     146.0,
+     146.0,
+     146.0,
+     146.0,
+     146.0
+    ],
+    "gain_percent_q": [
+     90.0,
+     90.0,
+     90.0,
+     90.0,
+     90.0
+    ],
+    "frequency_hz_q": [
+     749001.332,
+     749001.332,
+     749001.332,
+     749001.332,
+     749001.332
+    ]
+   }
+  },
+  "2024-07-09_17-01-17": {
+   "frames": 966,
+   "segments": 3,
+   "unique_pings": 964,
+   "sonar_repeat": 2,
+   "sonar_dt_s_q": [
+    -0.049,
+    -0.03,
+    0.0,
+    0.03,
+    0.084
+   ],
+   "sync_lag_s": [
+    0.926,
+    0.927,
+    0.928,
+    0.929,
+    0.93,
+    0.931
+   ],
+   "sync_quality": [
+    "seabed"
+   ],
+   "gain": [
+    100.0
+   ],
+   "max_range_m": [
+    6.99
+   ],
+   "range_resolution_m": [
+    0.01563
+   ],
+   "n_ranges": [
+    447
+   ],
+   "modes": {
+    "1": 966
+   },
+   "tilt_deg": [
+    -2.0,
+    -2.0
+   ],
+   "depth_m_q": [
+    -0.12,
+    0.24,
+    1.03
+   ],
+   "frame_dt_s_q": [
+    0.072,
+    0.096,
+    0.1,
+    0.104,
+    3.2
+   ],
+   "turn_rate_deg_s_q": [
+    0.0,
+    0.0,
+    20.0,
+    97.14
+   ],
+   "seabed_in_camera": 0,
+   "seabed_in_sonar": 0,
+   "fish_frames": 0,
+   "raw": {
+    "pings": 1505,
+    "unique_ids": 1505,
+    "frame_pings_in_raw": 1.0,
+    "pitch_deg_q": [
+     -22.938,
+     -18.062,
+     -4.375,
+     6.375,
+     48.062
+    ],
+    "roll_deg_q": [
+     -8.812,
+     -4.55,
+     1.938,
+     20.85,
+     46.438
+    ],
+    "gamma_q": [
+     146.0,
+     146.0,
+     146.0,
+     146.0,
+     146.0
+    ],
+    "gain_percent_q": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ],
+    "frequency_hz_q": [
+     748005.319,
+     749001.332,
+     749001.332,
+     749001.332,
+     749001.332
+    ]
+   }
+  }
+ },
+ "frames_schema": [
+  "frame_id: string",
+  "session: string",
+  "site: string",
+  "site_name: string",
+  "frame_index: int32",
+  "segment: int32",
+  "timestamp_utc: timestamp[ms, tz=UTC]",
+  "camera: struct<bytes: binary, path: string>",
+  "sonar: struct<bytes: binary, path: string>",
+  "sonar_ping_id: int64",
+  "sonar_timestamp_utc: timestamp[ms, tz=UTC]",
+  "sonar_dt_s: float",
+  "sonar_repeat: bool",
+  "sync_lag_s: float",
+  "sync_measured: bool",
+  "sync_quality: string",
+  "sonar_mode: int8",
+  "sonar_frequency_khz: float",
+  "sonar_range_resolution_m: double",
+  "sonar_n_ranges: int16",
+  "sonar_max_range_m: float",
+  "sonar_gain_percent: float",
+  "sonar_speed_of_sound_mps: float",
+  "depth_m: float",
+  "water_temperature_c: float",
+  "heading_deg: float",
+  "camera_tilt_deg: float",
+  "pilot_lat: double",
+  "pilot_lon: double",
+  "seabed_in_camera: bool",
+  "seabed_in_sonar: bool",
+  "fish_boxes: list<element: struct<track_id: string, x: int32, y: int32, w: int32, h: int32, camera_box_source: string, sonar_box_source: string, sonar_ping_id: int64, sonar_ping_dt_s: float, sonar_bearing_min_deg: float, sonar_bearing_max_deg: float, sonar_range_min_m: float, sonar_range_max_m: float, sonar_echo_contrast: float>>"
+ ],
+ "image_check": {
+  "camera_shape": [
+   974,
+   1725,
+   3
+  ],
+  "camera_dtype": "uint8",
+  "sonar_shape": [
+   575,
+   256
+  ],
+  "sonar_dtype": "uint8",
+  "sonar_mean": 46.14969429347826,
+  "sonar_q99": 164.0,
+  "image_struct_keys": [
+   "bytes",
+   "path"
+  ]
+ },
+ "first_row": {
+  "frame_id": "2024-07-09_16-27-15/000000",
+  "session": "2024-07-09_16-27-15",
+  "site": "B",
+  "site_name": "Munkholmen",
+  "frame_index": 0,
+  "segment": 0,
+  "timestamp_utc": "2024-07-09 14:27:15.206000+00:00",
+  "sonar_ping_id": 176,
+  "sonar_timestamp_utc": "2024-07-09 14:27:14.153000+00:00",
+  "sonar_dt_s": 0.00039999998989515007,
+  "sonar_repeat": false,
+  "sync_lag_s": 1.0540000200271606,
+  "sync_measured": true,
+  "sync_quality": "yaw",
+  "sonar_mode": 1,
+  "sonar_frequency_khz": 749.0,
+  "sonar_range_resolution_m": 0.015648018222748052,
+  "sonar_n_ranges": 575,
+  "sonar_max_range_m": 8.998000144958496,
+  "sonar_gain_percent": 90.0,
+  "sonar_speed_of_sound_mps": 1467.0,
+  "depth_m": 0.15000000596046448,
+  "water_temperature_c": 15.149999618530273,
+  "heading_deg": 243.0,
+  "camera_tilt_deg": 0.0,
+  "pilot_lat": 63.507466104124575,
+  "pilot_lon": 10.433737899000228,
+  "seabed_in_camera": false,
+  "seabed_in_sonar": false,
+  "fish_boxes": null
+ },
+ "raw_schema": [
+  "session: string",
+  "ping_id: int64",
+  "timestamp_utc: timestamp[us, tz=UTC]",
+  "received_utc: timestamp[us, tz=UTC]",
+  "ping_start_time_s: double",
+  "sonar_mode: int8",
+  "frequency_hz: double",
+  "range_setting_m: float",
+  "gain_percent: float",
+  "speed_of_sound_mps: double",
+  "range_resolution_m: double",
+  "n_ranges: int16",
+  "n_beams: int16",
+  "temperature_c: float",
+  "pressure_bar: float",
+  "heading_deg: float",
+  "pitch_deg: float",
+  "roll_deg: float",
+  "gamma: int16",
+  "flags: int16",
+  "oculus_message: large_binary"
+ ],
+ "raw_first_row": {
+  "session": "2024-07-09_16-27-15",
+  "ping_id": "118",
+  "timestamp_utc": "2024-07-09 14:27:10.284644+00:00",
+  "received_utc": "2024-07-09 14:27:10.289999+00:00",
+  "ping_start_time_s": "27.414153",
+  "sonar_mode": "1",
+  "frequency_hz": "749001.3315579228",
+  "range_setting_m": "9.0",
+  "gain_percent": "90.0",
+  "speed_of_sound_mps": "1467.0017083826299",
+  "range_resolution_m": "0.015648018222748052",
+  "n_ranges": "575",
+  "n_beams": "256",
+  "temperature_c": "15.25",
+  "pressure_bar": "0.030517578125",
+  "heading_deg": "335.5625",
+  "pitch_deg": "-9.25",
+  "roll_deg": "0.4375",
+  "gamma": "146",
+  "flags": "9"
+ },
+ "fish_train": {
+  "boxes": 634,
+  "matched": 245,
+  "tracks": 124,
+  "sonar_ping_dt_s_q": [
+   -1.128,
+   -1.067,
+   -0.074,
+   0.067,
+   0.135,
+   0.195,
+   0.231
+  ],
+  "within_0.2s": 0.7142857142857143,
+  "box_keys": [
+   "camera_box_source",
+   "h",
+   "sonar_bearing_max_deg",
+   "sonar_bearing_min_deg",
+   "sonar_box_source",
+   "sonar_echo_contrast",
+   "sonar_ping_dt_s",
+   "sonar_ping_id",
+   "sonar_range_max_m",
+   "sonar_range_min_m",
+   "track_id",
+   "w",
+   "x",
+   "y"
+  ]
+ },
+ "seconds": 7.470412015914917
+}

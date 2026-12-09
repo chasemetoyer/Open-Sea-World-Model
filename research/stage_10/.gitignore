@@ -1,0 +1,21 @@
+# Stage 10 is cloud-only (the user's amendment of 2026-12-08): no data, weights, features, checkpoints or videos here.
+# Only code, documents, small JSON summaries and the few small final figure PNGs belong in the repository.
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.mp4
+*.webm
+*.gif
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.h5
+*.zip
+*.tar
+*.gz

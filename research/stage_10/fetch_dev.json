@@ -1,0 +1,71 @@
+{
+ "files": {
+  "data/frames/train/2024-07-09_15-51-01-000.parquet": {
+   "bytes": 252189628,
+   "sha256": "1cad56a1579beae258e414e63f854484254a0a28cb251accd6aa2def385df49d",
+   "lfs_match": true
+  },
+  "data/frames/train/2024-07-09_15-51-01-001.parquet": {
+   "bytes": 245661385,
+   "sha256": "5d0c5fb2ebc8a0de6544aca3fa4f07b826fdf14da263a43f8794c82105f5b50d",
+   "lfs_match": true
+  },
+  "data/frames/train/2024-07-09_15-51-01-002.parquet": {
+   "bytes": 120575019,
+   "sha256": "c31054188ae4af126345420df6fdb0b38cdd6d6913dcf9bf47bcdd275c6e9fc3",
+   "lfs_match": true
+  },
+  "data/frames/train/2024-07-09_17-01-17-000.parquet": {
+   "bytes": 215881880,
+   "sha256": "4c4941dbcf3e4a75007cd0b8d4657dc521c1dcabbeba455669c6b86405534695",
+   "lfs_match": true
+  },
+  "data/frames/validation/2024-07-09_16-27-15-000.parquet": {
+   "bytes": 294534585,
+   "sha256": "7fea216688b778cb7bca534f52581e7b0ed3497e349eccf79869487d15e76e15",
+   "lfs_match": true
+  },
+  "data/frames/validation/2024-07-09_16-27-15-001.parquet": {
+   "bytes": 298513684,
+   "sha256": "f98635d4b79c8ca22790d39123fad966fbb8753fdb82fa499e07a685b8aca982",
+   "lfs_match": true
+  },
+  "data/frames/validation/2024-07-09_16-27-15-002.parquet": {
+   "bytes": 325596369,
+   "sha256": "d24ef6d78d6e717a83b16518b26d86b571e3354f939f9f2893e6eaee5c1169f3",
+   "lfs_match": true
+  },
+  "data/frames/validation/2024-07-09_16-27-15-003.parquet": {
+   "bytes": 297050768,
+   "sha256": "0242c2f65ea4df281d5a7aae65c8135c1a44d10df40d4a1c8e6441057f8d46c1",
+   "lfs_match": true
+  },
+  "data/frames/validation/2024-07-09_16-27-15-004.parquet": {
+   "bytes": 225758990,
+   "sha256": "ebd61523de4f096357c6c254aa36e768992bd00a7829d4a97c521b6fc13772c7",
+   "lfs_match": true
+  },
+  "data/raw_pings/2024-07-09_15-51-01.parquet": {
+   "bytes": 323297972,
+   "sha256": "d38f8cb097958bfc082d9ba8060f98862bab4c3445bf3dcac096e6d2114243e8",
+   "lfs_match": true
+  },
+  "data/raw_pings/2024-07-09_16-27-15.parquet": {
+   "bytes": 495735242,
+   "sha256": "ee755d06ef8757f0d8d4f721e537e16ea8ba738e5e7821c104f784f43bc1ec61",
+   "lfs_match": true
+  },
+  "data/raw_pings/2024-07-09_17-01-17.parquet": {
+   "bytes": 152444333,
+   "sha256": "3293a38e9fca2b0ca2b473cf19cdfc47fa809af4b042bc57f23b15bb32f7e6fc",
+   "lfs_match": true
+  },
+  "data/fish/train.parquet": {
+   "bytes": 161546240,
+   "sha256": "ff29b375cdf9c4976d1e4752ad27b7897f3fd1b9556e19299f830243e265a3b1",
+   "lfs_match": true
+  }
+ },
+ "commit": "559ca7cd4ec2e073f415bd45b458ea7d11d23be1",
+ "seconds": 45.75041604042053
+}

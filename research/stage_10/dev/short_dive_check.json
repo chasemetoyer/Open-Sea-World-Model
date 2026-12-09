@@ -1,0 +1,44 @@
+{
+ "dive": "2024-07-09_16-27-15",
+ "frames": 7,
+ "pings": 12,
+ "recorded_s": 0.6349999904632568,
+ "scored_runs": 0,
+ "cache_summary": {
+  "pings": 12,
+  "frames": 7,
+  "file_order_sorted": true,
+  "repeated_rows_dropped": 0,
+  "duplicate_ping_images": 0
+ },
+ "sync_quality": [
+  "yaw"
+ ],
+ "partner_probes": 70,
+ "tiny_partner_entries": 0,
+ "run_part": {
+  "runs": 0,
+  "tables": 0,
+  "keys": [
+   "calibration",
+   "camera_dropouts",
+   "camera_shift_s",
+   "clip_runs",
+   "created",
+   "dive",
+   "lineage",
+   "motion",
+   "part",
+   "recorded_seconds",
+   "runs",
+   "seconds",
+   "tables"
+  ]
+ },
+ "run_part_shifted": {
+  "runs": 0,
+  "tables": 0
+ },
+ "ok": true,
+ "seconds": 3.686119556427002
+}

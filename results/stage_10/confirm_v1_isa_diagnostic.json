@@ -1,0 +1,1407 @@
+{
+ "tag": "confirm_v1",
+ "protocol_sha256": "b5870194bf26cfde4a716af6183fc203b2293eec602943d89406791e2068a10f",
+ "rule": "Fixed before the run: the AVX2-level run of a job reproduces the verification if its differing fields and their largest absolute differences from the stored table equal those the verification recorded, exactly. If both jobs reproduce, the primaries are recomputed with their AVX2-level tables in place of the stored ones; otherwise the cause stays unconfirmed and nothing is recomputed.",
+ "jobs": [
+  {
+   "file": "2024-07-10_12-15-12_all_+0_0.json",
+   "verification_recorded": {
+    "tables": 6.479885728799104,
+    "calibration": 12.0,
+    "lineage": 1.0
+   },
+   "default": {
+    "identical_to_stored": false,
+    "differences": {
+     "tables": 6.479885728799104,
+     "calibration": 12.0,
+     "lineage": 1.0
+    },
+    "reproduces_verification": true,
+    "cpu_flags": [
+     "avx",
+     "avx2",
+     "fma"
+    ],
+    "numpy_enabled": [
+     "AVX",
+     "AVX2",
+     "BMI",
+     "BMI2",
+     "CX16",
+     "F16C",
+     "FMA3",
+     "LAHF",
+     "LZCNT",
+     "MMX",
+     "MOVBE",
+     "POPCNT",
+     "SSE",
+     "SSE2",
+     "SSE3",
+     "SSE41",
+     "SSE42",
+     "SSSE3",
+     "VAES",
+     "VPCLMULQDQ",
+     "X86_V2",
+     "X86_V3"
+    ],
+    "dispatch": {
+     "host_default": {
+      "enabled": [
+       "AVX",
+       "AVX2",
+       "BMI",
+       "BMI2",
+       "CX16",
+       "F16C",
+       "FMA3",
+       "LAHF",
+       "LZCNT",
+       "MMX",
+       "MOVBE",
+       "POPCNT",
+       "SSE",
+       "SSE2",
+       "SSE3",
+       "SSE41",
+       "SSE42",
+       "SSSE3",
+       "VAES",
+       "VPCLMULQDQ",
+       "X86_V2",
+       "X86_V3"
+      ],
+      "dispatch": [
+       "AVX512_ICL",
+       "AVX512_SPR",
+       "X86_V3",
+       "X86_V4"
+      ],
+      "blas_core": "Haswell"
+     },
+     "applied": {},
+     "after": {
+      "enabled": [
+       "AVX",
+       "AVX2",
+       "BMI",
+       "BMI2",
+       "CX16",
+       "F16C",
+       "FMA3",
+       "LAHF",
+       "LZCNT",
+       "MMX",
+       "MOVBE",
+       "POPCNT",
+       "SSE",
+       "SSE2",
+       "SSE3",
+       "SSE41",
+       "SSE42",
+       "SSSE3",
+       "VAES",
+       "VPCLMULQDQ",
+       "X86_V2",
+       "X86_V3"
+      ],
+      "dispatch": [
+       "AVX512_ICL",
+       "AVX512_SPR",
+       "X86_V3",
+       "X86_V4"
+      ],
+      "blas_core": "Haswell"
+     },
+     "dispatch_matches_avx2_hosts": true
+    },
+    "seconds": 771.406044960022,
+    "error": null
+   },
+   "avx2": {
+    "identical_to_stored": false,
+    "differences": {
+     "tables": 6.479885728799104,
+     "calibration": 12.0,
+     "lineage": 1.0
+    },
+    "reproduces_verification": true,
+    "cpu_flags": [
+     "avx",
+     "avx2",
+     "fma"
+    ],
+    "numpy_enabled": [
+     "AVX",
+     "AVX2",
+     "BMI",
+     "BMI2",
+     "CX16",
+     "F16C",
+     "FMA3",
+     "LAHF",
+     "LZCNT",
+     "MMX",
+     "MOVBE",
+     "POPCNT",
+     "SSE",
+     "SSE2",
+     "SSE3",
+     "SSE41",
+     "SSE42",
+     "SSSE3",
+     "VAES",
+     "VPCLMULQDQ",
+     "X86_V2",
+     "X86_V3"
+    ],
+    "dispatch": {
+     "host_default": {
+      "enabled": [
+       "AVX",
+       "AVX2",
+       "BMI",
+       "BMI2",
+       "CX16",
+       "F16C",
+       "FMA3",
+       "LAHF",
+       "LZCNT",
+       "MMX",
+       "MOVBE",
+       "POPCNT",
+       "SSE",
+       "SSE2",
+       "SSE3",
+       "SSE41",
+       "SSE42",
+       "SSSE3",
+       "VAES",
+       "VPCLMULQDQ",
+       "X86_V2",
+       "X86_V3"
+      ],
+      "dispatch": [
+       "AVX512_ICL",
+       "AVX512_SPR",
+       "X86_V3",
+       "X86_V4"
+      ],
+      "blas_core": "Haswell"
+     },
+     "applied": {
+      "OPENBLAS_CORETYPE": "Haswell"
+     },
+     "after": {
+      "enabled": [
+       "AVX",
+       "AVX2",
+       "BMI",
+       "BMI2",
+       "CX16",
+       "F16C",
+       "FMA3",
+       "LAHF",
+       "LZCNT",
+       "MMX",
+       "MOVBE",
+       "POPCNT",
+       "SSE",
+       "SSE2",
+       "SSE3",
+       "SSE41",
+       "SSE42",
+       "SSSE3",
+       "VAES",
+       "VPCLMULQDQ",
+       "X86_V2",
+       "X86_V3"
+      ],
+      "dispatch": [
+       "AVX512_ICL",
+       "AVX512_SPR",
+       "X86_V3",
+       "X86_V4"
+      ],
+      "blas_core": "Haswell"
+     },
+     "dispatch_matches_avx2_hosts": true
+    },
+    "seconds": 740.9425928592682,
+    "error": null
+   }
+  },
+  {
+   "file": "2024-07-10_13-04-17_all_+0_4.json",
+   "verification_recorded": {
+    "tables": 0.04085407497382221,
+    "calibration": 1.0
+   },
+   "default": {
+    "identical_to_stored": false,
+    "differences": {
+     "tables": 0.04085407497382221,
+     "calibration": 1.0
+    },
+    "reproduces_verification": true,
+    "cpu_flags": [
+     "avx",
+     "avx2",
+     "fma"
+    ],
+    "numpy_enabled": [
+     "AVX",
+     "AVX2",
+     "BMI",
+     "BMI2",
+     "CX16",
+     "F16C",
+     "FMA3",
+     "LAHF",
+     "LZCNT",
+     "MMX",
+     "MOVBE",
+     "POPCNT",
+     "SSE",
+     "SSE2",
+     "SSE3",
+     "SSE41",
+     "SSE42",
+     "SSSE3",
+     "VAES",
+     "VPCLMULQDQ",
+     "X86_V2",
+     "X86_V3"
+    ],
+    "dispatch": {
+     "host_default": {
+      "enabled": [
+       "AVX",
+       "AVX2",
+       "BMI",
+       "BMI2",
+       "CX16",
+       "F16C",
+       "FMA3",
+       "LAHF",
+       "LZCNT",
+       "MMX",
+       "MOVBE",
+       "POPCNT",
+       "SSE",
+       "SSE2",
+       "SSE3",
+       "SSE41",
+       "SSE42",
+       "SSSE3",
+       "VAES",
+       "VPCLMULQDQ",
+       "X86_V2",
+       "X86_V3"
+      ],
+      "dispatch": [
+       "AVX512_ICL",
+       "AVX512_SPR",
+       "X86_V3",
+       "X86_V4"
+      ],
+      "blas_core": "Haswell"
+     },
+     "applied": {},
+     "after": {
+      "enabled": [
+       "AVX",
+       "AVX2",
+       "BMI",
+       "BMI2",
+       "CX16",
+       "F16C",
+       "FMA3",
+       "LAHF",
+       "LZCNT",
+       "MMX",
+       "MOVBE",
+       "POPCNT",
+       "SSE",
+       "SSE2",
+       "SSE3",
+       "SSE41",
+       "SSE42",
+       "SSSE3",
+       "VAES",
+       "VPCLMULQDQ",
+       "X86_V2",
+       "X86_V3"
+      ],
+      "dispatch": [
+       "AVX512_ICL",
+       "AVX512_SPR",
+       "X86_V3",
+       "X86_V4"
+      ],
+      "blas_core": "Haswell"
+     },
+     "dispatch_matches_avx2_hosts": true
+    },
+    "seconds": 846.3185369968414,
+    "error": null
+   },
+   "avx2": {
+    "identical_to_stored": false,
+    "differences": {
+     "tables": 0.04085407497382221,
+     "calibration": 1.0
+    },
+    "reproduces_verification": true,
+    "cpu_flags": [
+     "avx",
+     "avx2",
+     "fma"
+    ],
+    "numpy_enabled": [
+     "AVX",
+     "AVX2",
+     "BMI",
+     "BMI2",
+     "CX16",
+     "F16C",
+     "FMA3",
+     "LAHF",
+     "LZCNT",
+     "MMX",
+     "MOVBE",
+     "POPCNT",
+     "SSE",
+     "SSE2",
+     "SSE3",
+     "SSE41",
+     "SSE42",
+     "SSSE3",
+     "VAES",
+     "VPCLMULQDQ",
+     "X86_V2",
+     "X86_V3"
+    ],
+    "dispatch": {
+     "host_default": {
+      "enabled": [
+       "AVX",
+       "AVX2",
+       "BMI",
+       "BMI2",
+       "CX16",
+       "F16C",
+       "FMA3",
+       "LAHF",
+       "LZCNT",
+       "MMX",
+       "MOVBE",
+       "POPCNT",
+       "SSE",
+       "SSE2",
+       "SSE3",
+       "SSE41",
+       "SSE42",
+       "SSSE3",
+       "VAES",
+       "VPCLMULQDQ",
+       "X86_V2",
+       "X86_V3"
+      ],
+      "dispatch": [
+       "AVX512_ICL",
+       "AVX512_SPR",
+       "X86_V3",
+       "X86_V4"
+      ],
+      "blas_core": "Haswell"
+     },
+     "applied": {
+      "OPENBLAS_CORETYPE": "Haswell"
+     },
+     "after": {
+      "enabled": [
+       "AVX",
+       "AVX2",
+       "BMI",
+       "BMI2",
+       "CX16",
+       "F16C",
+       "FMA3",
+       "LAHF",
+       "LZCNT",
+       "MMX",
+       "MOVBE",
+       "POPCNT",
+       "SSE",
+       "SSE2",
+       "SSE3",
+       "SSE41",
+       "SSE42",
+       "SSSE3",
+       "VAES",
+       "VPCLMULQDQ",
+       "X86_V2",
+       "X86_V3"
+      ],
+      "dispatch": [
+       "AVX512_ICL",
+       "AVX512_SPR",
+       "X86_V3",
+       "X86_V4"
+      ],
+      "blas_core": "Haswell"
+     },
+     "dispatch_matches_avx2_hosts": true
+    },
+    "seconds": 843.497067451477,
+    "error": null
+   }
+  }
+ ],
+ "avx2_reproduces_verification_for_both": true,
+ "primaries": {
+  "stored": {
+   "P2": {
+    "estimate": 3.256643827587169e-05,
+    "low": -0.0018428042464239847,
+    "high": 0.0017489858209472344,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": -4.280677214296702e-05,
+      "low": -0.003167056302503318,
+      "high": 0.0026686165687641794,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.0001624329431939575,
+      "low": -0.001839657097370831,
+      "high": 0.0023787957696380694,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.0001445823555872583,
+      "low": -0.0013004774573571111,
+      "high": 0.002335664802948134,
+      "clips": 19
+     }
+    },
+    "verdict": "no difference detected at this precision"
+   },
+   "P2|assumed": {
+    "estimate": -0.00010726277910133586,
+    "low": -0.00035962348361402025,
+    "high": 0.00010330149551654169,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": -0.0005383510618850451,
+      "low": -0.0014403772089571928,
+      "high": 9.994539846702156e-05,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 5.175230112247631e-05,
+      "low": -7.028755762381461e-05,
+      "high": 0.00021495652726828942,
+      "clips": 119
+     }
+    },
+    "verdict": "no difference detected at this precision"
+   },
+   "P2|all": {
+    "estimate": -6.716125769268277e-05,
+    "low": -0.0006454774776958189,
+    "high": 0.00048346797643870334,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": -4.280677214296702e-05,
+      "low": -0.0031353856715801544,
+      "high": 0.0026474076921050847,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.0001624329431939575,
+      "low": -0.0019122106770228908,
+      "high": 0.0022887180266358428,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.0001445823555872583,
+      "low": -0.0013047074708730135,
+      "high": 0.0023032261557812193,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": -0.0005383510618850451,
+      "low": -0.0014410296594026596,
+      "high": 9.006052268041688e-05,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 5.175230112247631e-05,
+      "low": -6.651566561608618e-05,
+      "high": 0.00022760353211775928,
+      "clips": 119
+     }
+    },
+    "verdict": "no difference detected at this precision"
+   },
+   "P3-sonar": {
+    "estimate": 0.4042770213581426,
+    "low": 0.36419083382754486,
+    "high": 0.4450960184119754,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.9572124907944464,
+      "low": 0.7880680166190087,
+      "high": 1.1259781492909768,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.37649580660436355,
+      "low": 0.12122015616889775,
+      "high": 0.7061549268418228,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.10366132292559599,
+      "low": 0.0393885211699175,
+      "high": 0.2066372321898611,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": 0.11503286219377762,
+      "low": 0.028752442742389642,
+      "high": 0.23631980509011447,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.3778656850568074,
+      "low": 0.34781188018577813,
+      "high": 0.4061019149185301,
+      "clips": 119
+     }
+    },
+    "verdict": "memory improves the first ping after a 2-s sonar dropout"
+   },
+   "P3-sonar|measured": {
+    "estimate": 0.6521086330563464,
+    "low": 0.5418123614779141,
+    "high": 0.7673452210547907,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.9572124907944464,
+      "low": 0.7807844389637629,
+      "high": 1.137740735213438,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.37649580660436355,
+      "low": 0.11744447501017291,
+      "high": 0.7042988325349462,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.10366132292559599,
+      "low": 0.039819299953901266,
+      "high": 0.20972826604194972,
+      "clips": 19
+     }
+    },
+    "verdict": "memory improves the first ping after a 2-s sonar dropout"
+   },
+   "P3-sonar|assumed": {
+    "estimate": 0.31191092466721454,
+    "low": 0.27774456123056596,
+    "high": 0.34647996725381813,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": 0.11503286219377762,
+      "low": 0.03000883206141823,
+      "high": 0.23296955918270762,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.3778656850568074,
+      "low": 0.34898321518933784,
+      "high": 0.4070925775170514,
+      "clips": 119
+     }
+    },
+    "verdict": "memory improves the first ping after a 2-s sonar dropout"
+   },
+   "P3-camera": {
+    "estimate": 0.0675841153729867,
+    "low": 0.057332159084890776,
+    "high": 0.0785629060704777,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.08268005818756441,
+      "low": 0.050703376296403334,
+      "high": 0.11700892950609929,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.11078928428387191,
+      "low": 0.03365585198588757,
+      "high": 0.23919137456389095,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.038639568744370384,
+      "low": 0.018331499396177002,
+      "high": 0.05214393482400466,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": 0.060123618637178355,
+      "low": 0.03832692853141503,
+      "high": 0.09260909705163005,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.06701556786435683,
+      "low": 0.05873567107789402,
+      "high": 0.07819670118221851,
+      "clips": 119
+     }
+    },
+    "verdict": "memory improves the first frame after a 2-s camera dropout"
+   },
+   "P3-camera|measured": {
+    "estimate": 0.07359892089536602,
+    "low": 0.04873161095192283,
+    "high": 0.09972564977543763,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.08268005818756441,
+      "low": 0.05065617910980847,
+      "high": 0.11891300546112586,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.11078928428387191,
+      "low": 0.03207082422885922,
+      "high": 0.23818662402907273,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.038639568744370384,
+      "low": 0.018087655831267865,
+      "high": 0.05146875978104122,
+      "clips": 19
+     }
+    },
+    "verdict": "memory improves the first frame after a 2-s camera dropout"
+   },
+   "P3-camera|assumed": {
+    "estimate": 0.06509320931012555,
+    "low": 0.05600746534140547,
+    "high": 0.07623007862414628,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": 0.060123618637178355,
+      "low": 0.038267027252583456,
+      "high": 0.0938364849664961,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.06701556786435683,
+      "low": 0.0587821578668543,
+      "high": 0.07710932774587621,
+      "clips": 119
+     }
+    },
+    "verdict": "memory improves the first frame after a 2-s camera dropout"
+   },
+   "P4-sonar": {
+    "estimate": 0.24624228370312173,
+    "low": 0.21097532781733178,
+    "high": 0.2843092745184723,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.3737397152492923,
+      "low": 0.3134400082189763,
+      "high": 0.4309232913551561,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.12010067127597035,
+      "low": 0.028416780423405306,
+      "high": 0.2338457745132438,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.017150333370993837,
+      "low": -0.006079543138090787,
+      "high": 0.04047570122278959,
+      "clips": 19
+     }
+    },
+    "verdict": "revision forecasts the sonar better than fresh inference"
+   },
+   "P4-sonar|assumed": {
+    "estimate": 0.13406545091111038,
+    "low": 0.12138451886721184,
+    "high": 0.1480925013622141,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": -0.014879797800433275,
+      "low": -0.029427475070330455,
+      "high": -0.0007122307605028194,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.18900672771841243,
+      "low": 0.17353203763728348,
+      "high": 0.20604437364314526,
+      "clips": 119
+     }
+    },
+    "verdict": "revision forecasts the sonar better than fresh inference"
+   },
+   "P4-sonar|all": {
+    "estimate": 0.16623656468924042,
+    "low": 0.15186748613223283,
+    "high": 0.18060493380384396,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.3737397152492923,
+      "low": 0.31500052631199144,
+      "high": 0.4318309160095057,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.12010067127597035,
+      "low": 0.034980599738416066,
+      "high": 0.23358299253795325,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.017150333370993837,
+      "low": -0.00654600556213639,
+      "high": 0.04141889516928796,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": -0.014879797800433275,
+      "low": -0.02911942694312715,
+      "high": -0.0006445414907189928,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.18900672771841243,
+      "low": 0.17269890063395965,
+      "high": 0.2071943829007354,
+      "clips": 119
+     }
+    },
+    "verdict": "revision forecasts the sonar better than fresh inference"
+   },
+   "P4-camera": {
+    "estimate": 0.043134672998283996,
+    "low": 0.025540950201596725,
+    "high": 0.059966305597864616,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.03741948279505769,
+      "low": 0.010409243149254828,
+      "high": 0.05868635950750585,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.07766192336541805,
+      "low": 0.016406453350636396,
+      "high": 0.1599680290717751,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.040565776265088005,
+      "low": 0.016823238474302542,
+      "high": 0.05546738890895689,
+      "clips": 19
+     }
+    },
+    "verdict": "revision forecasts the camera better than fresh inference"
+   },
+   "P4-camera|assumed": {
+    "estimate": 0.0642428870398179,
+    "low": 0.05772212692425343,
+    "high": 0.06990255096582856,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": 0.03838213725512521,
+      "low": 0.024151087183630574,
+      "high": 0.051352257900527026,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.07406764216072323,
+      "low": 0.06769462024488147,
+      "high": 0.08002934606327661,
+      "clips": 119
+     }
+    },
+    "verdict": "revision forecasts the camera better than fresh inference"
+   },
+   "P4-camera|all": {
+    "estimate": 0.057918820168898794,
+    "low": 0.05099437516601038,
+    "high": 0.06446350044629488,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.03741948279505769,
+      "low": 0.01218274633114211,
+      "high": 0.05771819452649635,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.07766192336541805,
+      "low": 0.015518519507965678,
+      "high": 0.16059151080961287,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.040565776265088005,
+      "low": 0.016531999466006458,
+      "high": 0.05531233569773628,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": 0.03838213725512521,
+      "low": 0.023161569580586364,
+      "high": 0.05153584736713339,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.07406764216072323,
+      "low": 0.06786554674174526,
+      "high": 0.07989527777363337,
+      "clips": 119
+     }
+    },
+    "verdict": "revision forecasts the camera better than fresh inference"
+   }
+  },
+  "swapped": {
+   "P2": {
+    "estimate": 3.2404104199912354e-05,
+    "low": -0.0018429628935421939,
+    "high": 0.001748574113470879,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": -4.280677214296702e-05,
+      "low": -0.003167056302503318,
+      "high": 0.0026686165687641794,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.0001610379315021282,
+      "low": -0.0018397262855638584,
+      "high": 0.002374138586743718,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.0001445823555872583,
+      "low": -0.0013004774573571111,
+      "high": 0.002335664802948134,
+      "clips": 19
+     }
+    },
+    "verdict": "no difference detected at this precision"
+   },
+   "P2|assumed": {
+    "estimate": -0.00010726277910133586,
+    "low": -0.00035962348361402025,
+    "high": 0.00010330149551654169,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": -0.0005383510618850451,
+      "low": -0.0014403772089571928,
+      "high": 9.994539846702156e-05,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 5.175230112247631e-05,
+      "low": -7.028755762381461e-05,
+      "high": 0.00021495652726828942,
+      "clips": 119
+     }
+    },
+    "verdict": "no difference detected at this precision"
+   },
+   "P2|all": {
+    "estimate": -6.720781336655435e-05,
+    "low": -0.0006454487960053906,
+    "high": 0.0004833913978355197,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": -4.280677214296702e-05,
+      "low": -0.0031353856715801544,
+      "high": 0.0026474076921050847,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.0001610379315021282,
+      "low": -0.0019113347981460527,
+      "high": 0.0022868764126282347,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.0001445823555872583,
+      "low": -0.0013047074708730135,
+      "high": 0.0023032261557812193,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": -0.0005383510618850451,
+      "low": -0.0014410296594026596,
+      "high": 9.006052268041688e-05,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 5.175230112247631e-05,
+      "low": -6.651566561608618e-05,
+      "high": 0.00022760353211775928,
+      "clips": 119
+     }
+    },
+    "verdict": "no difference detected at this precision"
+   },
+   "P3-sonar": {
+    "estimate": 0.4042770214463699,
+    "low": 0.36419083382754486,
+    "high": 0.445096018504476,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.9572124907944464,
+      "low": 0.7880680166190087,
+      "high": 1.1259781492909768,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.3764958094372979,
+      "low": 0.1212201562397211,
+      "high": 0.7061549296747573,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.10366132292559599,
+      "low": 0.0393885211699175,
+      "high": 0.2066372321898611,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": 0.11503286219377762,
+      "low": 0.028752442742389642,
+      "high": 0.23631980509011447,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.3778656850568074,
+      "low": 0.34781188018577813,
+      "high": 0.4061019149185301,
+      "clips": 119
+     }
+    },
+    "verdict": "memory improves the first ping after a 2-s sonar dropout"
+   },
+   "P3-sonar|measured": {
+    "estimate": 0.6521086333813004,
+    "low": 0.5418123624397206,
+    "high": 0.7673452220080855,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.9572124907944464,
+      "low": 0.7807844389637629,
+      "high": 1.137740735213438,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.3764958094372979,
+      "low": 0.11744447784310726,
+      "high": 0.7042988326057694,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.10366132292559599,
+      "low": 0.039819299953901266,
+      "high": 0.20972826604194972,
+      "clips": 19
+     }
+    },
+    "verdict": "memory improves the first ping after a 2-s sonar dropout"
+   },
+   "P3-sonar|assumed": {
+    "estimate": 0.31191092466721454,
+    "low": 0.27774456123056596,
+    "high": 0.34647996725381813,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": 0.11503286219377762,
+      "low": 0.03000883206141823,
+      "high": 0.23296955918270762,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.3778656850568074,
+      "low": 0.34898321518933784,
+      "high": 0.4070925775170514,
+      "clips": 119
+     }
+    },
+    "verdict": "memory improves the first ping after a 2-s sonar dropout"
+   },
+   "P3-camera": {
+    "estimate": 0.0675843147291556,
+    "low": 0.057332159084890776,
+    "high": 0.0785629060704777,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.08268005818756441,
+      "low": 0.050703376296403334,
+      "high": 0.11700892950609929,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.11079521896366873,
+      "low": 0.033655996643707616,
+      "high": 0.23919137456389084,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.038639568744370384,
+      "low": 0.018331499396177002,
+      "high": 0.05214393482400466,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": 0.060123618637178355,
+      "low": 0.03832692853141503,
+      "high": 0.09260909705163005,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.06701556786435683,
+      "low": 0.05873567107789402,
+      "high": 0.07819670118221851,
+      "clips": 119
+     }
+    },
+    "verdict": "memory improves the first frame after a 2-s camera dropout"
+   },
+   "P3-camera|measured": {
+    "estimate": 0.07359960163804857,
+    "low": 0.04873229159508165,
+    "high": 0.09972568361352419,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.08268005818756441,
+      "low": 0.05065617910980847,
+      "high": 0.11891300546112586,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.11079521896366873,
+      "low": 0.032070976500248746,
+      "high": 0.23818705800253265,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.038639568744370384,
+      "low": 0.018087655831267865,
+      "high": 0.05146875978104122,
+      "clips": 19
+     }
+    },
+    "verdict": "memory improves the first frame after a 2-s camera dropout"
+   },
+   "P3-camera|assumed": {
+    "estimate": 0.0650932093101256,
+    "low": 0.05600746534140547,
+    "high": 0.07623007862414628,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": 0.060123618637178355,
+      "low": 0.038267027252583456,
+      "high": 0.0938364849664961,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.06701556786435683,
+      "low": 0.058782157866854354,
+      "high": 0.07710932774587621,
+      "clips": 119
+     }
+    },
+    "verdict": "memory improves the first frame after a 2-s camera dropout"
+   },
+   "P4-sonar": {
+    "estimate": 0.24624228370312173,
+    "low": 0.21097532781733178,
+    "high": 0.2843092745184723,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.3737397152492923,
+      "low": 0.3134400082189763,
+      "high": 0.4309232913551561,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.12010067127597024,
+      "low": 0.028416780423405195,
+      "high": 0.23384577451324368,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.017150333370993837,
+      "low": -0.006079543138090787,
+      "high": 0.04047570122278959,
+      "clips": 19
+     }
+    },
+    "verdict": "revision forecasts the sonar better than fresh inference"
+   },
+   "P4-sonar|assumed": {
+    "estimate": 0.13406545091111038,
+    "low": 0.12138451886721184,
+    "high": 0.1480925013622141,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": -0.014879797800433275,
+      "low": -0.029427475070330455,
+      "high": -0.0007122307605028194,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.18900672771841243,
+      "low": 0.17353203763728348,
+      "high": 0.20604437364314526,
+      "clips": 119
+     }
+    },
+    "verdict": "revision forecasts the sonar better than fresh inference"
+   },
+   "P4-sonar|all": {
+    "estimate": 0.1662365646892403,
+    "low": 0.15186748613223283,
+    "high": 0.18060493380384396,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.3737397152492923,
+      "low": 0.31500052631199144,
+      "high": 0.4318309160095057,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.12010067127597024,
+      "low": 0.034980599738416066,
+      "high": 0.23358299253795325,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.017150333370993837,
+      "low": -0.00654600556213639,
+      "high": 0.04141889516928796,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": -0.014879797800433275,
+      "low": -0.02911942694312715,
+      "high": -0.0006445414907189928,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.18900672771841243,
+      "low": 0.17269890063395965,
+      "high": 0.2071943829007354,
+      "clips": 119
+     }
+    },
+    "verdict": "revision forecasts the sonar better than fresh inference"
+   },
+   "P4-camera": {
+    "estimate": 0.043134672998283996,
+    "low": 0.025540950201596725,
+    "high": 0.059966305597864616,
+    "clips": 69,
+    "resampled_units": 69,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.03741948279505769,
+      "low": 0.010409243149254828,
+      "high": 0.05868635950750585,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.07766192336541805,
+      "low": 0.01640645335063634,
+      "high": 0.1599680290717751,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.040565776265088005,
+      "low": 0.016823238474302542,
+      "high": 0.05546738890895689,
+      "clips": 19
+     }
+    },
+    "verdict": "revision forecasts the camera better than fresh inference"
+   },
+   "P4-camera|assumed": {
+    "estimate": 0.0642428870398179,
+    "low": 0.05772212692425343,
+    "high": 0.06990255096582856,
+    "clips": 165,
+    "resampled_units": 165,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_12-20-22": {
+      "estimate": 0.03838213725512521,
+      "low": 0.024151087183630574,
+      "high": 0.051352257900527026,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.07406764216072323,
+      "low": 0.06769462024488147,
+      "high": 0.08002934606327661,
+      "clips": 119
+     }
+    },
+    "verdict": "revision forecasts the camera better than fresh inference"
+   },
+   "P4-camera|all": {
+    "estimate": 0.057918820168898794,
+    "low": 0.05099437516601038,
+    "high": 0.06446350044629488,
+    "clips": 234,
+    "resampled_units": 234,
+    "bootstrap_replicates_defined": 1.0,
+    "per_dive": {
+     "2024-07-10_11-16-02": {
+      "estimate": 0.03741948279505769,
+      "low": 0.01218274633114211,
+      "high": 0.05771819452649635,
+      "clips": 42
+     },
+     "2024-07-10_12-15-12": {
+      "estimate": 0.07766192336541805,
+      "low": 0.015518519507965567,
+      "high": 0.16059151080961276,
+      "clips": 8
+     },
+     "2024-07-10_12-17-59": {
+      "estimate": 0.040565776265088005,
+      "low": 0.016531999466006458,
+      "high": 0.05531233569773628,
+      "clips": 19
+     },
+     "2024-07-10_12-20-22": {
+      "estimate": 0.03838213725512521,
+      "low": 0.023161569580586364,
+      "high": 0.05153584736713339,
+      "clips": 46
+     },
+     "2024-07-10_13-04-17": {
+      "estimate": 0.07406764216072323,
+      "low": 0.06786554674174526,
+      "high": 0.07989527777363337,
+      "clips": 119
+     }
+    },
+    "verdict": "revision forecasts the camera better than fresh inference"
+   }
+  },
+  "swapped_files": [
+   "2024-07-10_12-15-12_all_+0_0.json",
+   "2024-07-10_13-04-17_all_+0_4.json"
+  ],
+  "tables": 133,
+  "seconds": 16.1060152053833
+ }
+}

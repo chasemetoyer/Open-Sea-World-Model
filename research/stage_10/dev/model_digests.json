@@ -1,0 +1,18 @@
+{
+ "emissions_v1.json": {
+  "sha256": "6530c5aa76b586c6c3e5928987bab168c036d170089753310780dfd66df1c4d8",
+  "bytes": 19778
+ },
+ "emissions_v2.json": {
+  "sha256": "7115c52daf6f539361e7982ba93b2969e920339bb9c0d33244999db0ac65fbaa",
+  "bytes": 42486
+ },
+ "link_v1.json": {
+  "sha256": "e3aae2e8a4c9bcab6af21b841ffc027882151d197023f4afe7c9e929bd639864",
+  "bytes": 1492
+ },
+ "variants_dev.json": {
+  "sha256": "71ef7dd35a99920de92816b574ecbe09a139aadd4f33a029a262c0eeb78d70c6",
+  "bytes": 57887
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "camera_to_sonar": {
+  "steps": 169,
+  "object_share": 1.0,
+  "plane_only_share": 0.0,
+  "distinct_top3_signatures": 6,
+  "most_common_signatures": [
+   [
+    "((True, 0, False), (True, 1, False))",
+    150
+   ],
+   [
+    "((True, 1, False), (True, 2, False))",
+    10
+   ],
+   [
+    "((True, 1, False),)",
+    5
+   ],
+   [
+    "((True, 2, False),)",
+    2
+   ]
+  ],
+  "unresolved_share": 0.3728,
+  "lead_change_steps": 15
+ },
+ "sonar_to_camera_exploratory": {
+  "steps": 172,
+  "object_share": 0.9826,
+  "plane_only_share": 0.0174,
+  "distinct_top3_signatures": 6,
+  "most_common_signatures": [
+   [
+    "((True, 0, False), (True, 1, False))",
+    149
+   ],
+   [
+    "((False, 0, False), (False, 1, False))",
+    16
+   ],
+   [
+    "((True, 0, False),)",
+    3
+   ],
+   [
+    "((True, 0, False), (True, 1, False), (True, 3, False))",
+    2
+   ]
+  ],
+  "unresolved_share": 0.0465,
+  "lead_change_steps": 15
+ },
+ "failure_camera_to_sonar": {
+  "steps": 175,
+  "object_share": 0.9886,
+  "plane_only_share": 0.0,
+  "distinct_top3_signatures": 10,
+  "most_common_signatures": [
+   [
+    "((True, 0, False), (True, 1, False))",
+    107
+   ],
+   [
+    "((True, 1, False), (True, 2, False))",
+    18
+   ],
+   [
+    "((True, 1, False),)",
+    13
+   ],
+   [
+    "((True, 3, False),)",
+    11
+   ]
+  ],
+  "unresolved_share": 0.44,
+  "lead_change_steps": 35
+ },
+ "trigger": {
+  "rule": "add the development fish sequence if every object_share < 0.25",
+  "add_fish_sequence": false
+ }
+}

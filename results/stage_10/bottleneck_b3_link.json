@@ -1,0 +1,322 @@
+{
+ "frozen_link": {
+  "a0": 3.570882,
+  "a1": 0.359429,
+  "sigma": 1.323135,
+  "visibility_m": 3.0
+ },
+ "parts": {
+  "2024-07-09_16-27-15|all|tagged": {
+   "refit": {
+    "rows": 186,
+    "by_visibility": [
+     {
+      "visibility_m": 2.0,
+      "visible_rows": 0
+     },
+     {
+      "visibility_m": 3.0,
+      "visible_rows": 181,
+      "a0": -3.729288,
+      "a1": 1.617995,
+      "sse": 219.729981,
+      "rmse_visible": 1.101807,
+      "corr_visible": 0.363806
+     },
+     {
+      "visibility_m": 4.0,
+      "visible_rows": 186,
+      "a0": -2.206261,
+      "a1": 1.694578,
+      "sse": 197.097859,
+      "rmse_visible": 1.029401,
+      "corr_visible": 0.474351
+     },
+     {
+      "visibility_m": 6.0,
+      "visible_rows": 186,
+      "a0": 0.725511,
+      "a1": 1.322597,
+      "sse": 204.620085,
+      "rmse_visible": 1.04886,
+      "corr_visible": 0.454622
+     },
+     {
+      "visibility_m": 8.0,
+      "visible_rows": 186,
+      "a0": 1.945325,
+      "a1": 1.1131,
+      "sse": 209.513945,
+      "rmse_visible": 1.061329,
+      "corr_visible": 0.433936
+     },
+     {
+      "visibility_m": 12.0,
+      "visible_rows": 186,
+      "a0": 2.886968,
+      "a1": 0.934917,
+      "sse": 213.868796,
+      "rmse_visible": 1.072302,
+      "corr_visible": 0.41412
+     }
+    ],
+    "fitted": {
+     "a0": -2.206261,
+     "a1": 1.694578,
+     "sigma": 1.029401,
+     "visibility_m": 4.0
+    }
+   },
+   "frozen": {
+    "rows": 186,
+    "visible_rows": 181,
+    "rmse_bands": 1.24325,
+    "camera_band_none_share": 0.575269,
+    "corr_visible": 0.363806,
+    "log_altitude_variance_explained_by_band": 0.06067,
+    "rows_with_band_and_surface": 79
+   },
+   "no_sonar_surface": 0,
+   "tagged_frames": 186
+  },
+  "2024-07-09_16-27-15|all|untagged": {
+   "refit": {
+    "rows": 4634,
+    "by_visibility": [
+     {
+      "visibility_m": 2.0,
+      "visible_rows": 4249,
+      "a0": 4.368575,
+      "a1": 0.316066,
+      "sse": 1495.239274,
+      "rmse_visible": 0.496632,
+      "corr_visible": 0.373477
+     },
+     {
+      "visibility_m": 3.0,
+      "visible_rows": 4542,
+      "a0": 5.142868,
+      "a1": 0.173938,
+      "sse": 1561.789355,
+      "rmse_visible": 0.586391,
+      "corr_visible": 0.199156
+     },
+     {
+      "visibility_m": 4.0,
+      "visible_rows": 4578,
+      "a0": 4.936221,
+      "a1": 0.241851,
+      "sse": 1523.543656,
+      "rmse_visible": 0.576885,
+      "corr_visible": 0.272658
+     },
+     {
+      "visibility_m": 6.0,
+      "visible_rows": 4634,
+      "a0": 4.941499,
+      "a1": 0.264066,
+      "sse": 1482.182314,
+      "rmse_visible": 0.565552,
+      "corr_visible": 0.312333
+     },
+     {
+      "visibility_m": 8.0,
+      "visible_rows": 4634,
+      "a0": 4.983502,
+      "a1": 0.266251,
+      "sse": 1469.854019,
+      "rmse_visible": 0.563195,
+      "corr_visible": 0.323447
+     },
+     {
+      "visibility_m": 12.0,
+      "visible_rows": 4634,
+      "a0": 5.071521,
+      "a1": 0.254374,
+      "sse": 1466.600077,
+      "rmse_visible": 0.562572,
+      "corr_visible": 0.325479
+     }
+    ],
+    "fitted": {
+     "a0": 5.071521,
+     "a1": 0.254374,
+     "sigma": 0.562572,
+     "visibility_m": 12.0
+    }
+   },
+   "frozen": {
+    "rows": 4634,
+    "visible_rows": 4542,
+    "rmse_bands": 0.968332,
+    "camera_band_none_share": 0.965257,
+    "corr_visible": 0.199156,
+    "log_altitude_variance_explained_by_band": 0.041059,
+    "rows_with_band_and_surface": 161
+   },
+   "no_sonar_surface": 166,
+   "tagged_frames": null
+  },
+  "2024-07-09_17-04-02|heldout|tagged": {
+   "refit": {
+    "rows": 3069,
+    "by_visibility": [
+     {
+      "visibility_m": 2.0,
+      "visible_rows": 3069,
+      "a0": 1.782842,
+      "a1": 0.88713,
+      "sse": 4353.217334,
+      "rmse_visible": 1.190986,
+      "corr_visible": 0.334041
+     },
+     {
+      "visibility_m": 3.0,
+      "visible_rows": 3069,
+      "a0": 2.960354,
+      "a1": 0.675726,
+      "sse": 4534.832749,
+      "rmse_visible": 1.215576,
+      "corr_visible": 0.273395
+     },
+     {
+      "visibility_m": 4.0,
+      "visible_rows": 3069,
+      "a0": 3.451718,
+      "a1": 0.57202,
+      "sse": 4610.387333,
+      "rmse_visible": 1.225661,
+      "corr_visible": 0.243609
+     },
+     {
+      "visibility_m": 6.0,
+      "visible_rows": 3069,
+      "a0": 3.870434,
+      "a1": 0.47402,
+      "sse": 4675.765677,
+      "rmse_visible": 1.23432,
+      "corr_visible": 0.214492
+     },
+     {
+      "visibility_m": 8.0,
+      "visible_rows": 3069,
+      "a0": 4.048199,
+      "a1": 0.429542,
+      "sse": 4703.770895,
+      "rmse_visible": 1.238011,
+      "corr_visible": 0.200731
+     },
+     {
+      "visibility_m": 12.0,
+      "visible_rows": 3069,
+      "a0": 4.208669,
+      "a1": 0.387135,
+      "sse": 4731.201467,
+      "rmse_visible": 1.241616,
+      "corr_visible": 0.186269
+     }
+    ],
+    "fitted": {
+     "a0": 1.782842,
+     "a1": 0.88713,
+     "sigma": 1.190986,
+     "visibility_m": 2.0
+    }
+   },
+   "frozen": {
+    "rows": 3069,
+    "visible_rows": 3069,
+    "rmse_bands": 1.292736,
+    "camera_band_none_share": 0.652004,
+    "corr_visible": 0.273395,
+    "log_altitude_variance_explained_by_band": 0.072597,
+    "rows_with_band_and_surface": 1068
+   },
+   "no_sonar_surface": 271,
+   "tagged_frames": 3394
+  },
+  "2024-07-09_17-04-02|heldout|untagged": {
+   "refit": {
+    "rows": 4201,
+    "by_visibility": [
+     {
+      "visibility_m": 2.0,
+      "visible_rows": 4187,
+      "a0": 1.638907,
+      "a1": 0.934457,
+      "sse": 5000.758552,
+      "rmse_visible": 1.092865,
+      "corr_visible": 0.451216
+     },
+     {
+      "visibility_m": 3.0,
+      "visible_rows": 4201,
+      "a0": 2.550012,
+      "a1": 0.829617,
+      "sse": 5352.078925,
+      "rmse_visible": 1.128717,
+      "corr_visible": 0.390435
+     },
+     {
+      "visibility_m": 4.0,
+      "visible_rows": 4201,
+      "a0": 3.069583,
+      "a1": 0.738779,
+      "sse": 5552.490163,
+      "rmse_visible": 1.149655,
+      "corr_visible": 0.349588
+     },
+     {
+      "visibility_m": 6.0,
+      "visible_rows": 4201,
+      "a0": 3.609323,
+      "a1": 0.619979,
+      "sse": 5753.707227,
+      "rmse_visible": 1.170301,
+      "corr_visible": 0.301207
+     },
+     {
+      "visibility_m": 8.0,
+      "visible_rows": 4201,
+      "a0": 3.865339,
+      "a1": 0.555686,
+      "sse": 5848.100797,
+      "rmse_visible": 1.179862,
+      "corr_visible": 0.275439
+     },
+     {
+      "visibility_m": 12.0,
+      "visible_rows": 4201,
+      "a0": 4.104272,
+      "a1": 0.490598,
+      "sse": 5937.452903,
+      "rmse_visible": 1.188841,
+      "corr_visible": 0.248542
+     }
+    ],
+    "fitted": {
+     "a0": 1.638907,
+     "a1": 0.934457,
+     "sigma": 1.092865,
+     "visibility_m": 2.0
+    }
+   },
+   "frozen": {
+    "rows": 4201,
+    "visible_rows": 4201,
+    "rmse_bands": 1.278386,
+    "camera_band_none_share": 0.721495,
+    "corr_visible": 0.390435,
+    "log_altitude_variance_explained_by_band": 0.146274,
+    "rows_with_band_and_surface": 1170
+   },
+   "no_sonar_surface": 473,
+   "tagged_frames": null
+  }
+ },
+ "cpu_flags": [
+  "avx",
+  "avx2",
+  "fma"
+ ]
+}

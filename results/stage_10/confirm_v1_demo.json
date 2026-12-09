@@ -1,0 +1,181 @@
+{
+ "selection": {
+  "camera_to_sonar": {
+   "dive": "2024-07-10_11-16-02",
+   "clip": "1720603156.11",
+   "gain_bits_per_cell": 0.007624580035238804,
+   "candidates": 19
+  },
+  "sonar_to_camera_exploratory": {
+   "dive": "2024-07-10_11-16-02",
+   "clip": "1720603048.76",
+   "gain_bits_per_cell": 0.010542832970860339,
+   "candidates": 19
+  },
+  "failure_camera_to_sonar": {
+   "dive": "2024-07-10_11-16-02",
+   "clip": "1720602981.12",
+   "gain_bits_per_cell": -0.004052838342683884,
+   "candidates": 19
+  }
+ },
+ "builds": [
+  {
+   "label": "camera_to_sonar",
+   "dive": "2024-07-10_11-16-02",
+   "clip": "1720603156.11",
+   "steps": 169,
+   "probes": 5,
+   "images": 169,
+   "seconds": 37.31466889381409,
+   "bytes": 10453137
+  },
+  {
+   "label": "sonar_to_camera_exploratory",
+   "dive": "2024-07-10_11-16-02",
+   "clip": "1720603048.76",
+   "steps": 172,
+   "probes": 5,
+   "images": 172,
+   "seconds": 33.62795686721802,
+   "bytes": 10553837
+  },
+  {
+   "label": "failure_camera_to_sonar",
+   "dive": "2024-07-10_11-16-02",
+   "clip": "1720602981.12",
+   "steps": 175,
+   "probes": 5,
+   "images": 175,
+   "seconds": 66.27022123336792,
+   "bytes": 11003119
+  }
+ ],
+ "page": {
+  "sequences": [
+   {
+    "label": "camera_to_sonar",
+    "title": "Camera \u2192 sonar: largest gain",
+    "what": "The measured-sync, low-motion test clip where the true camera stream most improved the prediction of the withheld sonar over a mismatched camera stream.",
+    "dive": "2024-07-10_11-16-02",
+    "clip": "1720603156.11",
+    "gain_bits_per_cell": 0.007624580035238804,
+    "candidates": 19
+   },
+   {
+    "label": "sonar_to_camera_exploratory",
+    "title": "Sonar \u2192 camera: exploratory",
+    "what": "The measured-sync, low-motion test clip with the largest sonar \u2192 camera gain. Exploratory only: this direction did not pass its validity check and is not a primary result.",
+    "dive": "2024-07-10_11-16-02",
+    "clip": "1720603048.76",
+    "gain_bits_per_cell": 0.010542832970860339,
+    "candidates": 19
+   },
+   {
+    "label": "failure_camera_to_sonar",
+    "title": "Failure case",
+    "what": "The measured-sync, low-motion test clip where the true camera stream predicted the withheld sonar worst relative to a mismatched stream.",
+    "dive": "2024-07-10_11-16-02",
+    "clip": "1720602981.12",
+    "gain_bits_per_cell": -0.004052838342683884,
+    "candidates": 19
+   }
+  ],
+  "primaries": [
+   {
+    "name": "P2",
+    "question": "Does the true camera stream predict the withheld sonar better than a mismatched camera stream?",
+    "scope": "measured-sync test dives",
+    "clips": 69,
+    "estimate": 3.256643827587169e-05,
+    "low": -0.0018428042464239847,
+    "high": 0.0017489858209472344,
+    "verdict": "no difference detected at this precision",
+    "per_dive": {
+     "2024-07-10_11-16-02": -4.280677214296702e-05,
+     "2024-07-10_12-15-12": 0.0001624329431939575,
+     "2024-07-10_12-17-59": 0.0001445823555872583
+    }
+   },
+   {
+    "name": "P3-sonar",
+    "question": "After 2 s without the sonar (the camera still arriving), does the engine with memory predict the next ping better than the same engine without memory?",
+    "scope": "all test dives",
+    "clips": 234,
+    "estimate": 0.4042770213581426,
+    "low": 0.36419083382754486,
+    "high": 0.4450960184119754,
+    "verdict": "memory improves the first ping after a 2-s sonar dropout",
+    "per_dive": {
+     "2024-07-10_11-16-02": 0.9572124907944464,
+     "2024-07-10_12-15-12": 0.37649580660436355,
+     "2024-07-10_12-17-59": 0.10366132292559599,
+     "2024-07-10_12-20-22": 0.11503286219377762,
+     "2024-07-10_13-04-17": 0.3778656850568074
+    }
+   },
+   {
+    "name": "P3-camera",
+    "question": "After 2 s without the camera (the sonar still arriving), does the engine with memory predict the next frame better than the same engine without memory?",
+    "scope": "all test dives",
+    "clips": 234,
+    "estimate": 0.0675841153729867,
+    "low": 0.057332159084890776,
+    "high": 0.0785629060704777,
+    "verdict": "memory improves the first frame after a 2-s camera dropout",
+    "per_dive": {
+     "2024-07-10_11-16-02": 0.08268005818756441,
+     "2024-07-10_12-15-12": 0.11078928428387191,
+     "2024-07-10_12-17-59": 0.038639568744370384,
+     "2024-07-10_12-20-22": 0.060123618637178355,
+     "2024-07-10_13-04-17": 0.06701556786435683
+    }
+   },
+   {
+    "name": "P4-sonar",
+    "question": "Does the continuously revised belief forecast the sonar over the next 2 s better than a belief built fresh from the latest ping and frame?",
+    "scope": "measured-sync test dives",
+    "clips": 69,
+    "estimate": 0.24624228370312173,
+    "low": 0.21097532781733178,
+    "high": 0.2843092745184723,
+    "verdict": "revision forecasts the sonar better than fresh inference",
+    "per_dive": {
+     "2024-07-10_11-16-02": 0.3737397152492923,
+     "2024-07-10_12-15-12": 0.12010067127597035,
+     "2024-07-10_12-17-59": 0.017150333370993837
+    }
+   },
+   {
+    "name": "P4-camera",
+    "question": "Does the continuously revised belief forecast the camera over the next 2 s better than a belief built fresh from the latest ping and frame?",
+    "scope": "measured-sync test dives",
+    "clips": 69,
+    "estimate": 0.043134672998283996,
+    "low": 0.025540950201596725,
+    "high": 0.059966305597864616,
+    "verdict": "revision forecasts the camera better than fresh inference",
+    "per_dive": {
+     "2024-07-10_11-16-02": 0.03741948279505769,
+     "2024-07-10_12-15-12": 0.07766192336541805,
+     "2024-07-10_12-17-59": 0.040565776265088005
+    }
+   }
+  ],
+  "caveats": [
+   "Six sealed test dives from three sites; 5 of them yield scored clips (a dive shorter than the burn-in and one clip yields none). The camera \u2192 sonar result rests on the dives at two sites with measured clock offsets. Intervals within these dives are not evidence of ocean-wide generalization.",
+   "The sensors have no hardware synchronization. Clock offsets are the dataset's own, estimated from the vehicle's yaw or from the seabed, or assumed from a neighbouring recording; the assumed ones can be off by about 0.4 s. The three sequences here come from a dive whose offset was estimated from the seabed.",
+   "Vertical geometry is uncalibrated: the camera's vertical calibration and the sonar's tilt were never measured. No 3D reconstruction is claimed.",
+   "Predictions are measurement events on a coarse grid (bearing \u00d7 range for the sonar, bearing \u00d7 image band for the camera). They are not images.",
+   "Each hypothesis's predicted events combine its structure with the evidence the belief holds in memory. Where that evidence is strong, competing structures predict the same events; panels 4 and 5 outline the cells where a prediction differs from the leading hypothesis's by at least 0.01.",
+   "Only rotation is compensated (from the compass). The representation is sensor-relative, not a map of the world.",
+   "The sonar \u2192 camera direction is not a primary result: the camera's structure events did not pass the pre-registered validity check against the fish annotations.",
+   "Fish annotations are sparse and come from one site. An unannotated object is not an absent object.",
+   "The three sequences are chosen by a pre-stated rule at the extremes of the per-clip gains. An extreme clip shows what the engine did on that clip, not a typical effect: read each one against its primary's pooled result.",
+   "P3 and P4 compare the engine with its own ablations (no memory; fresh inference), not with simple baselines. Two baseline contrasts from the same run: the engine minus persistence (repeat the last ping), sonar forecast at 1\u20132 s, measured-sync dives: -0.422 [-0.538, -0.324] bits per cell; the engine minus the structure-free grid, camera forecast at 1\u20132 s, all dives: -0.020 [-0.024, -0.015] bits per cell. A negative value means the simple baseline predicted better.",
+   "A re-run of the 133 confirmatory jobs on fresh machines reproduced 118 exactly. The other 15 gave different tables, all on hosts with a different CPU instruction set from their recorded runs, so the run is not verified bit for bit. The numbers shown are the recorded run's."
+  ],
+  "units": "Differences in mean log2 score per cell (bits per cell), positive when the first condition predicts better. 95% intervals from a clip bootstrap stratified by dive. Per-dive columns give each test dive's own estimate.",
+  "protocol_sha256": "b5870194bf26cfde4a716af6183fc203b2293eec602943d89406791e2068a10f"
+ }
+}

@@ -1,0 +1,2208 @@
+{
+ "repo": "weitung1121/SOVIS",
+ "revision": "v1.0.0",
+ "commit": "559ca7cd4ec2e073f415bd45b458ea7d11d23be1",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "size": 2504,
+   "lfs_sha256": null
+  },
+  {
+   "path": "CHANGELOG.md",
+   "size": 978,
+   "lfs_sha256": null
+  },
+  {
+   "path": "CITATION.cff",
+   "size": 1449,
+   "lfs_sha256": null
+  },
+  {
+   "path": "LICENSE",
+   "size": 20138,
+   "lfs_sha256": null
+  },
+  {
+   "path": "README.md",
+   "size": 33446,
+   "lfs_sha256": null
+  },
+  {
+   "path": "assets/examples.jpg",
+   "size": 541054,
+   "lfs_sha256": "9008ebc04c08a413ccf4922cacf7fcef74af18caf716e7d36c5921cdd20b744b"
+  },
+  {
+   "path": "assets/highlight.webp",
+   "size": 3630164,
+   "lfs_sha256": "bef0e4b50429576c2f72b4e364768481f8a1fa97b7c4a18ee6b89dc1878efdb4"
+  },
+  {
+   "path": "assets/robot_frames.jpg",
+   "size": 201493,
+   "lfs_sha256": "ead76f1fc4e3fda4929f21aec52494920508b4ddf22a4d205c5fccf8d4422778"
+  },
+  {
+   "path": "assets/sync_check.jpg",
+   "size": 534850,
+   "lfs_sha256": "73fc6324d6f9627df77cfc1297045978e21a30ea6294ad3bcb85d6ba57e02172"
+  },
+  {
+   "path": "calibration/sensors.yaml",
+   "size": 3228,
+   "lfs_sha256": null
+  },
+  {
+   "path": "calibration/sonar_bearings.csv",
+   "size": 4171,
+   "lfs_sha256": null
+  },
+  {
+   "path": "calibration/sync.csv",
+   "size": 4605,
+   "lfs_sha256": null
+  },
+  {
+   "path": "data/fish/test.parquet",
+   "size": 20159746,
+   "lfs_sha256": "1a46f9d2b4dc0b523132d7613e375527874c228c1c3fed860a01102beb5a006e"
+  },
+  {
+   "path": "data/fish/train.parquet",
+   "size": 161546240,
+   "lfs_sha256": "ff29b375cdf9c4976d1e4752ad27b7897f3fd1b9556e19299f830243e265a3b1"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_11-16-02-000.parquet",
+   "size": 284161168,
+   "lfs_sha256": "7e362b0f71dd106923c8bf98a988079e098a34788c673a1c04280d6b68130357"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_11-16-02-001.parquet",
+   "size": 272777400,
+   "lfs_sha256": "9f75cd2edf24d067f0807ac863b4e8180be7a55c033beb5323bdbafb9092b435"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_11-16-02-002.parquet",
+   "size": 164318656,
+   "lfs_sha256": "e2d37dda5715f9896a24560d5c03e03e31e546401e8d122211cb94cf4e775d98"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_12-15-12-000.parquet",
+   "size": 133224083,
+   "lfs_sha256": "063b0f402c9d108f324dc5ad432cb77157073771d9f6459203d74651f95eee94"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_12-17-59-000.parquet",
+   "size": 283866702,
+   "lfs_sha256": "20960c5417c55ac9b80ad801d6140967916834b7efe905b97bb39fae97ece809"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_12-17-59-001.parquet",
+   "size": 46810467,
+   "lfs_sha256": "04995f00145b586394c0286f9196feff4c8da80fbd97497bfd2b126bdcf80ff7"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_12-20-22-000.parquet",
+   "size": 334911193,
+   "lfs_sha256": "6226fe6af9bcc9f625b19bc06b72ddf18e62c707ceeba430b6c04dabc19074e1"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_12-20-22-001.parquet",
+   "size": 344429699,
+   "lfs_sha256": "84d78de9a27df62ef0172949d1c73b3ab29b42a902b458b9b6b940dea314fd0d"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_12-20-22-002.parquet",
+   "size": 283726934,
+   "lfs_sha256": "b6588790426896a03f7763d9dda7c840134922f4d55fcdf9e1e9149d8fb431bb"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_12-37-33-000.parquet",
+   "size": 2101312,
+   "lfs_sha256": "04e71625d4a90066e556c562e5c99436e2cb4cf228672c1981843262c9948bc8"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-000.parquet",
+   "size": 339331568,
+   "lfs_sha256": "50795b5871f0ecb88d64fd8cf076e05127005e9b8d6e79fba05e90d4ecddaf56"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-001.parquet",
+   "size": 398318517,
+   "lfs_sha256": "9e395f6bb4c5def1d601bc067ccedfdb037f7763793581fcaeb15613e66f627e"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-002.parquet",
+   "size": 337815066,
+   "lfs_sha256": "a0a1116af36be5a30a708349e576c8aec437a0b2eed249aac55f211c70a649f1"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-003.parquet",
+   "size": 330595514,
+   "lfs_sha256": "dd02bfe4177e21454b3e546e9a5fa7066df59cae5853c96580789d28da0e8d80"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-004.parquet",
+   "size": 320816094,
+   "lfs_sha256": "87fb093220093f2068af9d8781a91af1745ea641fe27df7f7d22c8d33fd65084"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-005.parquet",
+   "size": 326755267,
+   "lfs_sha256": "387766ad2ea4f667a382a32b03e0d5bd90d086ba92276dda406654f6f8a8cc40"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-006.parquet",
+   "size": 318392674,
+   "lfs_sha256": "cde81f42b116b2ccf84ed3a25e9047ba5558acda21414521a05f185c62c0c9a6"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-007.parquet",
+   "size": 290963913,
+   "lfs_sha256": "bd38f8f279d96987277070cb8b555be7a263aa8f2b0ee7a50f9ed4e3d2f7e9ba"
+  },
+  {
+   "path": "data/frames/test/2024-07-10_13-04-17-008.parquet",
+   "size": 38006002,
+   "lfs_sha256": "0878ee4c5a550e79c9afe177d42bcaadaa48fd706eb98b2d92ac21dc46a7c7fe"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-09-42-000.parquet",
+   "size": 270825628,
+   "lfs_sha256": "a74de3f6129be0dcdf7efe7a040a183bf2e3d8a0f4c22f4ce9ce337fa844dee3"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-09-42-001.parquet",
+   "size": 36823431,
+   "lfs_sha256": "f595f016a85e7640304c0ddbb48b97c9d6a4cb7c5d4c0aa94bda285282641044"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-000.parquet",
+   "size": 257769077,
+   "lfs_sha256": "005152b292b993e88178d5e3e74998040c37fed8e464df26c7845620115f0dbb"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-001.parquet",
+   "size": 323965579,
+   "lfs_sha256": "819979e5f9c88e038bd26a3c4227f5c1686ad0a549be85625ec3cbb9d3839c92"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-002.parquet",
+   "size": 345180948,
+   "lfs_sha256": "60f29f2d144c97fb5b88097422fc296265c8df2882b90dd5461c05ad3122ca0c"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-003.parquet",
+   "size": 359087836,
+   "lfs_sha256": "623b17b36aa3feae2592e37cde5328880ba77ad75112474459f7c86e5d62f7bf"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-004.parquet",
+   "size": 353576540,
+   "lfs_sha256": "ee94d564e49fc09b06e81077a59b06475d95067af1455f472461485a7dcfb99c"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-005.parquet",
+   "size": 390567220,
+   "lfs_sha256": "f9cff263394438907c1588f7b62ea4d158e8e4a716a63c74c2372a15469af9fc"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-006.parquet",
+   "size": 391300587,
+   "lfs_sha256": "af16ae381e1f9b666d5cc774f9d928a034ddbe513f714eb222910894e3980c9b"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-007.parquet",
+   "size": 395642091,
+   "lfs_sha256": "778120b6e099b58b2d8ec8626405212197c55fa6c5c71c93e8a4c658818fdd37"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-22-33-008.parquet",
+   "size": 24970307,
+   "lfs_sha256": "10bbeefade44ac15f670c166a47e7c107f4ab0859937ef21379528698159d10f"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-37-26-000.parquet",
+   "size": 363952559,
+   "lfs_sha256": "f7d1a287dc3c4f06be55f5db31f7d3abc1e6e8a16d1049abb5a1e2d2f36aa528"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-37-26-001.parquet",
+   "size": 274867282,
+   "lfs_sha256": "401cd64c247f800b3755c57f0c57c99aeb33abc04a184764db731c21240ebcbc"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-37-26-002.parquet",
+   "size": 311979826,
+   "lfs_sha256": "28199968ebbb5d206d4d110b1256a3ad64358fcf0dc725a8f49f69ecd2271eaf"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-37-26-003.parquet",
+   "size": 339940895,
+   "lfs_sha256": "f39215f99b2bf3abae0efd8bcc92449c6c47566dca237f2252e0fa71b0e4403b"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-37-26-004.parquet",
+   "size": 369455149,
+   "lfs_sha256": "c9e99f3aa203f71a098a4f2ae72922048b3f506b8687e9a44db6d15e5ceaa74f"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-37-26-005.parquet",
+   "size": 289920888,
+   "lfs_sha256": "18c27ef3a4a5dbedeeff3cb426ecc58c2fccff003cda00bca98e679bd9a65954"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-37-26-006.parquet",
+   "size": 120264621,
+   "lfs_sha256": "f035ad305a9ba94a47a1cd077cb2eb18f9678f14673e802564fe5f85d5793c9b"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-51-01-000.parquet",
+   "size": 252189628,
+   "lfs_sha256": "1cad56a1579beae258e414e63f854484254a0a28cb251accd6aa2def385df49d"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-51-01-001.parquet",
+   "size": 245661385,
+   "lfs_sha256": "5d0c5fb2ebc8a0de6544aca3fa4f07b826fdf14da263a43f8794c82105f5b50d"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_15-51-01-002.parquet",
+   "size": 120575019,
+   "lfs_sha256": "c31054188ae4af126345420df6fdb0b38cdd6d6913dcf9bf47bcdd275c6e9fc3"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-01-17-000.parquet",
+   "size": 215881880,
+   "lfs_sha256": "4c4941dbcf3e4a75007cd0b8d4657dc521c1dcabbeba455669c6b86405534695"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-000.parquet",
+   "size": 270502968,
+   "lfs_sha256": "87093d6f33826b24be26b136c319937c8b2d37d26c9a0a73ad88174397c75013"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-001.parquet",
+   "size": 288591525,
+   "lfs_sha256": "0e6c51b59be3a35017f02cf6bdbf02f6b79b5d69fb17eb63c5e82f09ff99712a"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-002.parquet",
+   "size": 363547941,
+   "lfs_sha256": "781171660fdaefcfb65f2e7152ffdef437808e5b9936d243752dcd5d0601bab3"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-003.parquet",
+   "size": 367239454,
+   "lfs_sha256": "5b864a3544dea107941a61020cebac8420365c4e6e18f720e6e57e036b91cba7"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-004.parquet",
+   "size": 375214777,
+   "lfs_sha256": "750dc1d274c2da64469a27091358ec00707e53faba64790de41d856012c0e0aa"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-005.parquet",
+   "size": 359737225,
+   "lfs_sha256": "9619d56393b2ca3f7f31a9f65879385df240e7fc132e7d446da1a356785b00d3"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-006.parquet",
+   "size": 335801670,
+   "lfs_sha256": "6881d628d5279e762101679fe296036c2e41143f5375a143edfa09a2b581cc68"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-007.parquet",
+   "size": 324401101,
+   "lfs_sha256": "04e7b0a2fd00cdd068e798be4cdbf7cd01f60fd11d9f85ba3ad1818efb7d4e82"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-008.parquet",
+   "size": 326542882,
+   "lfs_sha256": "1ab30962da29a330226f8278e0bd7574a1f11747b268fecd36ca4ab162cc6714"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-009.parquet",
+   "size": 339455574,
+   "lfs_sha256": "ca6fcade0cf458068deb13d78bd34a220f7a40cfc011b68bad4f064413cf88d2"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-010.parquet",
+   "size": 369266180,
+   "lfs_sha256": "37d0eb12346c549cadc5dbf714086221875ec9f953bcb53704300fc3d69a81a8"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-011.parquet",
+   "size": 370244578,
+   "lfs_sha256": "587629b611784e04da890e4b341722b6738b32ddaf11cb737eb7e9ab369fb976"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-012.parquet",
+   "size": 359360064,
+   "lfs_sha256": "ef9391cbd6f202f315c60a696d6da993edbe38d6c3702912901337bbc921a3a1"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-04-02-013.parquet",
+   "size": 258766888,
+   "lfs_sha256": "38fcb15c842d73f7170e610b5c4d54f4eab0a37f3465f6759720d35f72956223"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-34-05-000.parquet",
+   "size": 153432490,
+   "lfs_sha256": "e02d9df011b0fa9ca9b0f19eed2bddbdd7e4a56ad42e68abadf89bca45d03d2e"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-35-22-000.parquet",
+   "size": 275788474,
+   "lfs_sha256": "8dabf67b99b9fd7f8efcea7426bfd9d4e479b10047e0354098396a3f1e41a840"
+  },
+  {
+   "path": "data/frames/train/2024-07-09_17-35-22-001.parquet",
+   "size": 151080790,
+   "lfs_sha256": "28c4ea20485d43db47abb2040cd11c0c06ddc8e518d1297e595b27697296aa74"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_10-52-25-000.parquet",
+   "size": 83008534,
+   "lfs_sha256": "eb328b2306a7bf7aefccd5cc8ac164a4426df6ad11f229a59e6876e499695dd9"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-000.parquet",
+   "size": 311832580,
+   "lfs_sha256": "9ed1da3465edaa91ec0aa08e3f6c6b36cb80ef188111fc72ba8f286ac014fe6f"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-001.parquet",
+   "size": 314698215,
+   "lfs_sha256": "ad9d03646aed0f44bdb0c0123f5aa40a325eeba5e8646d9633c2aa01bb76cea2"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-002.parquet",
+   "size": 278929837,
+   "lfs_sha256": "b7ad496d4bfada9cbf871d215f86a624b1ebafbf05fff8d95f2e4e7599704de4"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-003.parquet",
+   "size": 278104871,
+   "lfs_sha256": "fa9301bec71ac8df945e174f6e63d41500d3e2cca03a64fb3d1efc24187d36a8"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-004.parquet",
+   "size": 296054837,
+   "lfs_sha256": "99a0e9f02138ba836067ea378a16492114d943627743cf4242cf1cb44c7cdba8"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-005.parquet",
+   "size": 291367325,
+   "lfs_sha256": "068f3b6bf007e887c233a03f5591f80131ac14a40027c014c90ee9b778d0ba98"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-006.parquet",
+   "size": 260108997,
+   "lfs_sha256": "afb6bdcba315b4757c40d3c50231fdc504f703e36b7ce4907c63b30655a48791"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-007.parquet",
+   "size": 301284249,
+   "lfs_sha256": "9825f837a122b79591fc6d239a9979c65ae892054b9cf198b120a970665f1714"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-008.parquet",
+   "size": 384113916,
+   "lfs_sha256": "d7dc3f9dcb548f5376d56f99055ea00317ab96328f58579602ce1f79751ff4b7"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-009.parquet",
+   "size": 338999008,
+   "lfs_sha256": "868db15446ba55ae66da6ded1e11f6914f1f7a6ab25063fb884893c8e251ff27"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-010.parquet",
+   "size": 375264114,
+   "lfs_sha256": "ef57e251cc61426a95051280e7ff9b2f031c4485e5f7f70cbb5efe0a7306a9da"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-011.parquet",
+   "size": 385216109,
+   "lfs_sha256": "d8bd5faa82fe1747c108d2987ac8311ca6a782256b0e8496b8bc53398b69bfb7"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-012.parquet",
+   "size": 385769180,
+   "lfs_sha256": "14c7f661d851f48fa907c6eea03ea34a701f8bf94069ac2b0e80929477ea83b6"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-013.parquet",
+   "size": 398420516,
+   "lfs_sha256": "2055f92547a09dc17c4f1ee1f8e11893514b46f020027f653ce90a19cbc98e99"
+  },
+  {
+   "path": "data/frames/train/2024-07-10_13-33-22-014.parquet",
+   "size": 34299484,
+   "lfs_sha256": "d32a330c60cbaae30518f4a689bbb211c67daa0b1796dfa898c6d4fc27704d44"
+  },
+  {
+   "path": "data/frames/validation/2024-07-09_16-27-15-000.parquet",
+   "size": 294534585,
+   "lfs_sha256": "7fea216688b778cb7bca534f52581e7b0ed3497e349eccf79869487d15e76e15"
+  },
+  {
+   "path": "data/frames/validation/2024-07-09_16-27-15-001.parquet",
+   "size": 298513684,
+   "lfs_sha256": "f98635d4b79c8ca22790d39123fad966fbb8753fdb82fa499e07a685b8aca982"
+  },
+  {
+   "path": "data/frames/validation/2024-07-09_16-27-15-002.parquet",
+   "size": 325596369,
+   "lfs_sha256": "d24ef6d78d6e717a83b16518b26d86b571e3354f939f9f2893e6eaee5c1169f3"
+  },
+  {
+   "path": "data/frames/validation/2024-07-09_16-27-15-003.parquet",
+   "size": 297050768,
+   "lfs_sha256": "0242c2f65ea4df281d5a7aae65c8135c1a44d10df40d4a1c8e6441057f8d46c1"
+  },
+  {
+   "path": "data/frames/validation/2024-07-09_16-27-15-004.parquet",
+   "size": 225758990,
+   "lfs_sha256": "ebd61523de4f096357c6c254aa36e768992bd00a7829d4a97c521b6fc13772c7"
+  },
+  {
+   "path": "data/highlights.parquet",
+   "size": 11753,
+   "lfs_sha256": "d3586635ed420f7f3a1775862afed64e396db3c22720e76f46da252417868dec"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_15-09-42.parquet",
+   "size": 107951492,
+   "lfs_sha256": "1c2941af934c9c02acd8de354542761052b254f8315257c21a8947fd99434c27"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_15-22-33.parquet",
+   "size": 774311726,
+   "lfs_sha256": "378af3c79c2261e917dac5bd59a6b5a36ad1dfefefb02598c67e099430be72f3"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_15-37-26.parquet",
+   "size": 830507199,
+   "lfs_sha256": "603d91ce1180e253e68ca17b501a10bd2ef5926a0ab1689025977e982c0fdf1e"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_15-51-01.parquet",
+   "size": 323297972,
+   "lfs_sha256": "d38f8cb097958bfc082d9ba8060f98862bab4c3445bf3dcac096e6d2114243e8"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_16-27-15.parquet",
+   "size": 495735242,
+   "lfs_sha256": "ee755d06ef8757f0d8d4f721e537e16ea8ba738e5e7821c104f784f43bc1ec61"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_17-01-17.parquet",
+   "size": 152444333,
+   "lfs_sha256": "3293a38e9fca2b0ca2b473cf19cdfc47fa809af4b042bc57f23b15bb32f7e6fc"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_17-04-02.parquet",
+   "size": 2703122993,
+   "lfs_sha256": "73d1e11856977533a8100b7363066f3eb98d93ee105759502eb5d02547a383cc"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_17-34-05.parquet",
+   "size": 72675724,
+   "lfs_sha256": "44c9fceaf40bfecfe95687f1dbd7ee0f6acfc707e9c4580e6eee696117567241"
+  },
+  {
+   "path": "data/raw_pings/2024-07-09_17-35-22.parquet",
+   "size": 229503247,
+   "lfs_sha256": "5e241aeb92909b0df367e36c7378cead8295cc13039ff54e93fb95843a734f7c"
+  },
+  {
+   "path": "data/raw_pings/2024-07-10_10-52-25.parquet",
+   "size": 44403792,
+   "lfs_sha256": "97c294f6037b43ac963536fea0964415ddb3183dbe15008c828897d1b371ef1c"
+  },
+  {
+   "path": "data/raw_pings/2024-07-10_11-16-02.parquet",
+   "size": 419433188,
+   "lfs_sha256": "d736c90baa0bbeac2a2b9807e023a80895a89d4b7bee09875cd447f076f3f01c"
+  },
+  {
+   "path": "data/raw_pings/2024-07-10_12-15-12.parquet",
+   "size": 89462200,
+   "lfs_sha256": "8aab287fa158f1c8f5cd0a74b414929b82002911759f8acaa6cfad164bcb5afb"
+  },
+  {
+   "path": "data/raw_pings/2024-07-10_12-17-59.parquet",
+   "size": 123986148,
+   "lfs_sha256": "6efdeaf8c78904167aca4a79773f8e26398a5e261021f04cde9915545cd26515"
+  },
+  {
+   "path": "data/raw_pings/2024-07-10_12-20-22.parquet",
+   "size": 279669309,
+   "lfs_sha256": "65153e00ffcfd714bad4b62b02db8f11b72e08a6dec112d95d9330b0c06a7da3"
+  },
+  {
+   "path": "data/raw_pings/2024-07-10_12-37-33.parquet",
+   "size": 1223435,
+   "lfs_sha256": "ef100cd03dfff440c781c7adc15c87436064b2588db1cc93d5e47aca71cf2373"
+  },
+  {
+   "path": "data/raw_pings/2024-07-10_13-04-17.parquet",
+   "size": 1246882653,
+   "lfs_sha256": "2f717b212cef08de6bae900ca9f587e3cd84f301561bbe79af9ef975a74e7193"
+  },
+  {
+   "path": "data/raw_pings/2024-07-10_13-33-22.parquet",
+   "size": 1562459800,
+   "lfs_sha256": "bc02628ea55f3cca2b248a2d6873707a7d0f30ebec1e927dd9680647ce2eaf7c"
+  },
+  {
+   "path": "data/sessions.parquet",
+   "size": 21113,
+   "lfs_sha256": "7d225c86e07083a687d4f0f81d229c229cf75a3e8aa6f5199e49d4c2f05844e9"
+  },
+  {
+   "path": "tools/LICENSE",
+   "size": 1136,
+   "lfs_sha256": null
+  },
+  {
+   "path": "tools/requirements.txt",
+   "size": 82,
+   "lfs_sha256": null
+  },
+  {
+   "path": "tools/show_samples.py",
+   "size": 6454,
+   "lfs_sha256": null
+  },
+  {
+   "path": "tools/sovis.py",
+   "size": 10337,
+   "lfs_sha256": null
+  }
+ ],
+ "metadata": {
+  "CITATION.cff": {
+   "bytes": 1449,
+   "sha256": "3874281a4ab04bbeb647c1f76aaaee5dc3eceb89b596c4031943eb583f531ea2"
+  },
+  "LICENSE": {
+   "bytes": 20138,
+   "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+  },
+  "README.md": {
+   "bytes": 33446,
+   "sha256": "14e6ecc2148652df4aa2765805148b3ab31f7125bd8121484ec2b4920b404ff4"
+  },
+  "calibration/sensors.yaml": {
+   "bytes": 3228,
+   "sha256": "2ce386926fbf4aa9bb9a2ad23560be6018d6a6950d6cfc1cbcf07e5dfae0b90b",
+   "text": "# SOVIS sensor description. Values marked \"fitted\" were estimated from the data; there was no\n# dedicated calibration campaign (no in-water checkerboard). The camera-sonar transform comes from the\n# vehicle and mount dimensions (README \"Sensor frames\").\n\nframes:\n  C: body frame; origin at the camera's optical centre; x forward, y starboard, z down (metres)\n  S: sonar frame; origin at the centre of the transducer face; axes of C when the sonar is level;\n     bearing 0 along x, positive bearings toward +y (starboard)\n  sonar_in_camera_m: [0.01, 0.0, 0.37]   # position of S in C (x, y, z); also sovis.SONAR_IN_CAMERA_M\n  camera_tilt: rotation of the camera about the y axis through C; camera_tilt_deg, + up, -30..+30\n  sonar_tilt: the mount can tilt the sonar about its y axis (-30..+30 deg); not logged. raw_pings pitch_deg (sonar tilt sensor) is negative when the sonar points up\n\nvehicle:\n  model: Blueye X3 ROV\n  navigation: none recorded beyond compass heading and depth (no IMU/attitude, DVL, USBL or INS)\n  pilot_gps: pilot tablet GPS on the support boat; locates the site, not the ROV\n\ncamera:\n  model: Blueye X3 built-in 1080p camera, wide-angle lens, flat port\n  recorded: 1920x1080, ~28 fps, variable frame rate, H.264 with a burned-in overlay\n  released: every 3rd video frame (~9.4 Hz), JPEG quality 95\n  crop:                         # released image = original[y0:y1, x0:x1]\n    x0: 0\n    x1: 1725\n    y0: 51\n    y1: 1025\n  image_size: [1725, 974]       # width, height\n  tilt: camera tilts -30..+30 deg inside the dome, relative to the vehicle (+ up); per-frame value in camera_tilt_deg (overlay, 1 deg steps)\n  horizontal_lens_model:        # fitted: sonar bearing of camera column x (pixels, released crop)\n    formula: \"theta_deg = hfov_deg / 2 * xn * (1 + k * (1 - xn**2)),  xn = (x - cx) / cx\"\n    hfov_deg: 80.0\n    cx: 920.0\n    k: 0.1\n    fitted_on: 306 camera-sonar fish correspondences\n    median_residual_deg: 1.6\n    caveats: ignores the camera-sonar baseline (parallax at short range) and camera tilt\n  sensor_centre_in_crop: [960, 489]   # centre of the original 1920x1080 frame in crop pixels (the crop is asymmetric)\n\nsonar:\n  model: Blueprint Subsea Oculus M750d multibeam imaging sonar\n  mounting: Blueye's standard sonar mount under the front of the hull, centreline, facing forward; see frames\n  modes:\n    1: {frequency_khz: 750, vertical_aperture_deg: 20}    # manufacturer specification\n    2: {frequency_khz: 1200, vertical_aperture_deg: 12}   # manufacturer specification\n  beams: 256                    # recorded beam count (not 512)\n  bearings: calibration/sonar_bearings.csv   # -65..+65 deg, 0.40 deg apart at the centre, 0.95 deg at the edges\n  sample_format: uint8 intensity, no per-row gain, gamma setting stored per ping in raw_pings\n  range_of_row_i_m: \"i * range_resolution_m\"\n  salinity_setting: 0           # the sonar used a fresh-water sound speed; see README \"Range and sound speed\"\n  ping_rate_hz: ~14.7 (median interval 0.068 s)\n  internal_sensors: \"pressure (gauge, bar), temperature, pitch/roll (sonar tilt = mount angle + vehicle attitude), heading (unreliable); depth_m = pressure_bar * 9.93\"\n\nsync:\n  details: calibration/sync.csv and README \"Synchronization\"\n"
+  },
+  "calibration/sonar_bearings.csv": {
+   "bytes": 4171,
+   "sha256": "8a20677dee2c39c79560eb92c52702dec1cbc93e2b09f33c7433cb68e303471b",
+   "text": "beam,mode1_deg,mode2_deg\n0,-65.00,-65.00\n1,-64.05,-64.05\n2,-63.13,-63.13\n3,-62.24,-62.24\n4,-61.38,-61.38\n5,-60.54,-60.54\n6,-59.72,-59.72\n7,-58.93,-58.93\n8,-58.15,-58.15\n9,-57.38,-57.38\n10,-56.63,-56.63\n11,-55.90,-55.90\n12,-55.18,-55.18\n13,-54.47,-54.47\n14,-53.78,-53.78\n15,-53.09,-53.09\n16,-52.42,-52.42\n17,-51.76,-51.76\n18,-51.11,-51.11\n19,-50.46,-50.46\n20,-49.83,-49.83\n21,-49.20,-49.20\n22,-48.58,-48.58\n23,-47.97,-47.97\n24,-47.36,-47.36\n25,-46.76,-46.76\n26,-46.17,-46.17\n27,-45.59,-45.59\n28,-45.01,-45.01\n29,-44.44,-44.44\n30,-43.87,-43.87\n31,-43.31,-43.31\n32,-42.75,-42.75\n33,-42.20,-42.20\n34,-41.65,-41.65\n35,-41.11,-41.11\n36,-40.57,-40.57\n37,-40.03,-40.03\n38,-39.50,-39.50\n39,-38.98,-38.98\n40,-38.46,-38.46\n41,-37.94,-37.94\n42,-37.42,-37.42\n43,-36.91,-36.91\n44,-36.40,-36.40\n45,-35.90,-35.90\n46,-35.40,-35.40\n47,-34.90,-34.90\n48,-34.40,-34.40\n49,-33.91,-33.91\n50,-33.42,-33.42\n51,-32.94,-32.94\n52,-32.45,-32.45\n53,-31.97,-31.97\n54,-31.49,-31.49\n55,-31.02,-31.02\n56,-30.54,-30.54\n57,-30.07,-30.07\n58,-29.60,-29.60\n59,-29.13,-29.13\n60,-28.67,-28.67\n61,-28.20,-28.20\n62,-27.74,-27.74\n63,-27.28,-27.28\n64,-26.83,-26.83\n65,-26.37,-26.37\n66,-25.92,-25.92\n67,-25.47,-25.47\n68,-25.02,-25.02\n69,-24.57,-24.57\n70,-24.12,-24.12\n71,-23.67,-23.67\n72,-23.23,-23.23\n73,-22.79,-22.79\n74,-22.35,-22.35\n75,-21.91,-21.91\n76,-21.47,-21.47\n77,-21.03,-21.03\n78,-20.60,-20.60\n79,-20.16,-20.16\n80,-19.73,-19.73\n81,-19.30,-19.30\n82,-18.87,-18.87\n83,-18.44,-18.44\n84,-18.01,-18.01\n85,-17.58,-17.58\n86,-17.15,-17.15\n87,-16.73,-16.73\n88,-16.30,-16.30\n89,-15.88,-15.88\n90,-15.45,-15.45\n91,-15.03,-15.03\n92,-14.61,-14.61\n93,-14.19,-14.19\n94,-13.77,-13.77\n95,-13.35,-13.35\n96,-12.93,-12.93\n97,-12.52,-12.52\n98,-12.10,-12.10\n99,-11.68,-11.68\n100,-11.27,-11.27\n101,-10.85,-10.85\n102,-10.44,-10.44\n103,-10.02,-10.02\n104,-9.61,-9.61\n105,-9.20,-9.20\n106,-8.79,-8.79\n107,-8.37,-8.37\n108,-7.96,-7.96\n109,-7.55,-7.55\n110,-7.14,-7.14\n111,-6.73,-6.73\n112,-6.32,-6.32\n113,-5.91,-5.91\n114,-5.50,-5.50\n115,-5.09,-5.09\n116,-4.68,-4.68\n117,-4.28,-4.28\n118,-3.87,-3.87\n119,-3.46,-3.46\n120,-3.05,-3.05\n121,-2.64,-2.64\n122,-2.24,-2.24\n123,-1.83,-1.83\n124,-1.42,-1.42\n125,-1.01,-1.01\n126,-0.61,-0.61\n127,-0.20,-0.20\n128,0.20,0.20\n129,0.61,0.61\n130,1.01,1.01\n131,1.42,1.42\n132,1.83,1.83\n133,2.24,2.24\n134,2.64,2.64\n135,3.05,3.05\n136,3.46,3.46\n137,3.87,3.87\n138,4.28,4.28\n139,4.68,4.68\n140,5.09,5.09\n141,5.50,5.50\n142,5.91,5.91\n143,6.32,6.32\n144,6.73,6.73\n145,7.14,7.14\n146,7.55,7.55\n147,7.96,7.96\n148,8.37,8.37\n149,8.79,8.79\n150,9.20,9.20\n151,9.61,9.61\n152,10.02,10.02\n153,10.44,10.44\n154,10.85,10.85\n155,11.27,11.27\n156,11.68,11.68\n157,12.10,12.10\n158,12.52,12.52\n159,12.93,12.93\n160,13.35,13.35\n161,13.77,13.77\n162,14.19,14.19\n163,14.61,14.61\n164,15.03,15.03\n165,15.45,15.45\n166,15.88,15.88\n167,16.30,16.30\n168,16.73,16.73\n169,17.15,17.15\n170,17.58,17.58\n171,18.01,18.01\n172,18.44,18.44\n173,18.87,18.87\n174,19.30,19.30\n175,19.73,19.73\n176,20.16,20.16\n177,20.60,20.60\n178,21.03,21.03\n179,21.47,21.47\n180,21.91,21.91\n181,22.35,22.35\n182,22.79,22.79\n183,23.23,23.23\n184,23.67,23.67\n185,24.12,24.12\n186,24.57,24.57\n187,25.02,25.02\n188,25.47,25.47\n189,25.92,25.92\n190,26.37,26.37\n191,26.83,26.83\n192,27.28,27.28\n193,27.74,27.74\n194,28.20,28.20\n195,28.67,28.67\n196,29.13,29.13\n197,29.60,29.60\n198,30.07,30.07\n199,30.54,30.54\n200,31.02,31.02\n201,31.49,31.49\n202,31.97,31.97\n203,32.45,32.45\n204,32.94,32.94\n205,33.42,33.42\n206,33.91,33.91\n207,34.40,34.40\n208,34.90,34.90\n209,35.40,35.40\n210,35.90,35.90\n211,36.40,36.40\n212,36.91,36.91\n213,37.42,37.42\n214,37.94,37.94\n215,38.46,38.46\n216,38.98,38.98\n217,39.50,39.50\n218,40.03,40.03\n219,40.57,40.57\n220,41.11,41.11\n221,41.65,41.65\n222,42.20,42.20\n223,42.75,42.75\n224,43.31,43.31\n225,43.87,43.87\n226,44.44,44.44\n227,45.01,45.01\n228,45.59,45.59\n229,46.17,46.17\n230,46.76,46.76\n231,47.36,47.36\n232,47.97,47.97\n233,48.58,48.58\n234,49.20,49.20\n235,49.83,49.83\n236,50.46,50.46\n237,51.11,51.11\n238,51.76,51.76\n239,52.42,52.42\n240,53.09,53.09\n241,53.78,53.78\n242,54.47,54.47\n243,55.18,55.18\n244,55.90,55.90\n245,56.63,56.63\n246,57.38,57.38\n247,58.15,58.15\n248,58.93,58.93\n249,59.72,59.72\n250,60.54,60.54\n251,61.38,61.38\n252,62.24,62.24\n253,63.13,63.13\n254,64.05,64.05\n255,65.00,65.00\n"
+  },
+  "calibration/sync.csv": {
+   "bytes": 4605,
+   "sha256": "b704272edfd49e8afc819e53c6ecd8852742985f48912f87669713fc6a2a7d9f",
+   "text": "session,from_utc,to_utc,frames,lag_s,lag_min_s,lag_max_s,quality,sonar_power_on,offset_K_s,evidence,peak_correlation,lag_spread_s\n2024-07-09_15-09-42,2024-07-09T13:09:45.946+00:00,2024-07-09T13:11:53.431+00:00,1171,1.053,1.053,1.053,assumed,20240709_130944+01,44724.292,assumed: no clear correlation in this sonar power-on period; median lag of the same day,,\n2024-07-09_15-22-33,2024-07-09T13:22:34.142+00:00,2024-07-09T13:37:19.906+00:00,8066,1.287,1.267,1.306,yaw,20240709_132229+02,48046.387,\"measured from yaw: 6 yaw windows (dives 15-22-33, 15-37-26, 15-51-01)\",0.497,0.041\n2024-07-09_15-37-26,2024-07-09T13:37:28.196+00:00,2024-07-09T13:49:23.374+00:00,6533,1.268,1.264,1.272,yaw,20240709_132229+02,48046.387,\"measured from yaw: 6 yaw windows (dives 15-22-33, 15-37-26, 15-51-01)\",0.497,0.041\n2024-07-09_15-51-01,2024-07-09T13:51:02.089+00:00,2024-07-09T13:55:30.897+00:00,2436,1.261,1.259,1.263,yaw,20240709_132229+02,48046.387,\"measured from yaw: 6 yaw windows (dives 15-22-33, 15-37-26, 15-51-01)\",0.497,0.041\n2024-07-09_16-27-15,2024-07-09T14:27:15.206+00:00,2024-07-09T14:36:42.610+00:00,4873,1.053,1.053,1.054,yaw,20240709_142710+03,52003.924,measured from yaw: 2 yaw windows (dives 16-27-15),0.452,0.048\n2024-07-09_17-01-17,2024-07-09T15:01:20.533+00:00,2024-07-09T15:03:01.150+00:00,966,0.928,0.926,0.931,seabed,20240709_150119+04,54049.33,\"measured on the seabed: 79 one-minute windows in which both sensors see the seabed (dives 17-04-02, 17-34-05, 17-35-22)\",0.745,0.065\n2024-07-09_17-04-02,2024-07-09T15:04:02.521+00:00,2024-07-09T15:22:48.267+00:00,8741,0.897,0.871,0.923,seabed,20240709_150119+04,54049.33,\"measured on the seabed: 79 one-minute windows in which both sensors see the seabed (dives 17-04-02, 17-34-05, 17-35-22)\",0.745,0.065\n2024-07-09_17-04-02,2024-07-09T15:22:48.374+00:00,2024-07-09T15:33:58.948+00:00,4980,0.874,0.869,0.879,seabed,20240709_150119+04,54049.33,\"measured on the seabed: 79 one-minute windows in which both sensors see the seabed (dives 17-04-02, 17-34-05, 17-35-22)\",0.745,0.065\n2024-07-09_17-34-05,2024-07-09T15:34:05.589+00:00,2024-07-09T15:35:07.660+00:00,469,0.895,0.891,0.899,seabed,20240709_150119+04,54049.33,\"measured on the seabed: 79 one-minute windows in which both sensors see the seabed (dives 17-04-02, 17-34-05, 17-35-22)\",0.745,0.065\n2024-07-09_17-35-22,2024-07-09T15:35:22.272+00:00,2024-07-09T15:38:40.431+00:00,1560,0.889,0.887,0.891,seabed,20240709_150119+04,54049.33,\"measured on the seabed: 79 one-minute windows in which both sensors see the seabed (dives 17-04-02, 17-34-05, 17-35-22)\",0.745,0.065\n2024-07-10_10-52-25,2024-07-10T08:52:25.241+00:00,2024-07-10T08:53:06.946+00:00,329,1.666,1.666,1.666,assumed,20240710_085220+05,118118.0,assumed: no clear correlation in this sonar power-on period; median lag of the same day,,\n2024-07-10_11-16-02,2024-07-10T09:16:02.868+00:00,2024-07-10T09:21:02.155+00:00,2713,1.797,1.794,1.799,seabed,20240710_091512+06,119674.96,measured on the seabed: 15 one-minute windows in which both sensors see the seabed (dives 11-16-02),0.775,0.078\n2024-07-10_12-15-12,2024-07-10T10:15:12.582+00:00,2024-07-10T10:16:02.150+00:00,496,1.538,1.538,1.539,yaw,20240710_101507+07,123236.378,measured from yaw: whole-dive yaw correlation (dives 12-15-12),,\n2024-07-10_12-17-59,2024-07-10T10:17:58.934+00:00,2024-07-10T10:20:10.732+00:00,1144,1.534,1.532,1.535,yaw,20240710_101507+07,123236.378,measured from yaw: whole-dive yaw correlation (dives 12-15-12),,\n2024-07-10_12-20-22,2024-07-10T10:20:26.388+00:00,2024-07-10T10:20:26.388+00:00,1,1.667,1.667,1.667,assumed,20240710_101507+08,123252.072,assumed: no clear correlation in this sonar power-on period; median lag of the same day,,\n2024-07-10_12-20-22,2024-07-10T10:20:26.499+00:00,2024-07-10T10:25:47.610+00:00,2813,1.667,1.665,1.668,assumed,20240710_101507+09,123236.515,assumed: no clear correlation in this sonar power-on period; median lag of the same day,,\n2024-07-10_12-37-33,2024-07-10T10:37:36.946+00:00,2024-07-10T10:37:37.673+00:00,8,1.632,1.632,1.632,assumed,20240710_101507+09,123236.515,assumed: no clear correlation in this sonar power-on period; median lag of the same day,,\n2024-07-10_13-04-17,2024-07-10T11:04:19.535+00:00,2024-07-10T11:20:07.373+00:00,8098,1.675,1.669,1.681,assumed,20240710_110418+10,126143.666,assumed: no clear correlation in this sonar power-on period; median lag of the same day,,\n2024-07-10_13-33-22,2024-07-10T11:33:22.415+00:00,2024-07-10T12:00:21.465+00:00,14084,1.66,1.65,1.67,assumed,20240710_110418+10,126143.666,assumed: no clear correlation in this sonar power-on period; median lag of the same day,,\n"
+  },
+  "data/highlights.parquet": {
+   "bytes": 11753,
+   "sha256": "d3586635ed420f7f3a1775862afed64e396db3c22720e76f46da252417868dec",
+   "schema": [
+    "session: string",
+    "site: string",
+    "content: string",
+    "split: string",
+    "first_frame_id: string",
+    "last_frame_id: string",
+    "start_utc: string",
+    "duration_s: double",
+    "frames: int64",
+    "labelled_frames: int64",
+    "viewer_row: int64",
+    "depth_m: double"
+   ],
+   "rows": [
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/012385",
+     "last_frame_id": "2024-07-09_17-04-02/012575",
+     "start_utc": "2024-07-09T15:26:02.574384226+00:00",
+     "duration_s": 20.3,
+     "frames": 169,
+     "labelled_frames": 114,
+     "viewer_row": 29392,
+     "depth_m": 8.3
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/002850",
+     "last_frame_id": "2024-07-09_17-04-02/003029",
+     "start_utc": "2024-07-09T15:09:05.303448948+00:00",
+     "duration_s": 19.1,
+     "frames": 180,
+     "labelled_frames": 166,
+     "viewer_row": 21589,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/000887",
+     "last_frame_id": "2024-07-09_17-35-22/000942",
+     "start_utc": "2024-07-09T15:36:57.328092855+00:00",
+     "duration_s": 5.8,
+     "frames": 56,
+     "labelled_frames": 54,
+     "viewer_row": 34047,
+     "depth_m": 7.7
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/003064",
+     "last_frame_id": "2024-07-09_17-04-02/003117",
+     "start_utc": "2024-07-09T15:09:28.155665697+00:00",
+     "duration_s": 5.6,
+     "frames": 54,
+     "labelled_frames": 15,
+     "viewer_row": 21803,
+     "depth_m": 7.8
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/003672",
+     "last_frame_id": "2024-07-09_17-04-02/003705",
+     "start_utc": "2024-07-09T15:10:33.589163234+00:00",
+     "duration_s": 3.6,
+     "frames": 34,
+     "labelled_frames": 16,
+     "viewer_row": 22315,
+     "depth_m": 7.8
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/003215",
+     "last_frame_id": "2024-07-09_17-04-02/003246",
+     "start_utc": "2024-07-09T15:09:44.196306091+00:00",
+     "duration_s": 3.4,
+     "frames": 32,
+     "labelled_frames": 14,
+     "viewer_row": 21924,
+     "depth_m": 7.3
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/012849",
+     "last_frame_id": "2024-07-09_17-04-02/012866",
+     "start_utc": "2024-07-09T15:26:52.027598171+00:00",
+     "duration_s": 1.8,
+     "frames": 18,
+     "labelled_frames": 18,
+     "viewer_row": 29772,
+     "depth_m": 7.8
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/010435",
+     "last_frame_id": "2024-07-09_17-04-02/010450",
+     "start_utc": "2024-07-09T15:22:32.874877520+00:00",
+     "duration_s": 1.6,
+     "frames": 16,
+     "labelled_frames": 16,
+     "viewer_row": 27826,
+     "depth_m": 8.0
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/013342",
+     "last_frame_id": "2024-07-09_17-04-02/013356",
+     "start_utc": "2024-07-09T15:27:44.612267631+00:00",
+     "duration_s": 1.5,
+     "frames": 15,
+     "labelled_frames": 15,
+     "viewer_row": 30112,
+     "depth_m": 8.2
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/004158",
+     "last_frame_id": "2024-07-09_17-04-02/004166",
+     "start_utc": "2024-07-09T15:11:25.462179107+00:00",
+     "duration_s": 0.9,
+     "frames": 9,
+     "labelled_frames": 9,
+     "viewer_row": 22643,
+     "depth_m": 7.6
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/013090",
+     "last_frame_id": "2024-07-09_17-04-02/013098",
+     "start_utc": "2024-07-09T15:27:17.784810755+00:00",
+     "duration_s": 0.9,
+     "frames": 9,
+     "labelled_frames": 9,
+     "viewer_row": 29940,
+     "depth_m": 7.8
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/003771",
+     "last_frame_id": "2024-07-09_17-04-02/003778",
+     "start_utc": "2024-07-09T15:10:44.202919848+00:00",
+     "duration_s": 0.8,
+     "frames": 8,
+     "labelled_frames": 8,
+     "viewer_row": 22385,
+     "depth_m": 7.4
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/000984",
+     "last_frame_id": "2024-07-09_17-35-22/000992",
+     "start_utc": "2024-07-09T15:37:07.500506648+00:00",
+     "duration_s": 0.8,
+     "frames": 9,
+     "labelled_frames": 9,
+     "viewer_row": 34144,
+     "depth_m": 7.7
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/001535",
+     "last_frame_id": "2024-07-09_17-35-22/001543",
+     "start_utc": "2024-07-09T15:38:06.086713545+00:00",
+     "duration_s": 0.8,
+     "frames": 9,
+     "labelled_frames": 9,
+     "viewer_row": 34673,
+     "depth_m": 7.7
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/013168",
+     "last_frame_id": "2024-07-09_17-04-02/013175",
+     "start_utc": "2024-07-09T15:27:26.097041410+00:00",
+     "duration_s": 0.7,
+     "frames": 8,
+     "labelled_frames": 8,
+     "viewer_row": 29995,
+     "depth_m": 8.2
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/013568",
+     "last_frame_id": "2024-07-09_17-04-02/013574",
+     "start_utc": "2024-07-09T15:28:08.794867926+00:00",
+     "duration_s": 0.6,
+     "frames": 7,
+     "labelled_frames": 7,
+     "viewer_row": 30263,
+     "depth_m": 8.2
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/013622",
+     "last_frame_id": "2024-07-09_17-04-02/013628",
+     "start_utc": "2024-07-09T15:28:14.507758138+00:00",
+     "duration_s": 0.6,
+     "frames": 7,
+     "labelled_frames": 7,
+     "viewer_row": 30295,
+     "depth_m": 8.2
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/003310",
+     "last_frame_id": "2024-07-09_17-04-02/003312",
+     "start_utc": "2024-07-09T15:09:54.482020377+00:00",
+     "duration_s": 0.2,
+     "frames": 3,
+     "labelled_frames": 3,
+     "viewer_row": 22019,
+     "depth_m": 6.5
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "fish",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/003171",
+     "last_frame_id": "2024-07-09_17-04-02/003172",
+     "start_utc": "2024-07-09T15:09:39.482020377+00:00",
+     "duration_s": 0.1,
+     "frames": 2,
+     "labelled_frames": 2,
+     "viewer_row": 21880,
+     "depth_m": 7.3
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/012825",
+     "last_frame_id": "2024-07-09_17-04-02/014180",
+     "start_utc": "2024-07-09T15:26:49.494686684+00:00",
+     "duration_s": 144.7,
+     "frames": 977,
+     "labelled_frames": 64,
+     "viewer_row": 29748,
+     "depth_m": 8.2
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/005084",
+     "last_frame_id": "2024-07-09_17-04-02/005789",
+     "start_utc": "2024-07-09T15:13:04.553448948+00:00",
+     "duration_s": 75.9,
+     "frames": 515,
+     "labelled_frames": 0,
+     "viewer_row": 23366,
+     "depth_m": 7.6
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/003126",
+     "last_frame_id": "2024-07-09_17-04-02/003823",
+     "start_utc": "2024-07-09T15:09:34.707389835+00:00",
+     "duration_s": 75.1,
+     "frames": 551,
+     "labelled_frames": 43,
+     "viewer_row": 21865,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-34-05",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-34-05/000003",
+     "last_frame_id": "2024-07-09_17-34-05/000583",
+     "start_utc": "2024-07-09T15:34:05.589117048+00:00",
+     "duration_s": 62.1,
+     "frames": 469,
+     "labelled_frames": 0,
+     "viewer_row": 32893,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/006056",
+     "last_frame_id": "2024-07-09_17-04-02/006625",
+     "start_utc": "2024-07-09T15:14:48.741872594+00:00",
+     "duration_s": 60.5,
+     "frames": 492,
+     "labelled_frames": 0,
+     "viewer_row": 24085,
+     "depth_m": 7.2
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/002027",
+     "last_frame_id": "2024-07-09_17-04-02/002576",
+     "start_utc": "2024-07-09T15:07:36.534976042+00:00",
+     "duration_s": 59.6,
+     "frames": 462,
+     "labelled_frames": 0,
+     "viewer_row": 20915,
+     "depth_m": 7.8
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/012246",
+     "last_frame_id": "2024-07-09_17-04-02/012742",
+     "start_utc": "2024-07-09T15:25:47.777265947+00:00",
+     "duration_s": 53.0,
+     "frames": 394,
+     "labelled_frames": 114,
+     "viewer_row": 29283,
+     "depth_m": 8.2
+    },
+    {
+     "session": "2024-07-10_11-16-02",
+     "site": "D",
+     "content": "seabed",
+     "split": "test",
+     "first_frame_id": "2024-07-10_11-16-02/000004",
+     "last_frame_id": "2024-07-10_11-16-02/000509",
+     "start_utc": "2024-07-10T09:16:03.286134059+00:00",
+     "duration_s": 51.4,
+     "frames": 473,
+     "labelled_frames": 0,
+     "viewer_row": 4,
+     "depth_m": 6.4
+    },
+    {
+     "session": "2024-07-10_11-16-02",
+     "site": "D",
+     "content": "seabed",
+     "split": "test",
+     "first_frame_id": "2024-07-10_11-16-02/000818",
+     "last_frame_id": "2024-07-10_11-16-02/001235",
+     "start_utc": "2024-07-10T09:17:27.017411364+00:00",
+     "duration_s": 44.2,
+     "frames": 388,
+     "labelled_frames": 0,
+     "viewer_row": 762,
+     "depth_m": 6.4
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/003921",
+     "last_frame_id": "2024-07-09_17-04-02/004330",
+     "start_utc": "2024-07-09T15:11:00.155665697+00:00",
+     "duration_s": 43.8,
+     "frames": 285,
+     "labelled_frames": 9,
+     "viewer_row": 22490,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/010424",
+     "last_frame_id": "2024-07-09_17-04-02/010805",
+     "start_utc": "2024-07-09T15:22:31.696306091+00:00",
+     "duration_s": 43.6,
+     "frames": 302,
+     "labelled_frames": 16,
+     "viewer_row": 27815,
+     "depth_m": 8.4
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/004463",
+     "last_frame_id": "2024-07-09_17-04-02/004864",
+     "start_utc": "2024-07-09T15:11:58.196306091+00:00",
+     "duration_s": 42.9,
+     "frames": 298,
+     "labelled_frames": 0,
+     "viewer_row": 22892,
+     "depth_m": 7.8
+    },
+    {
+     "session": "2024-07-10_11-16-02",
+     "site": "D",
+     "content": "seabed",
+     "split": "test",
+     "first_frame_id": "2024-07-10_11-16-02/001505",
+     "last_frame_id": "2024-07-10_11-16-02/001892",
+     "start_utc": "2024-07-10T09:18:39.293273433+00:00",
+     "duration_s": 41.2,
+     "frames": 357,
+     "labelled_frames": 0,
+     "viewer_row": 1408,
+     "depth_m": 6.2
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/014305",
+     "last_frame_id": "2024-07-09_17-04-02/014688",
+     "start_utc": "2024-07-09T15:29:27.431989776+00:00",
+     "duration_s": 40.8,
+     "frames": 316,
+     "labelled_frames": 0,
+     "viewer_row": 30837,
+     "depth_m": 8.1
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/008284",
+     "last_frame_id": "2024-07-09_17-04-02/008659",
+     "start_utc": "2024-07-09T15:18:45.052217421+00:00",
+     "duration_s": 40.2,
+     "frames": 279,
+     "labelled_frames": 0,
+     "viewer_row": 26002,
+     "depth_m": 8.0
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/000487",
+     "last_frame_id": "2024-07-09_17-04-02/000838",
+     "start_utc": "2024-07-09T15:04:53.767734663+00:00",
+     "duration_s": 37.5,
+     "frames": 311,
+     "labelled_frames": 0,
+     "viewer_row": 19555,
+     "depth_m": 6.8
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/015901",
+     "last_frame_id": "2024-07-09_17-04-02/016246",
+     "start_utc": "2024-07-09T15:32:17.416307045+00:00",
+     "duration_s": 37.2,
+     "frames": 234,
+     "labelled_frames": 0,
+     "viewer_row": 32154,
+     "depth_m": 7.3
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/000759",
+     "last_frame_id": "2024-07-09_17-35-22/001076",
+     "start_utc": "2024-07-09T15:36:43.696319456+00:00",
+     "duration_s": 33.5,
+     "frames": 243,
+     "labelled_frames": 63,
+     "viewer_row": 33972,
+     "depth_m": 7.7
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/009648",
+     "last_frame_id": "2024-07-09_17-04-02/009933",
+     "start_utc": "2024-07-09T15:21:09.589163234+00:00",
+     "duration_s": 30.4,
+     "frames": 242,
+     "labelled_frames": 0,
+     "viewer_row": 27125,
+     "depth_m": 7.8
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/015162",
+     "last_frame_id": "2024-07-09_17-04-02/015443",
+     "start_utc": "2024-07-09T15:30:58.683232259+00:00",
+     "duration_s": 30.1,
+     "frames": 224,
+     "labelled_frames": 0,
+     "viewer_row": 31587,
+     "depth_m": 7.1
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/011122",
+     "last_frame_id": "2024-07-09_17-04-02/011401",
+     "start_utc": "2024-07-09T15:23:48.587726825+00:00",
+     "duration_s": 29.6,
+     "frames": 221,
+     "labelled_frames": 0,
+     "viewer_row": 28381,
+     "depth_m": 8.2
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/002809",
+     "last_frame_id": "2024-07-09_17-04-02/003077",
+     "start_utc": "2024-07-09T15:09:00.910591806+00:00",
+     "duration_s": 28.6,
+     "frames": 260,
+     "labelled_frames": 175,
+     "viewer_row": 21557,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-10_11-16-02",
+     "site": "D",
+     "content": "seabed",
+     "split": "test",
+     "first_frame_id": "2024-07-10_11-16-02/000513",
+     "last_frame_id": "2024-07-10_11-16-02/000781",
+     "start_utc": "2024-07-10T09:16:55.051894123+00:00",
+     "duration_s": 28.1,
+     "frames": 246,
+     "labelled_frames": 0,
+     "viewer_row": 480,
+     "depth_m": 6.4
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/006689",
+     "last_frame_id": "2024-07-09_17-04-02/006928",
+     "start_utc": "2024-07-09T15:15:55.948769145+00:00",
+     "duration_s": 25.5,
+     "frames": 240,
+     "labelled_frames": 0,
+     "viewer_row": 24640,
+     "depth_m": 7.1
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/016632",
+     "last_frame_id": "2024-07-09_17-04-02/016852",
+     "start_utc": "2024-07-09T15:33:35.438345969+00:00",
+     "duration_s": 23.5,
+     "frames": 212,
+     "labelled_frames": 0,
+     "viewer_row": 32681,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/006975",
+     "last_frame_id": "2024-07-09_17-04-02/007186",
+     "start_utc": "2024-07-09T15:16:26.466010525+00:00",
+     "duration_s": 22.4,
+     "frames": 179,
+     "labelled_frames": 0,
+     "viewer_row": 24916,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/014901",
+     "last_frame_id": "2024-07-09_17-04-02/015101",
+     "start_utc": "2024-07-09T15:30:30.947912986+00:00",
+     "duration_s": 21.3,
+     "frames": 172,
+     "labelled_frames": 0,
+     "viewer_row": 31355,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/011834",
+     "last_frame_id": "2024-07-09_17-04-02/012024",
+     "start_utc": "2024-07-09T15:25:03.972563535+00:00",
+     "duration_s": 20.3,
+     "frames": 170,
+     "labelled_frames": 0,
+     "viewer_row": 28934,
+     "depth_m": 8.1
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/007218",
+     "last_frame_id": "2024-07-09_17-04-02/007386",
+     "start_utc": "2024-07-09T15:16:52.259113973+00:00",
+     "duration_s": 17.9,
+     "frames": 147,
+     "labelled_frames": 0,
+     "viewer_row": 25104,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-10_11-16-02",
+     "site": "D",
+     "content": "seabed",
+     "split": "test",
+     "first_frame_id": "2024-07-10_11-16-02/001319",
+     "last_frame_id": "2024-07-10_11-16-02/001480",
+     "start_utc": "2024-07-10T09:18:20.050744698+00:00",
+     "duration_s": 16.7,
+     "frames": 162,
+     "labelled_frames": 0,
+     "viewer_row": 1233,
+     "depth_m": 5.9
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/015455",
+     "last_frame_id": "2024-07-09_17-04-02/015603",
+     "start_utc": "2024-07-09T15:31:30.054921787+00:00",
+     "duration_s": 15.8,
+     "frames": 121,
+     "labelled_frames": 0,
+     "viewer_row": 31822,
+     "depth_m": 6.9
+    },
+    {
+     "session": "2024-07-10_10-52-25",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-10_10-52-25/000260",
+     "last_frame_id": "2024-07-10_10-52-25/000396",
+     "start_utc": "2024-07-10T08:52:52.431441012+00:00",
+     "duration_s": 14.5,
+     "frames": 91,
+     "labelled_frames": 0,
+     "viewer_row": 35160,
+     "depth_m": 9.4
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/000000",
+     "last_frame_id": "2024-07-09_17-35-22/000127",
+     "start_utc": "2024-07-09T15:35:22.272330871+00:00",
+     "duration_s": 13.7,
+     "frames": 99,
+     "labelled_frames": 0,
+     "viewer_row": 33362,
+     "depth_m": 7.1
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/001571",
+     "last_frame_id": "2024-07-09_17-35-22/001692",
+     "start_utc": "2024-07-09T15:38:09.906636916+00:00",
+     "duration_s": 12.6,
+     "frames": 78,
+     "labelled_frames": 0,
+     "viewer_row": 34709,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/008760",
+     "last_frame_id": "2024-07-09_17-04-02/008875",
+     "start_utc": "2024-07-09T15:19:35.946306091+00:00",
+     "duration_s": 12.2,
+     "frames": 93,
+     "labelled_frames": 0,
+     "viewer_row": 26359,
+     "depth_m": 7.9
+    },
+    {
+     "session": "2024-07-10_11-16-02",
+     "site": "D",
+     "content": "seabed",
+     "split": "test",
+     "first_frame_id": "2024-07-10_11-16-02/001958",
+     "last_frame_id": "2024-07-10_11-16-02/002064",
+     "start_utc": "2024-07-10T09:19:27.534652743+00:00",
+     "duration_s": 11.2,
+     "frames": 107,
+     "labelled_frames": 0,
+     "viewer_row": 1830,
+     "depth_m": 5.8
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/005858",
+     "last_frame_id": "2024-07-09_17-04-02/005960",
+     "start_utc": "2024-07-09T15:14:27.696306091+00:00",
+     "duration_s": 10.9,
+     "frames": 81,
+     "labelled_frames": 0,
+     "viewer_row": 23940,
+     "depth_m": 7.1
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/007714",
+     "last_frame_id": "2024-07-09_17-04-02/007813",
+     "start_utc": "2024-07-09T15:17:44.983251904+00:00",
+     "duration_s": 10.5,
+     "frames": 90,
+     "labelled_frames": 0,
+     "viewer_row": 25525,
+     "depth_m": 7.9
+    },
+    {
+     "session": "2024-07-09_16-27-15",
+     "site": "B",
+     "content": "seabed",
+     "split": "validation",
+     "first_frame_id": "2024-07-09_16-27-15/002762",
+     "last_frame_id": "2024-07-09_16-27-15/002858",
+     "start_utc": "2024-07-09T14:32:03.696208867+00:00",
+     "duration_s": 10.3,
+     "frames": 97,
+     "labelled_frames": 0,
+     "viewer_row": 2555,
+     "depth_m": 21.3
+    },
+    {
+     "session": "2024-07-10_12-20-22",
+     "site": "E",
+     "content": "seabed",
+     "split": "test",
+     "first_frame_id": "2024-07-10_12-20-22/001482",
+     "last_frame_id": "2024-07-10_12-20-22/001570",
+     "start_utc": "2024-07-10T10:23:04.196638672+00:00",
+     "duration_s": 10.1,
+     "frames": 78,
+     "labelled_frames": 0,
+     "viewer_row": 5726,
+     "depth_m": 72.2
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/001699",
+     "last_frame_id": "2024-07-09_17-35-22/001792",
+     "start_utc": "2024-07-09T15:38:23.267748028+00:00",
+     "duration_s": 9.8,
+     "frames": 72,
+     "labelled_frames": 0,
+     "viewer_row": 34793,
+     "depth_m": 7.6
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/015627",
+     "last_frame_id": "2024-07-09_17-04-02/015709",
+     "start_utc": "2024-07-09T15:31:48.413916945+00:00",
+     "duration_s": 8.8,
+     "frames": 71,
+     "labelled_frames": 0,
+     "viewer_row": 31944,
+     "depth_m": 6.7
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/004378",
+     "last_frame_id": "2024-07-09_17-04-02/004459",
+     "start_utc": "2024-07-09T15:11:49.086700180+00:00",
+     "duration_s": 8.7,
+     "frames": 67,
+     "labelled_frames": 0,
+     "viewer_row": 22822,
+     "depth_m": 7.8
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/000681",
+     "last_frame_id": "2024-07-09_17-35-22/000755",
+     "start_utc": "2024-07-09T15:36:34.710055720+00:00",
+     "duration_s": 8.6,
+     "frames": 66,
+     "labelled_frames": 0,
+     "viewer_row": 33903,
+     "depth_m": 7.6
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/016503",
+     "last_frame_id": "2024-07-09_17-04-02/016577",
+     "start_utc": "2024-07-09T15:33:21.792070624+00:00",
+     "duration_s": 7.8,
+     "frames": 53,
+     "labelled_frames": 0,
+     "viewer_row": 32580,
+     "depth_m": 7.5
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/011543",
+     "last_frame_id": "2024-07-09_17-04-02/011607",
+     "start_utc": "2024-07-09T15:24:33.228805331+00:00",
+     "duration_s": 6.8,
+     "frames": 65,
+     "labelled_frames": 0,
+     "viewer_row": 28665,
+     "depth_m": 8.1
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/004963",
+     "last_frame_id": "2024-07-09_17-04-02/005022",
+     "start_utc": "2024-07-09T15:12:51.660591806+00:00",
+     "duration_s": 6.3,
+     "frames": 38,
+     "labelled_frames": 0,
+     "viewer_row": 23267,
+     "depth_m": 6.8
+    },
+    {
+     "session": "2024-07-10_11-16-02",
+     "site": "D",
+     "content": "seabed",
+     "split": "test",
+     "first_frame_id": "2024-07-10_11-16-02/001898",
+     "last_frame_id": "2024-07-10_11-16-02/001953",
+     "start_utc": "2024-07-10T09:19:21.124554222+00:00",
+     "duration_s": 5.9,
+     "frames": 56,
+     "labelled_frames": 0,
+     "viewer_row": 1770,
+     "depth_m": 6.1
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/000464",
+     "last_frame_id": "2024-07-09_17-35-22/000516",
+     "start_utc": "2024-07-09T15:36:11.569472165+00:00",
+     "duration_s": 5.7,
+     "frames": 53,
+     "labelled_frames": 0,
+     "viewer_row": 33699,
+     "depth_m": 7.4
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/014774",
+     "last_frame_id": "2024-07-09_17-04-02/014827",
+     "start_utc": "2024-07-09T15:30:17.445612607+00:00",
+     "duration_s": 5.6,
+     "frames": 54,
+     "labelled_frames": 0,
+     "viewer_row": 31238,
+     "depth_m": 7.3
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-04-02/000417",
+     "last_frame_id": "2024-07-09_17-04-02/000466",
+     "start_utc": "2024-07-09T15:04:46.293596732+00:00",
+     "duration_s": 5.2,
+     "frames": 50,
+     "labelled_frames": 0,
+     "viewer_row": 19496,
+     "depth_m": 6.4
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "content": "seabed",
+     "split": "train",
+     "first_frame_id": "2024-07-09_17-35-22/000536",
+     "last_frame_id": "2024-07-09_17-35-22/000584",
+     "start_utc": "2024-07-09T15:36:19.339176599+00:00",
+     "duration_s": 5.2,
+     "frames": 49,
+     "labelled_frames": 0,
+     "viewer_row": 33771,
+     "depth_m": 7.2
+    }
+   ]
+  },
+  "data/sessions.parquet": {
+   "bytes": 21113,
+   "sha256": "7d225c86e07083a687d4f0f81d229c229cf75a3e8aa6f5199e49d4c2f05844e9",
+   "schema": [
+    "session: string",
+    "site: string",
+    "site_name: string",
+    "split: string",
+    "start_utc: string",
+    "end_utc: string",
+    "duration_s: double",
+    "frames: int64",
+    "frames_without_close_ping: int64",
+    "depth_min_m: double",
+    "depth_max_m: double",
+    "temp_min_c: double",
+    "temp_max_c: double",
+    "sonar_modes: string",
+    "sonar_max_range_m: string",
+    "sonar_gain_percent: string",
+    "camera_tilt_deg: string",
+    "seabed_in_camera_frames: int64",
+    "seabed_in_sonar_frames: int64",
+    "fish_frames: int64",
+    "fish_boxes: int64",
+    "raw_pings: int64",
+    "sync_lag_s: string",
+    "sync_measured: bool",
+    "sync_quality: string",
+    "pilot_lat: double",
+    "pilot_lon: double",
+    "tags: string",
+    "description: string"
+   ],
+   "rows": [
+    {
+     "session": "2024-07-09_15-09-42",
+     "site": "A",
+     "site_name": "Tangen",
+     "split": "train",
+     "start_utc": "2024-07-09T13:09:45.946222214+00:00",
+     "end_utc": "2024-07-09T13:11:53.431443889+00:00",
+     "duration_s": 127.5,
+     "frames": 1171,
+     "frames_without_close_ping": 70,
+     "depth_min_m": -0.1,
+     "depth_max_m": 18.0,
+     "temp_min_c": 11.1,
+     "temp_max_c": 13.9,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "6.0-6.0",
+     "sonar_gain_percent": "80",
+     "camera_tilt_deg": "-3..-3",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 0,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 1812,
+     "sync_lag_s": "1.05",
+     "sync_measured": false,
+     "sync_quality": "assumed",
+     "pilot_lat": 63.60529,
+     "pilot_lon": 10.51676,
+     "tags": "water-column;ascent;surface",
+     "description": "Ascent from 18 m to the surface."
+    },
+    {
+     "session": "2024-07-09_15-22-33",
+     "site": "A",
+     "site_name": "Tangen",
+     "split": "train",
+     "start_utc": "2024-07-09T13:22:34.142910985+00:00",
+     "end_utc": "2024-07-09T13:37:19.906799874+00:00",
+     "duration_s": 885.8,
+     "frames": 8066,
+     "frames_without_close_ping": 187,
+     "depth_min_m": 6.1,
+     "depth_max_m": 31.0,
+     "temp_min_c": 9.6,
+     "temp_max_c": 13.2,
+     "sonar_modes": "1+2",
+     "sonar_max_range_m": "6.0-60.0",
+     "sonar_gain_percent": "50/60/70/72/77/80/82/83.2/90/92/100",
+     "camera_tilt_deg": "-10..2",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 68,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 12720,
+     "sync_lag_s": "1.27-1.31",
+     "sync_measured": true,
+     "sync_quality": "yaw",
+     "pilot_lat": 63.59895,
+     "pilot_lon": 10.50627,
+     "tags": "water-column;descent;marine-snow",
+     "description": "Descent to 31 m and a long stretch near 31 m; marine snow."
+    },
+    {
+     "session": "2024-07-09_15-37-26",
+     "site": "A",
+     "site_name": "Tangen",
+     "split": "train",
+     "start_utc": "2024-07-09T13:37:28.196409857+00:00",
+     "end_utc": "2024-07-09T13:49:23.374606990+00:00",
+     "duration_s": 715.2,
+     "frames": 6533,
+     "frames_without_close_ping": 163,
+     "depth_min_m": -0.1,
+     "depth_max_m": 31.0,
+     "temp_min_c": 9.6,
+     "temp_max_c": 14.2,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "9.0-9.0",
+     "sonar_gain_percent": "90",
+     "camera_tilt_deg": "-4..-4",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 3,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 10470,
+     "sync_lag_s": "1.26-1.27",
+     "sync_measured": true,
+     "sync_quality": "yaw",
+     "pilot_lat": 63.59895,
+     "pilot_lon": 10.50627,
+     "tags": "water-column;ascent;surface;boat",
+     "description": "Ascent from 31 m with mid-water stops; ends under the support boat with the tether in view."
+    },
+    {
+     "session": "2024-07-09_15-51-01",
+     "site": "A",
+     "site_name": "Tangen",
+     "split": "train",
+     "start_utc": "2024-07-09T13:51:02.089025663+00:00",
+     "end_utc": "2024-07-09T13:55:30.897451672+00:00",
+     "duration_s": 268.8,
+     "frames": 2436,
+     "frames_without_close_ping": 116,
+     "depth_min_m": -0.5,
+     "depth_max_m": 10.2,
+     "temp_min_c": 12.9,
+     "temp_max_c": 14.2,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "9.0-9.0",
+     "sonar_gain_percent": "90",
+     "camera_tilt_deg": "-4..-4",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 0,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 3830,
+     "sync_lag_s": "1.26",
+     "sync_measured": true,
+     "sync_quality": "yaw",
+     "pilot_lat": 63.60103,
+     "pilot_lon": 10.50718,
+     "tags": "water-column;surface;boat",
+     "description": "Mid-water at 6-9 m; recovery beside the support boat (last frames above water)."
+    },
+    {
+     "session": "2024-07-09_16-27-15",
+     "site": "B",
+     "site_name": "Munkholmen",
+     "split": "validation",
+     "start_utc": "2024-07-09T14:27:15.206315285+00:00",
+     "end_utc": "2024-07-09T14:36:42.610230031+00:00",
+     "duration_s": 567.4,
+     "frames": 4873,
+     "frames_without_close_ping": 498,
+     "depth_min_m": -0.5,
+     "depth_max_m": 21.5,
+     "temp_min_c": 11.1,
+     "temp_max_c": 15.2,
+     "sonar_modes": "1+2",
+     "sonar_max_range_m": "7.0-119.9",
+     "sonar_gain_percent": "90/94/100",
+     "camera_tilt_deg": "0..0",
+     "seabed_in_camera_frames": 186,
+     "seabed_in_sonar_frames": 341,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 7416,
+     "sync_lag_s": "1.05",
+     "sync_measured": true,
+     "sync_quality": "yaw",
+     "pilot_lat": 63.50747,
+     "pilot_lon": 10.43374,
+     "tags": "water-column;seabed;sand",
+     "description": "Mid-water at 10-21 m with a pass over sandy bottom at ~21 m; ends at the surface."
+    },
+    {
+     "session": "2024-07-09_17-01-17",
+     "site": "C",
+     "site_name": "Ilsvika",
+     "split": "train",
+     "start_utc": "2024-07-09T15:01:20.533935430+00:00",
+     "end_utc": "2024-07-09T15:03:01.150246464+00:00",
+     "duration_s": 100.6,
+     "frames": 966,
+     "frames_without_close_ping": 75,
+     "depth_min_m": -0.1,
+     "depth_max_m": 1.0,
+     "temp_min_c": 14.6,
+     "temp_max_c": 15.0,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "7.0-7.0",
+     "sonar_gain_percent": "100",
+     "camera_tilt_deg": "-2..-2",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 0,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 1505,
+     "sync_lag_s": "0.93-0.93",
+     "sync_measured": true,
+     "sync_quality": "seabed",
+     "pilot_lat": 63.46365,
+     "pilot_lon": 10.38961,
+     "tags": "surface",
+     "description": "At the surface (0-1 m) before the Ilsvika dives."
+    },
+    {
+     "session": "2024-07-09_17-04-02",
+     "site": "C",
+     "site_name": "Ilsvika",
+     "split": "train",
+     "start_utc": "2024-07-09T15:04:02.521164107+00:00",
+     "end_utc": "2024-07-09T15:33:58.948045544+00:00",
+     "duration_s": 1796.4,
+     "frames": 13721,
+     "frames_without_close_ping": 3139,
+     "depth_min_m": -0.0,
+     "depth_max_m": 8.6,
+     "temp_min_c": 12.8,
+     "temp_max_c": 14.8,
+     "sonar_modes": "1+2",
+     "sonar_max_range_m": "7.0-7.0",
+     "sonar_gain_percent": "100",
+     "camera_tilt_deg": "-28..24",
+     "seabed_in_camera_frames": 8988,
+     "seabed_in_sonar_frames": 12057,
+     "fish_frames": 427,
+     "fish_boxes": 603,
+     "raw_pings": 20392,
+     "sync_lag_s": "0.87-0.92",
+     "sync_measured": true,
+     "sync_quality": "seabed",
+     "pilot_lat": 63.4631,
+     "pilot_lon": 10.39271,
+     "tags": "seabed;kelp;rock;sand;fish;labelled",
+     "description": "Shallow flight (to 8.5 m) over kelp, seaweed, rock and sand with many fish; most fish labels."
+    },
+    {
+     "session": "2024-07-09_17-34-05",
+     "site": "C",
+     "site_name": "Ilsvika",
+     "split": "train",
+     "start_utc": "2024-07-09T15:34:05.589117048+00:00",
+     "end_utc": "2024-07-09T15:35:07.660985619+00:00",
+     "duration_s": 62.1,
+     "frames": 469,
+     "frames_without_close_ping": 115,
+     "depth_min_m": 7.2,
+     "depth_max_m": 7.6,
+     "temp_min_c": 13.2,
+     "temp_max_c": 13.6,
+     "sonar_modes": "1+2",
+     "sonar_max_range_m": "4.5-7.0",
+     "sonar_gain_percent": "100",
+     "camera_tilt_deg": "-7..10",
+     "seabed_in_camera_frames": 469,
+     "seabed_in_sonar_frames": 469,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 751,
+     "sync_lag_s": "0.89-0.90",
+     "sync_measured": true,
+     "sync_quality": "seabed",
+     "pilot_lat": 63.4631,
+     "pilot_lon": 10.39271,
+     "tags": "seabed;kelp;fish",
+     "description": "7-8 m over kelp with several fish in view."
+    },
+    {
+     "session": "2024-07-09_17-35-22",
+     "site": "C",
+     "site_name": "Ilsvika",
+     "split": "train",
+     "start_utc": "2024-07-09T15:35:22.272330871+00:00",
+     "end_utc": "2024-07-09T15:38:40.431541131+00:00",
+     "duration_s": 198.2,
+     "frames": 1560,
+     "frames_without_close_ping": 311,
+     "depth_min_m": 5.0,
+     "depth_max_m": 7.8,
+     "temp_min_c": 13.2,
+     "temp_max_c": 13.8,
+     "sonar_modes": "2",
+     "sonar_max_range_m": "4.5-4.5",
+     "sonar_gain_percent": "100",
+     "camera_tilt_deg": "10..10",
+     "seabed_in_camera_frames": 734,
+     "seabed_in_sonar_frames": 1420,
+     "fish_frames": 72,
+     "fish_boxes": 72,
+     "raw_pings": 2481,
+     "sync_lag_s": "0.89",
+     "sync_measured": true,
+     "sync_quality": "seabed",
+     "pilot_lat": 63.4631,
+     "pilot_lon": 10.39271,
+     "tags": "seabed;kelp;fish;labelled",
+     "description": "5-8 m along a vegetated seabed with fish; fish test set."
+    },
+    {
+     "session": "2024-07-10_10-52-25",
+     "site": "C",
+     "site_name": "Ilsvika",
+     "split": "train",
+     "start_utc": "2024-07-10T08:52:25.241139914+00:00",
+     "end_utc": "2024-07-10T08:53:06.946219338+00:00",
+     "duration_s": 41.7,
+     "frames": 329,
+     "frames_without_close_ping": 68,
+     "depth_min_m": 2.2,
+     "depth_max_m": 9.6,
+     "temp_min_c": 14.4,
+     "temp_max_c": 15.3,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "7.0-7.0",
+     "sonar_gain_percent": "100",
+     "camera_tilt_deg": "0..0",
+     "seabed_in_camera_frames": 91,
+     "seabed_in_sonar_frames": 190,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 544,
+     "sync_lag_s": "1.67",
+     "sync_measured": false,
+     "sync_quality": "assumed",
+     "pilot_lat": 63.46419,
+     "pilot_lon": 10.38972,
+     "tags": "seabed;kelp",
+     "description": "Short descent onto a seaweed-covered seabed at ~9 m."
+    },
+    {
+     "session": "2024-07-10_11-16-02",
+     "site": "D",
+     "site_name": "Munkholmen",
+     "split": "test",
+     "start_utc": "2024-07-10T09:16:02.868261313+00:00",
+     "end_utc": "2024-07-10T09:21:02.155342399+00:00",
+     "duration_s": 299.3,
+     "frames": 2713,
+     "frames_without_close_ping": 154,
+     "depth_min_m": -0.1,
+     "depth_max_m": 6.8,
+     "temp_min_c": 12.8,
+     "temp_max_c": 14.8,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "7.0-7.0",
+     "sonar_gain_percent": "70",
+     "camera_tilt_deg": "0..0",
+     "seabed_in_camera_frames": 1813,
+     "seabed_in_sonar_frames": 2339,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 4266,
+     "sync_lag_s": "1.80",
+     "sync_measured": true,
+     "sync_quality": "seabed",
+     "pilot_lat": 63.4492,
+     "pilot_lon": 10.38424,
+     "tags": "seabed;kelp;rock;surface",
+     "description": "4-7 m over kelp and rock; ends at the surface."
+    },
+    {
+     "session": "2024-07-10_12-15-12",
+     "site": "E",
+     "site_name": "Haugan",
+     "split": "test",
+     "start_utc": "2024-07-10T10:15:12.582332997+00:00",
+     "end_utc": "2024-07-10T10:16:02.150360121+00:00",
+     "duration_s": 49.6,
+     "frames": 496,
+     "frames_without_close_ping": 0,
+     "depth_min_m": -0.1,
+     "depth_max_m": 0.6,
+     "temp_min_c": 15.8,
+     "temp_max_c": 17.9,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "7.0-7.0",
+     "sonar_gain_percent": "70",
+     "camera_tilt_deg": "0..0",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 0,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 863,
+     "sync_lag_s": "1.54",
+     "sync_measured": true,
+     "sync_quality": "yaw",
+     "pilot_lat": 63.53103,
+     "pilot_lon": 10.64546,
+     "tags": "surface",
+     "description": "Just below the surface before the Haugan descent."
+    },
+    {
+     "session": "2024-07-10_12-17-59",
+     "site": "E",
+     "site_name": "Haugan",
+     "split": "test",
+     "start_utc": "2024-07-10T10:17:58.934032654+00:00",
+     "end_utc": "2024-07-10T10:20:10.732352957+00:00",
+     "duration_s": 131.8,
+     "frames": 1144,
+     "frames_without_close_ping": 69,
+     "depth_min_m": 0.1,
+     "depth_max_m": 40.1,
+     "temp_min_c": 9.7,
+     "temp_max_c": 15.7,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "7.0-7.0",
+     "sonar_gain_percent": "70",
+     "camera_tilt_deg": "0..0",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 5,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 1915,
+     "sync_lag_s": "1.53",
+     "sync_measured": true,
+     "sync_quality": "yaw",
+     "pilot_lat": 63.53127,
+     "pilot_lon": 10.6444,
+     "tags": "water-column;descent",
+     "description": "Descent from the surface to 40 m."
+    },
+    {
+     "session": "2024-07-10_12-20-22",
+     "site": "E",
+     "site_name": "Haugan",
+     "split": "test",
+     "start_utc": "2024-07-10T10:20:26.388437614+00:00",
+     "end_utc": "2024-07-10T10:25:47.610659836+00:00",
+     "duration_s": 321.2,
+     "frames": 2814,
+     "frames_without_close_ping": 186,
+     "depth_min_m": 39.2,
+     "depth_max_m": 72.6,
+     "temp_min_c": 6.8,
+     "temp_max_c": 9.7,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "5.5-7.5",
+     "sonar_gain_percent": "70",
+     "camera_tilt_deg": "0..0",
+     "seabed_in_camera_frames": 78,
+     "seabed_in_sonar_frames": 332,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 4550,
+     "sync_lag_s": "1.67",
+     "sync_measured": false,
+     "sync_quality": "assumed",
+     "pilot_lat": 63.53127,
+     "pilot_lon": 10.6444,
+     "tags": "deep;lamp-lit;seabed;rock;water-column",
+     "description": "Lamp-lit descent from 40 m to a rocky, muddy seabed at ~73 m, then ascent to ~39 m."
+    },
+    {
+     "session": "2024-07-10_12-37-33",
+     "site": "E",
+     "site_name": "Haugan",
+     "split": "test",
+     "start_utc": "2024-07-10T10:37:36.946638672+00:00",
+     "end_utc": "2024-07-10T10:37:37.673239657+00:00",
+     "duration_s": 0.7,
+     "frames": 8,
+     "frames_without_close_ping": 34,
+     "depth_min_m": 0.5,
+     "depth_max_m": 0.6,
+     "temp_min_c": 15.3,
+     "temp_max_c": 15.3,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "19.0-19.0",
+     "sonar_gain_percent": "100",
+     "camera_tilt_deg": "0..0",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 0,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 9,
+     "sync_lag_s": "1.63",
+     "sync_measured": false,
+     "sync_quality": "assumed",
+     "pilot_lat": 63.53246,
+     "pilot_lon": 10.64076,
+     "tags": "surface",
+     "description": "A few seconds just below the surface."
+    },
+    {
+     "session": "2024-07-10_13-04-17",
+     "site": "F",
+     "site_name": "Tautra",
+     "split": "test",
+     "start_utc": "2024-07-10T11:04:19.535035120+00:00",
+     "end_utc": "2024-07-10T11:20:07.373668553+00:00",
+     "duration_s": 947.8,
+     "frames": 8098,
+     "frames_without_close_ping": 784,
+     "depth_min_m": -0.5,
+     "depth_max_m": 33.1,
+     "temp_min_c": 10.1,
+     "temp_max_c": 14.7,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "11.0-19.0",
+     "sonar_gain_percent": "100",
+     "camera_tilt_deg": "-30..30",
+     "seabed_in_camera_frames": 22,
+     "seabed_in_sonar_frames": 918,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 11689,
+     "sync_lag_s": "1.67-1.68",
+     "sync_measured": false,
+     "sync_quality": "assumed",
+     "pilot_lat": 63.59024,
+     "pilot_lon": 10.62282,
+     "tags": "seabed;sand;water-column;surface;boat",
+     "description": "Descent to ~31 m over a sandy slope, then mid-water at 10-19 m; recovery beside the support boat."
+    },
+    {
+     "session": "2024-07-10_13-33-22",
+     "site": "A",
+     "site_name": "Tangen",
+     "split": "train",
+     "start_utc": "2024-07-10T11:33:22.415463533+00:00",
+     "end_utc": "2024-07-10T12:00:21.465989088+00:00",
+     "duration_s": 1619.1,
+     "frames": 14084,
+     "frames_without_close_ping": 1156,
+     "depth_min_m": -0.2,
+     "depth_max_m": 90.8,
+     "temp_min_c": 7.2,
+     "temp_max_c": 18.2,
+     "sonar_modes": "1",
+     "sonar_max_range_m": "1.0-119.9",
+     "sonar_gain_percent": "100",
+     "camera_tilt_deg": "-30..30",
+     "seabed_in_camera_frames": 0,
+     "seabed_in_sonar_frames": 1355,
+     "fish_frames": 0,
+     "fish_boxes": 0,
+     "raw_pings": 20846,
+     "sync_lag_s": "1.65-1.67",
+     "sync_measured": false,
+     "sync_quality": "assumed",
+     "pilot_lat": 63.60256,
+     "pilot_lon": 10.5117,
+     "tags": "deep;lamp-lit;water-column;marine-snow",
+     "description": "Descent to 91 m with the lamps on below ~40 m; marine snow."
+    }
+   ]
+  }
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "machine": "x86_64",
+  "numpy": "2.5.5",
+  "pyarrow": "26.0.1",
+  "huggingface_hub": "2.6.0",
+  "PIL": "13.0.0",
+  "yaml": "6.0.4",
+  "torch": null,
+  "transformers": null,
+  "cpu_count": 18
+ },
+ "seconds": 5.7336814403533936
+}

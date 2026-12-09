@@ -1,0 +1,511 @@
+{
+ "stage": "10.1-10.3",
+ "frozen_at": "2026-12-08T18:31:45-05:00",
+ "dataset": {
+  "repo": "weitung1121/SOVIS",
+  "revision": "v1.0.0",
+  "commit": "559ca7cd4ec2e073f415bd45b458ea7d11d23be1",
+  "license": "CC BY-SA 4.0"
+ },
+ "partitions": {
+  "training": [
+   "2024-07-09_15-09-42",
+   "2024-07-09_15-22-33",
+   "2024-07-09_15-37-26",
+   "2024-07-09_15-51-01",
+   "2024-07-10_13-33-22",
+   "2024-07-09_17-01-17",
+   "2024-07-09_17-34-05",
+   "2024-07-10_10-52-25"
+  ],
+  "validation": [
+   "2024-07-09_16-27-15"
+  ],
+  "fish_development": [
+   "2024-07-09_17-04-02"
+  ],
+  "sealed_measured": [
+   "2024-07-10_11-16-02",
+   "2024-07-10_12-15-12",
+   "2024-07-10_12-17-59"
+  ],
+  "sealed_assumed": [
+   "2024-07-10_12-20-22",
+   "2024-07-10_12-37-33",
+   "2024-07-10_13-04-17"
+  ],
+  "sealed_fish": [
+   "2024-07-09_17-35-22"
+  ]
+ },
+ "measurement": {
+  "sonar_event": {
+   "rule": "cell max of the 5x3-smoothed intensity > max(4 x ping p10, 40 x gain fraction)",
+   "p10_factor": 4.0,
+   "absolute_floor_at_full_gain": 40.0
+  },
+  "camera_event": {
+   "rule": "cell mean Weber texture > 0.03",
+   "threshold": 0.03
+  },
+  "sector_edges_deg": [
+   -40.0,
+   -37.5,
+   -35.0,
+   -32.5,
+   -30.0,
+   -27.5,
+   -25.0,
+   -22.5,
+   -20.0,
+   -17.5,
+   -15.0,
+   -12.5,
+   -10.0,
+   -7.5,
+   -5.0,
+   -2.5,
+   0.0,
+   2.5,
+   5.0,
+   7.5,
+   10.0,
+   12.5,
+   15.0,
+   17.5,
+   20.0,
+   22.5,
+   25.0,
+   27.5,
+   30.0,
+   32.5,
+   35.0
+  ],
+  "range_edges_m": [
+   0.5,
+   0.5560707401255618,
+   0.6184293360475802,
+   0.6877809172226754,
+   0.7649096873685017,
+   0.8506877919684297,
+   0.9460851801913293,
+   1.052180572741636,
+   1.170173659660358,
+   1.3013986660055452,
+   1.4473394388082446,
+   1.6096462259020317,
+   1.79015433635532,
+   1.9909048935121734,
+   2.2141679153098344,
+   2.4624679828572233,
+   2.738612787525831,
+   3.045724879353634,
+   3.3872769757620245,
+   3.7671312298445274,
+   4.189582902259528,
+   4.6594089305537105,
+   5.181921945121308,
+   5.763030342592994,
+   6.409305095943512,
+   7.128054056783688,
+   7.927404590021436,
+   8.816395475295993,
+   9.805079114374994,
+   10.904635200240381,
+   12.127497133193845,
+   13.487492613451462,
+   15.0
+  ],
+  "bands": 6,
+  "lens_in_engine": {
+   "hfov_deg": 80.0,
+   "cx": 920.0,
+   "k": 0.1
+  }
+ },
+ "units": {
+  "clip_s": 5.0,
+  "guard_s": 1.0,
+  "burn_in_s": 2.0,
+  "run_camera_gap_s": 5.0,
+  "run_ping_gap_s": 1.0,
+  "probe_every_s": 1.0,
+  "probe_horizon_s": 2.0,
+  "horizon_bins_s": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "first_after_s": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "first_after_slack_s": 0.5,
+  "compass_lag_s": 0.1
+ },
+ "structure_prior": {
+  "q_out_scale": 1.0,
+  "q_out_scale_camera": 1.0,
+  "q_in": 0.7,
+  "q_in_camera": 0.7
+ },
+ "structure_prior_sweep_setting": 4,
+ "plan": {
+  "full": [
+   "forecast",
+   "deliver_sonar",
+   "deliver_camera",
+   "mismatched_sonar",
+   "mismatched_camera",
+   "random_sonar",
+   "random_camera",
+   "fresh"
+  ],
+  "sonar_only": [
+   "forecast",
+   "deliver_sonar",
+   "mismatched_sonar"
+  ],
+  "camera_only": [
+   "forecast",
+   "deliver_camera",
+   "mismatched_camera"
+  ],
+  "no_memory": [
+   "forecast",
+   "deliver_sonar",
+   "deliver_camera"
+  ],
+  "no_regeneration": [
+   "forecast",
+   "deliver_sonar",
+   "deliver_camera"
+  ],
+  "late_fusion": [
+   "forecast",
+   "deliver_sonar",
+   "deliver_camera",
+   "mismatched_sonar",
+   "mismatched_camera"
+  ],
+  "grid": [
+   "forecast",
+   "deliver_sonar",
+   "deliver_camera",
+   "mismatched_sonar",
+   "mismatched_camera"
+  ],
+  "persistence": [
+   "forecast",
+   "deliver_sonar",
+   "deliver_camera"
+  ],
+  "base": [
+   "forecast"
+  ]
+ },
+ "shift_plan": {
+  "full": [
+   "forecast",
+   "deliver_sonar",
+   "deliver_camera"
+  ]
+ },
+ "partners": {
+  "pool": [
+   "2024-07-10_11-16-02",
+   "2024-07-10_12-15-12",
+   "2024-07-10_12-17-59",
+   "2024-07-10_12-20-22",
+   "2024-07-10_12-37-33",
+   "2024-07-10_13-04-17"
+  ],
+  "seed": "PARTNER_SEED_10",
+  "same_dive_exclusion_s": 30.0
+ },
+ "primaries": [
+  {
+   "name": "P2",
+   "contrast": "P2_camera_to_sonar_matched_vs_mismatched",
+   "dives": "measured",
+   "secondary_strata": [
+    "assumed",
+    "all"
+   ],
+   "question": "Does the true camera stream predict the withheld sonar better than a mismatched camera stream?",
+   "labels": {
+    "positive": "the true camera stream improves the prediction of the withheld sonar",
+    "negative": "the true camera stream worsens the prediction of the withheld sonar"
+   },
+   "a": [
+    "full",
+    "deliver_camera",
+    "sonar",
+    "all"
+   ],
+   "b": [
+    "full",
+    "deliver_camera_mismatched",
+    "sonar",
+    "all"
+   ],
+   "floor": 0.002
+  },
+  {
+   "name": "P3-sonar",
+   "contrast": "P3_sonar_retention_full_vs_no_memory_2s",
+   "dives": "all",
+   "secondary_strata": [
+    "measured",
+    "assumed"
+   ],
+   "question": "After 2 s without the sonar (the camera still arriving), does the engine with memory predict the next ping better than the same engine without memory?",
+   "labels": {
+    "positive": "memory improves the first ping after a 2-s sonar dropout",
+    "negative": "memory worsens the first ping after a 2-s sonar dropout"
+   },
+   "a": [
+    "full",
+    "deliver_camera_first_after_2",
+    "sonar",
+    "None"
+   ],
+   "b": [
+    "no_memory",
+    "deliver_camera_first_after_2",
+    "sonar",
+    "None"
+   ],
+   "floor": 0.002
+  },
+  {
+   "name": "P3-camera",
+   "contrast": "P3_camera_retention_full_vs_no_memory_2s",
+   "dives": "all",
+   "secondary_strata": [
+    "measured",
+    "assumed"
+   ],
+   "question": "After 2 s without the camera (the sonar still arriving), does the engine with memory predict the next frame better than the same engine without memory?",
+   "labels": {
+    "positive": "memory improves the first frame after a 2-s camera dropout",
+    "negative": "memory worsens the first frame after a 2-s camera dropout"
+   },
+   "a": [
+    "full",
+    "deliver_sonar_first_after_2",
+    "camera",
+    "None"
+   ],
+   "b": [
+    "no_memory",
+    "deliver_sonar_first_after_2",
+    "camera",
+    "None"
+   ],
+   "floor": 0.002
+  },
+  {
+   "name": "P4-sonar",
+   "contrast": "P4_revision_vs_fresh_sonar",
+   "dives": "measured",
+   "secondary_strata": [
+    "assumed",
+    "all"
+   ],
+   "question": "Does the continuously revised belief forecast the sonar over the next 2 s better than a belief built fresh from the latest ping and frame?",
+   "labels": {
+    "positive": "revision forecasts the sonar better than fresh inference",
+    "negative": "fresh inference forecasts the sonar better than revision"
+   },
+   "a": [
+    "full",
+    "forecast",
+    "sonar",
+    "all"
+   ],
+   "b": [
+    "full_fresh",
+    "forecast",
+    "sonar",
+    "all"
+   ],
+   "floor": 0.002
+  },
+  {
+   "name": "P4-camera",
+   "contrast": "P4_revision_vs_fresh_camera",
+   "dives": "measured",
+   "secondary_strata": [
+    "assumed",
+    "all"
+   ],
+   "question": "Does the continuously revised belief forecast the camera over the next 2 s better than a belief built fresh from the latest ping and frame?",
+   "labels": {
+    "positive": "revision forecasts the camera better than fresh inference",
+    "negative": "fresh inference forecasts the camera better than revision"
+   },
+   "a": [
+    "full",
+    "forecast",
+    "camera",
+    "all"
+   ],
+   "b": [
+    "full_fresh",
+    "forecast",
+    "camera",
+    "all"
+   ],
+   "floor": 0.002
+  }
+ ],
+ "effect_floor_bits_per_cell": 0.002,
+ "unavailable_primaries": {
+  "P1": "sonar->camera: the camera events failed the fish validity check (D12)"
+ },
+ "verdict_rule": "Stage 9's: a directional label needs a 95% interval excluding 0 and |estimate| >= the floor; fewer than 99% of replicates defined is undefined",
+ "bootstrap": {
+  "replicates": 2000,
+  "seed": "BOOTSTRAP_SEED_10",
+  "stratified_by": "dive",
+  "unit": "5-s clip",
+  "defined_share": 0.99,
+  "order": [
+   "primaries, each followed by its secondary strata",
+   "secondaries (every other contrast; all, measured, assumed)",
+   "shares (all, measured)",
+   "shift curve",
+   "primaries by motion stratum (low, high)",
+   "primaries with run-level blocks"
+  ],
+  "per_dive": "each contrast's per-dive intervals are drawn right after its pooled interval, from the same stream, for dives with at least 5 clips",
+  "run_blocks": "the run-level sensitivity analysis resamples each dive's runs (all clips of a run together) instead of its clips"
+ },
+ "offset_shifts_s": [
+  -1.0,
+  -0.5,
+  -0.25,
+  0.25,
+  0.5,
+  1.0
+ ],
+ "chunk_s": 100.0,
+ "compute_s_per_recorded_s": {
+  "all": 11.780895440901812,
+  "shift": 2.7422656686765245
+ },
+ "lens_refit_D1": {
+  "hfov_deg": 75.25,
+  "cx": 936.0,
+  "k": 0.17,
+  "median_residual_deg": 0.5826783497580452,
+  "pairs": 105
+ },
+ "lens_refit_D1_rows": {
+  "part": "heldout",
+  "max_abs_gap_s": 0.1,
+  "boxes": 105,
+  "matched_boxes_by_part": {
+   "fit": 0,
+   "guard": 57,
+   "heldout": 187
+  },
+  "in_sample": "the heldout part's checks under refit_D1"
+ },
+ "fish": {
+  "gap_strata": [
+   [
+    0.0,
+    0.1,
+    "paired (<= 0.1 s)"
+   ],
+   [
+    0.1,
+    0.5,
+    "near (0.1-0.5 s)"
+   ],
+   [
+    0.5,
+    null,
+    "far (> 0.5 s)"
+   ]
+  ],
+  "lenses": [
+   "released",
+   "refit_D1"
+  ],
+  "join": "(session, sonar_ping_id), never by timestamp"
+ },
+ "demo": {
+  "rule": [
+   "among the measured-sync test clips in the low-motion stratum, from the confirmatory per-clip tables:",
+   "camera_to_sonar: the largest camera->sonar gain (P2's matched minus mismatched, for the clip)",
+   "sonar_to_camera_exploratory: the largest sonar->camera gain (P1, not validated)",
+   "failure_camera_to_sonar: the most negative camera->sonar gain"
+  ],
+  "seed": "DEMO_SEED_10",
+  "context_s": 2.0
+ },
+ "model_files_sha256": {
+  "emissions_v2.json": "7115c52daf6f539361e7982ba93b2969e920339bb9c0d33244999db0ac65fbaa",
+  "link_v1.json": "e3aae2e8a4c9bcab6af21b841ffc027882151d197023f4afe7c9e929bd639864"
+ },
+ "analysis_code_sha256": {
+  "src/realsea_data.py": "9f7f3552ca01b7c211b95a8e19d00e20ea78c0be15e1e8efc97dabbf54eebfe1",
+  "src/realsea_sonar.py": "4740aea71396baa4c494a1fbe8369e5d2b243f14253f04ea07c1ba91cd845fdd",
+  "src/realsea_camera.py": "07ed8ef9f2636be1b2333ef750494cedf428a76608c7140054eef94831a9e52e",
+  "src/realsea_world.py": "9212926af128142984c28f5ec7a0f7f460562749ac2763c904c8c233b0f3f60e",
+  "experiments/stage_10.py": "72ef550aa807ad7e149c1c2b8c3c780f8359df09a238a8d91da3e3b9105061ff",
+  "experiments/stage_10_cache.py": "a8aa40265b328a8125d52fc3d675ffc3b391dc1e5a7e252fefbc49335978df6e",
+  "experiments/stage_10_eval.py": "ef2a29977504dc388522a01741475542dbc4de295e9d7a4a81cbb9ac9b65a8ce",
+  "experiments/stage_10_fit.py": "0c8fc13e4264671f7d2a42a0cbfd2d02bdeb21721e5f31ed175ef8a293c13e61",
+  "experiments/stage_10_tune.py": "ddb61f52fe5d6cd1b65bfb01c03a6ed68333c493aa09f83bd95d685939ef0bdf",
+  "experiments/stage_10_run.py": "d0e0c098116b9a3f3928c4fcd03c168d1da7b67645c0b14f5d3125bf62ff1882",
+  "experiments/stage_10_confirm.py": "64812f203d5a92ebd30b1026fa67c14ce799ba6623d0189ea9563d89bd4b4473"
+ },
+ "inputs_sha256": {
+  "research/stage_10/dev/pilot_v2.json": "76811548e59c6c2e6461fcd516a37e82e92b4272782d1a8713b05a633f5f1129",
+  "research/stage_10/dev/fish_d1_pilot_v2.json": "a537a3f207b46c94cf6875add5e019843e28846fc2a5591e1c2f62eeea4783de",
+  "research/stage_10/dev/fish_d1_refit_heldout.json": "fd19d918c3ff5413081a95f9d1338f51abaa446665d90248357d9ce4cede9ba3",
+  "research/stage_10/dev/pilot_v1.json": "968d13e05bf70562f24debd3cc2c2ebca7b7677601cf7fc35abac06a987a3649",
+  "research/stage_10/dev/fish_d1.json": "a6e9e76d3ac1af39ac95589e2a7aaa974d015a3e74dfcf58fcb0f28cb2422c11",
+  "research/stage_10/dev/sweep_d12.json": "f11a866edb041dc077ec8cb48cffbcc77bd7648d5381eb4348c99ca7a14ae07b",
+  "research/stage_10/dev/sweep_d12_v2.json": "a8d412f6419db3d017ecb9335bafbabb2d10a4acedf35fe5f260429493490d1f",
+  "research/stage_10/protected_sha256_before_stage_10.json": "934295a0d04841314b3a3b421a2f50c6c1deb64723f373500d8024cb0f0a4dc6",
+  "research/stage_10/PROTOCOL.md": "d5c3a9e1b6b8d519104ebd37f1f9d7e2bd4480f0c3652fd7ff99af6aadcc0558"
+ },
+ "decisions_at_freeze": {
+  "path": "research/stage_10/DECISIONS.md",
+  "bytes": 60533,
+  "sha256": "58104f111bc526f884a5b67766bd92aef65109a0711d87b2bc737d5131e5b130",
+  "rule": "later decisions are appended after these bytes; the first `bytes` bytes are never edited"
+ },
+ "disclosures": [
+  "D1: the fish-development dive is split into a fitting part, a 30-s guard and a held-out development part.",
+  "D6: 5-s clips inside runs replace 10-s clips cut from released segments.",
+  "D10-D11: A1 failed its calibration check; A2/C2 are three-class latent emission models.",
+  "The camera uses the fixed texture measurement with the C2 emission model; DINOv2 is not used.",
+  "No separate arbitration module; no conflict-detection AUROC is claimed.",
+  "P1 (sonar->camera) is unavailable as a primary: the camera events failed the fish validity check (D12).",
+  "D4: ego-translation is measured, not corrected; every representation is sensor-relative.",
+  "D13 addendum: the offset shift moves the camera stream only; the compass stays on its sonar-registered timeline.",
+  "The engine uses the released lens model, fitted partly on the fish-test dive (none of the six general test dives).",
+  "Stage 9: the known training-verification discrepancy and the permanent historical Stage 9.1 seed-scan failure.",
+  "D14: an independent pre-freeze code review (23 findings) was addressed before the freeze; the development pilot was re-run after the fixes (pilot v2), and pilot v1 is kept.",
+  "D14 (review finding 1): every probe copy holds the vehicle pitch at its probe-time value; before the fix, delivered camera frames carried the masked sonar's later pitch readings, or the partner's.",
+  "D14: adjacent clips share the engine's state, and a clip's last probe scores across the 1-s guard; each primary is also reported with a run-level block bootstrap.",
+  "D14: D4 called low motion the primary stratum; the primaries pool both motion strata (D13), and the low and high strata are reported as secondary strata.",
+  "The 99%-defined rule cannot fire for these contrasts; per-dive intervals are given only for dives with at least 5 clips.",
+  "Withheld events are predicted with their recorded sensor settings (sonar mode, gain and range; camera tilt), identically in every arm.",
+  "The demonstration's sign-in lockout is global: 20 failed sign-ins within 60 s refuse everyone for up to a minute.",
+  "Development only: the D1 dive's pings are assigned to its parts by the dive's median sync lag, and the development launches before the review gathered results without returned exceptions (none failed).",
+  "D14: the D1 fitting part holds no camera-sonar matched fish box, so the lens refit uses the held-out part's simultaneous boxes (as pilot v1 did) and the held-out checks under the refit lens are in-sample; the refit never sees the fish-test dive.",
+  "D14: a development numerics check ran on 8 Modal containers; all presented the same CPU flags (AVX2, FMA, no AVX-512, no CPU model) and gave identical numpy results, so it observed one hardware presentation and does not show stability across CPU types. Confirmatory job reports record each container's CPU flags and numpy features, and a verification difference is reported with its size.",
+  "D14: the vehicle pitch with which withheld events were predicted was each event's own reading before the review's fix, in every probe arm; the D12 structure-prior sweep ran on that code and was rerun on the fixed code (sweep_d12_v2), whose pre-registered choice the protocol uses.",
+  "The one-step ('next') measure predicts each incoming ping or frame with that event's own recorded settings, its pitch reading included, identically in every condition; no stream is masked there, and it is not a primary.",
+  "The engine's unresolved flag (top-two weight ratio below 2) is shown at each step of the demonstration; the evaluation does not aggregate it.",
+  "D14: after pilot v2, the Modal image pins BLAS and OpenMP to one thread, so the confirmatory run and its verification share one summation order; the pilot ran without the pin."
+ ]
+}

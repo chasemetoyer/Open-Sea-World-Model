@@ -1,0 +1,749 @@
+{
+ "containers": 8,
+ "distinct_tasks": 8,
+ "cpu_models": [
+  "unknown"
+ ],
+ "summary": {
+  "default": {
+   "distinct_results": 1,
+   "cpus_by_result": [
+    [
+     "unknown"
+    ]
+   ]
+  },
+  "pinned": {
+   "distinct_results": 1,
+   "cpus_by_result": [
+    [
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "default": {},
+  "pinned": {
+   "NPY_ENABLE_CPU_FEATURES": "SSE SSE2 SSE3 SSSE3 SSE41 POPCNT SSE42 AVX F16C FMA3 AVX2",
+   "OPENBLAS_CORETYPE": "Haswell",
+   "OPENBLAS_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1"
+  }
+ },
+ "reports": [
+  {
+   "index": 0,
+   "cpu": {
+    "model": "unknown",
+    "flags": [
+     "avx2",
+     "fma"
+    ]
+   },
+   "task": "ta-01M9BVJK97F24KBMG7EKQT4KRR",
+   "settings": {
+    "default": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2",
+      "X86_V3"
+     ],
+     "numpy": "2.5.5"
+    },
+    "pinned": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2"
+     ],
+     "numpy": "2.5.5"
+    }
+   },
+   "seconds": 20.438868761062622
+  },
+  {
+   "index": 1,
+   "cpu": {
+    "model": "unknown",
+    "flags": [
+     "avx2",
+     "fma"
+    ]
+   },
+   "task": "ta-01M9BVJK83K3CAV6SYAA2ECAXR",
+   "settings": {
+    "default": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2",
+      "X86_V3"
+     ],
+     "numpy": "2.5.5"
+    },
+    "pinned": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2"
+     ],
+     "numpy": "2.5.5"
+    }
+   },
+   "seconds": 20.467631578445435
+  },
+  {
+   "index": 2,
+   "cpu": {
+    "model": "unknown",
+    "flags": [
+     "avx2",
+     "fma"
+    ]
+   },
+   "task": "ta-01M9BVJKJ3RGFV4J1RCE3HTH3R",
+   "settings": {
+    "default": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2",
+      "X86_V3"
+     ],
+     "numpy": "2.5.5"
+    },
+    "pinned": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2"
+     ],
+     "numpy": "2.5.5"
+    }
+   },
+   "seconds": 20.564203023910522
+  },
+  {
+   "index": 3,
+   "cpu": {
+    "model": "unknown",
+    "flags": [
+     "avx2",
+     "fma"
+    ]
+   },
+   "task": "ta-01M9BVJKSNP6DBXDQX8CHN8A9R",
+   "settings": {
+    "default": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2",
+      "X86_V3"
+     ],
+     "numpy": "2.5.5"
+    },
+    "pinned": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2"
+     ],
+     "numpy": "2.5.5"
+    }
+   },
+   "seconds": 20.442761182785034
+  },
+  {
+   "index": 4,
+   "cpu": {
+    "model": "unknown",
+    "flags": [
+     "avx2",
+     "fma"
+    ]
+   },
+   "task": "ta-01M9BVJKJ7EMBBQ9D2V3H9GTKR",
+   "settings": {
+    "default": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2",
+      "X86_V3"
+     ],
+     "numpy": "2.5.5"
+    },
+    "pinned": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2"
+     ],
+     "numpy": "2.5.5"
+    }
+   },
+   "seconds": 20.44193410873413
+  },
+  {
+   "index": 5,
+   "cpu": {
+    "model": "unknown",
+    "flags": [
+     "avx2",
+     "fma"
+    ]
+   },
+   "task": "ta-01M9BVJM16ZSA9BV05QA1C2AMR",
+   "settings": {
+    "default": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2",
+      "X86_V3"
+     ],
+     "numpy": "2.5.5"
+    },
+    "pinned": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2"
+     ],
+     "numpy": "2.5.5"
+    }
+   },
+   "seconds": 20.47890281677246
+  },
+  {
+   "index": 6,
+   "cpu": {
+    "model": "unknown",
+    "flags": [
+     "avx2",
+     "fma"
+    ]
+   },
+   "task": "ta-01M9BVJM4SEKWMP59HWNBGSTFR",
+   "settings": {
+    "default": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2",
+      "X86_V3"
+     ],
+     "numpy": "2.5.5"
+    },
+    "pinned": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2"
+     ],
+     "numpy": "2.5.5"
+    }
+   },
+   "seconds": 20.514260053634644
+  },
+  {
+   "index": 7,
+   "cpu": {
+    "model": "unknown",
+    "flags": [
+     "avx2",
+     "fma"
+    ]
+   },
+   "task": "ta-01M9BVJM9537NBZCPJMJNNGPHR",
+   "settings": {
+    "default": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2",
+      "X86_V3"
+     ],
+     "numpy": "2.5.5"
+    },
+    "pinned": {
+     "ops": {
+      "exp": "3152220bd3b32f19",
+      "log": "eb0a4666c56bed97",
+      "log1p": "d0df2196ffdbef40",
+      "logaddexp": "cab339ba58debf89",
+      "sum": "2ed0b2f62534f9f5",
+      "einsum": "aa25abe4905d0b42",
+      "matmul": "c3e1a5b6eb1b8b60",
+      "polyfit": "2a5f321e3be3c27c",
+      "power": "ee063409771ae65a"
+     },
+     "enabled": [
+      "AVX",
+      "AVX2",
+      "BMI",
+      "BMI2",
+      "CX16",
+      "F16C",
+      "FMA3",
+      "LAHF",
+      "LZCNT",
+      "MMX",
+      "MOVBE",
+      "POPCNT",
+      "SSE",
+      "SSE2",
+      "SSE3",
+      "SSE41",
+      "SSE42",
+      "SSSE3",
+      "VAES",
+      "VPCLMULQDQ",
+      "X86_V2"
+     ],
+     "numpy": "2.5.5"
+    }
+   },
+   "seconds": 20.583604097366333
+  }
+ ],
+ "failed": []
+}
