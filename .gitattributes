@@ -1,0 +1,14 @@
+# Files are checked out exactly as committed, on every platform. The integrity checks compare SHA-256
+# digests of committed files, so no end-of-line conversion may be applied to any of them.
+* -text
+
+# Binary files.
+*.png binary
+*.gif binary
+*.pt binary
+*.npz binary
+*.npy binary
+
+# Language statistics: the research notes count as documentation. Run outputs are not marked as generated,
+# so a changed result stays expanded in a pull request's diff.
+research/** linguist-documentation

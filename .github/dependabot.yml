@@ -1,0 +1,11 @@
+# Keeps the workflow's pinned actions current. The Python packages are pinned to the versions the results were
+# produced with (requirements.txt), so they are changed by hand, never automatically.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

@@ -1,0 +1,5 @@
+# One false positive: a dictionary key compared with a study's name, in experiments/stage_7_4.py. The file is
+# protected by the integrity snapshots, so it is never edited. The first line is the finding in the history;
+# the second, the same line in the working tree.
+8eaf8cf39edd7d986f8ca86f760d94a8ee6019b9:experiments/stage_7_4.py:generic-api-key:763
+experiments/stage_7_4.py:generic-api-key:763

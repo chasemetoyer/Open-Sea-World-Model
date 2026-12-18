@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use Open-Sea in your research, please cite it with these metadata. If you use Stage 10, please also cite the SOVIS dataset listed under references."
+type: software
+title: "Open-Sea: a world model for underwater camera and sonar perception"
+abstract: >-
+  Open-Sea is a research project on world models for underwater robots. Its engine keeps an
+  explicit belief about the scene in front of a vehicle, as competing hypotheses with weights,
+  predicts what a camera and a forward-looking imaging sonar should register next, compares the
+  prediction with what arrives, and revises the belief. Stages 1 to 9 built and tested that loop in
+  simulators. Stage 10 runs it on real paired camera and imaging-sonar recordings from the SOVIS
+  dataset, evaluated once on sealed test dives under a protocol frozen before the test data were
+  downloaded. Null and negative results are reported with the rest.
+authors:
+  - family-names: Metoyer
+    given-names: Chase
+repository-code: "https://github.com/chasemetoyer/Open-Sea-World-Model"
+license: MIT
+keywords:
+  - world models
+  - underwater robotics
+  - imaging sonar
+  - multimodal perception
+  - belief revision
+  - predictive processing
+references:
+  - type: data
+    title: "SOVIS: A Sonar-Visual Dataset for Cross-Modal Underwater Robot Perception"
+    version: "1.0.0"
+    authors:
+      - family-names: Chen
+        given-names: Weitung
+        affiliation: "Massachusetts Institute of Technology"
+      - family-names: Tinn
+        given-names: Phil
+        affiliation: "SINTEF"
+      - family-names: Auran
+        given-names: Per Gunnar
+        affiliation: "SINTEF"
+      - family-names: Ludvigsen
+        given-names: Martin
+        affiliation: "Norwegian University of Science and Technology (NTNU)"
+      - family-names: Haro
+        given-names: Peter Halland
+        affiliation: "SINTEF"
+    license: CC-BY-SA-4.0
+    url: "https://huggingface.co/datasets/weitung1121/SOVIS"
+    repository-code: "https://github.com/weitung/sovis-dataset"
+  - type: conference-paper
+    title: "A Sonar-Visual Dataset for Cross-Modal Underwater Robot Perception"
+    authors:
+      - family-names: Chen
+        given-names: Weitung
+      - family-names: Tinn
+        given-names: Phil
+      - family-names: Auran
+        given-names: Per Gunnar
+      - family-names: Ludvigsen
+        given-names: Martin
+      - family-names: Haro
+        given-names: Peter Halland
+    collection-title: "ICRA 2026 Workshop: From Sea to Space: Advancing Perception in Harsh Domains"
+    year: 2026

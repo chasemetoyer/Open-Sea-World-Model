@@ -1,0 +1,8 @@
+# The package versions that every run recording its environment used, with Python 3.12. Tested only on
+# macOS with Apple silicon, where PyTorch 2.15.0 needs macOS 14 or later.
+# Stage 10's cloud jobs install their own pinned packages inside Modal (experiments/stage_10_modal.py);
+# its local launchers need only the standard library and the Modal client.
+numpy==2.5.5
+torch==2.15.0
+matplotlib==3.11.2
+pillow==13.0.0

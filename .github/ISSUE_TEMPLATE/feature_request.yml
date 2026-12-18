@@ -1,0 +1,27 @@
+name: Proposal
+description: Suggest a change, an experiment or a new capability.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The question or problem
+      description: What are you trying to find out or do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: How it could work. For an experiment, say what would count as support and what wouldn't, before any data are drawn.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Data and compute
+      description: What data it needs, and whether it needs cloud compute and roughly what that would cost.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered

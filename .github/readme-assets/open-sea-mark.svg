@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Open-Sea">
+  <!-- Open-Sea's mark: a forward-looking sonar's fan under the waterline, with one strong return, on a paper tile. -->
+  <rect x="0.6" y="0.6" width="98.8" height="98.8" rx="22.5" fill="#f7f5f0" stroke="#c6c3be" stroke-width="1.2"/>
+  <path d="M16 24 q4.25 -5 8.5 0 t8.5 0 t8.5 0 t8.5 0 t8.5 0 t8.5 0 t8.5 0 t8.5 0" fill="none" stroke="#1f6fd1"
+        stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#1b1a17" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 80 L11.1 59.4 A44 44 0 0 1 88.9 59.4 Z"/>
+    <path d="M36.8 73 A15 15 0 0 1 63.2 73"/>
+    <path d="M24 66.2 A29.5 29.5 0 0 1 76 66.2"/>
+  </g>
+  <path d="M58.3 43.95 A37 37 0 0 1 66.8 47.03" fill="none" stroke="#1f6fd1" stroke-width="7.5" stroke-linecap="round"/>
+</svg>

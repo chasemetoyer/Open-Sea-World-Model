@@ -1,0 +1,52 @@
+name: Bug report
+description: Code in Open-Sea doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a security problem, don't open an issue: report it privately as SECURITY.md describes. For a result that doesn't reproduce, use the reproduction report instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, run from the repository root.
+      placeholder: |
+        1. .venv/bin/python scripts/run_tests.py
+        2. See …
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The output of `git rev-parse --short HEAD`.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and Python
+      placeholder: macOS 27.2 on a MacBook Pro (M4 Pro), Python 3.12.12
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or tracebacks
+      description: Remove tokens, keys, endpoint URLs and anything private before pasting.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed tokens, keys, endpoint URLs and personal data from everything above.
+          required: true

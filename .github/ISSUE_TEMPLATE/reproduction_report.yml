@@ -1,0 +1,43 @@
+name: Reproduction report
+description: A reported result doesn't reproduce, or a report says something its outputs don't.
+labels: [reproduction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. Failed reproductions are as welcome as successful ones, and both get recorded.
+  - type: input
+    id: result
+    attributes:
+      label: Which result
+      description: The report and the number or claim, with the file it comes from.
+      placeholder: research/stage_10/README.md, P3-sonar +0.40, from results/stage_10/confirm_v1_summary.json
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The exact commands, from the repository root, and any setting you changed.
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What you got
+      description: Your numbers next to the reported ones.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Commit, platform and package versions
+      placeholder: abc1234; macOS 27.2 (M4 Pro); Python 3.12.12, numpy 2.5.5, torch 2.15.0
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove tokens, keys, endpoint URLs and anything private before pasting.
+      render: text

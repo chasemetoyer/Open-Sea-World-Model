@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Snapshot and unit tests (macOS, Apple silicon)
+    # The local results were produced on Apple silicon. Floating-point results can differ between CPU instruction
+    # sets (Stage 10's re-run differences are consistent with this), so the tests run on the same kind of machine.
+    runs-on: macos-latest
+    # The runner has 3 M1 cores and 7 GB of memory, and GitHub does not document whether it offers the Apple GPU
+    # (MPS). On an M4 Pro the suite's peak memory footprint was 9.0 GB with MPS and 6.9 GB without it, so CI runs
+    # it on the CPU only (OPEN_SEA_CPU_ONLY, below). That took about 27 minutes there, against 12 with MPS, so the
+    # time limit is generous.
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install the pinned packages
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      # The protected snapshot, the suite, then the four known failures on their own (CONTRIBUTING.md). The
+      # snapshot allows only the 13 files in checkpoints/ to be missing: .gitignore keeps them out of the repository.
+      - name: Snapshot and unit tests
+        env:
+          OPEN_SEA_CPU_ONLY: "1"
+        run: python scripts/run_tests.py
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The release is pinned and its checksum checked. .gitleaksignore lists the one known false positive.
+      - name: gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.0
+          GITLEAKS_SHA256: 79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --no-banner --redact
